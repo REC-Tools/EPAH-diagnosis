@@ -39,6 +39,15 @@ Il controllo richiede 27 Comuni × 11 categorie (A4,A3,A2,A1,B–G,total), scope
 
 Per richiedere entrambi i percorsi in un'unica esecuzione, omettere `--require` e passare tutti i parametri. Se manca una fonte, viene scritto un `validation.json` con stato `blocked_missing_originals` e il comando termina con codice **2**, senza falsi `PASS`. Il risultato salva anche `manifest.json` con checksum; le directory di QA devono essere nuove.
 
+`--h03-dir`, `--h04-dir` e `--h05-dir` devono indicare directory di anteprima;
+gli altri input delle fonti devono indicare file. Una risorsa assente o del
+tipo sbagliato mantiene bloccato il relativo percorso. Quando tutti gli input
+del percorso sono presenti nel formato atteso, il comando esegue il replay:
+la sola esistenza dei percorsi non basta per superarlo. Un hash alterato o
+un contenuto incoerente produce un errore, senza una ricevuta di replay riuscito.
+Con `--require climate` o `--require h05` il percorso selezionato può superare
+il controllo tecnico mentre quello non fornito resta esplicitamente bloccato.
+
 ## Gate scientifici ancora aperti
 
 | Gate | Condizione |

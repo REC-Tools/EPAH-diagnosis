@@ -73,6 +73,43 @@ def test_profile_rejects_nonfinite_values(value):
         build_profiles(rows)
 
 
+@pytest.mark.parametrize("value", ["", "   ", None])
+def test_profile_rejects_missing_validated_category(value):
+    rows = _complete_rows()
+    row = next(r for r in rows if r["indicator_id"] == "snai_classification")
+    row["value"] = value
+    with pytest.raises(ValueError, match="Comune 00: missing categorical values for snai_classification"):
+        build_profiles(rows)
+
+
+@pytest.mark.parametrize("indicator", ["population_65_plus", "snai_classification"])
+@pytest.mark.parametrize("year", ["", "   ", None])
+def test_profile_rejects_missing_validated_reference_period(indicator, year):
+    rows = _complete_rows()
+    row = next(r for r in rows if r["indicator_id"] == indicator)
+    row["year"] = year
+    with pytest.raises(ValueError, match=f"Comune 00: missing reference periods for {indicator}"):
+        build_profiles(rows)
+
+
+def test_profile_rejects_empty_municipality_name():
+    rows = _complete_rows()
+    for row in rows:
+        if row["municipality"] == "Comune 00":
+            row["municipality"] = "   "
+    with pytest.raises(ValueError, match="Missing municipality name"):
+        build_profiles(rows)
+
+
+def test_profile_preserves_numeric_zero_and_noncalendar_periods():
+    rows = _complete_rows()
+    rows[0]["value"] = "0"
+    rows[0]["year"] = "2021/2025"
+    profiles = build_profiles(rows)
+    assert profiles[0]["population_65_plus_pct"] == 0.0
+    assert profiles[0]["population_65_plus_year"] == "2021/2025"
+
+
 def _complete_rows():
     from epah_diagnosis.municipality_profile import REQUIRED_INDICATORS
     return [_row(f"Comune {index:02d}", indicator,

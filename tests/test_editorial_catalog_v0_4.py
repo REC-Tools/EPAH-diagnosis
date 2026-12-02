@@ -127,7 +127,7 @@ def synthetic_atlas(tmp_path, *, with_values=False):
             if p.is_file() and p.name not in ("atlas_manifest.json", "README_REVIEW.txt")
         },
     }
-    (atlas / "atlas_manifest.json").write_text(json.dumps(manifest))
+    (atlas / "atlas_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     return atlas, registry
 
 
@@ -136,8 +136,8 @@ def test_16_slot_html_pdf_sheets_and_portal_share_catalog(tmp_path, with_values)
     atlas, registry = synthetic_atlas(tmp_path, with_values=with_values)
     review = tmp_path / "review"
     build_review(atlas, registry, review)
-    atlas_cat = snapshot(json.loads((atlas / "atlas_data.json").read_text())["indicators"])
-    review_cat = json.loads((review / "catalogo_editoriale.json").read_text())
+    atlas_cat = snapshot(json.loads((atlas / "atlas_data.json").read_text(encoding="utf-8"))["indicators"])
+    review_cat = json.loads((review / "catalogo_editoriale.json").read_text(encoding="utf-8"))
     assert atlas_cat == review_cat
     assert "residenti" in review_cat["indicators"][0]["editorial"]["operational_meaning"].lower()
     html = (review / "review.html").read_text(encoding="utf-8")
@@ -151,7 +151,7 @@ def test_16_slot_html_pdf_sheets_and_portal_share_catalog(tmp_path, with_values)
     sheets = tmp_path / "sheets"
     build_sheets(atlas, review, sheets)
     assert len(PdfReader(str(sheets / "schede_27_comuni.pdf")).pages) == 54
-    assert json.loads((sheets / "catalogo_editoriale.json").read_text()) == atlas_cat
+    assert json.loads((sheets / "catalogo_editoriale.json").read_text(encoding="utf-8")) == atlas_cat
     if with_values:
         first = PdfReader(str(sheets / "pdf" / "001001.pdf"))
         assert "Universo:" in (first.pages[0].extract_text() or "")
@@ -161,7 +161,7 @@ def test_16_slot_html_pdf_sheets_and_portal_share_catalog(tmp_path, with_values)
     assert 'href="review/catalogo_editoriale.json"' in portal
     assert (hub / "review" / "catalogo_editoriale.json").read_bytes() == (
         review / "catalogo_editoriale.json").read_bytes()
-    assert json.loads((hub / "manifest.json").read_text())["publication_allowed"] is False
+    assert json.loads((hub / "manifest.json").read_text(encoding="utf-8"))["publication_allowed"] is False
 
 
 def test_rehashed_mismatched_editorial_receipt_blocks_hub(tmp_path):
