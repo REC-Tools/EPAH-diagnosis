@@ -173,6 +173,15 @@ permette di individuare il primo errore; `qa/` contiene i controlli indipendenti
 | `technical_review_incomplete` | Catena verificata, ma almeno una serie resta assente |
 | `technical_review_ready` | Catena verificata con tutte le 16 serie presenti; revisione umana e diffusione ancora da deliberare |
 
+Durante ogni comando, `active_step` identifica il passo avviato. Se il comando
+fallisce, non può essere avviato o viene interrotto con Ctrl+C, la ricevuta
+passa a `failed` e registra `failed_step` ed `error`; i passi già conclusi e
+i log restano disponibili. L'interruzione viene propagata e i passi successivi
+non vengono avviati. Dopo un'esecuzione riuscita non resta un passo attivo.
+Una terminazione forzata o lo spegnimento del computer possono ancora lasciare
+`running`: in quel caso verificare i log, senza considerare pronto il pacchetto.
+Per riprovare scegliere una nuova directory, conservando la precedente.
+
 La catena comprende già i due audit. Il [controllo browser](v0_4_end_to_end_qa_step9.md),
 la verifica visiva, il lettore di schermo e la stampa sono passi distinti.
 Il browser non viene scaricato automaticamente. Lo script supporta
@@ -193,6 +202,17 @@ Il browser non viene scaricato automaticamente. Lo script supporta
 Test pertinenti: `tests/test_review_workflow_v0_4.py`,
 `tests/test_directory_publication.py`, regressioni del renderer o audit interessato.
 Il controllo documentazione include automaticamente le guide `docs/v0_4_*.md`.
+
+### Profili comunali integrati
+
+La costruzione dei profili richiede, per ciascuno dei nove indicatori, un
+Comune identificato, lo stato `Dato validato` e un periodo di riferimento
+non vuoto. La classificazione SNAI deve avere una categoria non vuota.
+Un dato marcato validato ma privo di queste informazioni blocca la costruzione,
+con un messaggio che indica l'informazione da correggere. Lo zero numerico
+resta un valore valido; i periodi testuali, come `normativo` o `2021/2025`,
+vengono conservati. Il controllo non assegna validazione scientifica e non
+impone l'allineamento temporale di indicatori riferiti a periodi diversi.
 
 ## Consultare i 23 candidati v0.5
 

@@ -164,13 +164,16 @@ def run(inputs: ReviewInputs, out_dir: Path, *, root: Path = ROOT,
                    os.environ.get("PYTHONPATH", ""), "PYTHONDONTWRITEBYTECODE": "1"}
     try:
         for step in plan["steps"]:
+            receipt["active_step"] = step["name"]
+            _save_receipt(receipt_path, receipt)
             with (target / "logs" / (step["name"] + ".log")).open("x", encoding="utf-8") as log:
                 result = execute(step["command"], cwd=root, env=environment,
                                  stdout=log, stderr=subprocess.STDOUT, check=False)
             receipt["steps"].append({"name": step["name"], "exit_code": result.returncode})
-            _save_receipt(receipt_path, receipt)
             if result.returncode:
                 raise RuntimeError(f"Stage {step['name']} failed; inspect this run's logs")
+            receipt.pop("active_step")
+            _save_receipt(receipt_path, receipt)
         atlas = _json(target / "atlas/atlas_manifest.json")
         pending = atlas.get("indicators_pending")
         available = atlas.get("indicators_available")
@@ -193,8 +196,10 @@ def run(inputs: ReviewInputs, out_dir: Path, *, root: Path = ROOT,
                        indicators_available=available, indicators_pending=pending,
                        complete_snapshot=not pending, visual_review_completed=False,
                        artifacts_sha256={n: hashlib.sha256((target / n).read_bytes()).hexdigest() for n in names})
-    except Exception as exc:
+    except (Exception, KeyboardInterrupt) as exc:
         receipt.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+        if "active_step" in receipt:
+            receipt["failed_step"] = receipt.pop("active_step")
         _save_receipt(receipt_path, receipt)
         raise
     _save_receipt(receipt_path, receipt)

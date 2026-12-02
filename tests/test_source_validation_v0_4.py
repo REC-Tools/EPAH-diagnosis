@@ -238,3 +238,74 @@ def test_cli_blocks_missing_originals_but_preserves_json_report(tmp_path):
         mod.main(["--registry", str(registry), "--out-dir", str(folder)])
     assert e.value.code == 2
     assert json.loads((folder / "validation.json").read_text())["scientific_approval"] is False
+
+
+@pytest.mark.parametrize("family,fixture,key,other", [
+    ("climate", climate_fixture, "climate_h03_h04", "residential_h05"),
+    ("h05", h05_fixture, "residential_h05", "climate_h03_h04"),
+])
+def test_assess_replays_available_files_and_preview_directories(tmp_path, family, fixture, key, other):
+    registry, paths = fixture(tmp_path)
+    report = assess(registry, **{family: paths})
+    assert report[key]["status"] == "technical_replay_passed_review_pending"
+    assert report[other]["status"] == "blocked_missing_originals"
+    assert report["scientific_approval"] is False
+    assert report["publication_allowed"] is False
+    assert report["completely_validated_for_territorial_publication"] is False
+
+
+@pytest.mark.parametrize("family,fixture,key,path_key,wrong_kind", [
+    ("climate", climate_fixture, "climate_h03_h04", "h03_dir", "file"),
+    ("climate", climate_fixture, "climate_h03_h04", "h04_dir", "file"),
+    ("climate", climate_fixture, "climate_h03_h04", "daily", "directory"),
+    ("h05", h05_fixture, "residential_h05", "h05_dir", "file"),
+    ("h05", h05_fixture, "residential_h05", "original", "directory"),
+    ("h05", h05_fixture, "residential_h05", "normalized", "missing"),
+])
+def test_assess_keeps_missing_or_wrong_input_types_blocked(
+        tmp_path, family, fixture, key, path_key, wrong_kind):
+    registry, paths = fixture(tmp_path)
+    replacement = tmp_path / "wrong-input"
+    if wrong_kind == "file":
+        replacement.write_text("SYNTHETIC file instead of preview directory")
+    elif wrong_kind == "directory":
+        replacement.mkdir()
+    paths[path_key] = replacement
+    report = assess(registry, **{family: paths})
+    assert report[key]["status"] == "blocked_missing_originals"
+
+
+@pytest.mark.parametrize("family,fixture,path_key", [
+    ("climate", climate_fixture, "tmin"),
+    ("h05", h05_fixture, "original"),
+])
+def test_assess_rejects_bad_evidence_instead_of_reporting_missing(tmp_path, family, fixture, path_key):
+    registry, paths = fixture(tmp_path)
+    paths[path_key].write_text("SYNTHETIC modified original without a new receipt")
+    with pytest.raises(ValueError, match="SHA-256"):
+        assess(registry, **{family: paths})
+
+
+@pytest.mark.parametrize("family,fixture,options,key", [
+    ("climate", climate_fixture, {
+        "daily": "--climate-daily", "h03_dir": "--h03-dir", "h04_dir": "--h04-dir",
+        "tmin": "--tmin-netcdf", "tmax": "--tmax-netcdf", "mask": "--mask-netcdf",
+        "boundaries": "--boundaries", "extraction_qa": "--extraction-qa",
+    }, "climate_h03_h04"),
+    ("h05", h05_fixture, {
+        "normalized": "--h05-normalized", "original": "--h05-original", "h05_dir": "--h05-dir",
+    }, "residential_h05"),
+])
+def test_cli_runs_requested_replay_and_preserves_unapproved_report(tmp_path, family, fixture, options, key):
+    registry, paths = fixture(tmp_path)
+    spec = importlib.util.spec_from_file_location("v04_validation_cli", ROOT / "scripts/validate_v0_4_sources.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    folder = tmp_path / "complete-report"
+    argv = ["--registry", str(registry), "--out-dir", str(folder), "--require", family]
+    for path_key, option in options.items():
+        argv.extend([option, str(paths[path_key])])
+    assert mod.main(argv) == 0
+    report = json.loads((folder / "validation.json").read_text())
+    assert report[key]["status"] == "technical_replay_passed_review_pending"
+    assert report["scientific_approval"] is report["publication_allowed"] is False

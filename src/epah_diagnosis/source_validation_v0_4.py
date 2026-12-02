@@ -19,8 +19,10 @@ import tempfile
 import unicodedata
 
 STATUS = "technical_draft_do_not_publish"
-CLIMATE_FILES = ("daily", "h03_dir", "h04_dir", "tmin", "tmax", "mask", "boundaries", "extraction_qa")
-H05_FILES = ("normalized", "original", "h05_dir")
+CLIMATE_FILES = ("daily", "tmin", "tmax", "mask", "boundaries", "extraction_qa")
+CLIMATE_DIRS = ("h03_dir", "h04_dir")
+H05_FILES = ("normalized", "original")
+H05_DIRS = ("h05_dir",)
 DAILY_FIELDS = ("municipality_code", "municipality", "date", "grid_cell_id",
                 "grid_latitude", "grid_longitude", "tmin_c", "tmax_c")
 H05_FIELDS = ("municipality_code", "municipality", "reference_date", "data_scope", "group", "count")
@@ -317,9 +319,13 @@ def assess(registry_path: Path, *, climate: dict[str, Path] | None = None,
         "residential_h05": {"status": "blocked_missing_originals"},
         "completely_validated_for_territorial_publication": False,
     }
-    if climate is not None and all(k in climate and climate[k].is_file() for k in CLIMATE_FILES):
+    if (climate is not None
+            and all(k in climate and climate[k].is_file() for k in CLIMATE_FILES)
+            and all(k in climate and climate[k].is_dir() for k in CLIMATE_DIRS)):
         result["climate_h03_h04"] = validate_climate(climate, registry_path)
-    if h05 is not None and all(k in h05 and h05[k].is_file() for k in H05_FILES):
+    if (h05 is not None
+            and all(k in h05 and h05[k].is_file() for k in H05_FILES)
+            and all(k in h05 and h05[k].is_dir() for k in H05_DIRS)):
         result["residential_h05"] = validate_h05(h05, registry_path)
     return result
 

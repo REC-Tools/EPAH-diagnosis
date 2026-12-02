@@ -44,6 +44,8 @@ def build_profiles(rows: list[dict[str, str]]) -> list[dict[str, str | float]]:
         indicator_id = row["indicator_id"].strip()
         if indicator_id not in REQUIRED_INDICATORS:
             continue
+        if not municipality:
+            raise ValueError(f"Missing municipality name for {indicator_id}")
         indicators = by_municipality.setdefault(municipality, {})
         if indicator_id in indicators:
             raise ValueError(f"Duplicate municipality-indicator: {municipality}/{indicator_id}")
@@ -75,6 +77,31 @@ def build_profiles(rows: list[dict[str, str]]) -> list[dict[str, str | float]]:
             errors.append(
                 f"{municipality}: not validated {', '.join(not_validated)}"
             )
+            continue
+
+        missing_periods = [
+            indicator_id
+            for indicator_id in REQUIRED_INDICATORS
+            if not isinstance(indicator_rows[indicator_id].get("year"), str)
+            or not indicator_rows[indicator_id]["year"].strip()
+        ]
+        missing_categories = [
+            indicator_id
+            for indicator_id in CATEGORICAL_INDICATORS
+            if not isinstance(indicator_rows[indicator_id].get("value"), str)
+            or not indicator_rows[indicator_id]["value"].strip()
+        ]
+        if missing_periods or missing_categories:
+            if missing_periods:
+                errors.append(
+                    f"{municipality}: missing reference periods for "
+                    + ", ".join(missing_periods)
+                )
+            if missing_categories:
+                errors.append(
+                    f"{municipality}: missing categorical values for "
+                    + ", ".join(missing_categories)
+                )
             continue
 
         profile: dict[str, str | float] = {"municipality": municipality}

@@ -98,6 +98,7 @@ def test_successful_snapshot_is_still_not_scientifically_approved(tmp_path):
     assert receipt["status"] == "technical_review_ready" and receipt["complete_snapshot"]
     assert receipt["publication_allowed"] is receipt["scientific_approval"] is False
     assert receipt["visual_review_completed"] is False
+    assert "active_step" not in receipt and "failed_step" not in receipt
 
 
 def test_failure_stops_the_chain_and_retains_logs_and_receipt(tmp_path):
@@ -113,6 +114,36 @@ def test_failure_stops_the_chain_and_retains_logs_and_receipt(tmp_path):
     assert json.loads((target / "run.json").read_text())["status"] == "failed"
     assert "synthetic input gate" in (target / "logs/atlas.log").read_text()
     assert not (target / "review").exists()
+    receipt = json.loads((target / "run.json").read_text())
+    assert receipt["failed_step"] == "atlas" and "active_step" not in receipt
+
+
+@pytest.mark.parametrize("failure", [KeyboardInterrupt, OSError])
+def test_interrupted_or_unstarted_stage_retains_a_terminal_receipt(tmp_path, failure):
+    root, inputs, target = setup(tmp_path)
+    complete_step = successful_runner(target)
+    calls = []
+
+    def stop_after_atlas(command, **kwargs):
+        calls.append(Path(command[2]).name)
+        if len(calls) == 1:
+            return complete_step(command, **kwargs)
+        running = json.loads((target / "run.json").read_text())
+        assert running["status"] == "running" and running["active_step"] == "review"
+        kwargs["stdout"].write("synthetic interrupted or unavailable subprocess")
+        raise failure("synthetic interruption")
+
+    with pytest.raises(failure, match="synthetic interruption"):
+        run(inputs, target, root=root, runner=stop_after_atlas)
+    receipt = json.loads((target / "run.json").read_text())
+    assert receipt["status"] == "failed" and receipt["failed_step"] == "review"
+    assert receipt["error"] == f"{failure.__name__}: synthetic interruption"
+    assert receipt["steps"] == [{"name": "atlas", "exit_code": 0}]
+    assert "active_step" not in receipt and not receipt.get("complete_snapshot")
+    assert receipt["scientific_approval"] is receipt["publication_allowed"] is False
+    assert calls == ["build_v0_4_visual_atlas.py", "build_v0_4_review_pack.py"]
+    assert "synthetic interrupted" in (target / "logs/review.log").read_text()
+    assert not (target / "hub").exists()
 
 
 def test_zero_exit_code_cannot_hide_unsuccessful_audit(tmp_path):
