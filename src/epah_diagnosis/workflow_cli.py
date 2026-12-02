@@ -47,6 +47,13 @@ def main(argv: list[str] | None = None) -> int:
     sources_commands = sources.add_subparsers(dest="sources_command", required=True)
     sources_check = sources_commands.add_parser("check", help="Offline pilot input inventory")
     sources_check.add_argument("--json-out", type=Path, help="Write inventory to a NEW JSON file")
+    acquire = sources_commands.add_parser("acquire", help="Acquire public APE or gas evidence for source review")
+    acquire.add_argument("source", choices=("ape", "gas"))
+    acquire.add_argument("--registry", type=Path, default=ROOT / "data/municipalities.csv")
+    acquire.add_argument("--out-dir", type=Path, required=True, help="New directory; existing evidence is never overwritten")
+    acquire.add_argument("--years", type=int, nargs="+", help="Required explicit reference years for gas only")
+    audit_open = sources_commands.add_parser("audit-open", help="Verify saved evidence and replay it without network access")
+    audit_open.add_argument("--run", type=Path, required=True)
 
     data = command.add_parser("data", help="Validate canonical data and methodology")
     data_commands = data.add_subparsers(dest="data_command", required=True)
@@ -142,6 +149,9 @@ def main(argv: list[str] | None = None) -> int:
         return pilot
 
     if args.command == "sources":
+        if args.sources_command != "check":
+            from .open_energy_intake import run_cli
+            return run_cli(args)
         argv = ["--json-out", str(args.json_out)] if args.json_out else []
         return _script("check_pilot_inputs.py", *argv)
 

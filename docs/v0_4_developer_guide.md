@@ -17,6 +17,11 @@ Il comando non richiede pytest; i test end-to-end chiamano il medesimo servizio
 
 ## Installare e controllare il software
 
+Per acquisire le fonti pubbliche APE e gas, conservare le risposte e verificare
+il pacchetto locale vedere [acquisizione dalle fonti aperte](v0_4_open_energy_intake.md).
+Le acquisizioni mantengono dati mancanti e limiti della fonte espliciti;
+non modificano la matrice canonica o le approvazioni.
+
 Per la revisione delle fonti v0.5 usare il [portale congiunto](v0_5_source_review_hub.md):
 `epah methodology source-portal --example --out-dir work/source-demo-01`, poi
 `epah methodology source-audit --pack work/source-demo-01`. La dimostrazione
