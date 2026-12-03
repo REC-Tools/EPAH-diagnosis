@@ -25,6 +25,12 @@ dentro il repository è ammessa solo sotto `work/`.
 
 Il comando non sovrascrive file esistenti e si può ripetere.
 
+I file del bundle vanno **direttamente** in `pilota/` (devono esserci
+`release_manifest.json`, `municipality_profile.csv` e
+`municipality_profile.geojson`). In PowerShell copiare il contenuto, non la
+cartella: `Copy-Item "...\v0.1.0-pilot\*" work\dati-reali\pilota\ -Recurse`.
+Se si copia la cartella intera, l'inventario la segnala e indica come correggere.
+
 ## 2. Controllare cosa c'è (inventario)
 
 ```powershell
