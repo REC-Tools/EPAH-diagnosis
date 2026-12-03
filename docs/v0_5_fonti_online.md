@@ -1,0 +1,42 @@
+# Fonti pubbliche online: primo passo senza accordi sui dati
+
+Destinatari: esperto EPAH ed Enercade. Raccoglie con un comando le fonti
+pubbliche che non richiedono accordi, questionari o credenziali, per coprire
+indicatori dell'EPAH Handbook 1 che oggi non hanno dati. Ogni comando scrive una
+cartella nuova in `work/fonti/` (esclusa da Git) con originali, codebook,
+tabella per Comune e manifest SHA-256. Stato sempre `technical_draft_do_not_publish`.
+
+## Famiglie per numero di componenti (H32, parziale)
+
+```powershell
+uv run --locked epah fonti istat-famiglie
+```
+
+| Voce | Contenuto |
+| --- | --- |
+| Fonte | ISTAT, Censimento permanente, dataflow `DF_DCSS_FAMIGLIE_TV_1` (SDMX) |
+| Richieste | Due: struttura del dataflow e dati dei 27 Comuni; nessun nuovo tentativo automatico |
+| Anno | L'ultimo con tutti i 27 Comuni presenti |
+| Tabella | `famiglie_per_comune.csv`: famiglie totali, di 1 componente, di 5 o più, quote %, `denominatore_piccolo` sotto 100 famiglie |
+| Riconoscimento delle categorie | Dalle etichette italiane ufficiali ("Totale", "1 componente", "6 componenti e più"…). Se sono ambigue o c'è un'altra dimensione che varia, il comando si ferma, conserva gli originali e scrive `codebook.json` con `mapping_needed` |
+
+**Cosa misura e cosa no.** Le famiglie di una persona e quelle numerose sono
+profili di vulnerabilità indicati dall'Handbook 1 (H32) e dal JRC (composizione
+familiare). **Non** identificano anziani soli o genitori soli, non misurano il
+reddito né la povertà energetica e non entrano nell'atlante a 16 indicatori:
+sono un'anteprima per la revisione, come i candidati H46/H50 prima della loro
+integrazione. Nessuna graduatoria.
+
+In modalità offline, per riprodurre un'esecuzione o lavorare su un export
+scaricato a mano:
+
+```powershell
+uv run --locked epah fonti istat-famiglie --structure-file struttura.xml --data-file dati.csv
+```
+
+## Prossime fonti candidate
+
+Rete gas per Comune (già avviata con l'acquisizione APE e gas), fermate del
+trasporto pubblico extraurbano entro 1 km (H27, se disponibile un feed GTFS
+pubblico), dotazione di impianti di riscaldamento dal censimento. Ciascuna in
+una PR separata con lo stesso schema.
