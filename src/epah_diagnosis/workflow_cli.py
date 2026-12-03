@@ -48,6 +48,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah fonti abitazioni --installa     abitazioni non occupate da residenti (ISTAT 2023, online)
   epah fonti fermate                   fermate autobus per Comune (Regione Piemonte, online)
   epah fonti fermate-1km               residenti entro 1 km da una fermata (sezioni ISTAT 2021, online)
+  epah fonti frequenza-bus             H28 candidata: corse bus in un giorno feriale per Comune (GTFS, online)
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
   epah sito prepara                    copia l'ultima run in site/ per GitHub Pages (bozza)
@@ -276,7 +277,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "fonti":
         sources = {"istat-famiglie": "istat_household_intake_v0_5", "gas": "gas_summary_v0_5",
                    "ape-fg": "ape_fg_bridge_v0_5", "abitazioni": "housing_sections_bridge_v0_5",
-                   "fermate": "bus_stops_v0_5", "fermate-1km": "bus_stops_1km_v0_5"}
+                   "fermate": "bus_stops_v0_5", "fermate-1km": "bus_stops_1km_v0_5",
+                   "frequenza-bus": "bus_frequency_v0_5"}
         if not args.fonti_args or args.fonti_args[0] not in sources:
             parser.exit(2, "BLOCKED: fonti disponibili: " + ", ".join(sorted(sources)) + "\n")
         from importlib import import_module

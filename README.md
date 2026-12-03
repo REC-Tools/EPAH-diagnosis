@@ -80,6 +80,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti istat-famiglie` | Famiglie di una persona e di 5 o più componenti (ISTAT) |
 | `epah fonti gas` | Rete gas presente o "Comune non in gas"; consumo domestico per famiglia (Regione Piemonte) |
 | `epah fonti fermate` | Fermate autobus per Comune (registro regionale TPL) |
+| `epah fonti frequenza-bus` | **H28**, partenze di autobus in un giorno feriale 06:00-20:00 per Comune (GTFS regionale): **anteprima candidata**, descrittiva, definizione da confermare |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
 
