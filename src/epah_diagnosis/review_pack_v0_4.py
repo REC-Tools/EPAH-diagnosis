@@ -65,7 +65,7 @@ def _format_row(r: dict[str, str]) -> tuple[str, str, str, str, str]:
     value = r["value"]
     display_value = (
         "non acquisito" if r["missing_reason"] == "not_acquired"
-        else "dato non disponibile" if r["missing_reason"] else value + (" " + r["unit"] if value else "")
+        else "dato mancante" if r["missing_reason"] else value + (" " + r["unit"] if value else "")
     )
     if r["missing_reason"] == "not_acquired" and value:
         raise ValueError("Pending observation unexpectedly has a value")

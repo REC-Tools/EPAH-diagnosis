@@ -45,8 +45,11 @@ def derive(payload: dict, rows: list[dict], atlas_sha256: str,
                     or row.get("scientific_approval", "false") != "false"):
                 raise ValueError("Evidence ledger source or technical status differs from atlas")
             missing = row["missing_reason"]
-            if (missing not in ("", "not_acquired")
-                    or bool(missing) != (not metric["available"])
+            # "no_source_record": an available numeric series with an explicit
+            # gap for this municipality (e.g. H05 without valid residential EPC).
+            if (missing not in ("", "not_acquired", "no_source_record")
+                    or (missing == "not_acquired") != (not metric["available"])
+                    or missing == "no_source_record" and metric.get("unit") == "categoria"
                     or bool(row["value"] != "") == bool(missing)):
                 raise ValueError("Evidence ledger missingness contradicts observation")
             observations.append({

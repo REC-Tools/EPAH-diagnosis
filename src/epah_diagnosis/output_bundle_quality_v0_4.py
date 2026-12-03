@@ -153,6 +153,8 @@ def _sheet_pdf_matches(texts: list[str], town: dict, records: list[dict]) -> Non
     def value(row):
         if row["missing_reason"] == "not_acquired":
             return "Non acquisito"
+        if row["missing_reason"] == "no_source_record":
+            return "Dato mancante"
         return row["value"] + (" " + row["unit"] if row["unit"] else "")
 
     for row, heading, section in sections(pages[1], records, "Universi, definizioni e limiti:"):

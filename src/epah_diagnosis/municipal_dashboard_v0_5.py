@@ -329,7 +329,7 @@ function card(item,town){
   const c=el('article','card');c.append(el('h3',null,item.name));
   const v=town.values[item.id];
   if(!item.available){c.append(el('p','missing','Serie non ancora acquisita'));c.append(el('p','meta','Nessun Comune ha un valore per questo indicatore nello snapshot.'))}
-  else if(!present(v)){c.append(el('p','missing','Non acquisito per questo Comune'));c.append(el('p','meta','Il dato manca: non equivale a zero.'))}
+  else if(!present(v)){c.append(el('p','missing','Dato mancante per questo Comune'));c.append(el('p','meta','Il dato manca: non equivale a zero.'))}
   else{
     const shown=numeric(v)?fmt.format(v.value)+(item.unit&&item.unit!=='categoria'?' '+item.unit:''):String(v.value);
     c.append(el('p','value',shown));c.append(el('p','meta','Periodo: '+(v.year||'n.d.')));

@@ -76,8 +76,17 @@ def test_categorical_snai_counts_not_numeric_rank(tmp_path):
 def test_distribution_rejects_incomplete_or_invalid_observations(tmp_path):
     reg = registry()
     data = numeric_values(reg)
+    # Numeric gaps are explicit "dato mancante" rows (H05, 3/12/2026), never zeros.
+    partial = dict(list(data.items())[:-1])
+    policy = render_distribution(v3.BASE[0], partial, reg, tmp_path / "partial.svg", "svg")
+    assert policy["municipalities_with_value"] == 26 and len(policy["missing_municipalities"]) == 1
+    assert "dato mancante" in (tmp_path / "partial.svg").read_text()
+    snai = snai_values(reg)
     with pytest.raises(ValueError, match="all 27"):
-        render_distribution(v3.BASE[0], dict(list(data.items())[:-1]), reg,
+        render_distribution(v3.BASE[-1], dict(list(snai.items())[:-1]), reg,
+                            tmp_path / "blocked.svg", "svg")
+    with pytest.raises(ValueError, match="all 27"):
+        render_distribution(v3.BASE[0], {**partial, "999999": {"value": 1.0, "year": "2024"}}, reg,
                             tmp_path / "blocked.svg", "svg")
     data["001001"] = {"value": float("nan"), "year": "2024"}
     with pytest.raises(ValueError, match="Nonfinite"):

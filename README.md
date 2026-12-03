@@ -63,7 +63,7 @@ Per mettere online le dashboard (bozza tecnica) su GitHub Pages: `uv run --locke
 | Indicatori | Come ottenerli | Cartella in `work/dati-reali/` |
 | --- | --- | --- |
 | 9 indicatori della base pilota (anziani, reddito, edifici, gradi-giorno, altitudine, SNAI, accessibilità) | Bundle pilota v0.1 | `pilota/` |
-| **H05**, APE residenziali in classe F/G | `epah fonti ape-fg --installa` | `h05/` |
+| **H05**, APE residenziali in classe F/G (25/27: Levone e Locana dato mancante) | `epah fonti ape-fg --installa` | `h05/` |
 | **Abitazioni non occupate da residenti** | `epah fonti abitazioni --installa` | `abitazioni/` |
 | **H47**, residenti 0–11 anni | ZIP del workflow GitHub *v0.3 ISTAT POSAS 2026 official source QA* ([come](docs/v0_3_visual_atlas.md)) | `h47/` |
 | **H50**, istruzione; **H46**, disoccupazione | Pacchetti di anteprima ISTAT ([H50](docs/v0_3_h50_education_candidate.md), [H46](docs/v0_3_h46_official_normalization_and_independent_audit.md)) | `h50/`, `h46/` |
