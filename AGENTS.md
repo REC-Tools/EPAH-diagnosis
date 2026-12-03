@@ -10,8 +10,12 @@ Work in small, reviewable increments. Every proposal must help an identifiable
 reader and be testable without real local raw data.
 
 ## Fixed scientific and security constraints
-- All territorial artifacts remain `technical_draft_do_not_publish`.
-  CI passing is not scientific or institutional approval.
+- - All territorial artifacts remain technical drafts without scientific
+  approval. CI passing is not scientific or institutional approval.
+  Maintainer decision (2026-12-03): the drafts may be published on GitHub
+  Pages only through `epah sito prepara` → `site/`, which keeps a visible
+  "bozza tecnica" bar on every page, strips local paths and refuses anything
+  from the reserved folder. Agents must not commit `site/` content themselves.
 - Do NOT calculate or present a municipal energy-poverty prevalence,
   combined vulnerability ranking, or policy priority as established fact.
 - Do NOT silently revise indicator definitions, denominators, reference
