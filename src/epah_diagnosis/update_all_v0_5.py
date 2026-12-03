@@ -1,0 +1,88 @@
+"""`epah aggiorna`: one command for the daily chain on the maintainer's PC.
+
+Readers: the expert and Enercade. Instead of five commands in the right order
+they run one; each step prints what it is doing and the chain stops at the
+first blocking step with its name, so the message says where to look.
+
+Steps: data inventory -> (optional) online sources -> outputs run ->
+Dashboard per Comune -> site/ for GitHub Pages. Online sources are opt-in
+(`--con-fonti`) because they need the network and take minutes; a failing
+online preview is reported and skipped, it never blocks the run. Nothing is
+committed or pushed: publishing stays a human `git push`.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import sys
+from pathlib import Path
+
+ONLINE_SOURCES = ("istat-famiglie", "gas", "fermate", "fermate-1km")
+
+
+def _call(cli_main, args: list[str]) -> int:
+    try:
+        return int(cli_main(args) or 0)
+    except SystemExit as stop:  # argparse / parser.exit inside subcommands
+        code = stop.code
+        return code if isinstance(code, int) else 1
+
+
+def run(cli_main, *, data_dir: Path, with_sources: bool, with_site: bool,
+        out=sys.stdout) -> int:
+    steps: list[tuple[str, list[str], bool]] = [
+        ("Inventario dei dati", ["dati", "inventario", "--dir", str(data_dir)], True),
+    ]
+    if with_sources:
+        steps += [(f"Fonte online: {name}", ["fonti", name], False) for name in ONLINE_SOURCES]
+    steps += [
+        ("Atlante, schede e controlli",
+         ["outputs", "run", "--data-dir", str(data_dir), "--allow-incomplete"], True),
+        ("Dashboard per Comune", ["dashboard", "comuni"], True),
+    ]
+    if with_site:
+        steps.append(("Sito per GitHub Pages", ["sito", "prepara"], True))
+
+    skipped = []
+    for number, (title, args, blocking) in enumerate(steps, 1):
+        print(f"\n[{number}/{len(steps)}] {title}: epah {' '.join(args)}", file=out, flush=True)
+        code = _call(cli_main, args)
+        if code == 0:
+            continue
+        if not blocking:
+            skipped.append(title)
+            print(f"ATTENZIONE: '{title}' non riuscita (codice {code}); proseguo senza.", file=out)
+            continue
+        print(f"\nBLOCKED al passo {number} ({title}). Leggere il messaggio sopra; "
+              "i passi successivi non sono stati eseguiti.", file=out)
+        return code
+
+    print("\nFatto: tutti i passi sono riusciti" + (
+        f", tranne le fonti online: {', '.join(skipped)}." if skipped else "."), file=out)
+    if with_site:
+        print("Per pubblicare il sito: git add site; git commit -m \"sito: aggiorna\"; git push",
+              file=out)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    from .local_data_folder_v0_5 import DEFAULT_DIR
+    from . import workflow_cli
+
+    parser = argparse.ArgumentParser(
+        prog="epah aggiorna",
+        description="Inventario, (fonti online), run degli output, Dashboard per Comune e site/ in un comando.")
+    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DIR,
+                        help="Cartella dei dati reali (predefinita: work/dati-reali)")
+    parser.add_argument("--con-fonti", action="store_true",
+                        help="Scarica prima le fonti online: " + ", ".join(ONLINE_SOURCES))
+    parser.add_argument("--senza-sito", action="store_true", help="Non preparare site/")
+    args = parser.parse_args(argv)
+    with contextlib.suppress(AttributeError):
+        sys.stdout.reconfigure(line_buffering=True)
+    return run(workflow_cli.main, data_dir=args.data_dir, with_sources=args.con_fonti,
+               with_site=not args.senza_sito)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

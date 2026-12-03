@@ -33,10 +33,11 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
-_DAILY = ("dati", "questionario", "fonti", "outputs", "dashboard", "sito", "runs", "examples")
+_DAILY = ("aggiorna", "dati", "questionario", "fonti", "outputs", "dashboard", "sito", "runs", "examples")
 _CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
 _HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
 _HELP_EPILOG = """uso quotidiano con i dati reali:
+  epah aggiorna [--con-fonti]           tutto in un comando: inventario, run, dashboard, site/
   epah dati init                       crea work/dati-reali/ (una volta)
   epah dati inventario                 fonti presenti, lacune e problemi
   epah questionario modello           modello CSV e codebook in riservato/questionario/
@@ -73,6 +74,11 @@ def _organise_help(command) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ["aggiorna"]:
+        # Options come right after the command, which argparse.REMAINDER rejects.
+        from .update_all_v0_5 import main as update_main
+        return update_main(argv[1:])
     parser = argparse.ArgumentParser(
         prog="epah",
         description="EPAH diagnosis - comandi protetti (i flussi territoriali richiedono il checkout dei sorgenti).",
@@ -130,6 +136,9 @@ def main(argv: list[str] | None = None) -> int:
 
     fonti = command.add_parser("fonti", help="Scarica fonti pubbliche online (es. istat-famiglie) in work/fonti/")
     fonti.add_argument("fonti_args", nargs=argparse.REMAINDER, help="istat-famiglie [--out-dir ...]")
+
+    update = command.add_parser("aggiorna", help="Inventario, run, Dashboard per Comune e site/ in un comando")
+    update.add_argument("aggiorna_args", nargs=argparse.REMAINDER, help="[--con-fonti] [--senza-sito] [--data-dir ...]")
 
     site = command.add_parser("sito", help="Prepara site/ per GitHub Pages dall'ultima run (bozza tecnica)")
     site.add_argument("sito_args", nargs=argparse.REMAINDER, help="prepara [--run-dir ...]")

@@ -50,6 +50,8 @@ uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
 uv run --locked epah dashboard comuni
 ```
 
+**Tutto in un comando** (dopo la prima configurazione): `uv run --locked epah aggiorna` esegue inventario, run, Dashboard per Comune e prepara `site/`; con `--con-fonti` scarica prima le fonti online (ISTAT famiglie, gas, fermate, fermate entro 1 km). Si ferma al primo passo bloccante e dice quale.
+
 Ogni run va in una cartella nuova con la data e le precedenti restano. `epah runs elenco` le mostra tutte.
 
 Per raccogliere in locale i dati di un questionario alle famiglie (modello, controllo, conteggi con soppressione delle celle piccole): `uv run --locked epah questionario modello` ([guida](docs/v0_5_questionario.md)).

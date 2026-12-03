@@ -436,6 +436,24 @@ uv run --locked epah runs pulisci --prova
 Le fonti del punto 4 sono opzionali. Ognuna va lanciata una volta alla volta e
 controllata prima della successiva.
 
+### Scorciatoia: `epah aggiorna`
+
+Quando la cartella dei dati è già pronta, i passi 3, 5, 6 e la preparazione di
+`site\` del punto 7 si fanno con un solo comando:
+
+```powershell
+uv run --locked epah aggiorna              # inventario, run, dashboard, site\
+uv run --locked epah aggiorna --con-fonti  # prima scarica istat-famiglie, gas, fermate, fermate-1km
+uv run --locked epah aggiorna --senza-sito # tutto tranne site\
+```
+
+Ogni passo stampa `[n/N] nome del passo`. Se un passo si blocca, il comando si
+ferma e scrive `BLOCKED al passo n (nome)`: il messaggio subito sopra dice cosa
+fare. Una fonte online non riuscita non blocca: viene segnalata e saltata.
+`ape-fg --installa` e `abitazioni --installa` restano manuali, perché scrivono in
+`work\dati-reali\`. Il comando non fa mai `git push`: per pubblicare il sito
+servono ancora `git add site`, `git commit` e `git push`.
+
 ---
 
 ## Quando chiedere aiuto
