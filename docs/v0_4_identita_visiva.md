@@ -19,3 +19,15 @@ pagine restano leggibili offline e rispettano la Content-Security-Policy.
 
 Il foglio cambia solo la cornice (intestazione, pannelli, tabelle, avvisi):
 valori, mappe e grafici restano quelli calcolati.
+
+## Mappe e grafici dell'atlante
+
+- **Mappe di valori:** una sola tinta blu, dal chiaro (`#CFE2FB`, valori bassi)
+  allo scuro (`#0B1F45`, valori alti), al posto della scala cividis. La
+  luminosità scende in modo regolare e la tinta resta blu, quindi l'ordine si
+  legge anche con difficoltà nel distinguere i colori e in stampa in grigi.
+- **Comuni senza dato:** grigio `#E5E7EB` con tratteggio `///` e voce
+  "Dato mancante (n)" in legenda, così non si confondono con i valori bassi.
+- **Mappa SNAI:** le classi A–F mantengono i colori già usati nel pilota.
+- **Confronti descrittivi:** punti blu `#0D47A1`, mediana tratteggiata blu notte,
+  righe alternate azzurro pallido.

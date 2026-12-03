@@ -99,3 +99,17 @@ def test_no_labels_for_missing_data_or_unknown_geography(tmp_path):
     geo["features"].pop()
     with pytest.raises(ValueError, match="27 municipalities"):
         select_map_labels(geo)
+
+
+def test_maps_use_brand_blue_ramp_and_mark_missing_towns(tmp_path):
+    from epah_diagnosis import brand_v0_5 as brand
+    geo = geography()
+    codes = [f["properties"]["municipality_code"] for f in geo["features"]]
+    values = {code: {"value": float(i), "year": "2024"} for i, code in enumerate(codes[:-2])}
+    out = tmp_path / "map.svg"
+    render_thematic_map(geo, old_atlas.BASE[0], values, out, "svg", [])
+    svg = out.read_text()
+    assert "Dato mancante (2)" in svg
+    assert brand.MISSING.lower() in svg.lower()
+    ramp = brand.SEQUENTIAL_CMAP
+    assert ramp(0.0)[2] > ramp(0.0)[0] and ramp(1.0)[2] > ramp(1.0)[0]  # blue at both ends

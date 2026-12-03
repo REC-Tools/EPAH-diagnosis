@@ -24,6 +24,16 @@ AMBER_BG = "#FFF6E5"
 PALE = "#F2F6FF"      # EPAH panel tint
 LINE = "#D1D9F1"      # EPAH divider
 SURFACE = "#FFFFFF"
+MISSING = "#E5E7EB"   # no data: grey + "///" hatch, never a ramp colour
+
+# Sequential ramp for magnitude maps: one blue hue, light -> dark. OKLab
+# lightness falls monotonically 0.91 -> 0.25 with hue within 9 degrees.
+SEQUENTIAL = ("#CFE2FB", "#6FAAF0", BLUE, "#0B1F45")
+
+
+def _sequential_cmap():
+    from matplotlib.colors import LinearSegmentedColormap
+    return LinearSegmentedColormap.from_list("fervores_epah_blue", SEQUENTIAL)
 
 HEADING_FONT = "Montserrat, Inter, 'Segoe UI', system-ui, sans-serif"
 TEXT_FONT = "Inter, 'Open Sans', 'Segoe UI', system-ui, sans-serif"
@@ -70,3 +80,10 @@ def branded(render):
     def wrapper(*args, **kwargs):
         return apply(render(*args, **kwargs))
     return wrapper
+
+
+def __getattr__(name):
+    # Lazy: matplotlib is only imported by the map builders.
+    if name == "SEQUENTIAL_CMAP":
+        return _sequential_cmap()
+    raise AttributeError(name)
