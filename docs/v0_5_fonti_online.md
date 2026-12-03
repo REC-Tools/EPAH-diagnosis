@@ -40,9 +40,26 @@ scaricato a mano:
 uv run --locked epah fonti istat-famiglie --structure-file struttura.xml --data-file dati.csv
 ```
 
+## Rete e consumo gas per Comune (H12, H06 parziale)
+
+```powershell
+uv run --locked epah fonti gas
+```
+
+| Voce | Contenuto |
+| --- | --- |
+| Fonte | Regione Piemonte, `Gan_vista_compl_comune_13662`, tramite l'acquisizione verificata di [`epah sources acquire gas`](v0_4_open_energy_intake.md), salvata in `acquisizione/` |
+| Anni | Gli ultimi sei; la tabella usa l'anno con più Comuni presenti (a parità il più recente). `--anni` per sceglierli, `--run` per riusare un'acquisizione già fatta senza rete |
+| Tabella | `gas_per_comune.csv`: `rete_gas` (`distributore_indicato`, `nessun_distributore_nella_fonte`, `sconosciuto`), distributori, consumo domestico con il suo stato (`observed`, `source_zero`, `unknown`, …), famiglie ISTAT e consumo domestico per famiglia se esiste una run `istat-famiglie` completa |
+
+**Cautele della fonte, mantenute.** Le unità sono ancora da verificare
+(`unita_da_verificare`), uno zero non dimostra l'assenza di rete o di famiglie
+e un Comune assente dalla fonte resta `sconosciuto`, mai "non servito". Il
+consumo per famiglia è calcolato solo da valori osservati; anni di gas e di
+famiglie possono differire e sono riportati entrambi.
+
 ## Prossime fonti candidate
 
-Rete gas per Comune (già avviata con l'acquisizione APE e gas), fermate del
-trasporto pubblico extraurbano entro 1 km (H27, se disponibile un feed GTFS
+Fermate del trasporto pubblico extraurbano entro 1 km (H27, se disponibile un feed GTFS
 pubblico), dotazione di impianti di riscaldamento dal censimento. Ciascuna in
 una PR separata con lo stesso schema.
