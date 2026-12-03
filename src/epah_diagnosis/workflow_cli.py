@@ -43,6 +43,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah fonti gas                       rete e consumo gas per Comune (Regione Piemonte, online)
   epah fonti ape-fg --installa         H05: APE residenziali F/G nella cartella dati (online)
   epah fonti abitazioni --installa     abitazioni non occupate da residenti (ISTAT 2023, online)
+  epah fonti fermate                   fermate autobus per Comune (Regione Piemonte, online)
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
   epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite

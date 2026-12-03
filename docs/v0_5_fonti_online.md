@@ -103,6 +103,6 @@ scaricati; `--installa` copia in `work/dati-reali/abitazioni` solo se vuota.
 
 ## Prossime fonti candidate
 
-Fermate del trasporto pubblico extraurbano entro 1 km (H27, se disponibile un feed GTFS
-pubblico), dotazione di impianti di riscaldamento dal censimento. Ciascuna in
+Distanza di 1 km dalle fermate con le sezioni di censimento (H27), corse medie
+per nodo (H28), griglie climatiche ARPA per H03/H04. Ciascuna in
 una PR separata con lo stesso schema.

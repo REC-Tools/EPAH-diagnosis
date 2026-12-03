@@ -105,6 +105,22 @@ def load_previews(fonti_dir: Path | None) -> dict | None:
                 {"id": "H06_gas", "label": "Consumo domestico di gas per famiglia", "value": value,
                  "detail": detail, "year": row.get("anno", ""), "source": label, "flag": True,
                  "note": "Unità ancora da verificare nella fonte; non è un consumo energetico totale."}])
+    stops = _latest(fonti_dir, "fermate", "fermate_per_comune.csv", lambda m: m.get("coverage") == "27/27")
+    if stops:
+        folder, manifest = stops
+        label = "Regione Piemonte, Anagrafica Fermate TPL (gomma)"
+        year = (manifest.get("created_at_utc") or "")[:10]
+        sources.append(_source(folder, "fermate_per_comune.csv", label, year))
+        for code, row in _rows(folder / "fermate_per_comune.csv").items():
+            zero = row.get("zero_nel_registro_regionale") == "True"
+            by_code.setdefault(code, []).append(
+                {"id": "H27_fermate", "label": "Fermate autobus nel Comune",
+                 "value": row["fermate_gomma"],
+                 "detail": (f"{row['nodi_fermata']} nodi; aziende: {row['aziende']}" if row.get("aziende")
+                            else f"{row['nodi_fermata']} nodi"),
+                 "year": year, "source": label, "flag": zero,
+                 "note": ("Nessuna fermata nel registro regionale: non significa assenza di ogni servizio. "
+                          if zero else "") + "Conta le fermate, non la distanza delle abitazioni né le corse."})
     if not sources:
         return None
     return {"sources": sources, "by_code": by_code}
