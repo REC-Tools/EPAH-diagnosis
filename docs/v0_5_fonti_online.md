@@ -20,6 +20,12 @@ uv run --locked epah fonti istat-famiglie
 | Tabella | `famiglie_per_comune.csv`: famiglie totali, di 1 componente, di 5 o più, quote %, `denominatore_piccolo` sotto 100 famiglie |
 | Riconoscimento delle categorie | Dalle etichette italiane ufficiali ("Totale", "1 componente", "6 componenti e più"…). Se sono ambigue o c'è un'altra dimensione che varia, il comando si ferma, conserva gli originali e scrive `codebook.json` con `mapping_needed` |
 
+**Celle vuote.** ISTAT non pubblica le righe con valore zero. Se le classi
+pubblicate (1…5, "6 e più") sommano esattamente al totale del Comune, le classi
+assenti valgono zero e sono elencate in `zeri_ricostruiti`; altrimenti il
+valore resta vuoto. Nella prima esecuzione reale (anno 2024) la regola si applica
+a 11 Comuni e in tutti la somma coincide con il totale.
+
 **Cosa misura e cosa no.** Le famiglie di una persona e quelle numerose sono
 profili di vulnerabilità indicati dall'Handbook 1 (H32) e dal JRC (composizione
 familiare). **Non** identificano anziani soli o genitori soli, non misurano il

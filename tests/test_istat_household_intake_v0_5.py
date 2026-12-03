@@ -168,3 +168,34 @@ def test_cli_dispatch_and_unknown_source(tmp_path, capsys):
     with pytest.raises(SystemExit):
         cli.main(["fonti", "sconosciuta"])
     assert "istat-famiglie" in capsys.readouterr().err
+
+
+def _drop(text: str, code: str, size: str) -> str:
+    lines = text.splitlines()
+    return "\n".join(l for l in lines if not (f",{code}," in l and f",{size},2024," in l)) + "\n"
+
+
+def test_absent_rows_become_zero_only_when_the_total_adds_up(tmp_path):
+    s, d = files(tmp_path)
+    text = d.read_text(encoding="utf-8")
+    # Municipality 0: drop size 5 and lower the total by the same amount -> true zero.
+    lines = []
+    for line in text.splitlines():
+        if f",{CODES[0]},5,2024," in line:
+            continue
+        if f",{CODES[0]},TOT,2024," in line:
+            line = line.replace(",2024,100,", ",2024,97,")
+        lines.append(line)
+    text = "\n".join(lines) + "\n"
+    # Municipality 1: drop size 6+ without changing the total -> genuinely unknown.
+    text = _drop(text, CODES[1], "6_MORE")
+    d.write_text(text, encoding="utf-8")
+    out = tmp_path / "out"
+    intake.acquire(out, structure_file=s, data_file=d)
+    rows = {r["codice_istat"]: r for r in csv.DictReader((out / "famiglie_per_comune.csv").open(encoding="utf-8"))}
+    rebuilt, unknown = rows[CODES[0]], rows[CODES[1]]
+    assert rebuilt["zeri_ricostruiti"] == "5" and rebuilt["famiglie_5_e_piu_componenti"] == "2"
+    assert rebuilt["quota_5_e_piu_pct"] == "2.1"
+    assert unknown["zeri_ricostruiti"] == "" and unknown["famiglie_5_e_piu_componenti"] == ""
+    codebook = json.loads((out / "codebook.json").read_text(encoding="utf-8"))
+    assert codebook["zero_cells_rebuilt"] == {CODES[0]: ["5"]}
