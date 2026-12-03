@@ -10,7 +10,7 @@ dashboard) senza cambiare metodologia né valori.
 ## Cosa mostra e cosa non fa
 
 - Una scheda per indicatore, raggruppata per famiglia (Demografia, Clima…).
-- "Non acquisito per questo Comune" e "Serie non ancora acquisita" sono
+- "Dato mancante per questo Comune" e "Serie non ancora acquisita" sono
   distinti fra loro e da zero.
 - Contesto descrittivo fra i Comuni con valore: minimo, mediana non ponderata
   e massimo, con i punti degli altri Comuni senza nomi né posizione numerica.

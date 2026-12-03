@@ -221,12 +221,13 @@ uv run --locked epah fonti ape-fg --installa
   validi per Comune. Il filtro "residenziale" **non è verificato**.
 - `--installa` copia il pacchetto in `work\dati-reali\h05\`, ma **solo se la cartella è vuota**.
 - Il pacchetto H05 non è una serie storica: la data di riferimento è quella della fotografia.
+- I Comuni senza nessun APE residenziale valido (oggi Levone e Locana) restano **dato mancante**, mai zero: il comando stampa `Copertura 25/27` e li elenca. Decisione del 3/12/2026.
 
 Messaggi `BLOCKED` tipici:
 
 | Messaggio (inizio) | Cosa fare |
 | --- | --- |
-| `BLOCKED: ValueError: H05 richiede certificati validi in tutti i 27 Comuni; mancano: ...` | Il comando non crea zeri per i Comuni mancanti. La cartella `work\fonti\ape-fg-<data-ora>\` resta con `riepilogo.json` che elenca i Comuni senza dati. Conservarla e segnalare. |
+| `BLOCKED: ValueError: H05: nessun Comune ha certificati validi` | La fonte non ha restituito APE residenziali validi. Rilanciare più tardi e segnalare se si ripete. |
 | `BLOCKED: ValueError: La fotografia APE ha più date di riferimento` | La fonte è cambiata durante il download. Rilanciare il comando. |
 | `BLOCKED: FileNotFoundError: Cartella ... assente` | Eseguire prima `uv run --locked epah dati init`. |
 | `BLOCKED: FileExistsError: ... non è vuota` | `h05\` contiene già un pacchetto. Non cancellare i file alla cieca: spostarli in una cartella di copia (per esempio `work\dati-reali\h05-precedente\`) oppure chiedere al manutentore. |

@@ -26,18 +26,25 @@ STATUS = "technical_draft_do_not_publish"
 
 def _ordered_observations(metric, values: dict, registry: dict) -> list[tuple[str, str, object]]:
     """Validate 27 unique municipality values without changing any observation."""
-    if (len(registry) != 27 or len(values) != 27 or set(values) != set(registry)
-            or len(set(registry.values())) != 27):
-        raise ValueError("The distribution requires all 27 registered municipalities")
     if metric.category not in {"numeric", "categorical"}:
         raise ValueError("Unknown indicator category")
+    # Numeric series may lack some municipalities (shown as "dato mancante",
+    # never as zero); categorical SNAI must stay complete.
+    complete = len(values) == 27 and set(values) == set(registry)
+    partial = (metric.category == "numeric" and 0 < len(values) < 27
+               and set(values) < set(registry))
+    if len(registry) != 27 or len(set(registry.values())) != 27 or not (complete or partial):
+        raise ValueError("The distribution requires all 27 registered municipalities")
     result = []
     for code in sorted(registry):
         if (not isinstance(code, str) or len(code) != 6 or not code.isascii()
                 or not code.isdigit() or not isinstance(registry[code], str)
                 or not registry[code].strip()):
             raise ValueError("Invalid ISTAT code or municipality label")
-        record = values[code]
+        record = values.get(code)
+        if record is None:
+            result.append((code, registry[code], None))
+            continue
         if not isinstance(record, dict) or "value" not in record or not record.get("year"):
             raise ValueError(f"Missing value or period for {code}")
         value = record["value"]
@@ -87,12 +94,18 @@ def render_distribution(metric, values: dict, registry: dict,
         else:
             # Unchanging ISTAT order makes different indicators easier to navigate;
             # sorting dots by numeric value could imply a priority ranking.
-            data = [float(value) for _, _, value in observations]
+            present = [(i, float(value)) for i, (_, _, value) in enumerate(observations)
+                       if value is not None]
+            missing_rows = [i for i, (_, _, value) in enumerate(observations) if value is None]
+            data = [value for _, value in present]
             median = statistics.median(data)
             n = len(observations)
             for i in range(0, n, 2):
                 ax.axhspan(i - .5, i + .5, color=brand.PALE, zorder=0)
-            ax.scatter(data, list(range(n)), s=51, color=brand.BLUE, zorder=3)
+            ax.scatter(data, [i for i, _ in present], s=51, color=brand.BLUE, zorder=3)
+            for i in missing_rows:
+                ax.text(0.01, i, "dato mancante", transform=ax.get_yaxis_transform(),
+                        va="center", ha="left", fontsize=8.5, style="italic", color=brand.MUTED)
             ax.set_yticks(range(n), [name for _, name, _ in observations],
                           fontsize=9.3)
             ax.set_ylim(n - .35, -.65)
@@ -112,6 +125,11 @@ def render_distribution(metric, values: dict, registry: dict,
                 "27 Comuni in ordine ISTAT; mediana non ponderata, non una soglia "
                 "di rischio. Le scale si riferiscono al singolo indicatore."
             )
+            if missing_rows:
+                description = (
+                    f"27 Comuni in ordine ISTAT, {len(present)} con valore; mediana non ponderata "
+                    "sui Comuni con valore, non una soglia di rischio. Dato mancante non vale zero."
+                )
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
         if not categorical:
@@ -142,6 +160,8 @@ def render_distribution(metric, values: dict, registry: dict,
         "display_order_rule": order,
         "names_displayed": 27 if not categorical else 0,
         "median_unweighted_descriptive": median,
+        "municipalities_with_value": sum(value is not None for _, _, value in observations),
+        "missing_municipalities": [code for code, _, value in observations if value is None],
         "snai_class_counts": category_counts,
         "same_values_as_atlas": True,
         "scientific_approval": False,

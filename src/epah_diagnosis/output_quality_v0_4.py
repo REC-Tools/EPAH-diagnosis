@@ -95,6 +95,7 @@ def _report_pdf_matches(text: str, rows: list[dict], ids: list[str]) -> None:
                 raise ValueError("PDF report source/unit/period differs from CSV")
         for row in group:
             shown = ("non acquisito" if row["missing_reason"] == "not_acquired"
+                     else "dato mancante" if row["missing_reason"] == "no_source_record"
                      else row["value"] + (" " + row["unit"] if row["value"] else ""))
             counts = row["numerator"] + " / " + row["denominator"] if row["numerator"] else "—"
             expected = [row["municipality"], row["municipality_code"],
@@ -162,9 +163,16 @@ def audit(pack: Path, *, atlas: Path | None = None) -> dict:
         complete = all(r["missing_reason"] == "" and r["value"] != "" for r in subset)
         missing = all(r["missing_reason"] == "not_acquired" and r["value"] == ""
                       for r in subset)
-        if not (complete or missing):
+        observed = sum(r["missing_reason"] == "" and r["value"] != "" for r in subset)
+        # Explicit gaps inside an available numeric series ("no_source_record").
+        partial = (0 < observed < 27 and all(
+            (r["missing_reason"] == "" and r["value"] != "")
+            or (r["missing_reason"] == "no_source_record" and r["value"] == "") for r in subset)
+            and not any(r["unit"] == "categoria" for r in subset))
+        if not (complete or missing or partial):
             raise ValueError(f"Partially available metric without explicit missingness: {key}")
-        if item.get("available") is not complete or item.get("municipalities") != (27 if complete else 0):
+        if (item.get("available") is not (complete or partial)
+                or item.get("municipalities") != (observed if (complete or partial) else 0)):
             raise ValueError(f"Metric availability mismatch: {key}")
         periods = sorted({r["reference_period"] for r in subset if r["reference_period"]})
         if periods != item.get("reference_periods"):
@@ -202,6 +210,7 @@ def audit(pack: Path, *, atlas: Path | None = None) -> dict:
             raise ValueError(f"Malformed HTML display at row {i + 1}")
         expected_value = (
             "non acquisito" if csv_row["missing_reason"] == "not_acquired"
+            else "dato mancante" if csv_row["missing_reason"] == "no_source_record"
             else csv_row["value"] + (" " + csv_row["unit"] if csv_row["value"] else "")
         )
         counts = (csv_row["numerator"] + " / " + csv_row["denominator"]
