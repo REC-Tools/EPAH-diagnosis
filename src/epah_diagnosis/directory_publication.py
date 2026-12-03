@@ -6,9 +6,15 @@ copied piecemeal, and no existing output tree is recursively removed.
 """
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 import os
 from pathlib import Path
+import secrets
+import shutil
 import time
+
+STAGE_SUFFIX = ".parziale"
 
 # Antivirus, indexing or sync clients often hold a just-written file for a
 # moment on Windows, so the directory rename fails with WinError 5/32.
@@ -57,3 +63,35 @@ def publish_directory(stage: Path, destination: Path) -> Path:
                 pass
             raise
     return destination
+
+
+@contextmanager
+def staged_directory(destination: Path) -> Iterator[Path]:
+    """Yield a hidden sibling staging folder, then publish it as ``destination``.
+
+    The stage sits next to the destination (same filesystem) and is named
+    ``.<name>.<random>.parziale``, so source globs such as ``fermate-*`` never
+    see it. If the block fails or is interrupted (Ctrl+C), the stage is
+    removed: no half-written output folder is left behind. If only the final
+    publication fails, the complete result stays in the stage and the error
+    names it, so nothing downloaded is lost.
+    """
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(f"Destinazione già esistente: {destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    # Plain mkdir (not mkdtemp) keeps the usual permissions on the published folder.
+    stage = destination.parent / f".{destination.name}.{secrets.token_hex(4)}{STAGE_SUFFIX}"
+    stage.mkdir()
+    try:
+        yield stage
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+    try:
+        publish_directory(stage, destination)
+    except FileExistsError as exc:
+        raise FileExistsError(f"{destination} creata nel frattempo; "
+                              f"risultato completo conservato in {stage}") from exc
+    except OSError as exc:
+        raise OSError(f"Pubblicazione di {destination.name} non riuscita ({exc}); "
+                      f"risultato completo conservato in {stage}") from exc

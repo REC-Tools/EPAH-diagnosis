@@ -21,6 +21,7 @@ import json
 from pathlib import Path
 import shutil
 
+from .directory_publication import staged_directory
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -60,17 +61,32 @@ def normalise(coverage_csv: Path, target: Path) -> tuple[str, list[str]]:
 
 def build(out_dir: Path, *, ape_run: Path | None = None, registry: Path = ROOT / "data/municipalities.csv",
           fetch=None, now: datetime | None = None) -> dict:
-    if out_dir.exists() or out_dir.is_symlink():
-        raise FileExistsError(f"Destinazione già esistente: {out_dir}")
-    out_dir.mkdir(parents=True)
+    """Write the package in a hidden stage; ``out_dir`` appears only when complete.
+
+    Missing municipalities are a finished outcome, not a crash: the folder is
+    published with the download and ``riepilogo.json`` explaining the gaps,
+    and only then the ValueError is raised.
+    """
+    with staged_directory(out_dir) as stage:
+        summary = _fill(stage, ape_run=ape_run, registry=registry, fetch=fetch, now=now)
+    if summary["result"] == "not_built_missing_municipalities":
+        raise ValueError("H05 richiede certificati validi in tutti i 27 Comuni; mancano: "
+                         + ", ".join(summary["municipalities_without_eligible_certificates"]))
+    return summary
+
+
+def _fill(out_dir: Path, *, ape_run: Path | None, registry: Path, fetch, now: datetime | None) -> dict:
+    # A download inside the package is recorded by its folder name, not by the stage path.
+    ape_run_label = str(ape_run)
     if ape_run is None:
         from .open_energy_intake import acquire
         ape_run = out_dir / "acquisizione"
+        ape_run_label = "acquisizione"
         print("Download APE Regione Piemonte (fotografia corrente, a pagine)", flush=True)
         acquire("ape", registry, ape_run, fetch=fetch, now=now or datetime.now(timezone.utc))
     normalised = out_dir / "ape_classi_normalizzate.csv"
     reference_date, gaps = normalise(ape_run / "coverage.csv", normalised)
-    summary = {"status": STATUS, "reference_date": reference_date, "ape_run": str(ape_run),
+    summary = {"status": STATUS, "reference_date": reference_date, "ape_run": ape_run_label,
                "original_export": "run.json dell'acquisizione (hash di tutte le risposte API)",
                "municipalities_without_eligible_certificates": gaps,
                "residential_filter_verified": False, "scientific_approval": False,
@@ -79,7 +95,7 @@ def build(out_dir: Path, *, ape_run: Path | None = None, registry: Path = ROOT /
         summary["result"] = "not_built_missing_municipalities"
         (out_dir / "riepilogo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
                                                 encoding="utf-8")
-        raise ValueError("H05 richiede certificati validi in tutti i 27 Comuni; mancano: " + ", ".join(gaps))
+        return summary
     prepare = _prepare_module()
     code = prepare.main(["--indicator", "h05_ape_fg", "--normalized-csv", str(normalised),
                          "--original-export", str(ape_run / "run.json"),

@@ -24,6 +24,7 @@ from urllib.request import Request, urlopen
 from openpyxl import load_workbook
 
 from .ape_fg_bridge_v0_5 import _prepare_module, install
+from .directory_publication import staged_directory
 from .istat_section_source_review_v0_5 import _identifier
 from .review_workflow_v0_4 import ROOT
 
@@ -99,9 +100,14 @@ def municipal_totals(workbook: Path, registry: dict[str, str]) -> dict[str, dict
 
 def build(out_dir: Path, *, archive: Path | None = None, workbook: Path | None = None,
           registry: Path = ROOT / "data/municipalities.csv", opener=urlopen, timeout: int = 600) -> dict:
-    if out_dir.exists() or out_dir.is_symlink():
-        raise FileExistsError(f"Destinazione già esistente: {out_dir}")
-    out_dir.mkdir(parents=True)
+    """Write the package in a hidden stage; ``out_dir`` appears only when complete."""
+    with staged_directory(out_dir) as stage:
+        return _fill(stage, archive=archive, workbook=workbook, registry=registry, opener=opener,
+                     timeout=timeout)
+
+
+def _fill(out_dir: Path, *, archive: Path | None, workbook: Path | None, registry: Path, opener,
+          timeout: int) -> dict:
     origin = "file_locale"
     if workbook is None:
         if archive is None:

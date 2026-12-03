@@ -72,6 +72,9 @@ def test_missing_municipality_stops_without_inventing_zeros(tmp_path):
     assert summary["result"] == "not_built_missing_municipalities"
     assert len(summary["municipalities_without_eligible_certificates"]) == 1
     assert not (out / "h05").exists()
+    # The gap report is a finished outcome: published, with no hidden stage left over.
+    assert summary["ape_run"] == "acquisizione" and (out / "acquisizione" / "run.json").is_file()
+    assert [p.name for p in tmp_path.iterdir()] == ["ape-fg"]
 
 
 def test_install_only_into_an_empty_slot(tmp_path):
