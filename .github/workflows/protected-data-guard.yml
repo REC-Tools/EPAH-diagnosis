@@ -7,15 +7,23 @@ on:
 permissions:
   contents: read
 
+# Repeated events on the same PR (edit, ready_for_review) supersede older runs.
+concurrency:
+  group: protected-data-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   protected-data:
     name: Check protected data scope
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the PR merge tree (including base and head commits)
+      # Check out the PR head commit, not the PR merge ref: GitHub deletes the
+      # merge ref when the PR is merged, so a run started seconds before a merge
+      # failed to check out. The guard compares BASE_SHA and HEAD_SHA explicitly.
+      - name: Check out the PR head commit (full history, includes the base commit)
         uses: actions/checkout@v4
         with:
-          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 

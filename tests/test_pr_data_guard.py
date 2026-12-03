@@ -163,6 +163,11 @@ def test_data_guard_workflow_uses_base_guard_without_review_gate():
     assert '${BASE_SHA}:scripts/check_pr_data_guard.py' in text
     assert "--require-review" not in text
     assert "Check protected data scope" in text
+    # The merge ref disappears when a PR is merged; a run racing the merge failed.
+    assert "refs/pull/" not in text
+    assert "ref: ${{ github.event.pull_request.head.sha }}" in text
+    assert "fetch-depth: 0" in text
+    assert "cancel-in-progress: true" in text
 
 
 def test_sole_maintainer_cannot_bypass_evidence_or_matrix_integrity():
