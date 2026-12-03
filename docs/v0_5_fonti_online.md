@@ -50,7 +50,16 @@ uv run --locked epah fonti gas
 | --- | --- |
 | Fonte | Regione Piemonte, `Gan_vista_compl_comune_13662`, tramite l'acquisizione verificata di [`epah sources acquire gas`](v0_4_open_energy_intake.md), salvata in `acquisizione/` |
 | Anni | Gli ultimi sei; la tabella usa l'anno con più Comuni presenti (a parità il più recente). `--anni` per sceglierli, `--run` per riusare un'acquisizione già fatta senza rete |
-| Tabella | `gas_per_comune.csv`: `rete_gas` (`distributore_indicato`, `nessun_distributore_nella_fonte`, `sconosciuto`), distributori, consumo domestico con il suo stato (`observed`, `source_zero`, `unknown`, …), famiglie ISTAT e consumo domestico per famiglia se esiste una run `istat-famiglie` completa |
+| Tabella | `gas_per_comune.csv`: `rete_gas` (`distributore_indicato`, `comune_non_in_gas_secondo_la_fonte`, `nessun_distributore_nella_fonte`, `sconosciuto`), anno in cui la fonte indica il distributore, distributori, consumo domestico con il suo stato (`observed`, `source_zero`, `unknown`, …), famiglie ISTAT e consumo domestico per famiglia se esiste una run `istat-famiglie` completa |
+
+**Distributore e Comuni senza gas.** La fonte compila il distributore solo in
+alcuni anni (nell'acquisizione reale del 3 dicembre 2026 solo il 2020): il
+comando usa l'anno più recente che lo indica. Per i Comuni non serviti la fonte
+scrive esplicitamente "COMUNE NON IN GAS": è una dichiarazione della Regione,
+non una deduzione da un consumo zero. Il manifest elenca eventuali Comuni
+dichiarati senza gas ma con consumo domestico osservato
+(`declared_not_in_gas_with_consumption`). Nell'acquisizione reale: 13 Comuni
+con distributore, 14 dichiarati senza gas, nessuna incoerenza.
 
 **Cautele della fonte, mantenute.** Le unità sono ancora da verificare
 (`unita_da_verificare`), uno zero non dimostra l'assenza di rete o di famiglie

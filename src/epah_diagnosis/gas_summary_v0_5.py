@@ -9,7 +9,9 @@ adds a per-Comune table for the most recent year covered by the source.
 Cautions carried from the source QA: units are still under review and a zero
 does not prove the absence of a network or of households. The table therefore
 reports whether the source names a distributor (yes / not named / unknown) and
-keeps every numeric state explicit. Candidate preview only: no ranking.
+keeps every numeric state explicit. The producer's own label "COMUNE NON IN
+GAS" is reported as such (a declaration of the source, not a deduction from a
+zero), with any contradiction against observed consumption listed. Candidate preview only: no ranking.
 """
 from __future__ import annotations
 
@@ -25,6 +27,11 @@ from .review_workflow_v0_4 import ROOT
 STATUS = "technical_draft_do_not_publish"
 SCHEMA_VERSION = "0.5-gas-municipal-summary-1"
 DISTRIBUTORS = ("denomdistrib1", "denomdistrib2", "denomdistrib3")
+NOT_IN_GAS = "COMUNE NON IN GAS"
+
+
+def _normal(text: str) -> str:
+    return " ".join((text or "").upper().split())
 
 
 def _rows(path: Path) -> list[dict]:
@@ -63,19 +70,35 @@ def summarize(gas_run: Path, households: Path | None = None) -> tuple[list[dict]
             if row.get("famiglie_totali"):
                 families[row["codice_istat"]] = int(row["famiglie_totali"])
                 families_year = row["anno"]
-    table = []
+    # The producer fills distributor names only in some years (2020 in the real
+    # source); use the most recent year that names one, for the same municipality.
+    mentions: dict[str, tuple[str, list[str]]] = {}
+    for row in sorted(records, key=lambda r: r["anno"]):
+        named = [row.get(k).strip() for k in DISTRIBUTORS if (row.get(k) or "").strip()]
+        if named:
+            mentions[row["municipality_code"]] = (row["anno"], named)
+    table, inconsistencies = [], []
     for code, row in sorted(by_code.items()):
         source = row.get("coverage_state") == "source_row_present"
-        names = [row.get(k) or "" for k in DISTRIBUTORS if (row.get(k) or "").strip()]
-        network = ("distributore_indicato" if names else "nessun_distributore_nella_fonte") if source else "sconosciuto"
+        mention_year, names = mentions.get(code, ("", []))
+        declared_none = any(_normal(n) == NOT_IN_GAS for n in names)
+        names = [n for n in names if _normal(n) != NOT_IN_GAS]
+        if names:
+            network = "distributore_indicato"
+        elif declared_none:
+            network = "comune_non_in_gas_secondo_la_fonte"
+        else:
+            network = "nessun_distributore_nella_fonte" if source else "sconosciuto"
         state = row.get("domesticosm3_state") or "missing_source_row"
+        if declared_none and state == "observed" and int(row.get("domesticosm3_value") or 0) > 0:
+            inconsistencies.append(code)
         value = row.get("domesticosm3_value") or ""
         per_family = ""
         if state == "observed" and families.get(code):
             per_family = round(int(value) / families[code])
         table.append({
             "codice_istat": code, "comune": row.get("municipality", ""), "anno": year,
-            "rete_gas": network, "distributori": " | ".join(names),
+            "rete_gas": network, "distributori": " | ".join(names), "anno_distributore": mention_year,
             "citygate_snam": row.get("citygatesnam") or "",
             "consumo_domestico": value, "stato_consumo_domestico": state,
             "famiglie": families.get(code, ""), "anno_famiglie": families_year or "",
@@ -84,7 +107,8 @@ def summarize(gas_run: Path, households: Path | None = None) -> tuple[list[dict]
     info = {"year": year, "rows_in_year": len(present[year]),
             "years_with_rows": {y: len(r) for y, r in sorted(present.items())},
             "households_run": str(households) if households else None,
-            "households_year": families_year}
+            "households_year": families_year,
+            "declared_not_in_gas_with_consumption": inconsistencies}
     return table, info
 
 

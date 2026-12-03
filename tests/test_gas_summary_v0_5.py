@@ -135,3 +135,33 @@ def test_never_overwrites_and_cli_rejects_years_with_run(tmp_path, capsys):
     with pytest.raises(SystemExit):
         cli.main(["fonti", "gas", "--run", str(tmp_path), "--anni", "2024"])
     assert "--anni" in capsys.readouterr().err
+
+
+def test_distributor_from_an_earlier_year_and_declared_not_in_gas(tmp_path):
+    """Real source: names only in 2020, 'COMUNE NON IN GAS' for unserved municipalities."""
+    out = io.StringIO(newline="")
+    writer = csv.DictWriter(out, fieldnames=sources.GAS_FIELDS, delimiter=";", lineterminator="\n")
+    writer.writeheader()
+    for year in (2020, 2025):
+        for i, code in enumerate(CODES, 1):
+            row = {f: "" for f in sources.GAS_FIELDS}
+            row.update(anno=str(year), istat=code, comune=f"SYNTHETIC COMUNE {i:02d}",
+                       data_aggiornamento="2026-11-30T00:00:00.000Z")
+            row.update({f: "0" for f in sources.GAS_NUMERIC})
+            served = i % 2 == 1
+            if year == 2020:
+                row["denomdistrib1"] = "ITALGAS RETI S.P.A." if served else "COMUNE NON IN GAS"
+            if served or i == 2:   # municipality 2: declared unserved but consumption observed
+                row["domesticosm3"] = "1000"
+            writer.writerow(row)
+    target = tmp_path / "out"
+    manifest = gas.build(target, years=[2020, 2025], registry=registry(tmp_path),
+                         fetch=fetcher(out.getvalue().encode("utf-8"), []), now=CLOCK, root=tmp_path)
+    rows = read(target / "gas_per_comune.csv")
+    assert manifest["year"] == "2025"
+    assert rows[CODES[0]]["rete_gas"] == "distributore_indicato"
+    assert rows[CODES[0]]["distributori"] == "ITALGAS RETI S.P.A." and rows[CODES[0]]["anno_distributore"] == "2020"
+    assert rows[CODES[3]]["rete_gas"] == "comune_non_in_gas_secondo_la_fonte"
+    assert rows[CODES[3]]["distributori"] == ""
+    assert manifest["declared_not_in_gas_with_consumption"] == [CODES[1]]
+    assert manifest["network_counts"] == {"distributore_indicato": 14, "comune_non_in_gas_secondo_la_fonte": 13}
