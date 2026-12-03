@@ -256,8 +256,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "fonti":
         sources = {"istat-famiglie": "istat_household_intake_v0_5", "gas": "gas_summary_v0_5",
-                   "ape-fg": "ape_fg_bridge_v0_5", "abitazioni": "housing_sections_bridge_v0_5",
-                   "fermate": "bus_stops_v0_5"}
+                   "ape-fg": "ape_fg_bridge_v0_5", "abitazioni": "housing_sections_bridge_v0_5"}
         if not args.fonti_args or args.fonti_args[0] not in sources:
             parser.exit(2, "BLOCKED: fonti disponibili: " + ", ".join(sorted(sources)) + "\n")
         from importlib import import_module

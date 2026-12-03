@@ -100,23 +100,6 @@ Poi chiama `prepare_v0_3_housing_candidates.py --indicator
 dwellings_not_occupied_by_residents`. `--zip` o `--xlsx` usano file già
 scaricati; `--installa` copia in `work/dati-reali/abitazioni` solo se vuota.
 "Non occupate da residenti" **non** significa sfitte né seconde case.
-## Fermate autobus per Comune (H27, primo passo)
-
-```powershell
-uv run --locked epah fonti fermate
-```
-
-Scarica a pagine (5.000 per richiesta) il layer `ms:FermateGomma` del WFS
-regionale [Anagrafica Fermate TPL](https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:72d214c2-0e4d-4598-bc2f-54ccacf08919),
-conserva ogni pagina in `raw/` e conta per Comune le fermate distinte
-(`codice_fermata`) e i nodi (`codice_nodo`), usando `codice_istat_comune`.
-Se la paginazione non termina o il servizio risponde con un errore il comando
-si ferma. Uno zero significa nessuna fermata nel registro regionale, non
-assenza di ogni servizio. La quota di popolazione oltre 1 km da una fermata
-richiede le sezioni di censimento e sarà un passo successivo; anche le corse
-medie giornaliere per nodo (WFS `wfs_tpl_indicatori`) sono una fonte candidata
-per la frequenza (H28). Nella [dashboard per Comune](v0_4_municipal_dashboard.md)
-il conteggio compare tra le anteprime.
 
 ## Prossime fonti candidate
 
