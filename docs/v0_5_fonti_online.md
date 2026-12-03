@@ -185,7 +185,52 @@ esecuzione sul PC controllare `manifest.json` (`campo_*`, `crs_sezioni`,
   sono nel registro e possono far risultare "fuori" sezioni di confine.
 - Nessuna graduatoria né indice composto; non è una prevalenza di povertà energetica.
 
+## H28: partenze di autobus in un giorno feriale (anteprima candidata)
+
+```powershell
+uv run --locked epah fonti frequenza-bus
+uv run --locked epah fonti frequenza-bus --giorno 2026-03-11
+uv run --locked epah fonti frequenza-bus --gtfs feed1.zip feed2.zip   # offline, uno o più feed
+```
+
+Indicatore **descrittivo di accessibilità, non misura la povertà energetica**.
+Risponde a: quante partenze di autobus (orario programmato) ci sono, in un giorno
+feriale tipo tra le 06:00 e le 20:00, dalle fermate che stanno dentro ciascun
+Comune. **Definizione candidata, da confermare con il gruppo di lavoro.**
+
+| Voce | Contenuto |
+| --- | --- |
+| Feed predefinito | Regione Piemonte, *Servizio programmato del TPL - GTFS Autobus*, pubblicato da CSI Piemonte su dati.gov.it, licenza CC BY 4.0: `https://api.smartdatanet.it/api/Servizioprogrammatodeltrasportopubblicoregionepiemonteautobus_22942/download/22942/all`. Esclude il servizio urbano di Torino e alcuni contratti minori; il file stesso sconsiglia l'uso per l'infomobilità. Validità e data di estrazione sono in `feed_info.txt` e nel manifest. Se lo ZIP scaricato contiene solo ZIP interni, si usa l'unico non `PARTIAL` |
+| Altri feed | `--gtfs` accetta uno o più ZIP già scaricati (nessuna rete). Il feed GTT (`gtt_gtfs.zip`, Open Data di Torino, CC BY) non è scaricato in automatico: la pagina GTT sulla licenza parla di solo uso non commerciale, in contrasto con il portale; chiarire prima di usarlo. Con più feed lo stesso servizio può essere contato due volte: la colonna `possibile_doppio_conteggio` lo segnala |
+| Giorno tipo | Primo mercoledì della validità comune dei feed che non sia festivo nazionale, settimana di Pasqua, 23 dic-6 gen o pausa estiva (10 giu-12 set, approssimata) e in cui il feed abbia corse. `--giorno AAAA-MM-GG` lo sostituisce; un giorno fuori validità blocca il comando. Il calendario scolastico regionale non è codificato |
+| Calendario | `calendar.txt` e `calendar_dates.txt` (aggiunte `1` e rimozioni `2`); le corse del giorno prima con orari oltre le 24:00 che cadono nel giorno tipo sono incluse |
+| Assegnazione | Punto in poligono delle coordinate della fermata sui confini dei 27 Comuni (`municipality_profile.geojson` del bundle pilota in `work/dati-reali/pilota/`, o `--confini`). Solo libreria standard: nessuna nuova dipendenza |
+| Conteggio | Una partenza = riga di `stop_times` di una corsa autobus (`route_type` 3, 11, 200-299, 700-799, 800) con orario di partenza in `[06:00, 20:00)`. Sono esclusi l'ultima fermata di ogni corsa, le fermate senza salita (`pickup_type=1`) e i doppioni (stessa linea, senso, fermata e orario). Entrambi i sensi di marcia |
+| Tabelle | `frequenza_bus_per_comune.csv`: `corse_giorno` (numeratore), `ore_fascia` = 14 (denominatore), `corse_per_ora_fascia`, `linee`, `fermate_servite`, `fermate_nel_comune`, `orari_mancanti`, `esito`; `frequenza_bus_per_feed.csv`: lo stesso per feed. Manifest con URL, `feed_info`, SHA-256, giorno scelto e giorni scartati. Cartella `work/fonti/frequenza-bus-*`, scritta in staging e pubblicata solo se completa |
+| Dashboard | Scheda di anteprima per Comune, separata dai 16 indicatori dell'atlante, con l'etichetta "Indicatore descrittivo di accessibilità, non misura la povertà energetica" |
+
+**Zeri.** Uno zero è un vero zero solo se il feed copre l'area. `esito` distingue
+`servizio_nel_feed`, `fermate_senza_corse_nel_giorno` e `nessuna_fermata_nel_feed`:
+gli ultimi due **non** dimostrano l'assenza di servizio (il feed potrebbe non
+includere il contratto che serve il Comune) e nella dashboard sono segnalati.
+
+**Limiti del metodo.**
+
+- *Un solo giorno.* Non descrive sabato, festivi né periodo non scolastico.
+- *Programmato, non effettuato.* Orario dei feed, non corse realmente svolte.
+- *Partenze, non servizio utile.* Nessuna destinazione, coincidenza né regolarità (una partenza ogni 10 minuti e dieci partenze al mattino valgono lo stesso).
+- *Fermata, non residenti.* Non dice quanti residenti vivono vicino alle fermate (vedi H27).
+- *Confini generalizzati.* Una fermata sul confine può essere assegnata al Comune vicino.
+- *Orari mancanti.* Gli orari vuoti delle fermate intermedie non sono interpolati (`orari_mancanti`).
+- *Non verificato su un feed reale.* Struttura e licenza sono state lette dalle schede del catalogo, non su un file scaricato: alla prima esecuzione sul PC controllare `manifest.json` (`feeds`, `esiti`, `avvisi`).
+- Nessuna graduatoria né indice composto; non è una prevalenza di povertà energetica.
+
+**Domande aperte per il gruppo di lavoro.** Fascia oraria e giorno tipo (mercoledì
+scolastico, o anche sabato e festivo); se contare entrambi i sensi o solo
+l'andata; soglia di "servizio utile"; uso del feed GTT urbano/suburbano e
+chiarimento della licenza; gestione del doppio conteggio tra feed.
+
 ## Prossime fonti candidate
 
-Corse medie per nodo (H28; completerebbe la distanza di 1 km con la frequenza), griglie climatiche ARPA per H03/H04. Ciascuna in
+Griglie climatiche ARPA per H03/H04. Ciascuna in
 una PR separata con lo stesso schema.
