@@ -127,6 +127,17 @@ def run_targets(run_dir: Path | None = None, *, root: Path | None = None) -> tup
     return atlas, run_dir / "hub" / "sheets", run_dir / "comuni.html"
 
 
+def next_free(path: Path) -> Path:
+    """comuni.html, then comuni-2.html, comuni-3.html…: earlier pages are kept."""
+    if not path.exists():
+        return path
+    for index in range(2, 1000):
+        candidate = path.with_name(f"{path.stem}-{index}{path.suffix}")
+        if not candidate.exists():
+            return candidate
+    raise FileExistsError(f"Troppe versioni di {path.name} nella stessa run")
+
+
 def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
           fonti_dir: Path | None = None) -> Path:
     """Write the dashboard to a new file; never overwrite an existing path."""

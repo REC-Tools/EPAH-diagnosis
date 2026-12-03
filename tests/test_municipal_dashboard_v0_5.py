@@ -230,3 +230,12 @@ def test_cli_can_skip_previews(tmp_path, capsys):
     capsys.readouterr()
     assert _embedded(with_previews.read_text(encoding="utf-8"))["previews"] is not None
     assert _embedded(without.read_text(encoding="utf-8"))["previews"] is None
+
+
+def test_default_page_name_never_overwrites_earlier_pages(tmp_path, capsys):
+    run = _run(tmp_path, "20261203-100000", "technical_review_incomplete")
+    for expected in ("comuni.html", "comuni-2.html", "comuni-3.html"):
+        assert cli.main(["dashboard", "comuni", "--run-dir", str(run), "--senza-anteprime"]) == 0
+        assert (run / expected).is_file()
+    capsys.readouterr()
+    assert dashboard.next_free(run / "nuova.html") == run / "nuova.html"

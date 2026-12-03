@@ -20,7 +20,6 @@ from datetime import datetime, timezone
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import re
 import shutil
@@ -310,9 +309,11 @@ def _json(path: Path, value: dict) -> None:
 
 
 def _publish(work: Path, out_dir: Path) -> None:
-    if out_dir.exists():
-        raise FileExistsError("Destinazione creata nel frattempo; nessuna sovrascrittura")
-    os.replace(work, out_dir)
+    from .directory_publication import publish_directory
+    try:
+        publish_directory(work, out_dir)
+    except FileExistsError as exc:
+        raise FileExistsError("Destinazione creata nel frattempo; nessuna sovrascrittura") from exc
 
 
 def main(argv: list[str] | None = None) -> int:

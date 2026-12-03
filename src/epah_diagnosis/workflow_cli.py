@@ -256,7 +256,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "fonti":
         sources = {"istat-famiglie": "istat_household_intake_v0_5", "gas": "gas_summary_v0_5",
-                   "ape-fg": "ape_fg_bridge_v0_5", "abitazioni": "housing_sections_bridge_v0_5"}
+                   "ape-fg": "ape_fg_bridge_v0_5", "abitazioni": "housing_sections_bridge_v0_5",
+                   "fermate": "bus_stops_v0_5"}
         if not args.fonti_args or args.fonti_args[0] not in sources:
             parser.exit(2, "BLOCKED: fonti disponibili: " + ", ".join(sorted(sources)) + "\n")
         from importlib import import_module
@@ -315,13 +316,13 @@ def main(argv: list[str] | None = None) -> int:
         return _script("build_v0_2_multidimensional_analysis.py", *values)
 
     if args.command == "dashboard" and args.dashboard_version == "comuni":
-        from .municipal_dashboard_v0_5 import build as build_town_dashboard, run_targets
+        from .municipal_dashboard_v0_5 import build as build_town_dashboard, next_free, run_targets
         try:
             if args.atlas_dir is None:
                 if args.sheets_dir is not None:
                     raise ValueError("--sheets-dir requires --atlas-dir; otherwise use --run-dir")
                 atlas_dir, sheets_dir, default_out = run_targets(args.run_dir)
-                out = args.out or default_out
+                out = args.out or next_free(default_out)
             else:
                 if args.run_dir is not None:
                     raise ValueError("Use either --run-dir or --atlas-dir, not both")
