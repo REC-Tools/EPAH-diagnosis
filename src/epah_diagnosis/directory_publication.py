@@ -8,6 +8,22 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import time
+
+# Antivirus, indexing or sync clients often hold a just-written file for a
+# moment on Windows, so the directory rename fails with WinError 5/32.
+WINDOWS_RETRY_DELAYS = (0.2, 0.5, 1.0, 2.0, 3.0, 4.0)
+
+
+def _rename_with_retry(stage: Path, destination: Path, *, rename=os.rename, sleep=time.sleep) -> None:
+    for delay in (*WINDOWS_RETRY_DELAYS, None):
+        try:
+            rename(stage, destination)
+            return
+        except PermissionError:
+            if delay is None or destination.exists():
+                raise
+            sleep(delay)
 
 
 def publish_directory(stage: Path, destination: Path) -> Path:
@@ -27,7 +43,7 @@ def publish_directory(stage: Path, destination: Path) -> Path:
     if destination.exists() or destination.is_symlink():
         raise FileExistsError("Preserve previous output; choose a new destination")
     if os.name == "nt":
-        os.rename(stage, destination)
+        _rename_with_retry(stage, destination)
     else:
         destination.mkdir(exist_ok=False)
         try:

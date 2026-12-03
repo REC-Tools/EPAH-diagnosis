@@ -99,3 +99,35 @@ def test_competing_publishers_cannot_merge_or_replace_snapshots(tmp_path):
     assert sorted(results) == ["preserved", "published"]
     assert (output / "marker").read_bytes() in (b"first", b"second")
     assert sum(path.exists() for path in (first, second)) == 1
+
+
+def test_windows_rename_retries_transient_permission_errors(tmp_path):
+    from epah_diagnosis import directory_publication as publication
+    stage, target = tmp_path / "stage", tmp_path / "target"
+    stage.mkdir()
+    attempts, waits = [], []
+
+    def flaky(source, destination):
+        attempts.append(1)
+        if len(attempts) < 3:
+            raise PermissionError(5, "Accesso negato")
+        source.rename(destination)
+
+    publication._rename_with_retry(stage, target, rename=flaky, sleep=waits.append)
+    assert target.is_dir() and len(attempts) == 3 and waits == [0.2, 0.5]
+
+
+def test_windows_rename_gives_up_and_keeps_the_stage(tmp_path):
+    from epah_diagnosis import directory_publication as publication
+    stage, target = tmp_path / "stage", tmp_path / "target"
+    stage.mkdir()
+
+    def locked(source, destination):
+        raise PermissionError(5, "Accesso negato")
+
+    waits = []
+    import pytest
+    with pytest.raises(PermissionError):
+        publication._rename_with_retry(stage, target, rename=locked, sleep=waits.append)
+    assert stage.is_dir() and not target.exists()
+    assert waits == list(publication.WINDOWS_RETRY_DELAYS)
