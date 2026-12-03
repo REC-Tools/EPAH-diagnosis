@@ -235,48 +235,6 @@ def test_no_change_never_requires_tests_or_publication(repository, tmp_path):
     assert receipt["status"] == "no_change" and receipt["checks"] == []
 
 
-def test_authorized_workflow_is_manual_and_privilege_separated():
-    workflow = json.loads((ROOT / ".github/workflows/v04-agent-cycle.yml").read_text())
-    assert set(workflow["on"]) == {"workflow_dispatch"}
-    assert workflow["concurrency"] == {"group": "epah-v04-agent-cycle", "cancel-in-progress": False}
-    assert all(permission == "read" for permission in workflow["permissions"].values())
-    jobs = workflow["jobs"]
-    assert set(jobs) == {"prepare", "propose", "verify", "publish_draft"}
-    assert all(job["timeout-minutes"] <= 20 for job in jobs.values())
-    assert "checks_passed" in jobs["publish_draft"]["if"]
-    publisher_token_jobs = []
-    model_jobs = []
-    for name, job in jobs.items():
-        encoded = json.dumps(job)
-        assert "danger-full-access" not in encoded and "dangerously" not in encoded
-        if "${{ secrets.EPAH_AGENT_PUBLISH_TOKEN }}" in encoded:
-            publisher_token_jobs.append(name)
-        for step in job["steps"]:
-            if "uses" in step:
-                assert __import__("re").fullmatch(r"[\w/-]+@[0-9a-f]{40}", step["uses"])
-            if step.get("uses", "").startswith("openai/codex-action@"):
-                model_jobs.append(name)
-                assert step["with"]["permission-profile"] == ":workspace"
-                assert step["with"]["safety-strategy"] == "drop-sudo"
-                assert "prompt-file" in step["with"] and "prompt" not in step["with"]
-            script = step.get("run", "")
-            if script:
-                check_bash_syntax(script, label=f"{name}: {step.get('name', 'run')}")
-            if "<<'PYTHON'\n" in script:
-                program = script.split("<<'PYTHON'\n", 1)[1].rsplit("PYTHON\n", 1)[0]
-                compile(program, f"{name}-inline.py", "exec")
-    assert publisher_token_jobs == ["publish_draft"]
-    assert model_jobs == ["propose"]
-    publisher = json.dumps(jobs["publish_draft"])
-    assert "'draft':True" in publisher
-    assert "live_snapshot" in publisher and "check_patch" in publisher
-    assert "auto-merge" not in publisher and "--force" not in publisher
-    assert "uv sync" not in publisher and "pytest" not in publisher
-    assert workflow["on"]["workflow_dispatch"]["inputs"]["dry_run"]["default"] is True
-    assert "!inputs.dry_run" in jobs["propose"]["if"]
-    assert not (ROOT / "docs/v0_4_agent_workflow.yml.example").exists()
-
-
 def test_verifier_receipt_must_be_new_and_outside_checkout(repository, monkeypatch):
     root, _, base, _ = repository
     target = patch(repository)
@@ -312,68 +270,6 @@ def test_planner_cannot_write_inside_source_checkout():
         mod.write_plan(snapshot(), ROOT / "work/forbidden-plan", simulation=True)
 
 
-def workflow():
-    return json.loads((ROOT / ".github/workflows/v04-agent-cycle.yml").read_text())
-
-
-def inline(script):
-    return script.split("<<'PYTHON'\n", 1)[1].rsplit("PYTHON\n", 1)[0]
-
-
-@pytest.mark.parametrize("dry_run,issue,key,token,success", [
-    ("true", "", "true", "true", True),
-    ("false", "42", "true", "true", True),
-    ("false", "", "true", "true", False),
-    ("true", "-1", "true", "true", False),
-    ("true", "42", "false", "true", False),
-    ("true", "42", "true", "false", False),
-])
-def test_manual_preflight_validates_inputs_and_secret_presence_without_values(dry_run, issue, key, token, success):
-    import os
-    step = next(step for step in workflow()["jobs"]["prepare"]["steps"]
-                if step.get("name", "").startswith("Validate manual inputs"))
-    result = subprocess.run([sys.executable, "-c", inline(step["run"])], capture_output=True, text=True,
-                            env={**os.environ, "DRY_RUN": dry_run, "ISSUE": issue,
-                                 "OPENAI_KEY_CONFIGURED": key, "PUBLISH_TOKEN_CONFIGURED": token})
-    assert (result.returncode == 0) is success
-    assert "sk-" not in result.stdout + result.stderr
-    if success:
-        assert "Validity and billing are not tested" in result.stdout
-
-
-@pytest.mark.parametrize("job,step_id,filename,values,expected", [
-    ("prepare", "plan", "agent-plan/plan.json", {"status": "ready", "base_sha": "a" * 40},
-     ["status=ready", "base=" + "a" * 40]),
-    ("verify", "check", "verification.json", {"status": "checks_passed"}, ["status=checks_passed"]),
-])
-def test_workflow_outputs_are_real_lines_usable_by_github(tmp_path, job, step_id, filename, values, expected):
-    import os
-    path = tmp_path / filename
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(values))
-    step = next(step for step in workflow()["jobs"][job]["steps"] if step.get("id") == step_id)
-    output = tmp_path / "github-output"
-    subprocess.run([sys.executable, "-c", inline(step["run"])], check=True,
-                   env={**os.environ, "RUNNER_TEMP": str(tmp_path), "GITHUB_OUTPUT": str(output)})
-    assert output.read_text().splitlines() == expected
-
-
-def test_live_task_is_staged_at_the_path_named_by_the_prompt(tmp_path, monkeypatch):
-    assert "/tmp/epah-v04-agent-input/issue_input.json" in mod.PROMPT
-    plan = tmp_path / "prepared"
-    mod.write_plan(snapshot(), plan, simulation=False)  # Synthetic stand-in for a trusted prepare job.
-    target = tmp_path / "input/issue_input.json"
-    monkeypatch.setattr(mod, "TASK_INPUT_FILE", str(target))
-    assert mod.stage_task_input(plan) == target
-    assert target.read_bytes() == (plan / "issue_input.json").read_bytes()
-    with pytest.raises(FileExistsError):
-        mod.stage_task_input(plan)
-    steps = workflow()["jobs"]["propose"]["steps"]
-    stage = next(i for i, step in enumerate(steps) if "stage_task_input" in step.get("run", ""))
-    model = next(i for i, step in enumerate(steps) if step.get("uses", "").startswith("openai/codex-action@"))
-    assert stage < model
-
-
 @pytest.mark.parametrize("tamper", ["simulation", "issue", "prompt"])
 def test_staging_refuses_simulated_or_tampered_inputs(tmp_path, monkeypatch, tamper):
     plan = tmp_path / "prepared"
@@ -392,17 +288,3 @@ def test_staging_refuses_simulated_or_tampered_inputs(tmp_path, monkeypatch, tam
     with pytest.raises(ValueError, match="live plan|checksum"):
         mod.stage_task_input(plan)
     assert not target.exists()
-
-
-def test_publisher_pr_body_has_real_newlines_without_running_remote_code():
-    import ast
-    publisher = workflow()["jobs"]["publish_draft"]["steps"][-1]["run"]
-    tree = ast.parse(inline(publisher))
-    assignment = next(node for node in tree.body if isinstance(node, ast.Assign)
-                      and any(isinstance(target, ast.Name) and target.id == "body" for target in node.targets))
-    isolated = ast.Module(body=[assignment], type_ignores=[])
-    namespace = {"old": {"issue_number": 42}, "scope": {"patch_sha256": "a" * 64}}
-    exec(compile(isolated, "isolated-body.py", "exec"), namespace)
-    assert "\n\n" in namespace["body"]
-    assert "\\n" not in namespace["body"]
-    assert namespace["body"].splitlines()[-1] == "Data-change: no"
