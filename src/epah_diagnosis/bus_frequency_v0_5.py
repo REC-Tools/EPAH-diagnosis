@@ -27,6 +27,7 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import time
 from urllib.request import Request, urlopen
 import zipfile
 
@@ -41,7 +42,10 @@ FEED_TABLE = "frequenza_bus_per_feed.csv"
 
 REGIONAL_FEED = {
     "name": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it)",
-    "url": "https://api.smartdatanet.it/api/Servizioprogrammatodeltrasportopubblicoregionepiemonteautobus_22942/download/22942/all",
+    # The "download/.../all" endpoint returns a 2-line CSV naming the ZIP, not
+    # the ZIP: the file is an OData binary attachment, resolved at run time.
+    "api": "https://api.smartdatanet.it/api/Servizioprogrammatodeltrasportopubblicoregionepiemonteautobus_22942",
+    "url": "https://api.smartdatanet.it/api/Servizioprogrammatodeltrasportopubblicoregionepiemonteautobus_22942/attachment/22941/1/GTFS_BUS_IT_PIE.zip",
     "licence": "CC BY 4.0",
     "note": "Esclude il servizio urbano di Torino e alcuni contratti minori; il file non è pensato per l'infomobilità.",
 }
@@ -365,6 +369,42 @@ def unwrap_nested(path: Path, scratch: Path) -> tuple[Path, str | None]:
     return target, full[0].filename
 
 
+def resolve_regional_url(opener=urlopen, timeout: int = 60) -> str:
+    """Find the current GTFS ZIP attachment through the smartdatanet OData API."""
+    def get_json(url):
+        with opener(Request(url, headers={"User-Agent": "EPAH-diagnosis/0.5"}), timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    api = REGIONAL_FEED["api"]
+    entities = get_json(api + "/DataEntities?$format=json")["d"]["results"]
+    if len(entities) != 1:
+        raise ValueError(f"Il dataset GTFS regionale ha {len(entities)} record invece di 1")
+    binaries = get_json(entities[0]["__metadata"]["uri"] + "/Binaries?$format=json")["d"]["results"]
+    zips = [b for b in binaries if str(b.get("filenameBinary", "")).lower().endswith(".zip")]
+    if len(zips) != 1 or not str(zips[0].get("urlDownloadBinary", "")).startswith("/api/"):
+        raise ValueError("Allegato ZIP del feed GTFS regionale non trovato")
+    return "https://api.smartdatanet.it" + zips[0]["urlDownloadBinary"]
+
+
+def download_regional(target: Path, opener=urlopen, timeout: int = 600,
+                      attempts: int = 5, wait_s: float = 3.0, sleep=time.sleep) -> str:
+    """The attachment server sometimes answers an HTML 401 page with status 200: retry."""
+    try:
+        url = resolve_regional_url(opener)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"Indirizzo del feed non risolto via API ({exc}); uso l'indirizzo noto", flush=True)
+        url = REGIONAL_FEED["url"]
+    for attempt in range(1, attempts + 1):
+        try:
+            download(url, target, opener, timeout)
+            return url
+        except ValueError as exc:
+            if "non è uno ZIP" not in str(exc) or attempt == attempts:
+                raise
+            print(f"Risposta non valida dal server (tentativo {attempt}/{attempts}), riprovo…", flush=True)
+            sleep(wait_s)
+    raise AssertionError("unreachable")
+
+
 def download(url: str, target: Path, opener=urlopen, timeout: int = 600) -> None:
     request = Request(url, headers={"User-Agent": "EPAH-diagnosis/0.5"})
     size = 0
@@ -402,9 +442,9 @@ def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, no
     else:
         target = raw_dir / "gtfs_regione_piemonte_autobus.zip"
         print("Download del feed GTFS autobus della Regione Piemonte (può richiedere alcuni minuti)", flush=True)
-        download(REGIONAL_FEED["url"], target, opener, timeout)
+        url = download_regional(target, opener, timeout)
         sources.append((REGIONAL_FEED["name"], target,
-                        {"origine": REGIONAL_FEED["url"], "licenza": REGIONAL_FEED["licence"],
+                        {"origine": url, "licenza": REGIONAL_FEED["licence"],
                          "nota_fonte": REGIONAL_FEED["note"]}))
     with tempfile.TemporaryDirectory() as scratch_name:
         scratch = Path(scratch_name)

@@ -189,3 +189,68 @@ def test_cli_routes_to_the_module(capsys):
         cli.main(["fonti", "frequenza-bus", "--help"])
     assert stop.value.code == 0
     assert "--gtfs" in capsys.readouterr().out
+
+
+class _Response:
+    def __init__(self, body: bytes):
+        import io as _io
+        self._stream = _io.BytesIO(body)
+
+    def read(self, size=-1):
+        return self._stream.read(size)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _zip_bytes():
+    import io as _io
+    import zipfile as _zip
+    buffer = _io.BytesIO()
+    with _zip.ZipFile(buffer, "w") as archive:
+        archive.writestr("stops.txt", "stop_id,stop_name,stop_lat,stop_lon\n")
+    return buffer.getvalue()
+
+
+def test_regional_feed_is_resolved_via_odata_and_retried_on_html_401(tmp_path):
+    import json as _json
+    from epah_diagnosis import bus_frequency_v0_5 as freq
+    api = freq.REGIONAL_FEED["api"]
+    entity = api + "/DataEntities('abc')"
+    attachment = "/api/X/attachment/1/1/GTFS_BUS_IT_PIE.zip"
+    answers = {"zip": [b"<html>Error 401 Authentication required</html>", _zip_bytes()]}
+    seen = []
+
+    def opener(request, timeout=None):
+        url = request.full_url
+        seen.append(url)
+        if url == api + "/DataEntities?$format=json":
+            return _Response(_json.dumps({"d": {"results": [{"__metadata": {"uri": entity}}]}}).encode())
+        if url == entity + "/Binaries?$format=json":
+            return _Response(_json.dumps({"d": {"results": [
+                {"filenameBinary": "GTFS_BUS_IT_PIE.zip", "urlDownloadBinary": attachment}]}}).encode())
+        assert url == "https://api.smartdatanet.it" + attachment
+        return _Response(answers["zip"].pop(0))
+
+    waits = []
+    target = tmp_path / "feed.zip"
+    url = freq.download_regional(target, opener, sleep=waits.append)
+    assert url.endswith("GTFS_BUS_IT_PIE.zip") and waits == [3.0]
+    import zipfile as _zip
+    assert _zip.is_zipfile(target)
+
+
+def test_regional_feed_gives_up_after_repeated_non_zip(tmp_path):
+    import pytest as _pytest
+    from epah_diagnosis import bus_frequency_v0_5 as freq
+
+    def opener(request, timeout=None):
+        if "$format=json" in request.full_url:
+            raise OSError("API giù")
+        return _Response(b"\"Descrizione\";\"GTFS_BUS_IT_PIE\"\n")
+
+    with _pytest.raises(ValueError, match="non è uno ZIP"):
+        freq.download_regional(tmp_path / "feed.zip", opener, attempts=2, sleep=lambda s: None)
