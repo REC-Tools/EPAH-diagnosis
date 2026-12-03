@@ -239,3 +239,36 @@ def test_default_page_name_never_overwrites_earlier_pages(tmp_path, capsys):
         assert (run / expected).is_file()
     capsys.readouterr()
     assert dashboard.next_free(run / "nuova.html") == run / "nuova.html"
+
+
+def test_charts_use_shared_brand_palette_only():
+    from epah_diagnosis import brand_v0_5 as brand
+    page = dashboard.render(_snapshot())
+    for old in ("#0b6e8a", "#9aa7b2", "#a66a2c", "#8a3b12", "#f0b429", "#17324d", "#d5dde4"):
+        assert old not in page.lower()
+    for token in dashboard._PALETTE:
+        assert token not in page
+    for colour in (brand.BLUE, brand.NAVY, brand.LINE, brand.AMBER):
+        assert colour in page
+    assert f"--sel:{brand.BLUE}" in page and f"--med:{brand.NAVY}" in page
+    # marks are styled by class, not by hard-coded attributes
+    assert "fill:'#" not in page and "stroke:'#" not in page
+
+
+def test_strip_has_tooltip_keyboard_and_text_for_missing_values():
+    page = dashboard.render(_snapshot())
+    assert "role','tooltip'" in page or 'id="tip" role="tooltip"' in page
+    assert "pointermove" in page and "keydown" in page and "'focus'" in page
+    assert "const MISSING='dato mancante'" in page
+    assert "tabindex:0" in page
+    assert "ordine di codice ISTAT" in page
+    # selected dot r=7 (14px) and other dots r=4 (8px) stay >= 8px
+    assert "r:7,class:'own'" in page and "r:4,class:'dot'" in page
+    assert "@media print" in page and "#tip{display:none!important}" in page
+
+
+def test_preview_missing_value_is_text_not_zero_and_warnings_use_amber_flag():
+    page = dashboard.render(_snapshot())
+    assert "el('p','missing',MISSING)" in page
+    assert "'ctx flag'" in page
+    assert ".ctx.flag{border-left:4px solid #FFBE5C" in page
