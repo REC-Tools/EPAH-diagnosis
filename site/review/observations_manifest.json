@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.4-technical-preview",
+  "status": "technical_draft_do_not_publish",
+  "publication_allowed": false,
+  "scientific_approval": false,
+  "inputs_sha256": {
+    "atlas_data.json": "e2813ea5e77204e64ad560adb6d3467248333cabe5bcb3fba68c68f4101c9240",
+    "atlas_manifest.json": "812585956f029f6b415bf3018d03e2df824ffc22e3c9daaac14433e988bd1cce",
+    "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
+  },
+  "candidate_preview_integrity_receipts": {
+    "H46": {
+      "preview_sha256": "3891851a7b13ff84bc03949e7223849a0b44a89d0db504f4750f5b2fe1fd9a08",
+      "integrity_status": "technical_preview_bound_to_atlas_not_source_approval"
+    },
+    "H47": {
+      "preview_sha256": "9835e85ad2a15846a4979cf6d661f0e8dd8d1940327dd35e3a90bff64d095d7d",
+      "integrity_status": "technical_preview_bound_to_atlas_not_source_approval",
+      "independent_reproduction_receipt_checked": true
+    },
+    "H50": {
+      "preview_sha256": "06dddeebaebedb2762e75a068e6ca2abd0d758871bf0d0ec0343c020d0478aac",
+      "integrity_status": "technical_preview_bound_to_atlas_not_source_approval"
+    }
+  },
+  "outputs_sha256": {
+    "evidence_ledger.html": "cc7137a5a500e0e4ec2268ecce7232f1f7849123443f582d1bf1389a93146bc4",
+    "evidence_ledger.json": "9b2453db3e4af362da02e231da55b8443952ca51118130a123c5077319dcebf5",
+    "metadata.json": "c58fa29ae9c4bb9159982e931fc14aba477760155a2ebe508d23dfe565519de2",
+    "observations.csv": "0f0c228d52036e88fdb954aea73da653a883c01a48b8cd01d2f08e2c86367e13"
+  }
+}

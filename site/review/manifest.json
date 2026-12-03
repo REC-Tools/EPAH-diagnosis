@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.4-technical-review-pack",
+  "status": "technical_draft_do_not_publish",
+  "publication_allowed": false,
+  "scientific_approval": false,
+  "municipalities": 27,
+  "indicator_slots": 16,
+  "reference_atlas_sha256": {
+    "atlas_data.json": "e2813ea5e77204e64ad560adb6d3467248333cabe5bcb3fba68c68f4101c9240",
+    "atlas_manifest.json": "812585956f029f6b415bf3018d03e2df824ffc22e3c9daaac14433e988bd1cce",
+    "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
+  },
+  "outputs_sha256": {
+    "catalogo_editoriale.json": "68bd7619636ca1acb4be6b5f8059a89cc7193419d6b095926f7d6ca8636e793c",
+    "evidence_ledger.html": "cc7137a5a500e0e4ec2268ecce7232f1f7849123443f582d1bf1389a93146bc4",
+    "evidence_ledger.json": "9b2453db3e4af362da02e231da55b8443952ca51118130a123c5077319dcebf5",
+    "indicator_review_template.csv": "4c6eaa103684bb2b16d36418a8673717257748422e1011c271f3181bcf4fe64c",
+    "metadata.json": "c58fa29ae9c4bb9159982e931fc14aba477760155a2ebe508d23dfe565519de2",
+    "observations.csv": "0f0c228d52036e88fdb954aea73da653a883c01a48b8cd01d2f08e2c86367e13",
+    "observations_manifest.json": "af43bd0479eef72f0b58b6e26ac3c3677ff2bd5ffec35571ac9bb6813b911d6c",
+    "README_REVIEW.txt": "3d685be64a088dbc1e764f413e7d090cc06aec393e4b31cd1f25a0fdefa6abd4",
+    "review.html": "279ddbb0d810648ab7aa69e5989d138d227da6eb7e800a1e4b364e382c93a1f0",
+    "review.pdf": "c6d79856e48b0731ad130697241dbb5a6907c324f7ca75c15b0ab42bdc968aa8"
+  }
+}

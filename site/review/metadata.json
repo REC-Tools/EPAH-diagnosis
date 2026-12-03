@@ -1,0 +1,148 @@
+{
+  "evidence_ledger": "evidence_ledger.json",
+  "schema_version": "0.4-technical-preview",
+  "status": "technical_draft_do_not_publish",
+  "publication_allowed": false,
+  "scientific_approval": false,
+  "observations": 432,
+  "municipalities": 27,
+  "indicators": [
+    {
+      "indicator_id": "population_65_plus",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2026"
+      ]
+    },
+    {
+      "indicator_id": "income_vulnerability",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
+      "indicator_id": "old_building_stock",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2011"
+      ]
+    },
+    {
+      "indicator_id": "heating_degree_days",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "normativo"
+      ]
+    },
+    {
+      "indicator_id": "mean_altitude",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
+      ]
+    },
+    {
+      "indicator_id": "dea_accessibility",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
+      ]
+    },
+    {
+      "indicator_id": "upper_secondary_accessibility",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
+      ]
+    },
+    {
+      "indicator_id": "rail_accessibility",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
+      ]
+    },
+    {
+      "indicator_id": "snai_classification",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2020"
+      ]
+    },
+    {
+      "indicator_id": "H47",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2026-01-01"
+      ]
+    },
+    {
+      "indicator_id": "H50",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
+      "indicator_id": "H46",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
+      "indicator_id": "H03",
+      "available": false,
+      "municipalities": 0,
+      "reference_periods": []
+    },
+    {
+      "indicator_id": "H04",
+      "available": false,
+      "municipalities": 0,
+      "reference_periods": []
+    },
+    {
+      "indicator_id": "H05",
+      "available": false,
+      "municipalities": 0,
+      "reference_periods": []
+    },
+    {
+      "indicator_id": "ADD-HOUSING-01",
+      "available": false,
+      "municipalities": 0,
+      "reference_periods": []
+    }
+  ],
+  "enriched_candidates": [
+    "H46",
+    "H47",
+    "H50"
+  ],
+  "source_model": "v0.3 atlas snapshot, not original source tables",
+  "not_preserved_without_source_preview": [
+    "numerator",
+    "denominator",
+    "universe"
+  ],
+  "not_preserved_in_source": [
+    "geography_version",
+    "original_decimal_precision",
+    "individual_source_audit"
+  ],
+  "missingness": "not_acquired means absent from atlas; no suppression inference"
+}

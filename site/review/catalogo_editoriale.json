@@ -1,0 +1,371 @@
+{
+  "schema_version": "0.4-editorial-crosswalk-1",
+  "status": "technical_draft_do_not_publish",
+  "scientific_approval": false,
+  "publication_allowed": false,
+  "no_composite_score": true,
+  "indicators": [
+    {
+      "id": "population_65_plus",
+      "name": "Residenti con 65 anni e più",
+      "unit": "%",
+      "family": "Demografia",
+      "description": "Quota di residenti di almeno 65 anni, non incidenza di povertà energetica.",
+      "source": "ISTAT / POSAS · pilota v0.1",
+      "available": true,
+      "years": [
+        "2026"
+      ],
+      "editorial": {
+        "role": "proxy_demografico",
+        "population_reference": "Popolazione residente di ogni età",
+        "short_population_reference": "Residenti",
+        "operational_meaning": "Quota dei residenti di 65 anni e più sul totale dei residenti.",
+        "interpretation_limit": "Non misura direttamente fabbisogno energetico né povertà delle famiglie.",
+        "epah_dimension": "socio_economica",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "income_vulnerability",
+      "name": "Contribuenti con reddito fino a 15.000 €",
+      "unit": "%",
+      "family": "Economia",
+      "description": "Contribuenti fiscali, non famiglie; anno riportato nel bundle.",
+      "source": "MEF IRPEF · pilota v0.1",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "proxy_economico",
+        "population_reference": "Contribuenti IRPEF nel periodo di riferimento",
+        "short_population_reference": "Contribuenti",
+        "operational_meaning": "Quota dei contribuenti con reddito dichiarato fino a 15.000 euro.",
+        "interpretation_limit": "I contribuenti non sono nuclei familiari. Non coincide con AROP.",
+        "epah_dimension": "socio_economica",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "old_building_stock",
+      "name": "Edifici residenziali precedenti al 1981",
+      "unit": "%",
+      "family": "Edifici",
+      "description": "Patrimonio storico, non prestazione energetica misurata.",
+      "source": "ISTAT 2011 · pilota v0.1",
+      "available": true,
+      "years": [
+        "2011"
+      ],
+      "editorial": {
+        "role": "proxy_edilizio",
+        "population_reference": "Edifici residenziali censiti nella fonte 2011",
+        "short_population_reference": "Edifici residenziali",
+        "operational_meaning": "Quota di edifici residenziali costruiti prima del 1981.",
+        "interpretation_limit": "L'epoca di costruzione non è una misura della classe energetica.",
+        "epah_dimension": "abitazioni_ed_edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "heating_degree_days",
+      "name": "Gradi-giorno normativi DPR 412",
+      "unit": "GG",
+      "family": "Clima",
+      "description": "Indicatore normativo statico. NON confondere con HDD climatici osservati 2025.",
+      "source": "DPR 412/1993 · pilota v0.1",
+      "available": true,
+      "years": [
+        "normativo"
+      ],
+      "editorial": {
+        "role": "descrittore_normativo",
+        "population_reference": "Ambito geografico comunale (parametro normativo)",
+        "short_population_reference": "Comune (normativa)",
+        "operational_meaning": "Gradi-giorno previsti dalla normativa DPR 412/1993, non serie meteorologica osservata.",
+        "interpretation_limit": "NON confrontare come se fosse lo stesso indicatore degli HDD climatici H03.",
+        "epah_dimension": "clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "mean_altitude",
+      "name": "Altitudine media comunale",
+      "unit": "m",
+      "family": "Territorio",
+      "description": "Descrittore geomorfologico, senza direzione di benessere.",
+      "source": "ISTAT · pilota v0.1",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "descrittore_geografico",
+        "population_reference": "Territorio comunale e modello di quota della fonte",
+        "short_population_reference": "Territorio comunale",
+        "operational_meaning": "Altitudine media in metri, descrittore della morfologia comunale.",
+        "interpretation_limit": "Non è un indicatore orientato automaticamente verso minore o maggiore benessere.",
+        "epah_dimension": "contesto_territoriale",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "dea_accessibility",
+      "name": "Tempo stradale verso DEA I/II",
+      "unit": "min",
+      "family": "Servizi",
+      "description": "Tempo su matrice stradale, non tempo TPL o ambulanza.",
+      "source": "ISTAT / revisione accessibilità · pilota",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "accessibilita_stradale",
+        "population_reference": "Localizzazione comunale e rete stradale del modello",
+        "short_population_reference": "Rete stradale",
+        "operational_meaning": "Tempo stradale stimato verso il Comune sede di DEA I/II più vicino.",
+        "interpretation_limit": "Non equivale al tempo di ambulanza, al trasporto pubblico o all'accessibilità senza auto.",
+        "epah_dimension": "mobilita_servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "upper_secondary_accessibility",
+      "name": "Tempo stradale verso scuola superiore",
+      "unit": "min",
+      "family": "Servizi",
+      "description": "Accesso stradale stimato, non accesso senza automobile.",
+      "source": "ISTAT / MIM · pilota v0.1",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "accessibilita_stradale",
+        "population_reference": "Localizzazione comunale e rete stradale del modello",
+        "short_population_reference": "Rete stradale",
+        "operational_meaning": "Tempo stradale stimato verso un polo scolastico superiore.",
+        "interpretation_limit": "Non misura accesso con TPL, servizi disponibili o tempo casa-scuola individuale.",
+        "epah_dimension": "mobilita_servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "rail_accessibility",
+      "name": "Tempo stradale verso ferrovia",
+      "unit": "min",
+      "family": "Servizi",
+      "description": "Accesso stradale a gateway, non frequenza treni o uso TPL.",
+      "source": "ISTAT / gateway · pilota v0.1",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "accessibilita_stradale",
+        "population_reference": "Localizzazione comunale e rete stradale del modello",
+        "short_population_reference": "Rete stradale",
+        "operational_meaning": "Tempo stradale stimato per raggiungere il gateway ferroviario selezionato.",
+        "interpretation_limit": "Non misura frequenza dei treni, distanza pedonale o accessibilità ferroviaria con TPL.",
+        "epah_dimension": "mobilita_servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "snai_classification",
+      "name": "Classe SNAI 2020",
+      "unit": "categoria",
+      "family": "Territorio",
+      "description": "Classificazione istituzionale A–F, NON punteggio numerico.",
+      "source": "SNAI 2020 · pilota v0.1",
+      "available": true,
+      "years": [
+        "2020"
+      ],
+      "editorial": {
+        "role": "descrittore_istituzionale",
+        "population_reference": "Comune classificato dalla strategia SNAI",
+        "short_population_reference": "Comune",
+        "operational_meaning": "Classe territoriale SNAI A–F, una categoria e non una grandezza numerica.",
+        "interpretation_limit": "Non è un punteggio energetico, una probabilità o una misura di trasporto pubblico.",
+        "epah_dimension": "contesto_territoriale",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "historical_pilot_technical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H47",
+      "name": "Residenti 0–11 anni",
+      "unit": "%",
+      "family": "Demografia",
+      "description": "Proxy demografico; stima provvisoria ISTAT 2026. Richiede l'artefatto QA aggiornato.",
+      "source": "ISTAT POSAS 2026 · anteprima tecnica",
+      "available": true,
+      "years": [
+        "2026-01-01"
+      ],
+      "editorial": {
+        "role": "proxy_demografico_candidato",
+        "population_reference": "Residenti nella popolazione ISTAT POSAS provvisoria 2026",
+        "short_population_reference": "Residenti (POSAS)",
+        "operational_meaning": "Quota di residenti da 0 a 11 anni sul totale della popolazione residente.",
+        "interpretation_limit": "La natura provvisoria dei dati e la metodologia devono essere documentate.",
+        "epah_dimension": "socio_economica",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "candidate_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H50",
+      "name": "Adulti 25–64 senza licenza media",
+      "unit": "%",
+      "family": "Economia",
+      "description": "Senza titolo o sola elementare; NON include licenza media. Mapping ISTAT ancora da approvare.",
+      "source": "ISTAT Censimento 2024 · anteprima tecnica",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "proxy_istruzione_candidato",
+        "population_reference": "Residenti di 25–64 anni, inclusi i casi con titolo non noto nella definizione dell'anteprima",
+        "short_population_reference": "Residenti 25–64",
+        "operational_meaning": "Quota di persone di 25–64 anni senza licenza media; non include chi ha la licenza media.",
+        "interpretation_limit": "Non confondere titolo di istruzione e povertà energetica; audit del mapping richiesto.",
+        "epah_dimension": "socio_economica",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "candidate_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H46",
+      "name": "Disoccupati sulle forze di lavoro 15+",
+      "unit": "%",
+      "family": "Economia",
+      "description": "Denominatore: occupati + disoccupati; inattivi esclusi. Stime ISTAT decimali, non arrotondate. Revisione scientifica del mapping pendente.",
+      "source": "ISTAT Censimento 2024 · anteprima tecnica",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "proxy_lavoro_candidato",
+        "population_reference": "Forze di lavoro di 15 anni e oltre (occupati + disoccupati)",
+        "short_population_reference": "Forze di lavoro 15+",
+        "operational_meaning": "Disoccupati divisi per forze di lavoro di almeno 15 anni; stime ISTAT anche decimali.",
+        "interpretation_limit": "Gli inattivi sono esclusi. Non arrotondare artificialmente le stime ufficiali.",
+        "epah_dimension": "socio_economica",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "candidate_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H03",
+      "name": "HDD climatici stimati 2025",
+      "unit": "°C·giorno",
+      "family": "Clima",
+      "description": "Griglia ARPA 2025, Eurostat 15/18; approssimazione Tmin/Tmax; NON GG normativi.",
+      "source": "ARPA NWIOI 2025 · anteprima tecnica",
+      "available": false,
+      "years": [],
+      "editorial": {
+        "role": "descrittore_climatico_candidato",
+        "population_reference": "Cella di temperatura NWIOI associata tecnicamente al Comune",
+        "short_population_reference": "Cella ARPA NWIOI",
+        "operational_meaning": "HDD annui stimati da temperature minime e massime giornaliere, metodo Eurostat 15/18.",
+        "interpretation_limit": "Non equivale ai gradi-giorno normativi o a una media climatica pesata sulla popolazione.",
+        "epah_dimension": "clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "candidate_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H04",
+      "name": "CDD climatici annui stimati 2025",
+      "unit": "°C·giorno",
+      "family": "Clima",
+      "description": "Stima Eurostat 24/21 su Tmin/Tmax ARPA; non misura discomfort, consumi o ondate di calore.",
+      "source": "ARPA NWIOI 2025 · anteprima tecnica",
+      "available": false,
+      "years": [],
+      "editorial": {
+        "role": "descrittore_climatico_candidato",
+        "population_reference": "Cella di temperatura NWIOI associata tecnicamente al Comune",
+        "short_population_reference": "Cella ARPA NWIOI",
+        "operational_meaning": "CDD annui stimati da temperature minime e massime giornaliere, metodo Eurostat 24/21.",
+        "interpretation_limit": "Non misura consumi elettrici, stress termico individuale o ondate di calore.",
+        "epah_dimension": "clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "candidate_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H05",
+      "name": "APE residenziali validi in classe F/G",
+      "unit": "%",
+      "family": "Edifici",
+      "description": "Quota fra soli APE residenziali validi forniti nella fonte, non fra tutte le abitazioni.",
+      "source": "Piemonte SICEE/SIPEE o SIAPE · fonte da verificare",
+      "available": false,
+      "years": [],
+      "editorial": {
+        "role": "proxy_prestazione_edilizia_candidato",
+        "population_reference": "Solo attestati APE residenziali validi nell'export filtrato",
+        "short_population_reference": "APE residenziali validi",
+        "operational_meaning": "Quota di attestati residenziali validi classificati F o G sul totale dei certificati del campione.",
+        "interpretation_limit": "Gli attestati non rappresentano automaticamente tutte le abitazioni; filtri da approvare.",
+        "epah_dimension": "abitazioni_ed_edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "candidate_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "ADD-HOUSING-01",
+      "name": "Abitazioni non occupate da residenti",
+      "unit": "%",
+      "family": "Edifici",
+      "description": "Abitazioni non occupate da persone residenti: non equivale a case vuote o seconde case.",
+      "source": "ISTAT Censimento 2023 · fonte da verificare",
+      "available": false,
+      "years": [],
+      "editorial": {
+        "role": "descrittore_abitativo_candidato",
+        "population_reference": "Abitazioni rilevate nel Censimento ISTAT 2023",
+        "short_population_reference": "Abitazioni censite",
+        "operational_meaning": "Quota di abitazioni non occupate da persone residenti sul totale delle abitazioni censite.",
+        "interpretation_limit": "Non equivale a case vuote, seconde case, disponibilità per affitto o edifici inutilizzati.",
+        "epah_dimension": "abitazioni_ed_edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "candidate_technical_not_canonical",
+        "publication_allowed": false
+      }
+    }
+  ],
+  "semantic_only": true,
+  "note": "The reference population is descriptive; it never fills missing observation denominators."
+}

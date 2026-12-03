@@ -1,0 +1,121 @@
+{
+  "status": "technical_draft_do_not_publish",
+  "publication_allowed": false,
+  "no_composite_score": true,
+  "municipalities": 27,
+  "indicator_slots": 16,
+  "indicators_available": [
+    "population_65_plus",
+    "income_vulnerability",
+    "old_building_stock",
+    "heating_degree_days",
+    "mean_altitude",
+    "dea_accessibility",
+    "upper_secondary_accessibility",
+    "rail_accessibility",
+    "snai_classification",
+    "H47",
+    "H50",
+    "H46"
+  ],
+  "indicators_pending": [
+    "H03",
+    "H04",
+    "H05",
+    "ADD-HOUSING-01"
+  ],
+  "visualization": "newly_rendered_metric_EPSG32632_not_legacy_png",
+  "all_original_v0_2_maps_reused": false,
+  "registry_sha256": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80",
+  "input_evidence": {
+    "pilot": {
+      "release_manifest_sha256": "48c0330f5f136e1d2adc5cece73202c61b06ac46b4e437b5626ecd139eb561d4",
+      "bundle_profile_sha256": "a91f254646cddad65064f3ab1adbabff33ebf73afc1a04cbfe4d67d4b75c8fb1",
+      "geometry_sha256": "9a7513d5456421489ccecf32eb7bf018ff9ffe7e75ae2f8d36eb30957ad9a223",
+      "source_scope": "technical_pilot_v0.1_snapshot_9_indicators"
+    },
+    "H47": {
+      "preview_sha256": "9835e85ad2a15846a4979cf6d661f0e8dd8d1940327dd35e3a90bff64d095d7d",
+      "input_artifact_sha256": "2df897803c59bcda741f4d45a195f03c14318050e5a7b0ecaeafb2bdf41def78",
+      "original_source_zip_sha256": "910639e5f7b1bb8256637eee824655ba76fb8459670c9559fea1ac0922667eac",
+      "evidence_level": "independently_reproduced_technical_only",
+      "input_location": "work\\dati-reali\\h47\\posas-2026-h47-technical-review.zip"
+    },
+    "H50": {
+      "preview_sha256": "06dddeebaebedb2762e75a068e6ca2abd0d758871bf0d0ec0343c020d0478aac",
+      "manifest_sha256": "60b3d90146456283ebae389c402d7ac9ae3e8cadc3f242f13222e490badcbe7e",
+      "evidence_level": "technical_candidate_unreviewed_mapping",
+      "input_location": "work\\dati-reali\\h50"
+    },
+    "H46": {
+      "preview_sha256": "3891851a7b13ff84bc03949e7223849a0b44a89d0db504f4750f5b2fe1fd9a08",
+      "manifest_sha256": "a2a0eb5922ceacb97168175c646e6347b8ee46cdbace98223018950793cd534c",
+      "evidence_level": "technical_candidate_unreviewed_mapping",
+      "input_location": "work\\dati-reali\\h46"
+    }
+  },
+  "identical_numeric_series_review": [
+    [
+      "upper_secondary_accessibility",
+      "rail_accessibility"
+    ]
+  ],
+  "output_sha256": {
+    "atlas_data.json": "e2813ea5e77204e64ad560adb6d3467248333cabe5bcb3fba68c68f4101c9240",
+    "catalogo_editoriale.json": "68bd7619636ca1acb4be6b5f8059a89cc7193419d6b095926f7d6ca8636e793c",
+    "charts/dea_accessibility_distribution.png": "92f1fa804652595e8a9412f78536420d34150c23577dda3b6ce09ca0336ed473",
+    "charts/dea_accessibility_distribution.svg": "ed99e6c50cee87d0beed186b187bf307f3518be5743cf8029e98b33679a5a66c",
+    "charts/dea_accessibility_map.png": "b6a58e917612b86e294ae44069a4ba44f43005aa39b8e63714cc22b1dc548763",
+    "charts/dea_accessibility_map.svg": "e178f7fd457ba4d782075d1506a3c4c55e1ac46c1a39651972c9d839b069c0f0",
+    "charts/H46_distribution.png": "dd6b9e3f0591a53c6f8e97e37e19ea5b540d34d19367aba00fe5e7940fcd8d17",
+    "charts/H46_distribution.svg": "f1eab3deb842bfaf52926853cc75db822a633999c1e320743d90085ab3c43897",
+    "charts/H46_map.png": "5404f8fcb4670d6af7d1875c69979c0c7901541643fc63c01be170474f096f97",
+    "charts/H46_map.svg": "e11e350b29b159610728aeeb176e475f6774636d2459cadbe4f7c22b0952fa0e",
+    "charts/H47_distribution.png": "142a21927a662fda23d434f2d0fc81e5a4fb4f8eb0bd7e4b2b5a18810df5b842",
+    "charts/H47_distribution.svg": "5f3b35eb84f5211c53100358647ade01a8e02cbe0f20be7b7ea4030380464954",
+    "charts/H47_map.png": "670167fc6d3a2125bf88cc5398f9e14c80230c63a26bb9248e1c1edc38cffda7",
+    "charts/H47_map.svg": "f8c3bfa85ff67b3a6e55d3c487f885ebee148629a0521941bb35f2908272e358",
+    "charts/H50_distribution.png": "973dae7d72c867d8f1a8d7d9ac0cb69525f9acb103784e927bfa82e9a3117759",
+    "charts/H50_distribution.svg": "48f7e2ba94e34b49dfd1b8467d0353f28edf2bf902b87b0b3a95a598bdbd1960",
+    "charts/H50_map.png": "85bf72b2774c1baf0d10eeb07b08775cf3dcba2cd165c2d77b479475d04ac936",
+    "charts/H50_map.svg": "5d6045eb5a06c664f581b3d9fb27b61764836813bd757c8292cb37fbf9ee0613",
+    "charts/heating_degree_days_distribution.png": "2fcc2d05204463de009f32ed3fdfeeeece63305ac21bc0ca9283dd2ca84acc11",
+    "charts/heating_degree_days_distribution.svg": "bbbcab64bd4923d48384caa5b75f3adfdb0613cc0961abf225a5391c256b360f",
+    "charts/heating_degree_days_map.png": "330c33a3ff1d5c10fd442ed98612407391078df225638e2980aa4ac38ab06b84",
+    "charts/heating_degree_days_map.svg": "ec78367825334f885ff9b3be9ef6f83356de50b2b86b1ac7825c684067884022",
+    "charts/income_vulnerability_distribution.png": "4631a2a75ff35fdeed7f703917e0992c1976f21c6fe85bcc0d5acfc287d70895",
+    "charts/income_vulnerability_distribution.svg": "681ceb9df4ac70e854567e1a353b56433edb35d7b75debf40af9e2da15347685",
+    "charts/income_vulnerability_map.png": "81fb5f2b0a732659add7e2fd5e4738e207f01c6d7968b9aea0026aaa18ee7f79",
+    "charts/income_vulnerability_map.svg": "66af60a65f5ac1f358bdf2f78f8307b12fc85c4d98e037c741dbaaadcd6bdaa3",
+    "charts/mean_altitude_distribution.png": "1ff525d8f228ef885ffedb75aa3abc90418e288131ccfa1bfdac0aab4f32db48",
+    "charts/mean_altitude_distribution.svg": "d5dd4e50af4fc3844da8a640b74c54f95934a0f449684ecb1f4eac9dc29ae9c1",
+    "charts/mean_altitude_map.png": "19756706d90954816850aef869b15b45351587f197800711e4220e43122548cd",
+    "charts/mean_altitude_map.svg": "a4c182018d6088f1d2e70044f35cae09f92947c50ef6200feae21a024f5f1e2b",
+    "charts/old_building_stock_distribution.png": "35f315fb8568184493c4d26868a93b8773c050052ba2e12c21cd02a2f20ac8a2",
+    "charts/old_building_stock_distribution.svg": "4e4a9b988fce2d2c6fed6238efcc1bcd0c634e07992c6e5acf4753be225ff7e3",
+    "charts/old_building_stock_map.png": "94e3ef33899f12c80cb524898713fb9e0e278c72f56597e1d5b8bd0a903effd7",
+    "charts/old_building_stock_map.svg": "2677b1c2ecc346064938f8fba53582311b0b418b2f63d729fcbe1f4b98286832",
+    "charts/population_65_plus_distribution.png": "619de72cda987d6265f6c99c3bc3da45b525972822817d915dbdfc917334b581",
+    "charts/population_65_plus_distribution.svg": "824ed33eeb4607d835a0d4dab7c36a75032700e79d7b34f85a5087fd89ffecfa",
+    "charts/population_65_plus_map.png": "041976a0cbc220cf710e64cc279978abe9b3d77b526693295bfc6c1e81e45f22",
+    "charts/population_65_plus_map.svg": "a6352103bd07adf18c4845c28cf0c64f6d48553189e693ecab03f316bb0fd74b",
+    "charts/rail_accessibility_distribution.png": "5484bf592652a6ad97c730866a8ffdda8d9219fe3b9df2f00f4d1647d63b0523",
+    "charts/rail_accessibility_distribution.svg": "0b0f2557752568056a514f603c4020273396f5ffc0714aa056ab0e699d6a5b6c",
+    "charts/rail_accessibility_map.png": "69b1d780d68e1dd79dde78e197b60e5f876b766df1d7511f1d654c087e6cff59",
+    "charts/rail_accessibility_map.svg": "23e7708981971dd1d2260f8a2c480e20aaa853bfabc75d4a6b0f557b9f0d8387",
+    "charts/snai_classification_distribution.png": "59c0de0df18e73494e618abe16170f874d2608a0b5e545da4e206b6ac46d6093",
+    "charts/snai_classification_distribution.svg": "90aefa0a2d2a64e4bcd6f68a2ada6c42bd2413439b955effdc1b98590dffd9b4",
+    "charts/snai_classification_map.png": "ddd676addef2b56b08b5da91575c1cf04c8bc7a116b4ef12f2bb116f40582af3",
+    "charts/snai_classification_map.svg": "9ab7c878570a7632b312adb5cba51ab51c45ae3993ba82d0edb936db8105bfe4",
+    "charts/upper_secondary_accessibility_distribution.png": "2cb2fbf653968d403814f01dda8b6502b9299b81e09a2dd7d74dd62fe2893c29",
+    "charts/upper_secondary_accessibility_distribution.svg": "02d27ba021658efa76a4294bdaa95ca5abe8ebb5ba1e3e2546803eb15ccd0228",
+    "charts/upper_secondary_accessibility_map.png": "9c703212aef9803a1cbc7d630c3f26af397dd020a62ae0c4758a91fd7d50c133",
+    "charts/upper_secondary_accessibility_map.svg": "3c4f1f01e8d2ae92dff73eaea147f617d059cc0d286cda474822857855205f3c",
+    "index.html": "3782addaac3ec3e280c6aec7707ecf3a81991c2f4218c50aaa8710f9506d84cb",
+    "evidence_ledger.json": "dd63b16175919754a56627791b788bf3199c9676cb9743111250148564d9c098",
+    "evidence_ledger.html": "cc7137a5a500e0e4ec2268ecce7232f1f7849123443f582d1bf1389a93146bc4"
+  },
+  "limitations": "Old nine series reproduce technical v0.1 source values. Candidate H47/H50/H46/H03 are separate exploratory snapshots, not scientific approvals or measured household energy poverty.",
+  "schema_version": "0.4-technical-atlas",
+  "new_candidate_review_status": "technical_only_mapping_not_scientifically_approved"
+}

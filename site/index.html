@@ -1,0 +1,60 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPAH Diagnosis | Output integrati v0.4</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17354a;background:#f3f7f8}
+*{box-sizing:border-box}body{margin:0;line-height:1.55}
+.skip{position:absolute;left:-9999px;top:6px;background:white;padding:9px}
+.skip:focus{left:12px}header{background:#17354a;color:white;padding:38px max(20px,calc((100vw - 1000px)/2))}
+header h1{font-size:clamp(1.65rem,3vw,2.45rem);margin:0 0 8px}header p{max-width:780px}
+main{max-width:1040px;margin:auto;padding:20px}
+.note{border-left:4px solid #ae8050;background:#fff9ee;padding:15px 18px;border-radius:3px}
+.summary{display:flex;gap:15px;flex-wrap:wrap;margin:25px 0}
+.summary div{background:white;border:1px solid #d9e4e8;border-radius:8px;padding:12px 20px}
+.summary strong{display:block;font-size:1.8rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:9px;border-bottom:1px solid #d9e4e8}
+caption{text-align:left;font-weight:650;margin:8px 0}th{background:#f2f6f7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.inventory{grid-column:1/-1;min-width:0}
+article{background:white;border:1px solid #d9e4e8;border-radius:10px;padding:20px}
+article h2{font-size:1.2rem;margin:0 0 8px}article p{margin:0 0 12px}
+a{color:#0f5a6f;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #c77d32;outline-offset:4px}
+ul{margin:8px 0 0;padding-left:21px}li{margin-bottom:7px}
+footer{color:#546978;padding:20px 0;font-size:.88rem}
+@media print{header{color:#17354a;background:white}.cards{display:block}article{break-inside:avoid;margin-bottom:12px}}
+</style></head><body><div id="epah-bozza" style="position:sticky;top:0;z-index:9999;background:#7a2e00;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:16px;flex-wrap:wrap"><strong>BOZZA TECNICA · dati non validati scientificamente, non usare per decisioni</strong><a style="color:#fff" href="index.html">Home</a><a style="color:#fff" href="atlas/index.html">27 Comuni</a><a style="color:#fff" href="comuni.html">Singolo Comune</a></div>
+<a class="skip" href="#contenuti">Vai ai contenuti</a>
+<header><h1>EPAH Diagnosis · Sinergie in Canavese</h1>
+<p>Atlante e documentazione tecnica v0.4 · 27 Comuni · Uso interno</p></header>
+<main id="contenuti">
+<p class="note"><strong>BOZZA TECNICA - NON PUBBLICARE.</strong> Indicatori territoriali descrittivi, non
+misure certificate della povertà energetica delle famiglie. Dati mancanti non equivalgono a zero.</p>
+<div class="summary" aria-label="Stato degli indicatori">
+<div><strong>27</strong>Comuni</div>
+<div><strong>12</strong>Serie disponibili come anteprima</div>
+<div><strong>4</strong>Serie non acquisite</div></div>
+<section class="cards" aria-label="Apri gli output">
+<article class="inventory"><h2>Situazione per indicatore</h2><p>Disponibilità tecnica dello snapshot: un dato presente non è automaticamente revisionato o approvato.</p><div style="overflow-x:auto"><table><caption>Serie disponibili e assenze esplicite</caption><thead><tr><th scope="col">Indicatore</th><th scope="col">Unità</th><th scope="col">Periodo</th><th scope="col">Disponibilità</th></tr></thead><tbody><tr><td>population_65_plus · Residenti con 65 anni e più</td><td>%</td><td>2026</td><td>Anteprima da revisionare</td></tr><tr><td>income_vulnerability · Contribuenti con reddito fino a 15.000 €</td><td>%</td><td>2024</td><td>Anteprima da revisionare</td></tr><tr><td>old_building_stock · Edifici residenziali precedenti al 1981</td><td>%</td><td>2011</td><td>Anteprima da revisionare</td></tr><tr><td>heating_degree_days · Gradi-giorno normativi DPR 412</td><td>GG</td><td>normativo</td><td>Anteprima da revisionare</td></tr><tr><td>mean_altitude · Altitudine media comunale</td><td>m</td><td>2021</td><td>Anteprima da revisionare</td></tr><tr><td>dea_accessibility · Tempo stradale verso DEA I/II</td><td>min</td><td>2021</td><td>Anteprima da revisionare</td></tr><tr><td>upper_secondary_accessibility · Tempo stradale verso scuola superiore</td><td>min</td><td>2021</td><td>Anteprima da revisionare</td></tr><tr><td>rail_accessibility · Tempo stradale verso ferrovia</td><td>min</td><td>2021</td><td>Anteprima da revisionare</td></tr><tr><td>snai_classification · Classe SNAI 2020</td><td>categoria</td><td>2020</td><td>Anteprima da revisionare</td></tr><tr><td>H47 · Residenti 0–11 anni</td><td>%</td><td>2026-01-01</td><td>Anteprima da revisionare</td></tr><tr><td>H50 · Adulti 25–64 senza licenza media</td><td>%</td><td>2024</td><td>Anteprima da revisionare</td></tr><tr><td>H46 · Disoccupati sulle forze di lavoro 15+</td><td>%</td><td>2024</td><td>Anteprima da revisionare</td></tr><tr><td>H03 · HDD climatici stimati 2025</td><td>°C·giorno</td><td>Non acquisito</td><td>Non acquisito</td></tr><tr><td>H04 · CDD climatici annui stimati 2025</td><td>°C·giorno</td><td>Non acquisito</td><td>Non acquisito</td></tr><tr><td>H05 · APE residenziali validi in classe F/G</td><td>%</td><td>Non acquisito</td><td>Non acquisito</td></tr><tr><td>ADD-HOUSING-01 · Abitazioni non occupate da residenti</td><td>%</td><td>Non acquisito</td><td>Non acquisito</td></tr></tbody></table></div><p><a href="review/indicator_review_template.csv" download>Scarica il registro di revisione per indicatore</a>. Salva una copia fuori dal pacchetto prima di compilarlo: i prodotti e i manifest originali devono restare invariati. Revisione tecnica e validazione sul campo sono registrate separatamente.</p></article><article><h2>1 · Atlante interattivo</h2>
+<p>Mappe, indicatori e grafici per esplorare il territorio. Verificare sempre fonte, anno, universo e limiti.</p>
+<p><a href="atlas/index.html">Apri l'atlante HTML</a></p></article>
+<article><h2>2 · Rapporto e sintesi</h2>
+<p>Per amministratori: breve guida di due pagine e fascicolo tecnico con tutte le serie e i Comuni.</p>
+<ul><li><a href="sintesi.pdf">Leggi la sintesi PDF (2 pagine)</a></li>
+<li><a href="review/review.pdf">Apri il rapporto tecnico PDF</a></li>
+<li><a href="review/review.html">Consulta le tabelle HTML</a></li></ul></article>
+<article><h2>3 · Schede dei 27 Comuni</h2>
+<p>Due pagine A4 per Comune: profilo descrittivo e tutte le fonti e i periodi, senza graduatorie.</p>
+<ul><li><a href="sheets/index.html">Apri le 27 schede comunali</a></li>
+<li><a href="sheets/schede_27_comuni.pdf">Scarica il fascicolo unico (54 pagine)</a></li></ul></article>
+<article><h2>4 · Dati, provenienza e audit</h2>
+<p>CSV, indicatori, periodi e metadati esattamente collegati allo snapshot originale.</p>
+<ul><li><a href="review/observations.csv">Osservazioni CSV</a></li>
+<li><a href="review/metadata.json">Metadati delle osservazioni</a></li>
+<li><a href="review/evidence_ledger.html">Registro delle evidenze</a></li>
+<li><a href="review/catalogo_editoriale.json">Catalogo editoriale degli indicatori</a></li>
+<li><a href="manifest.json">Manifest SHA-256 del pacchetto</a></li></ul></article>
+</section>
+<footer><p>I file dell'atlante e del fascicolo sono copie integre di input tecnici verificati.
+La sintesi non aggiunge valori, punteggi o approvazioni. Per la pubblicazione è necessaria
+una revisione scientifica e istituzionale separata.</p></footer></main></body></html>
