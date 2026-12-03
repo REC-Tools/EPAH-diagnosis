@@ -32,7 +32,6 @@ senza motivo. Esecuzioni ripetute sulla stessa PR sostituiscono le precedenti.
 | --- | --- |
 | `v02-stable-software.yml` … `v05-stable-software.yml` | Pubblicano o **riverificano** la release software della propria versione (v0.2.0–v0.5.0, già pubblicate). Se la release esiste, verificano soltanto. Restano nel repository perché gli script `scripts/check_v0_*_release.py` e i test delle release li leggono come parte dell'attestazione |
 | `v02-technical-prerelease.yml` | Pre-release v0.2.0-rc1; parte solo se cambia il proprio manifest. Storico |
-| `v04-agent-cycle.yml` | Pilota manuale dell'agente di revisione v0.4, in prova a secco per impostazione predefinita; nessuna pianificazione ([dettagli](v0_4_agent_review_step10.md)) |
 
 Per una nuova versione conviene un workflow di release generico con la
 versione come parametro, invece di copiare l'ultimo file: va deciso insieme a
@@ -46,3 +45,5 @@ versione come parametro, invece di copiare l'ultimo file: va deciso insieme a
 - Nelle impostazioni Actions può comparire `bootstrap-pr-lock.yml`, un
   workflow il cui file non esiste più: non gira e si può disattivare
   dall'interfaccia di GitHub.
+
+Il workflow `v04-agent-cycle.yml` (Codex) è stato rimosso a dicembre 2026; le review automatiche di Codex sulle PR si disattivano dalle impostazioni dell'app GitHub, non dal repository.

@@ -1,5 +1,7 @@
 # Step 10 v0.4 — Workflow manuale autorizzato, pianificazione disattivata
 
+> **Storico (dicembre 2026):** il workflow `v04-agent-cycle.yml` con Codex è stato rimosso. La revisione quotidiana ora la fa un'attività pianificata di Claude, in sola lettura, che propone 5 idee al giorno. Questa pagina resta come documentazione storica.
+
 **Alternativa senza credito API AI:** il [preflight locale e lo studio della
 pianificazione con accesso ChatGPT o Ollama](v0_4_agent_no_api.md) proseguono questo
 step senza attivare il workflow a pagamento. La configurazione API descritta sotto
@@ -26,7 +28,7 @@ servizio distinto dal ciclo che implementa miglioramenti.
 
 L'utente ha autorizzato esplicitamente l'aggiunta del workflow manuale il
 13 novembre 2026, come richiesto da [AGENTS.md](../AGENTS.md). La sola nuova
-configurazione è [`.github/workflows/v04-agent-cycle.yml`](../.github/workflows/v04-agent-cycle.yml):
+configurazione è `.github/workflows/v04-agent-cycle.yml` (rimosso):
 nessuna modifica ai workflow esistenti, a branch protection, segreti o AGENTS.md.
 Il precedente esempio inattivo è stato sostituito da questo unico file.
 Il file usa JSON valido come YAML, senza conversioni o dipendenze aggiuntive.
@@ -189,7 +191,7 @@ all'amministratore senza allargare automaticamente i permessi.
 ### 4. Prima esecuzione senza modello
 
 Dopo il merge umano del workflow, aprire
-[Actions → EPAH v0.4 agent cycle — manual pilot](https://github.com/REC-Tools/EPAH-diagnosis/actions/workflows/v04-agent-cycle.yml),
+Actions → EPAH v0.4 agent cycle — manual pilot (rimosso),
 scegliere **Run workflow**, branch **main**, lasciare **dry_run selezionato** e
 `issue_number` vuoto. Il job prepare deve riuscire; gli altri tre devono essere
 skipped. Anche `idle/no_approved_issue` è un esito corretto di questa prova.
