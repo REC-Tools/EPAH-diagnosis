@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import re
+from epah_diagnosis import brand_v0_5 as brand
 from epah_diagnosis.brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
@@ -79,6 +80,16 @@ def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None 
     return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
+# Data marks use the shared brand palette: BLUE = the chosen Comune, NAVY = the
+# median tick, MUTED (drawn translucent) = the other Comuni, AMBER only warns,
+# PALE/LINE/SURFACE = card surfaces. No colour here is a category or a scale.
+_PALETTE = {
+    "__BLUE__": brand.BLUE, "__NAVY__": brand.NAVY, "__INK__": brand.INK,
+    "__MUTED__": brand.MUTED, "__AMBER__": brand.AMBER, "__AMBER_BG__": brand.AMBER_BG,
+    "__PALE__": brand.PALE, "__LINE__": brand.LINE, "__SURFACE__": brand.SURFACE,
+}
+
+
 @branded
 def render(payload: dict, sheet_links: dict[str, str] | None = None,
            previews: dict | None = None) -> str:
@@ -86,7 +97,10 @@ def render(payload: dict, sheet_links: dict[str, str] | None = None,
     validate_snapshot(payload)
     synthetic = payload.get("synthetic_fixture") is True
     title = ("ESEMPIO SINTETICO · " if synthetic else "") + "Dashboard per Comune"
-    return _TEMPLATE.replace("__TITLE__", html.escape(title)).replace(
+    template = _TEMPLATE
+    for token, colour in _PALETTE.items():  # before __DATA__: data is never rewritten
+        template = template.replace(token, colour)
+    return template.replace("__TITLE__", html.escape(title)).replace(
         "__DATA__", _embedded(payload, sheet_links or {}, previews))
 
 
@@ -167,25 +181,35 @@ _TEMPLATE = r"""<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <title>__TITLE__</title>
 <style>
-:root{--ink:#17324d;--muted:#55606b;--line:#d5dde4;--bg:#f3f6f7;--warn:#fff8ea;--accent:#0b6e8a;--dot:#9aa7b2}
+:root{--ink:__INK__;--muted:__MUTED__;--line:__LINE__;--bg:__PALE__;--warn:__AMBER_BG__;--accent:__BLUE__;--sel:__BLUE__;--med:__NAVY__;--dot:__MUTED__;--surface:__SURFACE__;--pale:__PALE__}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 header{background:var(--ink);color:#fff;padding:24px 16px}header p{margin:4px 0 0;opacity:.9}
 main{max-width:1040px;margin:0 auto;padding:16px}h1{margin:0;font-size:1.7rem}h2{font-size:1.2rem;margin:28px 0 8px}
-.banner{background:var(--warn);border-left:5px solid #a66a2c;padding:12px 16px;margin:16px 0}
+.banner{background:var(--warn);border-left:5px solid __AMBER__;padding:12px 16px;margin:16px 0}
 .panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.controls>div{flex:1 1 260px}
 label{display:block;font-weight:600;margin-bottom:4px}select,input,button{font:inherit;padding:10px;border:1px solid #8a96a1;border-radius:6px;width:100%;background:#fff;color:var(--ink)}
 button{width:auto;cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink)}button.secondary{background:#fff;color:var(--ink)}
-:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+:focus-visible{outline:3px solid __AMBER__;outline-offset:2px}
 .summary{display:flex;flex-wrap:wrap;gap:12px}.summary div{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
 .summary strong{display:block;font-size:1.6rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;break-inside:avoid}
-.card h3{font-size:1rem;margin:0 0 6px}.value{font-size:1.5rem;font-weight:700}.missing{color:#8a3b12;font-weight:700}
-.meta{color:var(--muted);font-size:.9rem;margin:4px 0}.ctx{font-size:.85rem;color:var(--muted)}
-svg{display:block;width:100%;height:auto;margin-top:6px}details{margin-top:6px;font-size:.9rem}summary{cursor:pointer;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;break-inside:avoid}
+.card h3{font-size:1rem;margin:0 0 6px}.value{font-size:1.5rem;font-weight:700}.missing{color:var(--ink);font-weight:700;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:inline-block}
+.meta{color:var(--muted);font-size:.9rem;margin:4px 0}.ctx{font-size:.85rem;color:var(--muted)}.ctx.flag{border-left:4px solid __AMBER__;padding-left:8px}
+svg{display:block;width:100%;height:auto;margin-top:6px}
+svg.strip{overflow:visible;touch-action:pan-y}svg.strip:focus-visible{outline-offset:4px;border-radius:4px}
+.track{stroke:var(--line);stroke-width:2}.dot{fill:var(--dot);fill-opacity:.6;stroke:var(--surface);stroke-width:1.5}
+.dot.hot{fill-opacity:1;stroke:var(--med)}.own{fill:var(--sel);stroke:var(--surface);stroke-width:2}.own.hot{stroke:var(--med)}
+.med{stroke:var(--med);stroke-width:2;stroke-linecap:round}.med.hot{stroke-width:3.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{display:inline-block;width:18px;height:18px;margin:0;flex:none}
+#tip{position:fixed;z-index:10;display:none;max-width:260px;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:.85rem;box-shadow:0 2px 8px rgba(21,39,55,.18)}
+#tip strong{display:block;font-size:1rem}#tip span{color:var(--muted)}
+table.vals{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:6px}table.vals th,table.vals td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}table.vals td.n{text-align:right;font-variant-numeric:tabular-nums}details{margin-top:6px;font-size:.9rem}summary{cursor:pointer;color:var(--accent)}
 a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}body{background:#fff}.card,.panel{border-color:#999}details{display:none}}
+@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}.card,.panel{border-color:#999}details{display:none}.dot{fill-opacity:.75}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (forced-colors:active){.own{fill:Highlight}.dot{fill:GrayText;fill-opacity:1}.med{stroke:CanvasText}.track{stroke:GrayText}}
 </style></head><body>
 <header><h1 id="page-title">__TITLE__</h1><p>EPAH Technical Assistance · Sinergie in Canavese · uso interno tecnico</p></header>
 <main>
@@ -204,6 +228,7 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 <div><strong id="n-present">0</strong>indicatori con valore</div>
 <div><strong id="n-missing">0</strong>senza valore per questo Comune</div>
 <div><strong id="n-pending">0</strong>serie non ancora acquisite</div></div>
+<p class="legend" id="legend" aria-label="Legenda dei grafici"></p>
 <div id="groups"></div>
 <section id="previews" hidden aria-labelledby="previews-title">
 <h2 id="previews-title">Anteprime da fonti online</h2>
@@ -212,9 +237,10 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 <p id="preview-sources" class="meta"></p></section>
 </section>
 <section class="panel"><h2>Come leggere la pagina</h2>
-<p>Il pallino scuro è il Comune scelto; i punti grigi sono gli altri Comuni con un valore; la tacca verticale è la mediana non ponderata. La posizione serve solo come contesto: per alcuni indicatori (altitudine, tempi di accesso) un valore alto non indica di per sé maggiore vulnerabilità, e nessun valore va letto come soglia di rischio.</p>
+<p>Il pallino blu, più grande, è il Comune scelto; i punti grigio-azzurro sono gli altri Comuni con un valore; la tacca verticale blu scuro è la mediana non ponderata. Passando il mouse su un punto (o usando le frecce della tastiera dopo aver selezionato il grafico) compaiono nome del Comune e valore; i Comuni sono scorsi in ordine di codice ISTAT, non di valore. La posizione serve solo come contesto: per alcuni indicatori (altitudine, tempi di accesso) un valore alto non indica di per sé maggiore vulnerabilità, e nessun valore va letto come soglia di rischio.</p>
 <p class="meta">Schema <code id="schema"></code> · stato <code>technical_draft_do_not_publish</code></p></section>
 </main>
+<div id="tip" role="tooltip"></div><p id="tip-live" class="sr-only" aria-live="polite"></p>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 "use strict";
@@ -227,19 +253,71 @@ function svg(tag,attrs){const n=document.createElementNS(SVG,tag);for(const[k,v]
 function numeric(v){return v!==undefined&&v!==null&&typeof v.value==='number'&&Number.isFinite(v.value)}
 function present(v){return v!==undefined&&v!==null&&v.value!==null&&v.value!==undefined&&v.value!==''}
 function median(xs){const s=[...xs].sort((a,b)=>a-b);const m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2}
+const MISSING='dato mancante';
+const unitOf=item=>item.unit&&item.unit!=='categoria'?' '+item.unit:'';
+const byCode=(a,b)=>a.code<b.code?-1:a.code>b.code?1:0;
+const tip=$('tip'),live=$('tip-live');
+function showTip(stop,anchor){
+  tip.replaceChildren(el('strong',null,stop.strong),el('span',null,stop.second));
+  tip.style.display='block';
+  const r=anchor.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  const left=Math.max(4,Math.min(innerWidth-w-4,r.left+r.width/2-w/2));
+  tip.style.left=left+'px';tip.style.top=(r.top-h-8>4?r.top-h-8:r.bottom+8)+'px';
+  live.textContent=stop.second+': '+stop.strong;
+}
+function hideTip(){tip.style.display='none'}
+function valuesTable(item){
+  const t=el('table','vals'),head=el('tr');
+  for(const h of['Comune','ISTAT','Valore'])head.append(el('th',null,h));
+  t.append(head);
+  for(const m of [...data.municipalities].sort(byCode)){
+    const v=m.values[item.id],tr=el('tr');
+    tr.append(el('td',null,m.name),el('td',null,m.code),el('td','n',numeric(v)?fmt.format(v.value)+unitOf(item):present(v)?String(v.value):MISSING));
+    t.append(tr)}
+  return t;
+}
 function strip(item,town){
-  const vals=data.municipalities.map(t=>t.values[item.id]).filter(numeric).map(v=>v.value);
+  const pts=[...data.municipalities].sort(byCode).filter(t=>numeric(t.values[item.id])).map(t=>({code:t.code,name:t.name,v:t.values[item.id].value}));
+  const vals=pts.map(p=>p.v);
   if(vals.length<2)return null;
   const lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1,x=v=>12+(v-lo)/span*276;
-  const s=svg('svg',{viewBox:'0 0 300 34',role:'img'});
-  s.append(svg('line',{x1:12,x2:288,y1:17,y2:17,stroke:'#d5dde4','stroke-width':2}));
-  for(const v of vals)s.append(svg('circle',{cx:x(v),cy:17,r:3.5,fill:'#9aa7b2','fill-opacity':.7}));
-  const med=median(vals);s.append(svg('line',{x1:x(med),x2:x(med),y1:5,y2:29,stroke:'#17324d','stroke-width':1.5}));
-  const own=town.values[item.id];
-  if(numeric(own))s.append(svg('circle',{cx:x(own.value),cy:17,r:7,fill:'#0b6e8a',stroke:'#fff','stroke-width':2}));
-  const u=item.unit&&item.unit!=='categoria'?' '+item.unit:'';
-  s.setAttribute('aria-label','Contesto tra '+vals.length+' Comuni: minimo '+fmt.format(lo)+u+', mediana '+fmt.format(med)+u+', massimo '+fmt.format(hi)+u+(numeric(own)?'; valore del Comune '+fmt.format(own.value)+u:'; nessun valore per questo Comune')+'.');
+  const u=unitOf(item),own=town.values[item.id],med=median(vals);
+  const s=svg('svg',{viewBox:'0 0 300 34',role:'group',tabindex:0,class:'strip'});
+  s.append(svg('line',{x1:12,x2:288,y1:17,y2:17,class:'track'}));
+  const dots=new Map();
+  for(const p of pts){const c=svg('circle',{cx:x(p.v),cy:17,r:4,class:'dot'});dots.set(p.code,c);s.append(c)}
+  const tick=svg('line',{x1:x(med),x2:x(med),y1:5,y2:29,class:'med'});s.append(tick);
+  let ownMark=null;
+  if(numeric(own)){ownMark=svg('circle',{cx:x(own.value),cy:17,r:7,class:'own'});s.append(ownMark)}
+  // One stop per distinct position (Comuni with equal values share it), in ISTAT-code order.
+  const groups=new Map();
+  for(const p of pts){const k=x(p.v).toFixed(2);if(!groups.has(k))groups.set(k,{x:x(p.v),v:p.v,names:[],els:[]});
+    const g=groups.get(k);g.names.push(p.name);g.els.push(dots.get(p.code));if(ownMark&&p.code===town.code)g.els.push(ownMark)}
+  const stops=[...groups.values()].map(g=>({x:g.x,els:g.els,anchor:g.els[g.els.length-1],strong:fmt.format(g.v)+u,
+    second:g.names.length>8?g.names.slice(0,8).join(', ')+' e altri '+(g.names.length-8):g.names.join(', ')}));
+  stops.push({x:x(med),els:[tick],anchor:tick,strong:fmt.format(med)+u,second:'Mediana non ponderata dei '+vals.length+' Comuni con valore'});
+  let current=-1;
+  const mark=i=>{if(current>=0)for(const e of stops[current].els)e.classList.remove('hot');current=i;if(i>=0)for(const e of stops[i].els)e.classList.add('hot')};
+  const open=i=>{mark(i);showTip(stops[i],stops[i].anchor)};
+  const close=()=>{mark(-1);hideTip()};
+  const near=ev=>{const r=s.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*300;let best=-1,d=13;
+    stops.forEach((st,i)=>{const e=Math.abs(st.x-px);if(e<d||(e===d&&i<stops.length-1)){d=e;best=i}});return best};
+  s.addEventListener('pointermove',ev=>{const i=near(ev);if(i<0)close();else if(i!==current)open(i)});
+  s.addEventListener('pointerdown',ev=>{const i=near(ev);if(i>=0)open(i)});
+  s.addEventListener('pointerleave',close);
+  s.addEventListener('focus',()=>{const own_i=ownMark?stops.findIndex(st=>st.els.includes(ownMark)):-1;open(own_i>=0?own_i:0)});
+  s.addEventListener('blur',close);
+  s.addEventListener('keydown',ev=>{
+    const n=stops.length,k=ev.key;let i=current<0?0:current;
+    if(k==='ArrowRight'||k==='ArrowDown')i=(i+1)%n;else if(k==='ArrowLeft'||k==='ArrowUp')i=(i+n-1)%n;
+    else if(k==='Home')i=0;else if(k==='End')i=n-1;else if(k==='Escape'){close();return}else return;
+    ev.preventDefault();open(i)});
+  s.setAttribute('aria-label','Contesto tra '+vals.length+' Comuni: minimo '+fmt.format(lo)+u+', mediana '+fmt.format(med)+u+', massimo '+fmt.format(hi)+u+(numeric(own)?'; valore del Comune '+fmt.format(own.value)+u:'; valore del Comune: '+MISSING)+'. Con le frecce scorri i Comuni in ordine di codice ISTAT.');
   const box=el('div');box.append(s,el('p','ctx','min '+fmt.format(lo)+' · mediana '+fmt.format(med)+' · max '+fmt.format(hi)+u+' · '+vals.length+' Comuni con valore'));
+  if(!numeric(own))box.append(el('p','ctx',town.name+': '+MISSING+' (non equivale a zero)'));
+  const d=el('details');d.append(el('summary',null,'Valori dei Comuni (tabella)'));
+  d.addEventListener('toggle',()=>{if(d.open&&d.children.length===1)d.append(valuesTable(item))});
+  box.append(d);
   return box;
 }
 function categoryContext(item,town){
@@ -281,10 +359,10 @@ function drawPreviews(town){
   $('previews').hidden=false;
   for(const it of (pv.by_code[town.code]||[])){
     const c=el('article','card');c.append(el('h3',null,it.label));
-    c.append(it.value?el('p','value',it.value):el('p','missing','Non disponibile'));
+    c.append(it.value?el('p','value',it.value):el('p','missing',MISSING));
     if(it.detail)c.append(el('p','meta',it.detail));
     c.append(el('p','meta','Anno: '+(it.year||'n.d.')+' · '+it.source));
-    if(it.note)c.append(el('p','ctx',(it.flag?'Attenzione: ':'')+it.note));
+    if(it.note)c.append(el('p',it.flag?'ctx flag':'ctx',(it.flag?'Attenzione: ':'')+it.note));
     box.append(c)}
   $('preview-sources').textContent='Cartelle usate: '+pv.sources.map(s=>s.folder+' ('+s.year+', SHA-256 '+s.sha256.slice(0,12)+'…)').join('; ');
 }
@@ -301,6 +379,11 @@ function downloadCsv(){
 }
 const sorted=[...data.municipalities].sort((a,b)=>a.name.localeCompare(b.name,'it-IT'));
 for(const t of sorted){const o=el('option',null,t.name+' · '+t.code);o.value=t.code;$('town').append(o)}
+(function legend(){const L=$('legend');
+  const key=(shape,text)=>{const sp=el('span');const g=svg('svg',{viewBox:'0 0 18 18','aria-hidden':'true'});g.append(shape);sp.append(g,document.createTextNode(text));L.append(sp)};
+  key(svg('circle',{cx:9,cy:9,r:7,class:'own'}),'Comune scelto');
+  key(svg('circle',{cx:9,cy:9,r:4,class:'dot'}),'Altri Comuni con un valore');
+  key(svg('line',{x1:9,x2:9,y1:2,y2:16,class:'med'}),'Mediana non ponderata')})();
 $('synthetic').hidden=!data.synthetic_fixture;$('schema').textContent=data.schema_version;
 $('town').addEventListener('change',e=>draw(e.target.value));
 window.addEventListener('hashchange',()=>draw(location.hash.slice(1)));
