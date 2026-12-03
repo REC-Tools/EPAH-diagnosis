@@ -52,6 +52,8 @@ uv run --locked epah dashboard comuni
 
 Ogni run va in una cartella nuova con la data e le precedenti restano. `epah runs elenco` le mostra tutte.
 
+Per mettere online le dashboard (bozza tecnica) su GitHub Pages: `uv run --locked epah sito prepara`, poi commit e push della cartella `site/` ([istruzioni](docs/v0_5_github_pages.md)).
+
 ## 📊 Da dove arrivano i 16 indicatori dell'atlante
 
 | Indicatori | Come ottenerli | Cartella in `work/dati-reali/` |

@@ -32,6 +32,7 @@ senza motivo. Esecuzioni ripetute sulla stessa PR sostituiscono le precedenti.
 | --- | --- |
 | `v02-stable-software.yml` … `v05-stable-software.yml` | Pubblicano o **riverificano** la release software della propria versione (v0.2.0–v0.5.0, già pubblicate). Se la release esiste, verificano soltanto. Restano nel repository perché gli script `scripts/check_v0_*_release.py` e i test delle release li leggono come parte dell'attestazione |
 | `v02-technical-prerelease.yml` | Pre-release v0.2.0-rc1; parte solo se cambia il proprio manifest. Storico |
+| `pages.yml` | Pubblica `site/` su GitHub Pages dopo un push su `main` che tocca `site/` ([istruzioni](v0_5_github_pages.md)) |
 
 Per una nuova versione conviene un workflow di release generico con la
 versione come parametro, invece di copiare l'ultimo file: va deciso insieme a

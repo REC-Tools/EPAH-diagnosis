@@ -33,7 +33,7 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
-_DAILY = ("dati", "fonti", "outputs", "dashboard", "runs", "examples")
+_DAILY = ("dati", "fonti", "outputs", "dashboard", "sito", "runs", "examples")
 _CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
 _HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
 _HELP_EPILOG = """uso quotidiano con i dati reali:
@@ -46,6 +46,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah fonti fermate                   fermate autobus per Comune (Regione Piemonte, online)
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
+  epah sito prepara                    copia l'ultima run in site/ per GitHub Pages (bozza)
   epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite
 
 prova senza dati reali:
@@ -123,6 +124,9 @@ def main(argv: list[str] | None = None) -> int:
 
     fonti = command.add_parser("fonti", help="Scarica fonti pubbliche online (es. istat-famiglie) in work/fonti/")
     fonti.add_argument("fonti_args", nargs=argparse.REMAINDER, help="istat-famiglie [--out-dir ...]")
+
+    site = command.add_parser("sito", help="Prepara site/ per GitHub Pages dall'ultima run (bozza tecnica)")
+    site.add_argument("sito_args", nargs=argparse.REMAINDER, help="prepara [--run-dir ...]")
 
     runs = command.add_parser("runs", help="Elenca le run in work/runs e mette da parte quelle fallite")
     runs.add_argument("runs_args", nargs=argparse.REMAINDER, help="elenco|pulisci [--prova]")
@@ -263,6 +267,10 @@ def main(argv: list[str] | None = None) -> int:
         from importlib import import_module
         module = import_module(f".{sources[args.fonti_args[0]]}", __package__)
         return module.main(args.fonti_args[1:])
+
+    if args.command == "sito":
+        from .pages_site_v0_5 import main as site_main
+        return site_main(args.sito_args)
 
     if args.command == "runs":
         from .local_runs_v0_5 import main as runs_main
