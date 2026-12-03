@@ -29,6 +29,7 @@ from reportlab.platypus import Paragraph
 from epah_diagnosis.review_pack_v0_4 import STATUS, _sha
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
+from epah_diagnosis.brand_v0_5 import branded
 
 INK = colors.HexColor("#17354a")
 MUTED = colors.HexColor("#536b7a")
@@ -287,6 +288,7 @@ def _one_pdf(path: Path, town: dict, metrics: list[dict],
         raise ValueError("Municipal PDF must contain exactly 2 pages")
 
 
+@branded
 def _index(towns: list[dict], *, has_catalog: bool = False, synthetic_fixture: bool = False) -> str:
     links = "\n".join(
         '<li><a href="pdf/' + t["code"] + '.pdf">' +

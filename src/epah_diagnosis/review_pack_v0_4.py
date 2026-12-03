@@ -26,6 +26,7 @@ from reportlab.platypus import (
 from epah_diagnosis.atlas_observations_v0_4 import build as export_observations, _sha
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES, verify_artifacts
+from epah_diagnosis.brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
 NOTICE = "BOZZA TECNICA - NON PUBBLICARE. Nessuna misura di povertà energetica familiare."
@@ -73,6 +74,7 @@ def _format_row(r: dict[str, str]) -> tuple[str, str, str, str, str]:
             display_value, counts)
 
 
+@branded
 def _html(rows: list[dict[str, str]], metrics: list[dict], *, synthetic_fixture: bool = False) -> str:
     payload = {
         "status": STATUS, "publication_allowed": False, "indicators": metrics,

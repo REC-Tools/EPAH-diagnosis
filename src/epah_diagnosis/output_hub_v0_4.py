@@ -28,6 +28,7 @@ from epah_diagnosis.review_pack_v0_4 import STATUS, _verified_atlas_files
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES, derive, html as ledger_html
 from epah_diagnosis.municipality_sheets_v0_4 import render_verified
+from epah_diagnosis.brand_v0_5 import branded
 
 COLOR_INK = colors.HexColor("#17354a")
 COLOR_MUTED = colors.HexColor("#506577")
@@ -275,6 +276,7 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
     c.save()
 
 
+@branded
 def _portal(metrics: list[dict], *, has_catalog: bool = False,
             has_evidence: bool = False, synthetic_fixture: bool = False,
             has_review_template: bool = False) -> str:

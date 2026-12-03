@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import re
+from epah_diagnosis.brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
 SCHEMA_VERSION = "0.5-municipal-dashboard-1"
@@ -78,6 +79,7 @@ def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None 
     return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
+@branded
 def render(payload: dict, sheet_links: dict[str, str] | None = None,
            previews: dict | None = None) -> str:
     """Return one self-contained HTML page; all text is inserted with textContent."""
