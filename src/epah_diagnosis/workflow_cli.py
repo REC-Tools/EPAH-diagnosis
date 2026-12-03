@@ -41,6 +41,8 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah dati inventario                 fonti presenti, lacune e problemi
   epah fonti istat-famiglie            famiglie per numero di componenti (ISTAT, online)
   epah fonti gas                       rete e consumo gas per Comune (Regione Piemonte, online)
+  epah fonti ape-fg --installa         H05: APE residenziali F/G nella cartella dati (online)
+  epah fonti abitazioni --installa     abitazioni non occupate da residenti (ISTAT 2023, online)
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
   epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite
@@ -252,7 +254,8 @@ def main(argv: list[str] | None = None) -> int:
         return outputs_main(args.outputs_args)
 
     if args.command == "fonti":
-        sources = {"istat-famiglie": "istat_household_intake_v0_5", "gas": "gas_summary_v0_5"}
+        sources = {"istat-famiglie": "istat_household_intake_v0_5", "gas": "gas_summary_v0_5",
+                   "ape-fg": "ape_fg_bridge_v0_5", "abitazioni": "housing_sections_bridge_v0_5"}
         if not args.fonti_args or args.fonti_args[0] not in sources:
             parser.exit(2, "BLOCKED: fonti disponibili: " + ", ".join(sorted(sources)) + "\n")
         from importlib import import_module
