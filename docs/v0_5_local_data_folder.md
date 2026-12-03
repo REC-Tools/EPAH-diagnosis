@@ -57,6 +57,7 @@ la cartella dati. In `run.json` la sezione `input_configuration` registra la
 cartella e l'impronta dell'inventario, così si sa con quali file è stata fatta
 la run. `--allow-incomplete` serve finché mancano dei candidati.
 
-Dopo la run: `epah dashboard comuni --atlas-dir work/runs/<run>/hub/atlas --sheets-dir work/runs/<run>/hub/sheets --out work/runs/<run>/comuni.html`.
+Dopo la run: `uv run --locked epah dashboard comuni` crea `comuni.html` nell'ultima
+run riuscita di `work/runs/` (oppure indicare `--run-dir work/runs/AAAAMMGG-HHMMSS`).
 Vedi [dashboard per Comune](v0_4_municipal_dashboard.md) e la
 [guida sviluppatore](v0_4_developer_guide.md).

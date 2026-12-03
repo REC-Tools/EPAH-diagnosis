@@ -96,11 +96,42 @@ def _sheet_links(sheets_dir: Path | None, out_path: Path, codes: list[str]) -> d
     return links
 
 
+_SUCCESS = ("technical_review_incomplete", "technical_review_ready")
+
+
+def run_targets(run_dir: Path | None = None, *, root: Path | None = None) -> tuple[Path, Path, Path]:
+    """Atlas, sheets and default page path for a run; latest successful one if omitted."""
+    root = root or Path(__file__).resolve().parents[2]
+    if run_dir is None:
+        runs = root / "work" / "runs"
+        candidates = sorted((p for p in runs.iterdir() if p.is_dir()), reverse=True) if runs.is_dir() else []
+        for candidate in candidates:
+            try:
+                status = json.loads((candidate / "run.json").read_text(encoding="utf-8")).get("status")
+            except (OSError, ValueError):
+                continue
+            if status in _SUCCESS:
+                run_dir = candidate
+                break
+        else:
+            raise FileNotFoundError(
+                f"Nessuna run riuscita in {runs}. Lanciare prima "
+                "'epah outputs run --data-dir work/dati-reali --allow-incomplete'")
+    run_dir = run_dir if run_dir.is_absolute() else Path.cwd() / run_dir
+    atlas = run_dir / "hub" / "atlas"
+    if not (atlas / "atlas_data.json").is_file():
+        raise FileNotFoundError(f"La run {run_dir} non contiene hub/atlas/atlas_data.json")
+    return atlas, run_dir / "hub" / "sheets", run_dir / "comuni.html"
+
+
 def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None) -> Path:
     """Write the dashboard to a new file; never overwrite an existing path."""
     if out_path.exists() or out_path.is_symlink():
         raise FileExistsError(f"Destinazione già esistente, scegliere un nuovo file: {out_path}")
-    payload = json.loads((atlas_dir / "atlas_data.json").read_text(encoding="utf-8"))
+    source = atlas_dir / "atlas_data.json"
+    if not source.is_file():
+        raise FileNotFoundError(f"File non trovato: {source}. Controllare --atlas-dir")
+    payload = json.loads(source.read_text(encoding="utf-8"))
     validate_snapshot(payload)
     links = _sheet_links(sheets_dir, out_path.resolve(),
                          [t["code"] for t in payload["municipalities"]])

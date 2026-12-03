@@ -119,3 +119,43 @@ def test_cli_blocks_publishable_snapshot(tmp_path, capsys):
                   "--out", str(tmp_path / "x.html")])
     assert "BLOCKED:" in capsys.readouterr().err
     assert not (tmp_path / "x.html").exists()
+
+
+def _run(root, name, status):
+    run = root / "work" / "runs" / name
+    (run / "hub" / "atlas").mkdir(parents=True)
+    (run / "hub" / "atlas" / "atlas_data.json").write_text(json.dumps(_snapshot()), encoding="utf-8")
+    (run / "run.json").write_text(json.dumps({"status": status}), encoding="utf-8")
+    return run
+
+
+def test_run_targets_pick_latest_successful_run(tmp_path):
+    _run(tmp_path, "20261203-090000", "technical_review_incomplete")
+    good = _run(tmp_path, "20261203-100000", "technical_review_ready")
+    _run(tmp_path, "20261203-110000", "failed")
+    atlas, sheets, out = dashboard.run_targets(root=tmp_path)
+    assert atlas == good / "hub" / "atlas"
+    assert sheets == good / "hub" / "sheets" and out == good / "comuni.html"
+
+
+def test_run_targets_explain_missing_runs(tmp_path):
+    with pytest.raises(FileNotFoundError, match="outputs run"):
+        dashboard.run_targets(root=tmp_path)
+
+
+def test_cli_run_dir_needs_no_other_paths(tmp_path, capsys):
+    run = _run(tmp_path, "20261203-100000", "technical_review_incomplete")
+    assert cli.main(["dashboard", "comuni", "--run-dir", str(run)]) == 0
+    assert (run / "comuni.html").is_file()
+    capsys.readouterr()
+
+
+def test_cli_reports_bad_paths_without_traceback(tmp_path, capsys):
+    with pytest.raises(SystemExit) as error:
+        cli.main(["dashboard", "comuni", "--atlas-dir", str(tmp_path / "<run>"),
+                  "--out", str(tmp_path / "x.html")])
+    assert error.value.code == 2
+    assert "BLOCKED: File non trovato" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        cli.main(["dashboard", "comuni", "--atlas-dir", str(tmp_path)])
+    assert "--out is required" in capsys.readouterr().err
