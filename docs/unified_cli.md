@@ -12,6 +12,12 @@ uv sync --python 3.11 --locked --group dev
 uv run --locked epah --help
 ```
 
+`epah --help` elenca i comandi in tre gruppi: **uso quotidiano** (`dati`,
+`outputs`, `dashboard`, `examples`), **[controlli]** e **[storico v0.1-v0.2]**
+(`build`, `report`, `sheets`, `analysis`, `review-pack`, `audit`). I comandi
+storici restano tutti funzionanti; l'etichetta indica solo che non fanno parte
+del percorso corrente descritto nel [README](../README.md).
+
 ## Consultazione e controlli (senza modificare dati)
 
 Per le fonti v0.5: `epah methodology source-portal` compone originali locali
