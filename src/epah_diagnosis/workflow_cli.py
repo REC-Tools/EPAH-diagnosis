@@ -33,7 +33,7 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
-_DAILY = ("dati", "outputs", "dashboard", "examples")
+_DAILY = ("dati", "outputs", "dashboard", "runs", "examples")
 _CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
 _HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
 _HELP_EPILOG = """uso quotidiano con i dati reali:
@@ -41,6 +41,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah dati inventario                 fonti presenti, lacune e problemi
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
+  epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite
 
 prova senza dati reali:
   epah examples synthetic --out-dir work/prova-01
@@ -114,6 +115,9 @@ def main(argv: list[str] | None = None) -> int:
 
     methodology = command.add_parser("methodology", help="Check v0.5 proposal metadata; not scientific approval")
     methodology.add_argument("methodology_args", nargs=argparse.REMAINDER)
+
+    runs = command.add_parser("runs", help="Elenca le run in work/runs e mette da parte quelle fallite")
+    runs.add_argument("runs_args", nargs=argparse.REMAINDER, help="elenco|pulisci [--prova]")
 
     examples = command.add_parser("examples", help="Esempio completo con dati fittizi, senza fonti reali")
     example_actions = examples.add_subparsers(dest="example_command", required=True)
@@ -237,6 +241,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "outputs":
         from .review_workflow_v0_4 import main as outputs_main
         return outputs_main(args.outputs_args)
+
+    if args.command == "runs":
+        from .local_runs_v0_5 import main as runs_main
+        return runs_main(args.runs_args)
 
     if args.command == "dati":
         from .local_data_folder_v0_5 import main as data_folder_main

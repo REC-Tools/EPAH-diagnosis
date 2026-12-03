@@ -61,3 +61,18 @@ Dopo la run: `uv run --locked epah dashboard comuni` crea `comuni.html` nell'ult
 run riuscita di `work/runs/` (oppure indicare `--run-dir work/runs/AAAAMMGG-HHMMSS`).
 Vedi [dashboard per Comune](v0_4_municipal_dashboard.md) e la
 [guida sviluppatore](v0_4_developer_guide.md).
+
+## 4. Tenere in ordine le run
+
+```powershell
+uv run --locked epah runs elenco
+uv run --locked epah runs pulisci --prova
+uv run --locked epah runs pulisci
+```
+
+`elenco` mostra per ogni run stato, dimensione, indicatori presenti, se c'è
+`comuni.html` e, per quelle fallite, il passo in cui si sono fermate; segna
+l'ultima riuscita. `pulisci` sposta **solo** le run fallite in
+`work/runs/_da_cancellare/` (`--prova` mostra cosa farebbe). Le run riuscite,
+in corso o senza `run.json` leggibile non vengono toccate e nessun file viene
+cancellato: la cartella si svuota a mano.
