@@ -11,6 +11,7 @@ territoriali; le release sono **solo software**.
 | `ci.yml` | PR e push su `main` | Installazione bloccata, test, link della documentazione, igiene del repository, registro metodologico, matrice, codici ISTAT, CLI |
 | `protected-data-guard.yml` | Eventi della PR | Che le modifiche a `data/` e `config/` protetti abbiano dichiarazione ed evidenze; usa la versione del controllo presente sul ramo base |
 | `windows-reviewed-csv.yml` | PR e push su `main` | Che gli hash dei CSV originali non cambino con un checkout su Windows |
+| `windows-daily-commands.yml` | PR e push su `main` che toccano il codice | Che i comandi quotidiani funzionino su Windows: `dati`, `aggiorna`, `examples`, `runs`, `dashboard comuni` e `sito prepara` ripetuti due volte, sui dati sintetici (`scripts/smoke_daily_commands.py`) |
 | `v0_3_posas_2026_source_qa.yml` | PR che toccano i file della fonte POSAS/H47 | Riproduzione e audit della fonte H47 |
 
 Il guard dei dati legge il commit di testa della PR e non il riferimento di

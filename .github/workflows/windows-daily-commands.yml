@@ -1,0 +1,57 @@
+name: Windows daily commands smoke test
+
+# Replays the daily `epah` chain (dati, aggiorna, examples, runs, dashboard
+# comuni twice, sito prepara twice) on a clean Windows runner with synthetic
+# data, so Windows-only failures (WinError 5, existing comuni.html, local
+# paths in site/) show up in the PR instead of on the maintainer's PC.
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "scripts/smoke_daily_commands.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/windows-daily-commands.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "src/**"
+      - "scripts/smoke_daily_commands.py"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up pinned uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.10.0"
+
+      - name: Install the reviewed locked environment
+        run: uv sync --python 3.11 --locked
+
+      - name: Replay the daily commands on synthetic data
+        env:
+          PYTHONUTF8: "1"
+        run: uv run --locked python scripts/smoke_daily_commands.py
