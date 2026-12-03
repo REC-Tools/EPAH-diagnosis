@@ -174,10 +174,24 @@ def build_table(raw_csv: Path, municipalities: dict[str, str],
         if code in values[r["REF_AREA"].strip()]:
             raise ValueError(f"Osservazione duplicata per {r['REF_AREA']} / {code}")
         values[r["REF_AREA"].strip()][code] = float(text)
+    # ISTAT omits rows for empty cells. When the size classes form a partition
+    # (1..m exact plus one "m+1 e più") and the published classes already add up
+    # exactly to the total, every absent class can only be zero.
+    sizes = {c: (k, n) for c, (k, n) in classes.items() if k != "total"}
+    exact = sorted(n for k, n in sizes.values() if k == "exact")
+    open_sizes = [n for k, n in sizes.values() if k == "open"]
+    partition = (exact == list(range(1, len(exact) + 1)) and open_sizes == [len(exact) + 1])
     table = []
     for istat, name in sorted(municipalities.items()):
-        got = values.get(istat, {})
+        got = dict(values.get(istat, {}))
         total = got.get(total_code)
+        rebuilt = []
+        absent = [c for c in sorted(sizes) if c not in got]
+        if partition and total is not None and absent:
+            published = sum(got[c] for c in sizes if c in got)
+            if abs(published - total) < 0.5:
+                rebuilt = absent
+                got.update({c: 0.0 for c in absent})
         singles = got.get(one[0])
         big = sum(got[c] for c in large) if all(c in got for c in large) else None
         row = {"codice_istat": istat, "comune": name, "anno": year,
@@ -186,6 +200,7 @@ def build_table(raw_csv: Path, municipalities: dict[str, str],
                "quota_1_componente_pct": _pct(singles, total),
                "quota_5_e_piu_pct": _pct(big, total),
                "denominatore_piccolo": bool(total is not None and total < SMALL_DENOMINATOR),
+               "zeri_ricostruiti": " ".join(rebuilt),
                "stato": STATUS}
         table.append(row)
     missing = [r["codice_istat"] for r in table if r["famiglie_totali"] is None]
@@ -193,7 +208,12 @@ def build_table(raw_csv: Path, municipalities: dict[str, str],
                 "codes": {c: {"label": labels.get(dimension, {}).get(c, ""), "class": k, "size": n}
                           for c, (k, n) in sorted(classes.items())},
                 "total_code": total_code, "one_member_code": one[0], "five_plus_codes": sorted(large),
-                "municipalities_without_total": missing}
+                "municipalities_without_total": missing,
+                "absent_rows_rule": ("absent size classes set to 0 only when the published classes "
+                                     "sum exactly to the total" if partition else
+                                     "size classes are not a partition: absent rows stay empty"),
+                "zero_cells_rebuilt": {r["codice_istat"]: r["zeri_ricostruiti"].split()
+                                       for r in table if r["zeri_ricostruiti"]}}
     return table, codebook
 
 
