@@ -156,6 +156,9 @@ uv run --locked epah outputs run `
   --out-dir work/review-run-02
 ```
 
+In alternativa ai singoli percorsi, la [cartella fissa dei dati reali](v0_5_local_data_folder.md)
+permette `epah outputs run --data-dir work/dati-reali`.
+
 `--registry` e `--release-config` sono opzionali: i valori predefiniti sono
 il registro canonico e la configurazione del pilota. Nessun comando modifica
 questi input. La configurazione del pilota non certifica una release v0.4.

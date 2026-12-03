@@ -77,6 +77,9 @@ def main(argv: list[str] | None = None) -> int:
     outputs.add_argument("outputs_args", nargs=argparse.REMAINDER,
                          help="plan|run --bundle <pilot> --out-dir <new-run> ...")
 
+    dati = command.add_parser("dati", help="Fixed local real-data folder: init and source/gap inventory")
+    dati.add_argument("dati_args", nargs=argparse.REMAINDER, help="init|inventario [--dir work/dati-reali]")
+
     methodology = command.add_parser("methodology", help="Check v0.5 proposal metadata; not scientific approval")
     methodology.add_argument("methodology_args", nargs=argparse.REMAINDER)
 
@@ -199,6 +202,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "outputs":
         from .review_workflow_v0_4 import main as outputs_main
         return outputs_main(args.outputs_args)
+
+    if args.command == "dati":
+        from .local_data_folder_v0_5 import main as data_folder_main
+        return data_folder_main(args.dati_args)
 
     if args.command == "methodology":
         from .methodology_v0_5 import main as methodology_main

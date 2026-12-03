@@ -1,0 +1,56 @@
+# Cartella fissa dei dati reali e inventario delle fonti
+
+Destinatari: l'esperto EPAH ed Enercade, che preparano gli output con dati
+reali sul proprio computer. Supporta il Task 1 del workplan (inventario di
+fonti e lacune) e sostituisce l'elenco dei percorsi a ogni esecuzione.
+
+## 1. Creare la cartella una volta
+
+```powershell
+uv run --locked epah dati init
+```
+
+Crea `work/dati-reali/` (esclusa da Git) con queste sottocartelle e un
+`LEGGIMI.txt`. Con `--dir` si può usare una cartella esterna al repository;
+dentro il repository è ammessa solo sotto `work/`.
+
+| Sottocartella | Contenuto | Obbligatoria |
+| --- | --- | --- |
+| `pilota/` | Bundle pilota v0.1 verificato | Sì |
+| `h47/` | Un solo ZIP di revisione H47 | No |
+| `h50/`, `h46/` | Anteprime H50 e H46 | No |
+| `h03/`, `h04/` | Anteprime HDD/CDD, sempre insieme | No |
+| `h05/`, `abitazioni/` | Anteprime APE F/G e abitazioni non occupate | No |
+| `riservato/` | Questionari, contatti, materiale personale | Mai usata |
+
+Il comando non sovrascrive file esistenti e si può ripetere.
+
+## 2. Controllare cosa c'è (inventario)
+
+```powershell
+uv run --locked epah dati inventario
+uv run --locked epah dati inventario --json
+```
+
+Per ogni sottocartella mostra presente, vuota o non valida, numero di file,
+dimensione e SHA-256; segnala le lacune e gli elementi non riconosciuti.
+Non modifica nulla. `riservato/` viene solo contata: nomi e contenuti non
+compaiono mai nell'inventario né nella catena degli output. La presenza dei
+file **non** ne verifica il contenuto: builder e audit restano il controllo.
+
+## 3. Costruire gli output con un solo comando
+
+```powershell
+uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
+```
+
+Senza `--out-dir` la run va in una cartella nuova `work/runs/AAAAMMGG-HHMMSS`;
+le run precedenti restano. `--data-dir` non si combina con le opzioni dei
+singoli input né con `--inputs-file`; la destinazione non può stare dentro
+la cartella dati. In `run.json` la sezione `input_configuration` registra la
+cartella e l'impronta dell'inventario, così si sa con quali file è stata fatta
+la run. `--allow-incomplete` serve finché mancano dei candidati.
+
+Dopo la run: `epah dashboard comuni --atlas-dir work/runs/<run>/hub/atlas --sheets-dir work/runs/<run>/hub/sheets --out work/runs/<run>/comuni.html`.
+Vedi [dashboard per Comune](v0_4_municipal_dashboard.md) e la
+[guida sviluppatore](v0_4_developer_guide.md).

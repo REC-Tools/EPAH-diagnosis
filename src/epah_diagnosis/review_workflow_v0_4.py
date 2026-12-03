@@ -212,9 +212,12 @@ def main(argv=None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--bundle", type=Path)
     source.add_argument("--inputs-file", type=Path, help="Declarative local source paths; never a saved plan")
+    source.add_argument("--data-dir", type=Path,
+                        help="Fixed local folder with the standard layout (see 'epah dati init')")
     parser.add_argument("--registry", type=Path)
     parser.add_argument("--release-config", type=Path)
-    parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--out-dir", type=Path,
+                        help="New run directory; with --data-dir defaults to work/runs/<timestamp>")
     parser.add_argument("--allow-incomplete", action="store_true",
                         help="Explicitly permit a technical snapshot with absent candidates")
     for name in CANDIDATES:
@@ -222,7 +225,18 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         configuration = None
-        if args.inputs_file is not None:
+        if args.out_dir is None and args.data_dir is None:
+            raise ValueError("--out-dir is required unless --data-dir is used")
+        if args.data_dir is not None:
+            from .local_data_folder_v0_5 import default_run_dir, resolve_inputs
+            if any(getattr(args, name) is not None for name in ("registry", "release_config", *CANDIDATES)):
+                raise ValueError("Do not mix --data-dir with individual input options")
+            inputs, configuration = resolve_inputs(args.data_dir)
+            if args.out_dir is None:
+                args.out_dir = default_run_dir()
+            if _path(args.out_dir, ROOT).is_relative_to(Path(configuration["data_folder"])):
+                raise ValueError("Run output must be outside the data folder")
+        elif args.inputs_file is not None:
             if any(getattr(args, name) is not None for name in ("registry", "release_config", *CANDIDATES)):
                 raise ValueError("Do not mix --inputs-file with individual input options")
             inputs, configuration = load_inputs_file(_path(args.inputs_file, ROOT))
