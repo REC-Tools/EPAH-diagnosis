@@ -67,6 +67,24 @@ e un Comune assente dalla fonte resta `sconosciuto`, mai "non servito". Il
 consumo per famiglia è calcolato solo da valori osservati; anni di gas e di
 famiglie possono differire e sono riportati entrambi.
 
+## H05: APE residenziali in classe F/G (slot dell'atlante)
+
+```powershell
+uv run --locked epah fonti ape-fg --installa
+```
+
+Scarica la fotografia corrente degli APE della Regione Piemonte con
+[`epah sources acquire ape`](v0_4_open_energy_intake.md), conta per Comune i
+certificati `eligible` (residenziali secondo il flag della fonte, attivi, non
+scaduti, classe e date validi), li normalizza e chiama lo script esistente
+`prepare_v0_3_housing_candidates.py --indicator h05_ape_fg`. Con `--installa`
+copia il pacchetto in `work/dati-reali/h05` solo se la cartella è vuota; alla
+run successiva di `epah outputs run --data-dir work/dati-reali` H05 entra
+nell'atlante come candidato. Il filtro residenziale resta **non verificato** e
+la data di riferimento è quella della fotografia, non uno stock storico. Se un
+Comune non ha certificati validi il comando si ferma senza inventare zeri.
+`--run` riusa un'acquisizione già fatta.
+
 ## Prossime fonti candidate
 
 Fermate del trasporto pubblico extraurbano entro 1 km (H27, se disponibile un feed GTFS
