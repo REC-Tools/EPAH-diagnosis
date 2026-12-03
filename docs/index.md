@@ -30,6 +30,7 @@ Per le scelte 2025 e tutte le nuove risorse: [registro e piano v0.5](v0_5_2025_s
 | Prima prova senza originali | [Esempio sintetico v0.4](v0_4_synthetic_example.md) | Generare e verificare il portale con dati fittizi, usando i renderer di produzione |
 | Vista per singolo Comune | [Dashboard per Comune](v0_4_municipal_dashboard.md) | Consultare tutti gli indicatori di un Comune, con assenze esplicite e senza graduatorie |
 | Dati reali in una cartella fissa | [Cartella dati e inventario](v0_5_local_data_folder.md) | Mettere gli input una volta in `work/dati-reali/`, vedere fonti e lacune, lanciare gli output con `--data-dir` |
+| Fonti pubbliche online | [Fonti online](v0_5_fonti_online.md) | `epah fonti istat-famiglie`: famiglie per numero di componenti, senza accordi sui dati |
 | Percorsi delle versioni precedenti | [Storico delle versioni](v0_5_storico_versioni.md) | Comandi e prodotti v0.2–v0.4 spostati dal README |
 | Controlli automatici GitHub | [Mappa dei workflow](ci_workflows.md) | Cosa gira da solo, cosa è manuale o storico, avvisi attesi |
 | Chiusura v0.4 parziale | [Pacchetto reale, configurazione e revisione](v0_4_technical_closeout.md) | Riprodurre una run e consultarla mantenendo esplicite assenze e decisioni |

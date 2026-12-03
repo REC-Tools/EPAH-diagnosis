@@ -33,12 +33,13 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
-_DAILY = ("dati", "outputs", "dashboard", "runs", "examples")
+_DAILY = ("dati", "fonti", "outputs", "dashboard", "runs", "examples")
 _CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
 _HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
 _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah dati init                       crea work/dati-reali/ (una volta)
   epah dati inventario                 fonti presenti, lacune e problemi
+  epah fonti istat-famiglie            famiglie per numero di componenti (ISTAT, online)
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
   epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite
@@ -115,6 +116,9 @@ def main(argv: list[str] | None = None) -> int:
 
     methodology = command.add_parser("methodology", help="Check v0.5 proposal metadata; not scientific approval")
     methodology.add_argument("methodology_args", nargs=argparse.REMAINDER)
+
+    fonti = command.add_parser("fonti", help="Scarica fonti pubbliche online (es. istat-famiglie) in work/fonti/")
+    fonti.add_argument("fonti_args", nargs=argparse.REMAINDER, help="istat-famiglie [--out-dir ...]")
 
     runs = command.add_parser("runs", help="Elenca le run in work/runs e mette da parte quelle fallite")
     runs.add_argument("runs_args", nargs=argparse.REMAINDER, help="elenco|pulisci [--prova]")
@@ -241,6 +245,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "outputs":
         from .review_workflow_v0_4 import main as outputs_main
         return outputs_main(args.outputs_args)
+
+    if args.command == "fonti":
+        sources = {"istat-famiglie": "istat_household_intake_v0_5"}
+        if not args.fonti_args or args.fonti_args[0] not in sources:
+            parser.exit(2, "BLOCKED: fonti disponibili: " + ", ".join(sorted(sources)) + "\n")
+        from importlib import import_module
+        module = import_module(f".{sources[args.fonti_args[0]]}", __package__)
+        return module.main(args.fonti_args[1:])
 
     if args.command == "runs":
         from .local_runs_v0_5 import main as runs_main
