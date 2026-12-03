@@ -16,6 +16,10 @@ from .schema import columns, load_municipalities, load_schema
 
 MAX_BYTES = 20_000_000
 MAX_ROWS_SHOWN = 8
+# Google Forms always prepends the response time as the first column; its header
+# follows the Google UI language. Known and ignored: the column is neither scanned
+# for personal data (a timestamp looks like a phone number), nor kept in records.
+TIMESTAMP_HEADERS = frozenset({"Informazioni cronologiche", "Timestamp"})
 _COMPACT_FORBIDDEN = ("email", "telefon", "phone", "indirizzo", "address", "cognome", "surname",
                       "nominativo", "codicefiscale", "fiscalcode", "cellulare", "firstname",
                       "lastname", "fullname", "nomecompleto", "postcode", "taxcode")
@@ -83,12 +87,13 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
         if name in seen_headers:
             issues[("colonna ripetuta", name)] = []
         seen_headers.add(name)
-    forbidden = [h for h in header if h not in questions and forbidden_header(h)]
+    forbidden = [h for h in header
+                 if h not in questions and h not in TIMESTAMP_HEADERS and forbidden_header(h)]
     for name in forbidden:
         blocked.append(f"colonna '{name}' sembra un dato personale (nome, recapito, indirizzo, "
                        "codice fiscale): eliminarla dall'esportazione e dal modulo")
     for name in header:
-        if name not in questions and name not in forbidden:
+        if name not in questions and name not in forbidden and name not in TIMESTAMP_HEADERS:
             issues[("colonna non prevista dallo schema (eliminarla)", name)] = []
     for name in columns(schema):
         if name not in header:
@@ -105,7 +110,7 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
         if len(cells) != len(header):
             issues[("numero di celle diverso dall'intestazione", "-")].append(number)
             continue
-        record = {h: cells[i].strip() for h, i in index.items()}
+        record = {h: cells[i].strip() for h, i in index.items() if h not in TIMESTAMP_HEADERS}
         records.append(record)
         record_rows.append(number)
         for name, value in record.items():

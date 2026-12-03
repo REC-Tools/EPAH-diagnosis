@@ -34,13 +34,27 @@ codebook in Markdown (testi, codici ammessi, codici ISTAT). Non sovrascrive file
 Nel modulo:
 
 1. usare per ogni domanda **i codici** del codebook come valori di esportazione (in KoboToolbox
-   sono i "nomi" delle opzioni; in Google/Microsoft Forms, se non è possibile, sostituire le
-   etichette con i codici in un foglio di calcolo prima dell'esportazione);
-2. non raccogliere indirizzo e-mail né altri dati identificativi; disattivare la marca temporale
-   e le richieste di accesso con account;
-3. generare un identificativo di risposta casuale (in Kobo `_uuid`);
-4. rendere obbligatorio il consenso e far terminare il modulo se la risposta è "no";
-5. esportare in **CSV UTF-8** e salvarlo direttamente in `work/dati-reali/riservato/questionario/`.
+   sono i "nomi" delle opzioni). Google Forms esporta il **testo** delle opzioni, non un codice:
+   perciò in Google Forms il testo di ogni opzione deve essere uguale al codice (per esempio
+   `natural_gas` o `yes`). Il Comune non è un'opzione ma una risposta breve, vedi punto 3.
+   Se si preferisce mostrare le etichette italiane alle famiglie, la sostituzione etichetta→codice
+   va fatta in un foglio di calcolo prima di salvare il CSV. In ogni caso `controlla` blocca le
+   etichette sconosciute ("valore non ammesso"): un disallineamento non passa in silenzio;
+2. non raccogliere indirizzo e-mail né altri dati identificativi: in Google Forms non attivare
+   "Raccogli indirizzi email" né "Limita a 1 risposta"; in Microsoft Forms disattivare la raccolta
+   dell'identità e le risposte anonime con account. Google Forms aggiunge sempre la colonna della
+   data e ora di risposta (intestazione "Informazioni cronologiche" in italiano, "Timestamp" in
+   inglese): `controlla` la accetta, la ignora e non la copia in nessun conteggio;
+3. il Comune è una domanda a **risposta breve** (testo), non numerica, per non perdere gli zeri
+   iniziali del codice ISTAT a 6 cifre;
+4. generare un identificativo di risposta casuale (in Kobo `_uuid`). Google Forms non ne genera
+   uno: aggiungere nel foglio, prima di salvare il CSV, una colonna `response_id` con un codice
+   casuale per riga (per esempio con una formula di generazione casuale), mai con e-mail o nomi;
+5. rendere obbligatorio il consenso e far terminare il modulo se la risposta è "no";
+6. esportare in **CSV UTF-8** e salvarlo direttamente in `work/dati-reali/riservato/questionario/`.
+
+Qualunque altra colonna extra (per esempio "Punteggio" o "Commento") blocca il controllo: va
+eliminata dal foglio prima di salvare il CSV.
 
 ## 3. Controllare, poi aggregare
 
