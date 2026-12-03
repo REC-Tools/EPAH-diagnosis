@@ -28,7 +28,8 @@ def validate_snapshot(payload: dict) -> None:
         raise ValueError(f"Lo snapshot deve avere status {STATUS}")
     if payload.get("publication_allowed") is not False:
         raise ValueError("Lo snapshot non può autorizzare la pubblicazione")
-    if payload.get("scientific_approval") is not False:
+    # Real v0.4 atlases omit the key; only an explicit approval is refused.
+    if "scientific_approval" in payload and payload["scientific_approval"] is not False:
         raise ValueError("Lo snapshot non può dichiarare approvazione scientifica")
     if payload.get("no_composite_score") is not True:
         raise ValueError("Lo snapshot deve escludere punteggi compositi")
@@ -53,7 +54,7 @@ def validate_snapshot(payload: dict) -> None:
             raise ValueError(f"Valori per indicatori sconosciuti in {town['code']}: {sorted(unknown)}")
 
 
-def _embedded(payload: dict, sheet_links: dict[str, str]) -> str:
+def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None = None) -> str:
     keep_indicator = ("id", "name", "unit", "family", "source", "description",
                       "available", "count", "years")
     data = {
@@ -70,19 +71,21 @@ def _embedded(payload: dict, sheet_links: dict[str, str]) -> str:
                             "values": t.get("values", {}),
                             "sheet": sheet_links.get(t["code"])}
                            for t in payload["municipalities"]],
+        "previews": previews,
     }
     text = json.dumps(data, ensure_ascii=False, allow_nan=False, sort_keys=True)
     # Safe inside <script type="application/json">: no tag can be closed.
     return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
-def render(payload: dict, sheet_links: dict[str, str] | None = None) -> str:
+def render(payload: dict, sheet_links: dict[str, str] | None = None,
+           previews: dict | None = None) -> str:
     """Return one self-contained HTML page; all text is inserted with textContent."""
     validate_snapshot(payload)
     synthetic = payload.get("synthetic_fixture") is True
     title = ("ESEMPIO SINTETICO · " if synthetic else "") + "Dashboard per Comune"
     return _TEMPLATE.replace("__TITLE__", html.escape(title)).replace(
-        "__DATA__", _embedded(payload, sheet_links or {}))
+        "__DATA__", _embedded(payload, sheet_links or {}, previews))
 
 
 def _sheet_links(sheets_dir: Path | None, out_path: Path, codes: list[str]) -> dict[str, str]:
@@ -124,7 +127,8 @@ def run_targets(run_dir: Path | None = None, *, root: Path | None = None) -> tup
     return atlas, run_dir / "hub" / "sheets", run_dir / "comuni.html"
 
 
-def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None) -> Path:
+def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
+          fonti_dir: Path | None = None) -> Path:
     """Write the dashboard to a new file; never overwrite an existing path."""
     if out_path.exists() or out_path.is_symlink():
         raise FileExistsError(f"Destinazione già esistente, scegliere un nuovo file: {out_path}")
@@ -135,7 +139,8 @@ def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None) -> Pa
     validate_snapshot(payload)
     links = _sheet_links(sheets_dir, out_path.resolve(),
                          [t["code"] for t in payload["municipalities"]])
-    page = render(payload, links)
+    from .online_previews_v0_5 import load_previews
+    page = render(payload, links, load_previews(fonti_dir))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
@@ -187,6 +192,11 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 <div><strong id="n-missing">0</strong>senza valore per questo Comune</div>
 <div><strong id="n-pending">0</strong>serie non ancora acquisite</div></div>
 <div id="groups"></div>
+<section id="previews" hidden aria-labelledby="previews-title">
+<h2 id="previews-title">Anteprime da fonti online</h2>
+<p class="banner"><strong>Da revisionare.</strong> Valori preparati con <code>epah fonti</code> da fonti pubbliche: non fanno parte dell'atlante a 16 indicatori, non sono approvati e non vanno sommati agli altri indicatori.</p>
+<div id="preview-cards" class="cards"></div>
+<p id="preview-sources" class="meta"></p></section>
 </section>
 <section class="panel"><h2>Come leggere la pagina</h2>
 <p>Il pallino scuro è il Comune scelto; i punti grigi sono gli altri Comuni con un valore; la tacca verticale è la mediana non ponderata. La posizione serve solo come contesto: per alcuni indicatori (altitudine, tempi di accesso) un valore alto non indica di per sé maggiore vulnerabilità, e nessun valore va letto come soglia di rischio.</p>
@@ -247,9 +257,23 @@ function draw(code){
   for(const item of data.indicators){if(!item.available)q++;else if(present(town.values[item.id]))p++;else m++;
     const f=item.family||'Altro';if(!fam.has(f))fam.set(f,[]);fam.get(f).push(item)}
   for(const[f,items]of fam){groups.append(el('h2',null,f));const g=el('div','cards');for(const i of items)g.append(card(i,town));groups.append(g)}
+  drawPreviews(town);
   $('n-present').textContent=p;$('n-missing').textContent=m;$('n-pending').textContent=q;
   document.title=town.name+' · '+$('page-title').textContent;
   if(location.hash.slice(1)!==town.code)history.replaceState(null,'','#'+town.code);
+}
+function drawPreviews(town){
+  const box=$('preview-cards');box.replaceChildren();const pv=data.previews;
+  if(!pv){$('previews').hidden=true;return}
+  $('previews').hidden=false;
+  for(const it of (pv.by_code[town.code]||[])){
+    const c=el('article','card');c.append(el('h3',null,it.label));
+    c.append(it.value?el('p','value',it.value):el('p','missing','Non disponibile'));
+    if(it.detail)c.append(el('p','meta',it.detail));
+    c.append(el('p','meta','Anno: '+(it.year||'n.d.')+' · '+it.source));
+    if(it.note)c.append(el('p','ctx',(it.flag?'Attenzione: ':'')+it.note));
+    box.append(c)}
+  $('preview-sources').textContent='Cartelle usate: '+pv.sources.map(s=>s.folder+' ('+s.year+', SHA-256 '+s.sha256.slice(0,12)+'…)').join('; ');
 }
 function csvCell(s){s=String(s??'');return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function downloadCsv(){
@@ -257,6 +281,8 @@ function downloadCsv(){
   const rows=[['codice_istat','comune','indicatore_id','indicatore','valore','unita','periodo','disponibilita','fonte','stato']];
   for(const i of data.indicators){const v=town.values[i.id];
     rows.push([town.code,town.name,i.id,i.name,present(v)?v.value:'',i.unit,present(v)?v.year:'',!i.available?'serie_non_acquisita':present(v)?'valore_presente':'non_acquisito_per_comune',i.source,data.status])}
+  if(data.previews)for(const it of (data.previews.by_code[town.code]||[]))
+    rows.push([town.code,town.name,it.id,it.label,it.value,'',it.year,'anteprima_fonte_online',it.source,data.status]);
   const blob=new Blob(['﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
   const a=el('a');a.href=URL.createObjectURL(blob);a.download='epah_'+town.code+'_bozza_tecnica.csv';document.body.append(a);a.click();a.remove();
 }

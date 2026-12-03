@@ -1,0 +1,110 @@
+"""Collect per-Comune preview values from `epah fonti` folders for the dashboard.
+
+Previews are shown apart from the 16 atlas slots: they come from public online
+sources prepared with `epah fonti`, are still under review and never enter the
+atlas, a score or a ranking. Only complete, nonpublishable runs are used.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+STATUS = "technical_draft_do_not_publish"
+
+
+def _manifest(folder: Path) -> dict | None:
+    try:
+        manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if manifest.get("status") != STATUS or manifest.get("publication_allowed") is not False:
+        return None
+    return manifest
+
+
+def _latest(fonti_dir: Path, prefix: str, table: str, complete) -> tuple[Path, dict] | None:
+    for folder in sorted(fonti_dir.glob(prefix + "-*"), reverse=True):
+        manifest = _manifest(folder)
+        if manifest is not None and (folder / table).is_file() and complete(manifest):
+            return folder, manifest
+    return None
+
+
+def _rows(path: Path) -> dict[str, dict]:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return {row["codice_istat"]: row for row in csv.DictReader(stream)}
+
+
+def _num(text: str) -> str:
+    return text.replace(".", ",") if text else ""
+
+
+def _source(folder: Path, table: str, label: str, year: str) -> dict:
+    return {"label": label, "folder": folder.name, "table": table, "year": year,
+            "sha256": hashlib.sha256((folder / table).read_bytes()).hexdigest()}
+
+
+def load_previews(fonti_dir: Path | None) -> dict | None:
+    """Return {"sources": [...], "by_code": {code: [item, ...]}} or None."""
+    if fonti_dir is None or not fonti_dir.is_dir():
+        return None
+    by_code: dict[str, list[dict]] = {}
+    sources = []
+    families = _latest(fonti_dir, "istat-famiglie", "famiglie_per_comune.csv",
+                       lambda m: m.get("coverage") == "27/27")
+    if families:
+        folder, manifest = families
+        label = "ISTAT, Censimento permanente (famiglie per numero di componenti)"
+        sources.append(_source(folder, "famiglie_per_comune.csv", label, manifest.get("reference_year", "")))
+        for code, row in _rows(folder / "famiglie_per_comune.csv").items():
+            small = row.get("denominatore_piccolo") == "True"
+            note = "Meno di 100 famiglie: percentuale fragile. " if small else ""
+            by_code.setdefault(code, []).extend([
+                {"id": "H32_1", "label": "Famiglie di una sola persona",
+                 "value": f"{_num(row['quota_1_componente_pct'])} %" if row["quota_1_componente_pct"] else "",
+                 "detail": f"{row['famiglie_1_componente']} su {row['famiglie_totali']} famiglie",
+                 "year": row["anno"], "source": label, "flag": small,
+                 "note": note + "Non indica l'età: non sono necessariamente anziani soli."},
+                {"id": "H32_5", "label": "Famiglie di 5 o più componenti",
+                 "value": f"{_num(row['quota_5_e_piu_pct'])} %" if row["quota_5_e_piu_pct"] else "",
+                 "detail": f"{row['famiglie_5_e_piu_componenti']} su {row['famiglie_totali']} famiglie",
+                 "year": row["anno"], "source": label, "flag": small,
+                 "note": note + ("Zeri ricostruiti da ISTAT: " + row["zeri_ricostruiti"] + ". "
+                                 if row.get("zeri_ricostruiti") else "")}])
+    gas = _latest(fonti_dir, "gas", "gas_per_comune.csv", lambda m: "network_counts" in m)
+    if gas:
+        folder, manifest = gas
+        label = "Regione Piemonte, consumi gas per Comune"
+        sources.append(_source(folder, "gas_per_comune.csv", label, manifest.get("year", "")))
+        network_text = {"distributore_indicato": ("Presente", "Distributore indicato dalla fonte"),
+                        "comune_non_in_gas_secondo_la_fonte": ("Comune non in gas", "Dichiarato dalla fonte regionale"),
+                        "nessun_distributore_nella_fonte": ("Non indicato", "La fonte non indica un distributore"),
+                        "sconosciuto": ("Sconosciuto", "Comune assente dalla fonte")}
+        for code, row in _rows(folder / "gas_per_comune.csv").items():
+            network = row.get("rete_gas", "")
+            per_family = row.get("consumo_domestico_per_famiglia", "")
+            state = row.get("stato_consumo_domestico", "")
+            if per_family:
+                value, detail = f"{per_family} per famiglia", (f"{row['consumo_domestico']} in tutto, "
+                                             f"famiglie ISTAT {row.get('anno_famiglie', '')}")
+            elif state == "source_zero":
+                value, detail = "0", "Consumo domestico pari a zero nella fonte"
+            else:
+                value, detail = "", f"Valore non disponibile ({state or 'assente'})"
+            by_code.setdefault(code, []).extend([
+                {"id": "H12", "label": "Rete gas", "value": network_text.get(network, (network, ""))[0],
+                 "detail": network_text.get(network, ("", network))[1] + (
+                     f": {row['distributori']} (indicato nel {row['anno_distributore']})"
+                     if row.get("distributori") else ""),
+                 "year": row.get("anno_distributore") or row.get("anno", ""), "source": label,
+                 "flag": network in {"sconosciuto", "nessun_distributore_nella_fonte"},
+                 "note": "Senza gas il riscaldamento dipende da legna, GPL, gasolio o elettricità."
+                         if network == "comune_non_in_gas_secondo_la_fonte" else ""},
+                {"id": "H06_gas", "label": "Consumo domestico di gas per famiglia", "value": value,
+                 "detail": detail, "year": row.get("anno", ""), "source": label, "flag": True,
+                 "note": "Unità ancora da verificare nella fonte; non è un consumo energetico totale."}])
+    if not sources:
+        return None
+    return {"sources": sources, "by_code": by_code}
