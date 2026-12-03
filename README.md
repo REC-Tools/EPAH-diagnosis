@@ -67,7 +67,7 @@ Per mettere online le dashboard (bozza tecnica) su GitHub Pages: `uv run --locke
 | **Abitazioni non occupate da residenti** | `epah fonti abitazioni --installa` | `abitazioni/` |
 | **H47**, residenti 0–11 anni | ZIP del workflow GitHub *v0.3 ISTAT POSAS 2026 official source QA* ([come](docs/v0_3_visual_atlas.md)) | `h47/` |
 | **H50**, istruzione; **H46**, disoccupazione | Pacchetti di anteprima ISTAT ([H50](docs/v0_3_h50_education_candidate.md), [H46](docs/v0_3_h46_official_normalization_and_independent_audit.md)) | `h50/`, `h46/` |
-| **H03/H04**, gradi-giorno climatici | Griglie giornaliere ARPA ([guida](docs/v0_3_h03_nwioi_netcdf_extraction.md)) | `h03/`, `h04/` |
+| **H03/H04**, gradi-giorno climatici | `epah fonti clima --maschera FILE --installa` ([guida](docs/v0_5_fonti_online.md), [metodo](docs/v0_3_h03_nwioi_netcdf_extraction.md)) | `h03/`, `h04/` |
 
 Gli indicatori mancanti restano visibili come "non acquisiti": un dato assente non vale mai zero.
 

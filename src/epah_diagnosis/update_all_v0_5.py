@@ -17,7 +17,7 @@ import contextlib
 import sys
 from pathlib import Path
 
-ONLINE_SOURCES = ("istat-famiglie", "gas", "fermate", "fermate-1km")
+ONLINE_SOURCES = ("istat-famiglie", "gas", "fermate", "fermate-1km", "clima")
 
 
 def _call(cli_main, args: list[str]) -> int:
