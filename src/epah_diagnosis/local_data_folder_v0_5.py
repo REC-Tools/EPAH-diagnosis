@@ -25,6 +25,9 @@ SCHEMA_VERSION = "0.5-local-data-inventory-1"
 STATUS = "technical_draft_do_not_publish"
 DEFAULT_DIR = Path("work/dati-reali")
 RESERVED = "riservato"
+# Files the v0.3/v0.4 atlas builders read directly from the pilot bundle root.
+PILOT_ROOT_FILES = ("release_manifest.json", "municipality_profile.csv",
+                    "municipality_profile.geojson")
 _IGNORED_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini", "LEGGIMI.txt"}
 
 
@@ -140,6 +143,14 @@ def inventory(folder: Path = DEFAULT_DIR, *, root: Path = ROOT) -> dict:
             entry["state"] = "presente" if len(zips) == 1 and len(files) == 1 else "non_valida"
             if entry["state"] == "non_valida":
                 entry["problem"] = "Serve esattamente un file .zip e nient'altro"
+        elif slot.field == "bundle" and not all((path / n).is_file() for n in PILOT_ROOT_FILES):
+            entry["state"] = "non_valida"
+            nested = [p for p in path.iterdir() if p.is_dir()
+                      and all((p / n).is_file() for n in PILOT_ROOT_FILES)]
+            entry["problem"] = (
+                f"I file del bundle sono nella sottocartella '{nested[0].name}': spostare il "
+                f"suo contenuto direttamente in {slot.folder}/" if nested else
+                "Mancano i file del bundle in cima alla cartella: " + ", ".join(PILOT_ROOT_FILES))
         else:
             entry["state"] = "presente"
         if entry["state"] == "presente":
@@ -166,7 +177,7 @@ def inventory(folder: Path = DEFAULT_DIR, *, root: Path = ROOT) -> dict:
             "content_validation": "presence_only; builders and audits still decide",
             "folder": str(target), "slots": slots,
             "required_missing": [s["folder"] for s in slots
-                                 if s["required"] and s["state"] != "presente"],
+                                 if s["required"] and s["state"] in ("assente", "vuota")],
             "invalid": [s["folder"] for s in slots if s["state"] == "non_valida"],
             "pending": [s["folder"] for s in slots
                         if not s["required"] and s["state"] in ("assente", "vuota")],

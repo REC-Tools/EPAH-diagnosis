@@ -22,6 +22,8 @@ def data(tmp_path):
     target = tmp_path / "dati"
     folder.init(target)
     _write(target / "pilota" / "indicators" / "matrix.csv", "a,b\n")
+    for name in folder.PILOT_ROOT_FILES:
+        _write(target / "pilota" / name, "{}")
     return target
 
 
@@ -146,3 +148,26 @@ def test_dati_cli_inventory_text_and_json(data, capsys):
     with pytest.raises(SystemExit):
         cli.main(["dati", "inventario", "--dir", str(data / "assente")])
     assert "BLOCKED:" in capsys.readouterr().err
+
+
+def test_nested_pilot_copy_is_flagged_with_a_fix(tmp_path):
+    target = tmp_path / "dati"
+    folder.init(target)
+    for name in folder.PILOT_ROOT_FILES:
+        _write(target / "pilota" / "v0.1.0-pilot" / name, "{}")
+    report = folder.inventory(target)
+    pilot = _slot(report, "pilota")
+    assert pilot["state"] == "non_valida" and pilot["sha256"] is None
+    assert "v0.1.0-pilot" in pilot["problem"]
+    assert report["required_missing"] == [] and report["invalid"] == ["pilota"]
+    assert "BLOCCANTE" in folder.format_inventory(report)
+    with pytest.raises(ValueError, match="pilota"):
+        folder.resolve_inputs(target)
+
+
+def test_pilot_without_root_files_is_not_ready(tmp_path):
+    target = tmp_path / "dati"
+    folder.init(target)
+    _write(target / "pilota" / "note.txt")
+    pilot = _slot(folder.inventory(target), "pilota")
+    assert pilot["state"] == "non_valida" and "release_manifest.json" in pilot["problem"]
