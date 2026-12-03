@@ -30,12 +30,14 @@ from epah_diagnosis.review_pack_v0_4 import STATUS, _sha
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
 from epah_diagnosis.brand_v0_5 import branded
+from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 
-INK = colors.HexColor("#17354a")
-MUTED = colors.HexColor("#536b7a")
-ACCENT = colors.HexColor("#277b89")
-RULE = colors.HexColor("#d9e4e8")
-SURFACE = colors.HexColor("#f1f6f8")
+INK = brand_pdf.INK
+NAVY = brand_pdf.NAVY
+MUTED = brand_pdf.MUTED
+ACCENT = brand_pdf.SKY
+RULE = brand_pdf.LINE
+SURFACE = brand_pdf.PALE
 WARNING = "BOZZA TECNICA - NON PUBBLICARE"
 WIDTH, HEIGHT = A4
 
@@ -54,15 +56,12 @@ def _para(c: canvas.Canvas, text: str, x: float, y: float, width: float,
 
 
 def _frame(c: canvas.Canvas, name: str, code: str, page: int, *, synthetic_fixture: bool = False) -> float:
-    c.setFillColor(INK)
-    c.rect(0, HEIGHT - 12, WIDTH, 12, fill=1, stroke=0)
-    c.setFillColor(ACCENT)
-    c.rect(42, HEIGHT - 54, 43, 4, fill=1, stroke=0)
+    brand_pdf.draw_header(c, WIDTH, HEIGHT)
     c.setFont("Helvetica", 8.4)
     c.setFillColor(MUTED)
-    c.drawString(42, HEIGHT - 43, "ESEMPIO SINTETICO - VALORI FITTIZI" if synthetic_fixture
+    c.drawString(42, HEIGHT - 47, "ESEMPIO SINTETICO - VALORI FITTIZI" if synthetic_fixture
                  else "EPAH DIAGNOSIS  |  SINERGIE IN CANAVESE")
-    c.drawRightString(WIDTH - 42, HEIGHT - 43, "PROFILO COMUNALE  v0.4")
+    c.drawRightString(WIDTH - 42, HEIGHT - 47, "PROFILO COMUNALE  v0.4")
     c.setStrokeColor(RULE)
     c.line(42, 55, WIDTH - 42, 55)
     c.setFont("Helvetica", 8.2)
@@ -165,7 +164,7 @@ def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
                    records: list[dict], *, synthetic_fixture: bool = False) -> None:
     name, code = town["name"], town["code"]
     top = _frame(c, name, code, 1, synthetic_fixture=synthetic_fixture)
-    top = _para(c, name, 42, top, WIDTH - 84, size=19.5, leading=24, bold=True) - 5
+    top = _para(c, name, 42, top, WIDTH - 84, size=19.5, leading=24, bold=True, color=NAVY) - 5
     top = _para(c, f"Comune ISTAT {code}  |  Profilo descrittivo del territorio",
                 42, top, WIDTH - 84, size=10.2, color=MUTED) - 20
     available = [r for r in records if not r["missing_reason"]]
@@ -177,8 +176,9 @@ def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
     )):
         x = 42 + idx * 174
         c.setFillColor(SURFACE)
-        c.roundRect(x, top - 68, 162, 68, 8, fill=1, stroke=0)
-        c.setFillColor(INK)
+        c.setStrokeColor(RULE)
+        c.roundRect(x, top - 68, 162, 68, 8, fill=1, stroke=1)
+        c.setFillColor(NAVY)
         c.setFont("Helvetica-Bold", 22)
         c.drawString(x + 13, top - 34, str(number))
         c.setFillColor(MUTED)
@@ -186,7 +186,7 @@ def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
         c.drawString(x + 13, top - 53, label)
     top -= 91
     top = _para(c, "Osservazioni disponibili", 42, top, WIDTH - 84,
-                size=12, leading=16, bold=True) - 8
+                size=12, leading=16, bold=True, color=NAVY) - 8
     top = _para(c, "Prime sei serie per ordine di catalogo, non una graduatoria.",
                 42, top, WIDTH - 84, size=8.7, leading=11, color=MUTED) - 7
     if not available:
@@ -217,7 +217,7 @@ def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
         raise ValueError("Page-one observations exceed available A4 space")
     top -= 13
     top = _para(c, "Criteri di lettura", 42, top, WIDTH - 84,
-                size=12, leading=16, bold=True) - 6
+                size=12, leading=16, bold=True, color=NAVY) - 6
     for note in (
         "Fonti, periodi e universi statistici possono differire tra gli indicatori.",
         "Non acquisito non significa zero; nessun dato mancante viene stimato.",
@@ -227,9 +227,7 @@ def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
                     size=9.0, leading=12.5) - 5
     if top < 80:
         raise ValueError("Page-one scientific notes exceed A4")
-    c.setFillColor(MUTED)
-    c.setFont("Helvetica-Bold", 8.7)
-    c.drawString(42, 70, WARNING)
+    brand_pdf.draw_warning_box(c, WARNING, 42, 62, WIDTH - 84, size=9, height=18)
     c.showPage()
 
 
@@ -238,7 +236,7 @@ def _draw_page_two(c: canvas.Canvas, town: dict, metrics: list[dict],
     name, code = town["name"], town["code"]
     top = _frame(c, name, code, 2, synthetic_fixture=synthetic_fixture)
     top = _para(c, "Indicatori, fonti e periodi", 42, top, WIDTH - 84,
-                size=17.2, leading=22, bold=True) - 4
+                size=17.2, leading=22, bold=True, color=NAVY) - 4
     top = _para(c, f"{name} ({code})  |  Tutti gli indicatori previsti",
                 42, top, WIDTH - 84, size=9.5, leading=12, color=MUTED) - 16
     per_column = (len(records) + 1) // 2
@@ -272,8 +270,7 @@ def _draw_page_two(c: canvas.Canvas, town: dict, metrics: list[dict],
     if has_evidence:
         c.drawString(42, 97, "Provenienza, stato e assenze: evidence_ledger.html / .json allegati.")
         c.linkURL("../evidence_ledger.html", (42, 94, WIDTH - 42, 104), relative=0)
-    c.setFont("Helvetica-Bold", 8.7)
-    c.drawString(42, 61, WARNING)
+    brand_pdf.draw_warning_box(c, WARNING, 42, 57, WIDTH - 84, size=9, height=13)
     c.showPage()
 
 

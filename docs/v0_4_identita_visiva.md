@@ -31,3 +31,26 @@ valori, mappe e grafici restano quelli calcolati.
 - **Mappa SNAI:** le classi A–F mantengono i colori già usati nel pilota.
 - **Confronti descrittivi:** punti blu `#0D47A1`, mediana tratteggiata blu notte,
   righe alternate azzurro pallido.
+
+## PDF
+
+Sintesi (`sintesi.pdf`), fascicolo di revisione (`review.pdf`) e schede dei 27
+Comuni usano la stessa identità, disegnata da `src/epah_diagnosis/brand_pdf_v0_5.py`
+con i colori di `brand_v0_5.py` (nessun colore nuovo):
+
+- **Intestazione:** fascia blu notte con filetto azzurro sotto e la scritta
+  "CERS FERVORES · Comunità Energetica Rinnovabile e Solidale" in maiuscolo
+  spaziato, su ogni pagina.
+- **Titoli:** blu notte; testo `#152737`; note e piè di pagina `#4A5B70`.
+- **Tabelle e riquadri:** intestazione di tabella e riquadri dei numeri in
+  azzurro pallido `#F2F6FF`, filetti `#D1D9F1`.
+- **Avviso "BOZZA TECNICA":** riquadro con sfondo `#FFF6E5` e barra ambra
+  `#FFBE5C` a sinistra.
+- **Caratteri:** solo Helvetica, già incorporata in reportlab: nessun file di
+  font e nessuna rete. Nel fascicolo di revisione le celle delle tabelle
+  passano da 7 a 9 pt.
+
+Testi, valori, collegamenti e numero di pagine non cambiano (sintesi 2 pagine,
+ogni scheda 2 pagine). `tests/test_brand_pdf_v0_5.py` controlla colori, scritta
+di marca, caratteri e numero di pagine su dati sintetici. L'impaginazione va
+comunque guardata a occhio dopo ogni modifica: l'audit automatico non la verifica.

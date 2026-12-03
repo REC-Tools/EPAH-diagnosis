@@ -29,11 +29,14 @@ from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES, derive, html as ledger_html
 from epah_diagnosis.municipality_sheets_v0_4 import render_verified
 from epah_diagnosis.brand_v0_5 import branded
+from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 
-COLOR_INK = colors.HexColor("#17354a")
-COLOR_MUTED = colors.HexColor("#506577")
-COLOR_ACCENT = colors.HexColor("#277b89")
-COLOR_RULE = colors.HexColor("#d9e4e8")
+COLOR_INK = brand_pdf.INK
+COLOR_NAVY = brand_pdf.NAVY
+COLOR_MUTED = brand_pdf.MUTED
+COLOR_ACCENT = brand_pdf.SKY
+COLOR_RULE = brand_pdf.LINE
+COLOR_PANEL = brand_pdf.PALE
 
 
 def sha(path: Path) -> str:
@@ -199,14 +202,13 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
         c.setFont("Helvetica", 8.5)
         c.drawString(43, 29, "EPAH Diagnosis  |  Uso interno, revisione tecnica")
         c.drawRightString(width - 43, 29, f"{page} / 2")
-        c.setFillColor(COLOR_ACCENT)
-        c.rect(43, height - 52, 45, 5, fill=1, stroke=0)
+        brand_pdf.draw_header(c, width, height)
 
     frame(1)
     top = height - 90
     top = _draw_paragraph(c, "ESEMPIO SINTETICO | Atlante v0.4" if synthetic_fixture
                           else "EPAH Diagnosis | Atlante territoriale v0.4", 43, top,
-                          width - 86, size=20, leading=25, bold=True) - 13
+                          width - 86, size=20, leading=25, bold=True, color=COLOR_NAVY) - 13
     top = _draw_paragraph(c, "Sintesi di orientamento per tecnici e amministratori locali",
                           43, top, width - 86, size=12, leading=17, color=COLOR_MUTED) - 24
     for label, value, x in (
@@ -214,9 +216,10 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
         ("Indicatori previsti", str(len(metrics)), 215),
         ("Anteprime disponibili", str(len(available)), 393),
     ):
-        c.setFillColor(COLOR_RULE)
-        c.roundRect(x, top - 77, 153, 77, 9, fill=1, stroke=0)
-        c.setFillColor(COLOR_INK)
+        c.setFillColor(COLOR_PANEL)
+        c.setStrokeColor(COLOR_RULE)
+        c.roundRect(x, top - 77, 153, 77, 9, fill=1, stroke=1)
+        c.setFillColor(COLOR_NAVY)
         c.setFont("Helvetica-Bold", 25)
         c.drawString(x + 13, top - 38, value)
         c.setFont("Helvetica", 8.6)
@@ -228,19 +231,19 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
         ("Quali dati non ci sono", f"{len(pending)} indicatori sono assenti dallo snapshot. Un dato non acquisito non vale zero. Le anteprime disponibili non costituiscono approvazione scientifica."),
         ("Limite della diagnosi", "Il confronto fra proxy territoriali non misura automaticamente disagio energetico, spesa familiare o effetti causali. Non utilizzare il fascicolo per graduatorie o assegnazioni automatiche."),
     ]:
-        top = _draw_paragraph(c, heading, 43, top, width - 86, size=12, bold=True) - 5
+        top = _draw_paragraph(c, heading, 43, top, width - 86, size=12, bold=True,
+                              color=COLOR_NAVY) - 5
         top = _draw_paragraph(c, body, 43, top, width - 86, size=9.8, leading=14) - 18
     if top < 68:
         raise ValueError("Brief introduction is too dense for one A4 page")
-    c.setFillColor(COLOR_MUTED)
-    c.setFont("Helvetica-Bold", 10)
-    c.drawString(43, 72, "BOZZA TECNICA - NON PUBBLICARE")
+    brand_pdf.draw_warning_box(c, "BOZZA TECNICA - NON PUBBLICARE", 43, 48, width - 86,
+                               size=10, height=20)
     c.showPage()
 
     frame(2)
     top = height - 92
     top = _draw_paragraph(c, "Inventario delle evidenze", 43, top, width - 86,
-                          size=18, leading=23, bold=True) - 10
+                          size=18, leading=23, bold=True, color=COLOR_NAVY) - 10
     top = _draw_paragraph(c,
         "Disponibile significa visualizzato nell'atlante tecnico, non validato per la pubblicazione.",
         43, top, width - 86, size=9.5, color=COLOR_MUTED) - 18
@@ -270,8 +273,8 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
     c.setFont("Helvetica-Bold", 9.2)
     c.setFillColor(COLOR_INK)
     c.drawString(43, 76, "Consultare i manifest e gli originali prima di qualsiasi uso istituzionale.")
-    c.setFont("Helvetica-Bold", 9)
-    c.drawString(43, 60, "BOZZA TECNICA - NON PUBBLICARE")
+    brand_pdf.draw_warning_box(c, "BOZZA TECNICA - NON PUBBLICARE", 43, 48, width - 86,
+                               size=9.5, height=20)
     c.showPage()
     c.save()
 
