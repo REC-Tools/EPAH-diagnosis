@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
 from epah_diagnosis.release_artifacts import SNAI_COLORS
+from epah_diagnosis import brand_v0_5 as brand
 
 SNAI_CLASSES = tuple("ABCDEF")
 STATUS = "technical_draft_do_not_publish"
@@ -69,7 +70,7 @@ def render_distribution(metric, values: dict, registry: dict,
                 width=.65,
             )
             ax.bar_label(bars, labels=[str(v) for v in count_series],
-                         padding=4, fontsize=10, color="#16374A")
+                         padding=4, fontsize=10, color=brand.INK)
             ax.set_ylim(0, max(count_series) + max(2, int(max(count_series) * .2)))
             ax.yaxis.set_major_locator(MaxNLocator(integer=True))
             ax.set_ylabel("Numero di Comuni (totale 27)")
@@ -90,12 +91,12 @@ def render_distribution(metric, values: dict, registry: dict,
             median = statistics.median(data)
             n = len(observations)
             for i in range(0, n, 2):
-                ax.axhspan(i - .5, i + .5, color="#F1F5F7", zorder=0)
-            ax.scatter(data, list(range(n)), s=51, color="#156B82", zorder=3)
+                ax.axhspan(i - .5, i + .5, color=brand.PALE, zorder=0)
+            ax.scatter(data, list(range(n)), s=51, color=brand.BLUE, zorder=3)
             ax.set_yticks(range(n), [name for _, name, _ in observations],
                           fontsize=9.3)
             ax.set_ylim(n - .35, -.65)
-            ax.axvline(median, color="#A65B24", linestyle="--",
+            ax.axvline(median, color=brand.NAVY, linestyle="--",
                        linewidth=1.5, label=f"Mediana descrittiva: {median:.2f} {metric.unit}")
             ax.legend(loc="lower right", bbox_to_anchor=(1, 1.012),
                       frameon=False, fontsize=9)
@@ -121,13 +122,13 @@ def render_distribution(metric, values: dict, registry: dict,
         fig.suptitle(
             textwrap.fill("Confronto descrittivo · " + metric.name, width=72,
                           break_long_words=False, break_on_hyphens=False),
-            x=.08, y=.965, ha="left", va="top", color="#0F2940", fontsize=15.5,
+            x=.08, y=.965, ha="left", va="top", color=brand.INK, fontsize=15.5,
         )
         fig.text(.08 if categorical else .10, .035, description,
-                 fontsize=8.3, color="#455A6B")
+                 fontsize=8.3, color=brand.MUTED)
         fig.text(.08 if categorical else .10, .016,
                  f"{metric.source}  |  BOZZA TECNICA · NON PUBBLICARE",
-                 fontsize=8, color="#64748B")
+                 fontsize=8, color=brand.MUTED)
         output.parent.mkdir(parents=True, exist_ok=True)
         # Keep SVG text machine-readable for accessibility and inspection.
         with plt.rc_context({"svg.fonttype": "none"}):

@@ -23,6 +23,7 @@ from epah_diagnosis.cartography import (
 )
 from epah_diagnosis.municipality_locator_v0_4 import interior_label_point
 from epah_diagnosis.release_artifacts import SNAI_COLORS
+from epah_diagnosis import brand_v0_5 as brand
 
 MAX_LABELS = 5
 
@@ -93,7 +94,7 @@ def _draw_sparse_labels(fig, ax, labels: list[MapLabel]) -> list[str]:
     for item in labels:
         artist = ax.text(
             item.x, item.y, item.name, ha="center", va="center",
-            fontsize=7.5, color="#17354A", fontweight="semibold", zorder=8,
+            fontsize=7.5, color=brand.INK, fontweight="semibold", zorder=8,
             bbox={"boxstyle": "round,pad=0.22", "facecolor": "white",
                   "edgecolor": "none", "alpha": 0.9},
         )
@@ -127,7 +128,7 @@ def render_thematic_map(geography: dict, metric, values: dict,
                 lo -= .5
                 hi += .5
             scale = Normalize(vmin=lo, vmax=hi)
-            palette = plt.get_cmap("cividis")
+            palette = brand.SEQUENTIAL_CMAP
         for feature in geography["features"]:
             code = feature["properties"]["municipality_code"]
             observation = values.get(code)
@@ -135,38 +136,48 @@ def render_thematic_map(geography: dict, metric, values: dict,
                 color = (SNAI_COLORS[observation["value"]] if categorical
                          else palette(scale(observation["value"])))
             else:
-                color = "#E5E7EB"
+                color = brand.MISSING
             for rings in _polygons(feature["geometry"]):
                 ax.add_patch(PathPatch(
                     _oriented_polygon_path(rings, transform),
-                    facecolor=color, edgecolor="#FFFFFF", linewidth=.45,
+                    facecolor=color, edgecolor="#FFFFFF", linewidth=.6,
+                    hatch=None if observation else "///",
                 ))
         ax.autoscale_view()
         ax.set_aspect("equal", adjustable="box")
         ax.set_axis_off()
         ax.set_title(metric.name, loc="left", fontsize=17,
-                     fontweight="semibold", color="#0F2940", pad=17)
+                     fontweight="semibold", color=brand.INK, pad=17)
+        missing = len(geography["features"]) - len(values)
+        missing_patch = Patch(facecolor=brand.MISSING, hatch="///", edgecolor="#FFFFFF",
+                              label=f"Dato mancante ({missing})")
         if categorical:
             legend = [Patch(facecolor=SNAI_COLORS[key], label="SNAI " + key)
-                      for key in sorted(set(present))]
+                      for key in sorted(set(present))] + ([missing_patch] if missing else [])
             ax.legend(handles=legend, loc="upper left", bbox_to_anchor=(0, -.01),
                       ncol=min(6, len(legend)), frameon=False, fontsize=9)
         else:
-            fig.colorbar(
+            bar = fig.colorbar(
                 plt.cm.ScalarMappable(norm=scale, cmap=palette),
                 ax=ax, fraction=.033, pad=.024, shrink=.74, label=metric.unit,
             )
+            bar.outline.set_visible(False)
+            bar.ax.tick_params(colors=brand.MUTED, labelsize=9)
+            bar.ax.yaxis.label.set_color(brand.MUTED)
+            if missing:
+                ax.legend(handles=[missing_patch], loc="upper left", bbox_to_anchor=(0, -.01),
+                          frameon=False, fontsize=9)
         shown = _draw_sparse_labels(fig, ax, labels)
         fig.text(
             .07, .075,
             f"{metric.source}  |  Copertura: {len(values)}/27  |  valori assoluti",
-            fontsize=9, color="#405267",
+            fontsize=9, color=brand.MUTED,
         )
         fig.text(
             .07, .045,
             "Nomi: fino a 5 Comuni con poligoni più estesi; tutti i 27 nella tabella. "
             "NON indica priorità. BOZZA TECNICA.",
-            fontsize=7.5, color="#64748B",
+            fontsize=7.5, color=brand.MUTED,
         )
         output.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(output, format=fmt, dpi=170, facecolor="white",
