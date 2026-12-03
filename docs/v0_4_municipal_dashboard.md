@@ -32,7 +32,15 @@ Con l'esempio sintetico la pagina è già in `comuni/index.html`:
 uv run --locked --no-dev epah examples synthetic --out-dir work/synthetic-example-02
 ```
 
-Su un pacchetto prodotto da `epah outputs run`:
+Dopo `epah outputs run --data-dir work/dati-reali`, senza altri percorsi:
+
+```powershell
+uv run --locked epah dashboard comuni
+```
+
+Usa l'ultima run riuscita in `work/runs/` e scrive `comuni.html` in quella
+cartella; `--run-dir` sceglie una run precisa. Su un pacchetto in un'altra
+posizione, indicare i percorsi:
 
 ```powershell
 uv run --locked epah dashboard comuni --atlas-dir work/v04-review-01/hub/atlas --sheets-dir work/v04-review-01/hub/sheets --out work/v04-review-01/comuni.html

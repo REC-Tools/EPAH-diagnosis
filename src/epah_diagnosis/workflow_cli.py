@@ -120,8 +120,10 @@ def main(argv: list[str] | None = None) -> int:
     dashboard_v02.add_argument("--out-dir", type=Path)
     dashboard_town = dashboard_actions.add_parser(
         "comuni", help="One offline page per-Comune view from a v0.4 atlas snapshot")
-    dashboard_town.add_argument("--atlas-dir", type=Path, required=True)
-    dashboard_town.add_argument("--out", type=Path, required=True)
+    dashboard_town.add_argument("--run-dir", type=Path,
+                                help="Output run folder; default: latest successful work/runs/<timestamp>")
+    dashboard_town.add_argument("--atlas-dir", type=Path)
+    dashboard_town.add_argument("--out", type=Path)
     dashboard_town.add_argument("--sheets-dir", type=Path)
 
     review = command.add_parser("review-pack", help="Generate internal nonpublishable v0.2 review bundle")
@@ -251,10 +253,21 @@ def main(argv: list[str] | None = None) -> int:
         return _script("build_v0_2_multidimensional_analysis.py", *values)
 
     if args.command == "dashboard" and args.dashboard_version == "comuni":
-        from .municipal_dashboard_v0_5 import build as build_town_dashboard
+        from .municipal_dashboard_v0_5 import build as build_town_dashboard, run_targets
         try:
-            path = build_town_dashboard(args.atlas_dir, args.out, args.sheets_dir)
-        except (FileExistsError, FileNotFoundError, ValueError) as error:
+            if args.atlas_dir is None:
+                if args.sheets_dir is not None:
+                    raise ValueError("--sheets-dir requires --atlas-dir; otherwise use --run-dir")
+                atlas_dir, sheets_dir, default_out = run_targets(args.run_dir)
+                out = args.out or default_out
+            else:
+                if args.run_dir is not None:
+                    raise ValueError("Use either --run-dir or --atlas-dir, not both")
+                if args.out is None:
+                    raise ValueError("--out is required with --atlas-dir")
+                atlas_dir, sheets_dir, out = args.atlas_dir, args.sheets_dir, args.out
+            path = build_town_dashboard(atlas_dir, out, sheets_dir)
+        except (OSError, ValueError) as error:
             parser.exit(2, f"BLOCKED: {error}\n")
         print(f"BOZZA TECNICA - NON PUBBLICARE: {path}")
         return 0
