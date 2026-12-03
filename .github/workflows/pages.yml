@@ -1,0 +1,41 @@
+name: Pubblica il sito (GitHub Pages)
+
+# Deploys site/, prepared locally with `epah sito prepara` and pushed to main.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check that site/ was prepared by epah sito prepara
+        run: |
+          test -f site/.epah-site.json || { echo "site/ mancante: eseguire 'epah sito prepara'"; exit 1; }
+          if grep -rIlE '[A-Za-z]:(\\\\|\\|/)Users|/home/[^/]+/|/Users/[^/]+/' site; then
+            echo "Percorsi locali nel sito: rieseguire 'epah sito prepara'"; exit 1
+          fi
+          if find site -iname riservato | grep -q .; then echo "Cartella riservata nel sito"; exit 1; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

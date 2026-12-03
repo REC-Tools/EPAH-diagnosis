@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from epah_diagnosis import pages_site_v0_5 as site
+from test_municipal_dashboard_v0_5 import _run
+
+
+def _hub(tmp_path):
+    run = _run(tmp_path, "20261203-100000", "technical_review_incomplete")
+    hub = run / "hub"
+    root = str(tmp_path)
+    (hub / "index.html").write_text("<html><body class=x><a href='atlas/index.html'>atlas</a></body></html>")
+    (hub / "atlas" / "index.html").write_text("<html><body><p>atlante</p></body></html>")
+    (hub / "atlas" / "atlas_manifest.json").write_text(json.dumps(
+        {"input_location": root + "\\work\\dati-reali\\pilota", "posix": root + "/work/x.csv"}))
+    return run
+
+
+def test_prepare_copies_hub_adds_dashboard_banner_and_strips_paths(tmp_path):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    assert (out / "comuni.html").is_file() and (out / ".nojekyll").is_file()
+    marker = json.loads((out / site.MARKER).read_text())
+    assert marker["run"] == run.name and marker["scientific_approval"] is False
+    home = (out / "index.html").read_text()
+    assert home.index(site.BANNER_ID) > home.index("<body class=x>")
+    assert 'href="atlas/index.html">27 Comuni' in home
+    assert 'href="../comuni.html"' in (out / "atlas" / "index.html").read_text()
+    manifest = (out / "atlas" / "atlas_manifest.json").read_text()
+    assert str(tmp_path) not in manifest and "work" in manifest
+    # A second run replaces the previous site without asking.
+    site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
+    assert (out / "index.html").read_text().count(site.BANNER_ID) == 1
+
+
+def test_prepare_refuses_foreign_folder_reserved_data_and_leftover_paths(tmp_path):
+    run = _hub(tmp_path)
+    foreign = tmp_path / "altro"
+    foreign.mkdir()
+    with pytest.raises(FileExistsError):
+        site.prepare(run, foreign, repo_root=tmp_path, fonti_dir=None)
+
+    (run / "hub" / "riservato").mkdir()
+    (run / "hub" / "riservato" / "q.csv").write_text("x")
+    with pytest.raises(ValueError, match="riservata"):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    (run / "hub" / "riservato" / "q.csv").unlink()
+    (run / "hub" / "riservato").rmdir()
+
+    (run / "hub" / "note.txt").write_text("C:\\Users\\qualcuno\\Desktop\\dati.csv")
+    with pytest.raises(ValueError, match="Percorso locale"):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    assert not (tmp_path / "site").exists()
+
+
+def test_cli_reports_blocked_without_runs(tmp_path, monkeypatch, capsys):
+    from epah_diagnosis import workflow_cli as cli
+    import epah_diagnosis.review_workflow_v0_4 as review
+    monkeypatch.setattr(review, "ROOT", tmp_path)
+    assert cli.main(["sito", "prepara"]) == 2
+    assert "BLOCKED" in capsys.readouterr().err

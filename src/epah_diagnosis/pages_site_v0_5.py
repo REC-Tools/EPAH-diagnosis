@@ -1,0 +1,134 @@
+"""Prepare the GitHub Pages site from the latest successful local run.
+
+`epah sito prepara` copies the run's integrated outputs (hub: atlas of the 27
+municipalities, sheets, review, PDF) and a fresh "Dashboard per Comune" into
+`site/`. The maintainer decided on 2026-12-03 to publish the technical drafts:
+every page keeps a visible "bozza tecnica" bar, local paths are stripped, and
+nothing from the reserved folder (`riservato/`) can enter the site.
+The `.github/workflows/pages.yml` workflow deploys `site/` after a push to main.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .directory_publication import publish_directory
+
+MARKER = ".epah-site.json"
+TEXT_SUFFIXES = {".html", ".json", ".txt", ".csv", ".md", ".svg", ".geojson"}
+# Absolute paths that would reveal the maintainer's PC (raw or JSON-escaped).
+LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)\b|/(?:home|Users)/[^/\s\"']+/")
+BANNER_ID = "epah-bozza"
+
+
+def _banner(prefix: str) -> str:
+    return (
+        f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#7a2e00;color:#fff;'
+        'font:14px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:16px;flex-wrap:wrap">'
+        "<strong>BOZZA TECNICA · dati non validati scientificamente, non usare per decisioni</strong>"
+        f'<a style="color:#fff" href="{prefix}index.html">Home</a>'
+        f'<a style="color:#fff" href="{prefix}atlas/index.html">27 Comuni</a>'
+        f'<a style="color:#fff" href="{prefix}comuni.html">Singolo Comune</a></div>'
+    )
+
+
+def _add_banner(path: Path, site: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    if BANNER_ID in text:
+        return
+    depth = len(path.relative_to(site).parts) - 1
+    banner = _banner("../" * depth)
+    match = re.search(r"<body[^>]*>", text, re.IGNORECASE)
+    text = text[:match.end()] + banner + text[match.end():] if match else banner + text
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _strip_local_paths(path: Path, roots: list[str]) -> None:
+    text = path.read_text(encoding="utf-8")
+    for root in roots:
+        for form in (root, json.dumps(root)[1:-1]):
+            for sep in ("\\\\", "\\", "/"):
+                text = text.replace(form + sep, "")
+            text = text.replace(form, ".")
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _check(site: Path) -> None:
+    for path in site.rglob("*"):
+        if any(part.lower() == "riservato" for part in path.relative_to(site).parts):
+            raise ValueError(f"File della cartella riservata nel sito: {path.relative_to(site)}")
+        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
+            if LOCAL_PATH.search(path.read_text(encoding="utf-8", errors="replace")):
+                raise ValueError(f"Percorso locale rimasto in {path.relative_to(site)}; sito non preparato")
+
+
+def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path | None) -> Path:
+    from .municipal_dashboard_v0_5 import build
+
+    hub = run_dir / "hub"
+    if not (hub / "index.html").is_file():
+        raise FileNotFoundError(f"La run {run_dir} non contiene hub/index.html")
+    if site_dir.exists() and not (site_dir / MARKER).is_file():
+        raise FileExistsError(f"{site_dir} esiste ma non è un sito EPAH; scegliere un'altra cartella")
+    run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    roots = sorted({str(repo_root.resolve()), str(repo_root), str(run_dir.resolve().parents[2])},
+                   key=len, reverse=True)
+
+    site_dir.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".epah-site-", dir=site_dir.parent) as temp:
+        stage = Path(temp) / "site"
+        shutil.copytree(hub, stage)
+        build(stage / "atlas", stage / "comuni.html", stage / "sheets", fonti_dir)
+        for path in stage.rglob("*"):
+            if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
+                _strip_local_paths(path, roots)
+                if path.suffix.lower() == ".html":
+                    _add_banner(path, stage)
+        (stage / ".nojekyll").write_text("", encoding="utf-8")
+        (stage / MARKER).write_text(json.dumps({
+            "run": run_dir.name,
+            "run_status": run.get("status"),
+            "status": "technical_draft_published_by_maintainer_decision",
+            "scientific_approval": False,
+            "prepared_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }, indent=2) + "\n", encoding="utf-8")
+        _check(stage)
+        if site_dir.exists():
+            shutil.rmtree(site_dir)
+        publish_directory(stage, site_dir)
+    return site_dir
+
+
+def main(argv: list[str] | None = None) -> int:
+    from .municipal_dashboard_v0_5 import run_targets
+    from .review_workflow_v0_4 import ROOT
+
+    parser = argparse.ArgumentParser(prog="epah sito", description=__doc__.split("\n\n")[0])
+    actions = parser.add_subparsers(dest="action", required=True)
+    prep = actions.add_parser("prepara", help="copia l'ultima run riuscita in site/ per GitHub Pages")
+    prep.add_argument("--run-dir", type=Path)
+    prep.add_argument("--out-dir", type=Path, default=ROOT / "site")
+    prep.add_argument("--fonti-dir", type=Path, default=ROOT / "work" / "fonti")
+    prep.add_argument("--senza-anteprime", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        atlas, _, _ = run_targets(args.run_dir, root=ROOT)
+        site = prepare(atlas.parents[1], args.out_dir, repo_root=ROOT,
+                       fonti_dir=None if args.senza_anteprime else args.fonti_dir)
+    except (OSError, ValueError) as error:
+        print(f"BLOCKED: {error}", file=sys.stderr)
+        return 2
+    print(f"Sito pronto in {site} (run {atlas.parents[1].name}).")
+    print("Per pubblicarlo: git add site && git commit -m \"sito: aggiorna\" && git push")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
