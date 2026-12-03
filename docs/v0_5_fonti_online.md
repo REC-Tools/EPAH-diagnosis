@@ -85,6 +85,22 @@ la data di riferimento è quella della fotografia, non uno stock storico. Se un
 Comune non ha certificati validi il comando si ferma senza inventare zeri.
 `--run` riusa un'acquisizione già fatta.
 
+## Abitazioni non occupate da residenti (slot ADD-HOUSING-01)
+
+```powershell
+uv run --locked epah fonti abitazioni --installa
+```
+
+Scarica lo ZIP ufficiale ISTAT
+[`Dati_regionali_2023.zip`](https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip)
+(dati per sezione di censimento al 31/12/2023), estrae il file Piemonte `R01…2023….xlsx`,
+somma per Comune `A2` (occupate da residenti), `A3` (vuote o occupate solo da
+non residenti) e `A8` (totale) e si ferma se `A2 + A3` non coincide con `A8`.
+Poi chiama `prepare_v0_3_housing_candidates.py --indicator
+dwellings_not_occupied_by_residents`. `--zip` o `--xlsx` usano file già
+scaricati; `--installa` copia in `work/dati-reali/abitazioni` solo se vuota.
+"Non occupate da residenti" **non** significa sfitte né seconde case.
+
 ## Prossime fonti candidate
 
 Fermate del trasporto pubblico extraurbano entro 1 km (H27, se disponibile un feed GTFS
