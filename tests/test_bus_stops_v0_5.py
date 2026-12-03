@@ -85,6 +85,8 @@ def test_unfinished_paging_and_wfs_errors_stop(tmp_path, monkeypatch):
              b'<ows:ExceptionText>layer non trovato</ows:ExceptionText></ows:Exception></ows:ExceptionReport>')
     with pytest.raises(RuntimeError, match="layer non trovato"):
         stops.build(tmp_path / "b", opener=lambda r, timeout: Response(error))
+    # Pages already downloaded are discarded with the stage: no half-filled folder remains.
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_preview_and_cli(tmp_path, capsys):

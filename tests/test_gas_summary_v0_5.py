@@ -125,6 +125,11 @@ def test_offline_reuse_of_an_existing_acquisition(tmp_path):
     gas.build(second, gas_run=first / "acquisizione", root=tmp_path)
     assert (second / "gas_per_comune.csv").read_bytes() == (first / "gas_per_comune.csv").read_bytes()
     assert not (second / "acquisizione").exists()
+    first_manifest = json.loads((first / "manifest.json").read_text(encoding="utf-8"))
+    second_manifest = json.loads((second / "manifest.json").read_text(encoding="utf-8"))
+    assert first_manifest["gas_run"] == "acquisizione"
+    assert second_manifest["gas_run"] == str(first / "acquisizione")
+    assert not [p for p in tmp_path.iterdir() if p.name.startswith(".")]
 
 
 def test_never_overwrites_and_cli_rejects_years_with_run(tmp_path, capsys):

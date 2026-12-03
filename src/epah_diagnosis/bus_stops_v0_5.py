@@ -26,6 +26,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
+from .directory_publication import staged_directory
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -120,9 +121,13 @@ def _sha(data: bytes) -> str:
 
 def build(out_dir: Path, *, pages: list[Path] | None = None, registry: Path = ROOT / "data/municipalities.csv",
           opener=urlopen, timeout: int = 180, now: datetime | None = None) -> dict:
-    if out_dir.exists() or out_dir.is_symlink():
-        raise FileExistsError(f"Destinazione già esistente: {out_dir}")
-    out_dir.mkdir(parents=True)
+    """Write the package in a hidden stage; ``out_dir`` appears only when complete."""
+    with staged_directory(out_dir) as stage:
+        return _fill(stage, pages=pages, registry=registry, opener=opener, timeout=timeout, now=now)
+
+
+def _fill(out_dir: Path, *, pages: list[Path] | None, registry: Path, opener, timeout: int,
+          now: datetime | None) -> dict:
     raw_dir = out_dir / "raw"
     raw_dir.mkdir()
     features, requests = [], []

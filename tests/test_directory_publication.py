@@ -131,3 +131,51 @@ def test_windows_rename_gives_up_and_keeps_the_stage(tmp_path):
         publication._rename_with_retry(stage, target, rename=locked, sleep=waits.append)
     assert stage.is_dir() and not target.exists()
     assert waits == list(publication.WINDOWS_RETRY_DELAYS)
+
+
+def test_staged_directory_publishes_only_a_complete_folder(tmp_path):
+    from epah_diagnosis.directory_publication import staged_directory
+    target = tmp_path / "fonti" / "fermate-20261203-120000"
+    with staged_directory(target) as stage:
+        assert stage.parent == target.parent and stage.name.startswith(".")
+        assert not target.exists() and not list(stage.parent.glob("fermate-*"))
+        (stage / "manifest.json").write_text("{}", encoding="utf-8")
+    assert (target / "manifest.json").is_file()
+    assert sorted(p.name for p in target.parent.iterdir()) == [target.name]
+
+
+@pytest.mark.parametrize("error", [RuntimeError("rete caduta"), KeyboardInterrupt()])
+def test_staged_directory_removes_the_stage_on_failure_or_ctrl_c(tmp_path, error):
+    from epah_diagnosis.directory_publication import staged_directory
+    target = tmp_path / "gas-1"
+    with pytest.raises(type(error)):
+        with staged_directory(target) as stage:
+            (stage / "raw").mkdir()
+            (stage / "raw" / "0000.gml").write_bytes(b"<parziale/>")
+            raise error
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_staged_directory_refuses_an_existing_destination_before_staging(tmp_path):
+    from epah_diagnosis.directory_publication import staged_directory
+    target = tmp_path / "ape-fg-1"
+    target.mkdir()
+    with pytest.raises(FileExistsError, match="già esistente"):
+        with staged_directory(target):
+            pytest.fail("the block must not run")
+    assert [p.name for p in tmp_path.iterdir()] == ["ape-fg-1"]
+
+
+def test_staged_directory_keeps_a_complete_result_when_publication_fails(tmp_path, monkeypatch):
+    from epah_diagnosis import directory_publication as publication
+
+    def locked(stage, destination):
+        raise PermissionError(5, "Accesso negato")
+
+    monkeypatch.setattr(publication, "publish_directory", locked)
+    target = tmp_path / "abitazioni-1"
+    with pytest.raises(OSError, match="risultato completo conservato") as info:
+        with publication.staged_directory(target) as stage:
+            (stage / "riepilogo.json").write_text("{}", encoding="utf-8")
+    assert not target.exists() and (stage / "riepilogo.json").is_file()
+    assert str(stage) in str(info.value)

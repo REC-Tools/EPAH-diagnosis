@@ -22,6 +22,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from .directory_publication import staged_directory
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -119,18 +120,24 @@ def _sha(path: Path) -> str:
 def build(out_dir: Path, *, gas_run: Path | None = None, years: list[int] | None = None,
           households: Path | None = None, registry: Path = ROOT / "data/municipalities.csv",
           fetch=None, now: datetime | None = None, root: Path = ROOT) -> dict:
-    if out_dir.exists() or out_dir.is_symlink():
-        raise FileExistsError(f"Destinazione già esistente: {out_dir}")
+    """Write the package in a hidden stage; ``out_dir`` appears only when complete."""
+    with staged_directory(out_dir) as stage:
+        return _fill(stage, gas_run=gas_run, years=years, households=households, registry=registry,
+                     fetch=fetch, now=now, root=root)
+
+
+def _fill(out_dir: Path, *, gas_run: Path | None, years: list[int] | None, households: Path | None,
+          registry: Path, fetch, now: datetime | None, root: Path) -> dict:
     clock = now or datetime.now(timezone.utc)
+    # A download inside the package is recorded by its folder name, not by the stage path.
+    gas_run_label = str(gas_run)
     if gas_run is None:
         from .open_energy_intake import acquire
         years = years or list(range(clock.year - 6, clock.year))
-        out_dir.mkdir(parents=True)
         gas_run = out_dir / "acquisizione"
+        gas_run_label = "acquisizione"
         print(f"Download fonte gas Piemonte, anni {years[0]}-{years[-1]}", flush=True)
         acquire("gas", registry, gas_run, years=years, fetch=fetch, now=clock)
-    else:
-        out_dir.mkdir(parents=True)
     households = households if households is not None else latest_household_run(root)
     table, info = summarize(gas_run, households)
     target = out_dir / "gas_per_comune.csv"
@@ -144,7 +151,7 @@ def build(out_dir: Path, *, gas_run: Path | None = None, years: list[int] | None
     manifest = {"schema_version": SCHEMA_VERSION, "status": STATUS,
                 "epah_indicators": "H12 (rete gas, dal distributore indicato) e H06 parziale (consumo domestico)",
                 "source": "Regione Piemonte, Gan_vista_compl_comune_13662 via epah sources acquire gas",
-                "gas_run": str(gas_run), **info, "network_counts": counts,
+                "gas_run": gas_run_label, **info, "network_counts": counts,
                 "units_verified": False,
                 "zero_is_not_absence": "Uno zero non dimostra assenza di rete o di famiglie",
                 "created_at_utc": clock.astimezone(timezone.utc).isoformat(timespec="seconds"),

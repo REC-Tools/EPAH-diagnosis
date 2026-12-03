@@ -86,6 +86,7 @@ def test_inconsistent_totals_or_missing_municipality_stop(tmp_path):
         housing.build(tmp_path / "a", workbook=workbook(tmp_path / "a.xlsx", break_total=True))
     with pytest.raises(ValueError, match="senza sezioni"):
         housing.build(tmp_path / "b", workbook=workbook(tmp_path / "b.xlsx", drop="001007"))
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.xlsx", "b.xlsx"]
 
 
 def test_ambiguous_zip_lists_its_contents(tmp_path):
