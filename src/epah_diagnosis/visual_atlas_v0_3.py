@@ -31,6 +31,7 @@ from pyproj import Transformer
 from epah_diagnosis.cartography import _oriented_polygon_path, _polygons, check_source_crs
 from epah_diagnosis.release_artifacts import check_geojson, SNAI_COLORS
 from epah_diagnosis.report_v0_2 import verified_data
+from epah_diagnosis.brand_v0_5 import branded
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "data/municipalities.csv"
@@ -363,6 +364,7 @@ def _make_distribution(metric: Metric, values: dict, registry: dict, output: Pat
         plt.close(fig)
 
 
+@branded
 def _atlas_html(payload: dict) -> str:
     safe = json.dumps(payload, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
     safe = safe.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

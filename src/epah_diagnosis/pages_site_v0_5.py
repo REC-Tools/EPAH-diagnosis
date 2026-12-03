@@ -30,12 +30,12 @@ BANNER_ID = "epah-bozza"
 
 def _banner(prefix: str) -> str:
     return (
-        f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#7a2e00;color:#fff;'
+        f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#FFBE5C;color:#152737;border-bottom:2px solid #1D3557;'
         'font:14px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:16px;flex-wrap:wrap">'
         "<strong>BOZZA TECNICA · dati non validati scientificamente, non usare per decisioni</strong>"
-        f'<a style="color:#fff" href="{prefix}index.html">Home</a>'
-        f'<a style="color:#fff" href="{prefix}atlas/index.html">27 Comuni</a>'
-        f'<a style="color:#fff" href="{prefix}comuni.html">Singolo Comune</a></div>'
+        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}index.html">Home</a>'
+        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/index.html">27 Comuni</a>'
+        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}comuni.html">Singolo Comune</a></div>'
     )
 
 

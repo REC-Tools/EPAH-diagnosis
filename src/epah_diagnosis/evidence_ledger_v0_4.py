@@ -10,6 +10,7 @@ from html import escape
 import json
 
 from epah_diagnosis.editorial_catalog_v0_4 import CANONICAL, CANDIDATES, snapshot
+from epah_diagnosis.brand_v0_5 import branded
 
 FILES = ("evidence_ledger.json", "evidence_ledger.html")
 STATUS = "technical_draft_do_not_publish"
@@ -91,6 +92,7 @@ def derive(payload: dict, rows: list[dict], atlas_sha256: str,
     }
 
 
+@branded
 def html(ledger: dict) -> str:
     sections = []
     for item in ledger["indicators"]:
