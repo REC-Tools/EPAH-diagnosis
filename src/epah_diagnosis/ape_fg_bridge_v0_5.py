@@ -7,9 +7,11 @@ exist and stay unchanged: the audited `epah sources acquire ape` snapshot and
 
 Counts come from certificates the acquisition marks `eligible` (residential
 flag S, active, not expired, valid class and dates). The residential filter is
-the producer's flag and stays unverified, as the atlas requires. If any
-municipality has no eligible certificate the run stops: a 27/27 preview cannot
-be built and no zero is invented. Candidate preview only, no ranking.
+the producer's flag and stays unverified, as the atlas requires. A municipality
+with no eligible certificate becomes an explicit gap ("dato mancante", never a
+zero): maintainer decision of 2026-12-03 for Levone and Locana. The run stops
+only if a gap has counts (inconsistent source) or every municipality is a gap.
+Candidate preview only, no ranking.
 """
 from __future__ import annotations
 
@@ -70,8 +72,7 @@ def build(out_dir: Path, *, ape_run: Path | None = None, registry: Path = ROOT /
     with staged_directory(out_dir) as stage:
         summary = _fill(stage, ape_run=ape_run, registry=registry, fetch=fetch, now=now)
     if summary["result"] == "not_built_missing_municipalities":
-        raise ValueError("H05 richiede certificati validi in tutti i 27 Comuni; mancano: "
-                         + ", ".join(summary["municipalities_without_eligible_certificates"]))
+        raise ValueError("H05: nessun Comune ha certificati validi; anteprima non costruita")
     return summary
 
 
@@ -91,7 +92,7 @@ def _fill(out_dir: Path, *, ape_run: Path | None, registry: Path, fetch, now: da
                "municipalities_without_eligible_certificates": gaps,
                "residential_filter_verified": False, "scientific_approval": False,
                "publication_allowed": False}
-    if gaps:
+    if len(gaps) == 27:
         summary["result"] = "not_built_missing_municipalities"
         (out_dir / "riepilogo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
                                                 encoding="utf-8")
@@ -99,11 +100,13 @@ def _fill(out_dir: Path, *, ape_run: Path | None, registry: Path, fetch, now: da
     prepare = _prepare_module()
     code = prepare.main(["--indicator", "h05_ape_fg", "--normalized-csv", str(normalised),
                          "--original-export", str(ape_run / "run.json"),
-                         "--registry", str(registry), "--out-dir", str(out_dir / "h05")])
+                         "--registry", str(registry), "--out-dir", str(out_dir / "h05"),
+                         *(["--allow-missing"] if gaps else [])])
     if code != 0:
         raise RuntimeError("Lo script H05 non ha prodotto l'anteprima")
     qa = json.loads((out_dir / "h05" / "qa.json").read_text(encoding="utf-8"))["qa"]
-    summary.update(result="h05_preview_ready", weighted_share_pct=qa["weighted_share_pct"],
+    summary.update(result="h05_preview_ready_partial" if gaps else "h05_preview_ready",
+                   coverage=qa["coverage"], weighted_share_pct=qa["weighted_share_pct"],
                    total_certificates=qa["total_denominator"])
     (out_dir / "riepilogo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
                                             encoding="utf-8")
@@ -139,6 +142,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / 'h05'}")
         print(f"APE validi residenziali al {summary['reference_date']}: {summary['total_certificates']}; "
               f"quota F/G complessiva {summary['weighted_share_pct']}% (filtro residenziale non verificato)")
+        if summary["municipalities_without_eligible_certificates"]:
+            print(f"Copertura {summary['coverage']}: dato mancante (non zero) per "
+                  + ", ".join(summary["municipalities_without_eligible_certificates"]))
         if args.installa:
             print(f"Installato in {install(out_dir / 'h05', args.dati_dir / 'h05')}")
     except (ValueError, OSError, RuntimeError, csv.Error, KeyError) as exc:

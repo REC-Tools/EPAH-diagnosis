@@ -85,6 +85,42 @@ la data di riferimento è quella della fotografia, non uno stock storico. Se un
 Comune non ha certificati validi il comando si ferma senza inventare zeri.
 `--run` riusa un'acquisizione già fatta.
 
+## H03/H04: gradi-giorno climatici da ARPA NWIOI (slot `h03/` e `h04/`)
+
+```powershell
+uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --installa
+```
+
+Costruisce insieme H03 (HDD) e H04 (CDD) per un anno civile completo
+(`--anno`, predefinito 2025; l'atlante v0.4 accetta solo il 2025) senza chiamare
+a mano gli script: scarica
+[`NWIOItminDAY.nc`](https://www.arpa.piemonte.it/static/data/NWIOItminDAY.nc) e
+[`NWIOItmaxDAY.nc`](https://www.arpa.piemonte.it/static/data/NWIOItmaxDAY.nc)
+in `work/fonti/clima-<data>-originali/` (o usa `--tmin FILE --tmax FILE` già
+scaricati), poi esegue `scripts/extract_nwioi_hdd_2025_v0_3.py` e
+`scripts/prepare_cdd_eurostat_2025_v0_3.py` con la convenzione documentata in
+[H03 da NetCDF](v0_3_h03_nwioi_netcdf_extraction.md). Il pacchetto in
+`work/fonti/clima-<data>/` contiene `h03/`, `h04/`, `estrazione/` (CSV
+giornaliero e `extraction_qa.json`) e `riepilogo.json` con gli SHA-256 degli
+originali; viene pubblicato solo a lavoro concluso.
+
+**Maschera obbligatoria.** La maschera regionale 0/1 di ARPA esclude le celle
+fuori dal Piemonte, dove le interpolazioni non sono attendibili. Non è stato
+verificato alcun URL diretto: il comando si ferma con `BLOCKED` se manca
+`--maschera FILE`; scaricarla a mano dalla
+[pagina del dataset](https://www.arpa.piemonte.it/scheda-informativa/dataset-griglia-nwioi).
+
+**Poligoni comunali.** Usa `data/geography/municipalities_2026.geojson` (o
+`--confini FILE`); in assenza, prova il GeoJSON del bundle pilota se valido.
+Se manca: `uv run --locked python scripts/acquire_municipality_boundaries.py`.
+Il comando non scrive mai in `data/`.
+
+Con `--installa` copia i pacchetti in `work/dati-reali/h03` e `h04` solo se
+**entrambe** le cartelle sono vuote. Un anno incompleto, una griglia o
+un'unità non riconosciuta fermano il comando: nessun valore è inventato. Una
+cella da 0,125 gradi per Comune, senza correzione di quota: non sono i gradi-giorno
+normativi DPR 412 e l'attribuzione resta da validare. Bozza tecnica.
+
 ## Abitazioni non occupate da residenti (slot ADD-HOUSING-01)
 
 ```powershell

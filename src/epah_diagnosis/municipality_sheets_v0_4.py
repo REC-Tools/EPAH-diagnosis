@@ -115,7 +115,11 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
         )):
             raise ValueError(f"Review and atlas indicator metadata differ for {mid}")
         original = towns_by_code[code]["values"].get(mid)
-        if metric.get("available") is True:
+        if (metric.get("available") is True and original is None
+                and row["missing_reason"] == "no_source_record" and metric.get("unit") != "categoria"):
+            if row["value"] or row["reference_period"] or row["numerator"]:
+                raise ValueError(f"Missing observation falsely presented for {code}/{mid}")
+        elif metric.get("available") is True:
             if (not isinstance(original, dict) or not row["value"]
                     or row["missing_reason"] or row["reference_period"] != original.get("year")):
                 raise ValueError(f"Available observation mismatch for {code}/{mid}")
@@ -142,7 +146,9 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
     if any(set(data) != set(ids) for data in by_code.values()) or len(by_code) != 27:
         raise ValueError("Every municipality requires all indicator slots")
     for metric in metrics:
-        if (metric.get("count") != (27 if metric.get("available") else 0)
+        observed = sum(1 for code in by_code if not by_code[code][metric["id"]]["missing_reason"])
+        if (metric.get("count") != (observed if metric.get("available") else 0)
+                or metric.get("available") and metric.get("unit") == "categoria" and observed != 27
                 or metric.get("years") != sorted({by_code[code][metric["id"]]["reference_period"]
                                                    for code in by_code
                                                    if by_code[code][metric["id"]]["reference_period"]})):
@@ -156,7 +162,7 @@ def _shown_value(row: dict) -> str:
     if row["missing_reason"] == "not_acquired":
         return "Non acquisito"
     if row["missing_reason"]:
-        return "Dato non disponibile"
+        return "Dato mancante"
     return row["value"] + (" " + row["unit"] if row["unit"] else "")
 
 

@@ -166,6 +166,9 @@ def load_housing(path: Path, kind: str, registry: dict[str, str],
         if parsed.isoformat() != period or kind == "ADD-HOUSING-01" and period != "2023-12-31":
             raise ValueError(f"{kind}/{code}: incorrect reference period")
         periods.add(period)
+        if (kind == "H05" and row.get("numerator") == "" and row.get("value_pct") == ""
+                and row.get("denominator") == "0"):
+            continue  # explicit gap: no valid residential EPC, shown as "dato mancante"
         numerator = _decimal(row.get("numerator"), integer=True)
         denominator = _decimal(row.get("denominator"), integer=True)
         percent = _decimal(row.get("value_pct"))
@@ -212,7 +215,7 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
                   if metric.id in town["values"]}
         if not series:
             continue
-        if len(series) != 27:
+        if len(series) != 27 and (metric.category != "numeric" or len(series) > 27):
             raise ValueError(f"Map {metric.id}: expected 27 municipal values")
         label_visibility[metric.id] = {}
         for suffix in ("png", "svg"):

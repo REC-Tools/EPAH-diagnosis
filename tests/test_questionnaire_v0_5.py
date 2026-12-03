@@ -232,3 +232,39 @@ def test_questionario_is_a_daily_help_command_and_dispatches(monkeypatch, capsys
     monkeypatch.setattr(qcli, "main", lambda argv: calls.append(argv) or 0)
     assert cli.main(["questionario", "modello", "--dir", "x"]) == 0
     assert calls == [["modello", "--dir", "x"]]
+
+
+@pytest.mark.parametrize("stamp_header", ["Informazioni cronologiche", "Timestamp"])
+def test_google_forms_timestamp_column_is_known_and_ignored(data, export, stamp_header):
+    path, rows = export
+    header = [stamp_header] + columns(SCHEMA)
+    # 10:15:00 would look like a phone number to the personal-data scan if it were scanned
+    stamped = [{**r, stamp_header: "03/12/2026 10:15:00"} for r in rows]
+    file = write_csv(data / "riservato" / "questionario" / "gforms.csv", stamped, header=header)
+    result = chk.check_file(file)
+    assert result["status"] == "OK", result
+    assert all(stamp_header not in record for record in result["records"])
+    done = agg.aggregate(file, data, now=datetime(2026, 12, 3, 11, 0, 0))
+    blob = "".join(p.read_text(encoding="utf-8") for p in done["folder"].iterdir())
+    assert "03/12/2026" not in blob and "10:15" not in blob and stamp_header not in blob
+
+
+def test_other_unexpected_column_still_blocks_with_timestamp_present(data):
+    rng = random.Random(6)
+    rows = [{**fake_row(i, CODES[0], rng), "Informazioni cronologiche": "03/12/2026 10:15:00",
+             "commento": "x"} for i in range(3)]
+    header = ["Informazioni cronologiche"] + columns(SCHEMA) + ["commento"]
+    result = chk.check_file(write_csv(data / "riservato" / "questionario" / "x.csv", rows, header=header))
+    assert result["status"] == "BLOCKED"
+    assert any("'commento'" in e and "non prevista" in e for e in result["errors"])
+    assert not any("cronologiche" in e for e in result["errors"] + result["blocked"])
+
+
+def test_timestamp_header_is_case_sensitive_and_does_not_excuse_personal_columns(data):
+    rng = random.Random(8)
+    rows = [{**fake_row(i, CODES[0], rng), "timestamp": "x", "email": "x"} for i in range(2)]
+    header = ["timestamp"] + columns(SCHEMA) + ["email"]
+    result = chk.check_file(write_csv(data / "riservato" / "questionario" / "c.csv", rows, header=header))
+    assert result["status"] == "BLOCKED"
+    assert any("'email'" in m for m in result["blocked"])
+    assert any("'timestamp'" in e and "non prevista" in e for e in result["errors"])

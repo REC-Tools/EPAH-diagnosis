@@ -104,8 +104,13 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
         mid = metric["id"]
         is_available = metric["available"]
         found = [towns[code]["values"].get(mid) for code in sorted(names)]
-        if (sum(x is not None for x in found) != (27 if is_available else 0)
-                or metric.get("count") != (27 if is_available else 0)
+        present = sum(x is not None for x in found)
+        # A numeric series may lack some municipalities (explicit gaps, never
+        # zeros) when its declared count says so; categorical series stay 27/27.
+        partial_ok = (is_available and metric.get("unit") != "categoria"
+                      and 0 < present < 27 and metric.get("count") == present)
+        if (not partial_ok and (present != (27 if is_available else 0)
+                                or metric.get("count") != (27 if is_available else 0))
                 or not isinstance(metric.get("years"), list)):
             raise ValueError(f"{mid}: incomplete or incorrectly labelled coverage")
         periods = set()
@@ -159,7 +164,8 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
                 "numerator": candidate.get("numerator", ""),
                 "denominator": candidate.get("denominator", ""),
                 "universe": candidate.get("universe", ""), "geography_version": "",
-                "missing_reason": "" if is_available else "not_acquired",
+                "missing_reason": ("" if observation is not None else
+                                   "no_source_record" if is_available else "not_acquired"),
                 "human_review_status": "not_approved", "publication_allowed": "false",
                 "scientific_approval": "false", "evidence_ledger": "evidence_ledger.json",
             })
@@ -170,7 +176,7 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
         if not is_available and metric.get("evidence") != "not_available":
             raise ValueError(f"{mid}: pending metric must be marked not available")
         summary.append({"indicator_id": mid, "available": is_available,
-                        "municipalities": 27 if is_available else 0,
+                        "municipalities": present,
                         "reference_periods": sorted(periods)})
     ledger = derive(data, rows, _sha(atlas_file),
                     manifest.get("input_evidence", {}), candidate_receipts)

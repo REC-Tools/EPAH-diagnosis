@@ -68,7 +68,7 @@ def read_registry(path: Path) -> dict[str, str]:
     return result
 
 
-def aggregate(path: Path, registry: dict[str, str], indicator: str):
+def aggregate(path: Path, registry: dict[str, str], indicator: str, *, allow_missing: bool = False):
     spec = SOURCES[indicator]
     rows: dict[str, dict[str, int]] = {}
     reference_dates: set[str] = set()
@@ -107,12 +107,22 @@ def aggregate(path: Path, registry: dict[str, str], indicator: str):
     if len(reference_dates) != 1:
         raise ValueError("Exactly one reference date required")
     output = []
+    missing: list[str] = []
     total_num = total_den = 0
     for code, name in sorted(registry.items()):
         groups = rows.get(code, {})
         if set(groups) != set(spec["groups"]):
             raise ValueError(f"{code}: incomplete categories")
         denominator = groups["total"]
+        if allow_missing and indicator == "h05_ape_fg" and not any(groups.values()):
+            missing.append(code)
+            output.append({
+                "municipality_code": code, "municipality": name,
+                "reference_date": next(iter(reference_dates)), "indicator_id": indicator,
+                "numerator": "", "denominator": "0", "value_pct": "",
+                "numerator_unit": spec["unit"], "source": spec["source"], "status": STATUS,
+            })
+            continue
         if denominator <= 0 or denominator != sum(v for k, v in groups.items() if k != "total"):
             raise ValueError(f"{code}: zero or unreconciled denominator")
         numerator = sum(groups[k] for k in spec["numerator"])
@@ -126,10 +136,11 @@ def aggregate(path: Path, registry: dict[str, str], indicator: str):
             "numerator_unit": spec["unit"], "source": spec["source"], "status": STATUS,
         })
     return output, {
-        "indicator_id": indicator, "coverage": "27/27", "reference_date": next(iter(reference_dates)),
+        "indicator_id": indicator, "coverage": f"{27 - len(missing)}/27",
+        "missing_municipalities": missing, "reference_date": next(iter(reference_dates)),
         "source_mapping_verified": False, "residential_filter_verified": False if indicator == "h05_ape_fg" else None,
         "total_numerator": total_num, "total_denominator": total_den,
-        "weighted_share_pct": f"{100 * total_num / total_den:.2f}",
+        "weighted_share_pct": f"{100 * total_num / total_den:.2f}" if total_den else None,
         "warning": "Technical arithmetic check only; raw-to-normalized category mapping requires independent review.",
     }
 
@@ -142,6 +153,8 @@ def main(argv=None):
     parser.add_argument("--registry", type=Path, default=REGISTRY)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--expected-original-sha256")
+    parser.add_argument("--allow-missing", action="store_true",
+                        help="H05 only: municipalities with no certificate become explicit gaps")
     args = parser.parse_args(argv)
     if args.out_dir.exists():
         parser.error("Review directory already exists; preserve historical QA")
@@ -152,7 +165,8 @@ def main(argv=None):
         if not re.fullmatch(r"[a-f0-9]{64}", expected) or sha256(args.original_export) != expected:
             parser.error("Original export SHA-256 mismatch")
     registry = read_registry(args.registry)
-    values, qa = aggregate(args.normalized_csv, registry, args.indicator)
+    values, qa = aggregate(args.normalized_csv, registry, args.indicator,
+                          allow_missing=args.allow_missing)
     args.out_dir.mkdir(parents=True)
     csv_path = args.out_dir / f"{args.indicator}_preview.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
@@ -171,7 +185,7 @@ def main(argv=None):
         "canonical_data_modified": False,
     }
     (args.out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"{args.indicator}: 27 technical previews; weighted share {qa['weighted_share_pct']}%; NOT APPROVED")
+    print(f"{args.indicator}: {qa['coverage']} technical previews; weighted share {qa['weighted_share_pct']}%; NOT APPROVED")
     return 0
 
 

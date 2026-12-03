@@ -64,17 +64,29 @@ def test_bridge_builds_an_h05_package_the_atlas_accepts(tmp_path):
     assert manifest["original_export_sha256"] == bridge._prepare_module().sha256(out / "acquisizione" / "run.json")
 
 
-def test_missing_municipality_stops_without_inventing_zeros(tmp_path):
+def test_missing_municipality_becomes_an_explicit_gap_not_a_zero(tmp_path):
     out = tmp_path / "ape-fg"
-    with pytest.raises(ValueError, match="27 Comuni"):
-        bridge.build(out, fetch=fetcher(ape_payload(skip_last=True)), now=CLOCK)
-    summary = json.loads((out / "riepilogo.json").read_text(encoding="utf-8"))
-    assert summary["result"] == "not_built_missing_municipalities"
+    summary = bridge.build(out, fetch=fetcher(ape_payload(skip_last=True)), now=CLOCK)
+    assert summary["result"] == "h05_preview_ready_partial" and summary["coverage"] == "26/27"
     assert len(summary["municipalities_without_eligible_certificates"]) == 1
-    assert not (out / "h05").exists()
-    # The gap report is a finished outcome: published, with no hidden stage left over.
-    assert summary["ape_run"] == "acquisizione" and (out / "acquisizione" / "run.json").is_file()
+    registry = {r["istat_code"]: r["municipality"] for r in municipalities()}
+    last = sorted(registry)[-1]
+    rows = list(csv.DictReader((out / "h05" / "h05_ape_fg_preview.csv").open(encoding="utf-8")))
+    gap = next(r for r in rows if r["municipality_code"] == last)
+    assert (gap["numerator"], gap["denominator"], gap["value_pct"]) == ("", "0", "")
+    values, _ = atlas.load_housing(out / "h05", "H05", registry, REGISTRY)
+    assert len(values) == 26 and last not in values
+    qa = json.loads((out / "h05" / "qa.json").read_text())["qa"]
+    assert qa["missing_municipalities"] == [last] and qa["total_denominator"] == 26 * 4
     assert [p.name for p in tmp_path.iterdir()] == ["ape-fg"]
+
+
+def test_no_certificates_anywhere_still_stops(tmp_path, monkeypatch):
+    out = tmp_path / "ape-fg"
+    payload = json.dumps({"d": {"__count": "0", "results": []}}).encode()
+    with pytest.raises((ValueError, RuntimeError)):
+        bridge.build(out, fetch=fetcher(payload), now=CLOCK)
+    assert not (out / "h05").exists()
 
 
 def test_install_only_into_an_empty_slot(tmp_path):
