@@ -24,6 +24,18 @@ dashboard) senza cambiare metodologia né valori.
 Pagina unica, senza risorse esterne (CSP restrittiva); l'indirizzo
 `comuni.html#001234` apre direttamente un Comune.
 
+## Anteprime da fonti online
+
+Se in `work/fonti/` ci sono esecuzioni di [`epah fonti`](v0_5_fonti_online.md),
+la pagina aggiunge per ogni Comune una sezione separata **Anteprime da fonti
+online**: famiglie di una persona e di 5 o più componenti (ISTAT), rete gas e
+consumo domestico per famiglia (Regione Piemonte). Usa per ogni fonte la
+cartella completa più recente, mostra anno, fonte, cartella e SHA-256, e
+segnala denominatori piccoli, zeri ricostruiti e unità da verificare.
+Le anteprime non entrano nell'atlante a 16 indicatori né nel contesto
+min/mediana/max; nel CSV del Comune compaiono come `anteprima_fonte_online`.
+`--fonti-dir` sceglie un'altra cartella, `--senza-anteprime` le esclude.
+
 ## Uso
 
 Con l'esempio sintetico la pagina è già in `comuni/index.html`:

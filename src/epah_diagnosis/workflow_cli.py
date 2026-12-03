@@ -166,6 +166,10 @@ def main(argv: list[str] | None = None) -> int:
     dashboard_town.add_argument("--atlas-dir", type=Path)
     dashboard_town.add_argument("--out", type=Path)
     dashboard_town.add_argument("--sheets-dir", type=Path)
+    dashboard_town.add_argument("--fonti-dir", type=Path,
+                                help="Cartella delle anteprime epah fonti (predefinita work/fonti)")
+    dashboard_town.add_argument("--senza-anteprime", action="store_true",
+                                help="Non includere le anteprime da fonti online")
 
     review = command.add_parser("review-pack", help="Generate internal nonpublishable v0.2 review bundle")
     review_versions = review.add_subparsers(dest="review_version", required=True)
@@ -320,7 +324,9 @@ def main(argv: list[str] | None = None) -> int:
                 if args.out is None:
                     raise ValueError("--out is required with --atlas-dir")
                 atlas_dir, sheets_dir, out = args.atlas_dir, args.sheets_dir, args.out
-            path = build_town_dashboard(atlas_dir, out, sheets_dir)
+            from .review_workflow_v0_4 import ROOT as REPO_ROOT
+            fonti = None if args.senza_anteprime else (args.fonti_dir or REPO_ROOT / "work" / "fonti")
+            path = build_town_dashboard(atlas_dir, out, sheets_dir, fonti)
         except (OSError, ValueError) as error:
             parser.exit(2, f"BLOCKED: {error}\n")
         print(f"BOZZA TECNICA - NON PUBBLICARE: {path}")

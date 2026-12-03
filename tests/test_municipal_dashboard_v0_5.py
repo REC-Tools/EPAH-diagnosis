@@ -159,3 +159,74 @@ def test_cli_reports_bad_paths_without_traceback(tmp_path, capsys):
     with pytest.raises(SystemExit):
         cli.main(["dashboard", "comuni", "--atlas-dir", str(tmp_path)])
     assert "--out is required" in capsys.readouterr().err
+
+
+def test_real_atlas_without_scientific_approval_key_is_accepted():
+    payload = _snapshot()
+    del payload["scientific_approval"]
+    assert "NON PUBBLICARE" in dashboard.render(payload)
+    payload["scientific_approval"] = True
+    with pytest.raises(ValueError):
+        dashboard.render(payload)
+
+
+def _fonti(tmp_path, *, complete=True, publishable=False):
+    fonti = tmp_path / "fonti"
+    fam = fonti / "istat-famiglie-20261203-112027"
+    fam.mkdir(parents=True)
+    (fam / "manifest.json").write_text(json.dumps({
+        "status": dashboard.STATUS, "publication_allowed": publishable,
+        "coverage": "27/27" if complete else "26/27", "reference_year": "2024"}), encoding="utf-8")
+    (fam / "famiglie_per_comune.csv").write_text(
+        "codice_istat,comune,anno,famiglie_totali,famiglie_1_componente,famiglie_5_e_piu_componenti,"
+        "quota_1_componente_pct,quota_5_e_piu_pct,denominatore_piccolo,zeri_ricostruiti,stato\n"
+        "001001,Comune 1,2024,42,38,0,90.5,0.0,True,N5 N6_GE,x\n", encoding="utf-8")
+    gas = fonti / "gas-20261203-114924"
+    gas.mkdir()
+    (gas / "manifest.json").write_text(json.dumps({
+        "status": dashboard.STATUS, "publication_allowed": False, "year": "2025",
+        "network_counts": {"comune_non_in_gas_secondo_la_fonte": 1}}), encoding="utf-8")
+    (gas / "gas_per_comune.csv").write_text(
+        "codice_istat,comune,anno,rete_gas,distributori,anno_distributore,citygate_snam,consumo_domestico,"
+        "stato_consumo_domestico,famiglie,anno_famiglie,consumo_domestico_per_famiglia,unita_da_verificare,stato\n"
+        "001001,Comune 1,2025,comune_non_in_gas_secondo_la_fonte,,,,0,source_zero,42,2024,,True,x\n",
+        encoding="utf-8")
+    return fonti
+
+
+def test_online_previews_are_embedded_separately_from_atlas_values(tmp_path):
+    from epah_diagnosis.online_previews_v0_5 import load_previews
+    previews = load_previews(_fonti(tmp_path))
+    data = _embedded(dashboard.render(_snapshot(), previews=previews))
+    items = {i["id"]: i for i in data["previews"]["by_code"]["001001"]}
+    assert items["H32_1"]["value"] == "90,5 %" and items["H32_1"]["flag"] is True
+    assert "anziani" in items["H32_1"]["note"] and "N5 N6_GE" in items["H32_5"]["note"]
+    assert items["H12"]["value"] == "Comune non in gas"
+    assert items["H06_gas"]["value"] == "0" and "verificare" in items["H06_gas"]["note"]
+    assert [s["folder"] for s in data["previews"]["sources"]] == [
+        "istat-famiglie-20261203-112027", "gas-20261203-114924"]
+    assert data["municipalities"][0]["values"] == _snapshot()["municipalities"][0]["values"]
+
+
+def test_incomplete_or_publishable_preview_runs_are_ignored(tmp_path):
+    from epah_diagnosis.online_previews_v0_5 import load_previews
+    previews = load_previews(_fonti(tmp_path / "a", complete=False))
+    assert [s["folder"] for s in previews["sources"]] == ["gas-20261203-114924"]
+    previews = load_previews(_fonti(tmp_path / "b", publishable=True))
+    assert [s["folder"] for s in previews["sources"]] == ["gas-20261203-114924"]
+    assert load_previews(tmp_path / "absent") is None
+
+
+def test_cli_can_skip_previews(tmp_path, capsys):
+    atlas = tmp_path / "atlas"
+    atlas.mkdir()
+    (atlas / "atlas_data.json").write_text(json.dumps(_snapshot()), encoding="utf-8")
+    fonti = _fonti(tmp_path)
+    with_previews, without = tmp_path / "a.html", tmp_path / "b.html"
+    assert cli.main(["dashboard", "comuni", "--atlas-dir", str(atlas), "--out", str(with_previews),
+                     "--fonti-dir", str(fonti)]) == 0
+    assert cli.main(["dashboard", "comuni", "--atlas-dir", str(atlas), "--out", str(without),
+                     "--fonti-dir", str(fonti), "--senza-anteprime"]) == 0
+    capsys.readouterr()
+    assert _embedded(with_previews.read_text(encoding="utf-8"))["previews"] is not None
+    assert _embedded(without.read_text(encoding="utf-8"))["previews"] is None
