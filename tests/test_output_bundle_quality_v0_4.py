@@ -106,7 +106,7 @@ def test_synthetic_sheets_keep_warning_when_opened_separately(synthetic_hub):
 
 def test_example_has_no_undocumented_evidence_export(synthetic_example):
     assert {p.name for p in synthetic_example.iterdir()} == {
-        "inputs", "atlas", "review", "hub", "qa", "run.json", "README_REVIEW.txt"}
+        "inputs", "atlas", "review", "hub", "comuni", "qa", "run.json", "README_REVIEW.txt"}
 
 
 def test_review_template_is_snapshot_bound_blank_and_in_manifest(synthetic_hub):

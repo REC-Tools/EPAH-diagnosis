@@ -1,0 +1,50 @@
+# Dashboard per Comune (vista offline)
+
+Destinatari: tecnici comunali e amministratori dei 27 Comuni che chiedono
+"che cosa dice lo snapshot sul **mio** Comune?". L'atlante v0.4 è organizzato
+per indicatore; questa pagina mostra invece, per un Comune alla volta, tutti
+gli slot dell'atlante con valore, periodo, unità, fonte, limite interpretativo
+e assenze esplicite. Supporta il Task 3 del workplan EPAH (modello di
+dashboard) senza cambiare metodologia né valori.
+
+## Cosa mostra e cosa non fa
+
+- Una scheda per indicatore, raggruppata per famiglia (Demografia, Clima…).
+- "Non acquisito per questo Comune" e "Serie non ancora acquisita" sono
+  distinti fra loro e da zero.
+- Contesto descrittivo fra i Comuni con valore: minimo, mediana non ponderata
+  e massimo, con i punti degli altri Comuni senza nomi né posizione numerica.
+- Link alla scheda PDF del Comune, CSV del singolo Comune (separatore `;`,
+  UTF-8) e stampa A4.
+- **Non** calcola punteggi, graduatorie, soglie o priorità; rifiuta snapshot
+  che non siano `technical_draft_do_not_publish` con
+  `publication_allowed=false`, `scientific_approval=false` e
+  `no_composite_score=true`.
+
+Pagina unica, senza risorse esterne (CSP restrittiva); l'indirizzo
+`comuni.html#001234` apre direttamente un Comune.
+
+## Uso
+
+Con l'esempio sintetico la pagina è già in `comuni/index.html`:
+
+```powershell
+uv run --locked --no-dev epah examples synthetic --out-dir work/synthetic-example-02
+```
+
+Su un pacchetto prodotto da `epah outputs run`:
+
+```powershell
+uv run --locked epah dashboard comuni --atlas-dir work/v04-review-01/hub/atlas --sheets-dir work/v04-review-01/hub/sheets --out work/v04-review-01/comuni.html
+```
+
+La destinazione deve essere nuova: un file esistente viene rifiutato.
+Spostare la pagina insieme alla cartella `hub/` per mantenere validi i link
+alle schede PDF.
+
+## Limiti
+
+La pagina riusa `atlas_data.json` e non sostituisce l'audit del pacchetto
+né la revisione umana delle fonti. Accessibilità da tastiera e leggibilità a
+390 px sono state controllate sul solo esempio sintetico; la revisione visiva
+con utenti reali resta da fare.

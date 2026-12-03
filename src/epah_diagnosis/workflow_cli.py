@@ -115,6 +115,11 @@ def main(argv: list[str] | None = None) -> int:
     dashboard_v02.add_argument("--analysis-dir", type=Path)
     dashboard_v02.add_argument("--bundle", type=Path)
     dashboard_v02.add_argument("--out-dir", type=Path)
+    dashboard_town = dashboard_actions.add_parser(
+        "comuni", help="One offline page per-Comune view from a v0.4 atlas snapshot")
+    dashboard_town.add_argument("--atlas-dir", type=Path, required=True)
+    dashboard_town.add_argument("--out", type=Path, required=True)
+    dashboard_town.add_argument("--sheets-dir", type=Path)
 
     review = command.add_parser("review-pack", help="Generate internal nonpublishable v0.2 review bundle")
     review_versions = review.add_subparsers(dest="review_version", required=True)
@@ -237,6 +242,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.out_dir is not None:
             values.extend(["--out-dir", str(args.out_dir)])
         return _script("build_v0_2_multidimensional_analysis.py", *values)
+
+    if args.command == "dashboard" and args.dashboard_version == "comuni":
+        from .municipal_dashboard_v0_5 import build as build_town_dashboard
+        try:
+            path = build_town_dashboard(args.atlas_dir, args.out, args.sheets_dir)
+        except (FileExistsError, FileNotFoundError, ValueError) as error:
+            parser.exit(2, f"BLOCKED: {error}\n")
+        print(f"BOZZA TECNICA - NON PUBBLICARE: {path}")
+        return 0
 
     if args.command == "dashboard":
         flags = []

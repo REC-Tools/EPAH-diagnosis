@@ -28,6 +28,7 @@ Per le scelte 2025 e tutte le nuove risorse: [registro e piano v0.5](v0_5_2025_s
 | --- | --- | --- |
 | Architettura dello strumento | [Componenti, responsabilità e flusso](v0_4_architecture.md) | Da leggere per capire i confini fra fonti, snapshot, output, audit e decisioni |
 | Prima prova senza originali | [Esempio sintetico v0.4](v0_4_synthetic_example.md) | Generare e verificare il portale con dati fittizi, usando i renderer di produzione |
+| Vista per singolo Comune | [Dashboard per Comune](v0_4_municipal_dashboard.md) | Consultare tutti gli indicatori di un Comune, con assenze esplicite e senza graduatorie |
 | Chiusura v0.4 parziale | [Pacchetto reale, configurazione e revisione](v0_4_technical_closeout.md) | Riprodurre una run e consultarla mantenendo esplicite assenze e decisioni |
 | Preparazione v0.5 | [Metodologia e proposte EPAH](v0_5_methodology.md) | Nove novità, cinque aggiornamenti e quattro priorità: contratti, fonti e decisioni, senza nuovi dati comunali |
 | Primo lavoro v0.5 | [Workflow fonti e protocollo](v0_5_local_collection_workflow.md) | Generare la scheda climatica/abitativa, compilare una copia e preparare decisioni tracciabili |
