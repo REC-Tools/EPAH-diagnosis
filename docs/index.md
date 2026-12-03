@@ -31,6 +31,7 @@ Per le scelte 2025 e tutte le nuove risorse: [registro e piano v0.5](v0_5_2025_s
 | Vista per singolo Comune | [Dashboard per Comune](v0_4_municipal_dashboard.md) | Consultare tutti gli indicatori di un Comune, con assenze esplicite e senza graduatorie |
 | Dati reali in una cartella fissa | [Cartella dati e inventario](v0_5_local_data_folder.md) | Mettere gli input una volta in `work/dati-reali/`, vedere fonti e lacune, lanciare gli output con `--data-dir` |
 | Percorsi delle versioni precedenti | [Storico delle versioni](v0_5_storico_versioni.md) | Comandi e prodotti v0.2–v0.4 spostati dal README |
+| Controlli automatici GitHub | [Mappa dei workflow](ci_workflows.md) | Cosa gira da solo, cosa è manuale o storico, avvisi attesi |
 | Chiusura v0.4 parziale | [Pacchetto reale, configurazione e revisione](v0_4_technical_closeout.md) | Riprodurre una run e consultarla mantenendo esplicite assenze e decisioni |
 | Preparazione v0.5 | [Metodologia e proposte EPAH](v0_5_methodology.md) | Nove novità, cinque aggiornamenti e quattro priorità: contratti, fonti e decisioni, senza nuovi dati comunali |
 | Primo lavoro v0.5 | [Workflow fonti e protocollo](v0_5_local_collection_workflow.md) | Generare la scheda climatica/abitativa, compilare una copia e preparare decisioni tracciabili |

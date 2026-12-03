@@ -28,6 +28,7 @@ DOCUMENTS = (
     ROOT / "docs/data_contract.md",
     ROOT / "docs/provenance.md",
     ROOT / "docs/automated_technical_pipeline.md",
+    ROOT / "docs/ci_workflows.md",
     ROOT / "docs/releases/v0.2.0.md",
     ROOT / "docs/releases/v0.3.0.md",
     ROOT / "docs/releases/v0.4.0.md",
