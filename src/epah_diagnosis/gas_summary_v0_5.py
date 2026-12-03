@@ -1,0 +1,159 @@
+"""Gas network and domestic gas by municipality from the public Piemonte source.
+
+Reader: the expert and Enercade. EPAH Handbook 1 lists "households connected
+to the gas grid" and households relying only on oil or wood among local
+indicators; in mountain hamlets the absence of a gas network shapes heating
+costs. This step reuses the audited `epah sources acquire gas` download and
+adds a per-Comune table for the most recent year covered by the source.
+
+Cautions carried from the source QA: units are still under review and a zero
+does not prove the absence of a network or of households. The table therefore
+reports whether the source names a distributor (yes / not named / unknown) and
+keeps every numeric state explicit. Candidate preview only: no ranking.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+
+from .review_workflow_v0_4 import ROOT
+
+STATUS = "technical_draft_do_not_publish"
+SCHEMA_VERSION = "0.5-gas-municipal-summary-1"
+DISTRIBUTORS = ("denomdistrib1", "denomdistrib2", "denomdistrib3")
+
+
+def _rows(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def latest_household_run(root: Path = ROOT) -> Path | None:
+    """Newest work/fonti/istat-famiglie-* with a complete table, if any."""
+    base = root / "work" / "fonti"
+    if not base.is_dir():
+        return None
+    for path in sorted(base.glob("istat-famiglie-*"), reverse=True):
+        try:
+            manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if manifest.get("coverage") == "27/27" and (path / "famiglie_per_comune.csv").is_file():
+            return path
+    return None
+
+
+def summarize(gas_run: Path, households: Path | None = None) -> tuple[list[dict], dict]:
+    records = _rows(gas_run / "records.csv")
+    present = {}
+    for row in records:
+        if row.get("coverage_state") == "source_row_present":
+            present.setdefault(row["anno"], []).append(row)
+    if not present:
+        raise ValueError("La fonte gas non contiene righe per i 27 Comuni negli anni richiesti")
+    year = max(present, key=lambda y: (len(present[y]), y))
+    by_code = {row["municipality_code"]: row for row in records if row["anno"] == year}
+    families, families_year = {}, None
+    if households is not None:
+        for row in _rows(households / "famiglie_per_comune.csv"):
+            if row.get("famiglie_totali"):
+                families[row["codice_istat"]] = int(row["famiglie_totali"])
+                families_year = row["anno"]
+    table = []
+    for code, row in sorted(by_code.items()):
+        source = row.get("coverage_state") == "source_row_present"
+        names = [row.get(k) or "" for k in DISTRIBUTORS if (row.get(k) or "").strip()]
+        network = ("distributore_indicato" if names else "nessun_distributore_nella_fonte") if source else "sconosciuto"
+        state = row.get("domesticosm3_state") or "missing_source_row"
+        value = row.get("domesticosm3_value") or ""
+        per_family = ""
+        if state == "observed" and families.get(code):
+            per_family = round(int(value) / families[code])
+        table.append({
+            "codice_istat": code, "comune": row.get("municipality", ""), "anno": year,
+            "rete_gas": network, "distributori": " | ".join(names),
+            "citygate_snam": row.get("citygatesnam") or "",
+            "consumo_domestico": value, "stato_consumo_domestico": state,
+            "famiglie": families.get(code, ""), "anno_famiglie": families_year or "",
+            "consumo_domestico_per_famiglia": per_family,
+            "unita_da_verificare": True, "stato": STATUS})
+    info = {"year": year, "rows_in_year": len(present[year]),
+            "years_with_rows": {y: len(r) for y, r in sorted(present.items())},
+            "households_run": str(households) if households else None,
+            "households_year": families_year}
+    return table, info
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build(out_dir: Path, *, gas_run: Path | None = None, years: list[int] | None = None,
+          households: Path | None = None, registry: Path = ROOT / "data/municipalities.csv",
+          fetch=None, now: datetime | None = None, root: Path = ROOT) -> dict:
+    if out_dir.exists() or out_dir.is_symlink():
+        raise FileExistsError(f"Destinazione già esistente: {out_dir}")
+    clock = now or datetime.now(timezone.utc)
+    if gas_run is None:
+        from .open_energy_intake import acquire
+        years = years or list(range(clock.year - 6, clock.year))
+        out_dir.mkdir(parents=True)
+        gas_run = out_dir / "acquisizione"
+        print(f"Download fonte gas Piemonte, anni {years[0]}-{years[-1]}", flush=True)
+        acquire("gas", registry, gas_run, years=years, fetch=fetch, now=clock)
+    else:
+        out_dir.mkdir(parents=True)
+    households = households if households is not None else latest_household_run(root)
+    table, info = summarize(gas_run, households)
+    target = out_dir / "gas_per_comune.csv"
+    with target.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+    counts = {}
+    for row in table:
+        counts[row["rete_gas"]] = counts.get(row["rete_gas"], 0) + 1
+    manifest = {"schema_version": SCHEMA_VERSION, "status": STATUS,
+                "epah_indicators": "H12 (rete gas, dal distributore indicato) e H06 parziale (consumo domestico)",
+                "source": "Regione Piemonte, Gan_vista_compl_comune_13662 via epah sources acquire gas",
+                "gas_run": str(gas_run), **info, "network_counts": counts,
+                "units_verified": False,
+                "zero_is_not_absence": "Uno zero non dimostra assenza di rete o di famiglie",
+                "created_at_utc": clock.astimezone(timezone.utc).isoformat(timespec="seconds"),
+                "gas_per_comune_sha256": _sha(target),
+                "scientific_approval": False, "publication_allowed": False,
+                "canonical_data_modified": False, "no_ranking": True}
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                                           encoding="utf-8")
+    return manifest
+
+
+def default_out_dir(now: datetime | None = None, *, root: Path = ROOT) -> Path:
+    return root / "work" / "fonti" / f"gas-{(now or datetime.now()):%Y%m%d-%H%M%S}"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="epah fonti gas", description=__doc__.splitlines()[0])
+    parser.add_argument("--out-dir", type=Path, help="Cartella nuova; predefinita work/fonti/gas-<data>")
+    parser.add_argument("--anni", type=int, nargs="+", help="Anni da scaricare (predefiniti: ultimi sei)")
+    parser.add_argument("--run", type=Path, help="Usa un'acquisizione gas già fatta (offline)")
+    parser.add_argument("--famiglie", type=Path, help="Cartella istat-famiglie (predefinita: la più recente)")
+    args = parser.parse_args(argv)
+    if args.run is not None and args.anni:
+        parser.exit(2, "BLOCKED: --anni vale solo per un nuovo download, non con --run\n")
+    out_dir = args.out_dir or default_out_dir()
+    try:
+        manifest = build(out_dir, gas_run=args.run,
+                         years=sorted(set(args.anni)) if args.anni else None, households=args.famiglie)
+    except (ValueError, OSError, RuntimeError, csv.Error) as exc:
+        parser.exit(2, f"BLOCKED: {type(exc).__name__}: {exc}\n")
+    print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / 'gas_per_comune.csv'}")
+    counts = ", ".join(f"{k} {v}" for k, v in sorted(manifest["network_counts"].items()))
+    print(f"Anno {manifest['year']} ({manifest['rows_in_year']}/27 Comuni nella fonte): {counts}")
+    if manifest["households_year"]:
+        print(f"Consumo per famiglia con famiglie ISTAT {manifest['households_year']}; unità da verificare.")
+    return 0 if manifest["rows_in_year"] == 27 else 2
