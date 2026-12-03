@@ -1,0 +1,518 @@
+{
+  "schema_version": "0.1",
+  "status": "technical_draft_do_not_publish",
+  "description_it": "Schema del questionario famiglie EPAH per Sinergie in Canavese. Nessun campo libero, nessun nome, indirizzo, telefono o e-mail. Bozza tecnica: il testo delle domande va validato dal gruppo di lavoro.",
+  "wording_note_it": "Le domande su comfort termico e arretrati richiamano l'impostazione EU-SILC; la formulazione definitiva va confermata prima dell'uso.",
+  "municipality_source": "data/municipalities.csv",
+  "sections": [
+    {
+      "id": "gestione",
+      "title_it": "Gestione della risposta"
+    },
+    {
+      "id": "consenso",
+      "title_it": "Consenso"
+    },
+    {
+      "id": "abitazione",
+      "title_it": "Abitazione"
+    },
+    {
+      "id": "comfort_termico",
+      "title_it": "Comfort termico"
+    },
+    {
+      "id": "morosita",
+      "title_it": "Arretrati sulle bollette"
+    },
+    {
+      "id": "spesa_energetica",
+      "title_it": "Spesa energetica"
+    },
+    {
+      "id": "famiglia",
+      "title_it": "Composizione della famiglia"
+    },
+    {
+      "id": "reddito",
+      "title_it": "Reddito (facoltativo)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "response_id",
+      "section": "gestione",
+      "text_it": "Identificativo casuale della risposta (generato dal modulo, mai un nome o un recapito)",
+      "type": "id",
+      "required": true,
+      "sensitive": false,
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    {
+      "id": "municipality_istat",
+      "section": "gestione",
+      "text_it": "Comune di residenza (codice ISTAT a 6 cifre)",
+      "type": "municipality",
+      "required": true,
+      "sensitive": false
+    },
+    {
+      "id": "consent",
+      "section": "consenso",
+      "text_it": "Ho letto l'informativa e acconsento al trattamento dei dati in forma anonima per la diagnosi territoriale",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì, acconsento"
+        }
+      ]
+    },
+    {
+      "id": "dwelling_type",
+      "section": "abitazione",
+      "text_it": "Che tipo di abitazione occupa la famiglia?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "detached",
+          "label_it": "Casa indipendente / monofamiliare"
+        },
+        {
+          "value": "semi_detached",
+          "label_it": "Casa bifamiliare o a schiera"
+        },
+        {
+          "value": "apartment_small",
+          "label_it": "Appartamento in edificio con meno di 10 alloggi"
+        },
+        {
+          "value": "apartment_large",
+          "label_it": "Appartamento in edificio con 10 o più alloggi"
+        },
+        {
+          "value": "other",
+          "label_it": "Altro"
+        }
+      ]
+    },
+    {
+      "id": "construction_period",
+      "section": "abitazione",
+      "text_it": "In che periodo è stato costruito l'edificio?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "before_1945",
+          "label_it": "Prima del 1946"
+        },
+        {
+          "value": "1946_1960",
+          "label_it": "1946-1960"
+        },
+        {
+          "value": "1961_1980",
+          "label_it": "1961-1980"
+        },
+        {
+          "value": "1981_2000",
+          "label_it": "1981-2000"
+        },
+        {
+          "value": "2001_2015",
+          "label_it": "2001-2015"
+        },
+        {
+          "value": "after_2015",
+          "label_it": "Dopo il 2015"
+        },
+        {
+          "value": "dont_know",
+          "label_it": "Non so"
+        }
+      ]
+    },
+    {
+      "id": "surface_band",
+      "section": "abitazione",
+      "text_it": "Qual è la superficie dell'abitazione?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "lt_50",
+          "label_it": "Meno di 50 m²"
+        },
+        {
+          "value": "50_79",
+          "label_it": "50-79 m²"
+        },
+        {
+          "value": "80_119",
+          "label_it": "80-119 m²"
+        },
+        {
+          "value": "120_159",
+          "label_it": "120-159 m²"
+        },
+        {
+          "value": "160_plus",
+          "label_it": "160 m² o più"
+        },
+        {
+          "value": "dont_know",
+          "label_it": "Non so"
+        }
+      ]
+    },
+    {
+      "id": "heating_system",
+      "section": "abitazione",
+      "text_it": "Qual è il principale sistema di riscaldamento?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "central",
+          "label_it": "Impianto centralizzato condominiale"
+        },
+        {
+          "value": "autonomous_boiler",
+          "label_it": "Caldaia autonoma"
+        },
+        {
+          "value": "heat_pump",
+          "label_it": "Pompa di calore / climatizzatore"
+        },
+        {
+          "value": "stove_fireplace",
+          "label_it": "Stufa o camino"
+        },
+        {
+          "value": "electric_heaters",
+          "label_it": "Stufette o radiatori elettrici"
+        },
+        {
+          "value": "district_heating",
+          "label_it": "Teleriscaldamento"
+        },
+        {
+          "value": "none",
+          "label_it": "Nessun sistema di riscaldamento"
+        },
+        {
+          "value": "other",
+          "label_it": "Altro"
+        }
+      ]
+    },
+    {
+      "id": "heating_fuel",
+      "section": "abitazione",
+      "text_it": "Qual è il combustibile o la fonte principale per il riscaldamento?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "natural_gas",
+          "label_it": "Gas naturale"
+        },
+        {
+          "value": "lpg",
+          "label_it": "GPL"
+        },
+        {
+          "value": "heating_oil",
+          "label_it": "Gasolio"
+        },
+        {
+          "value": "wood",
+          "label_it": "Legna"
+        },
+        {
+          "value": "pellet",
+          "label_it": "Pellet"
+        },
+        {
+          "value": "electricity",
+          "label_it": "Elettricità"
+        },
+        {
+          "value": "district_heat",
+          "label_it": "Calore da teleriscaldamento"
+        },
+        {
+          "value": "other",
+          "label_it": "Altro"
+        },
+        {
+          "value": "none",
+          "label_it": "Nessuno"
+        }
+      ]
+    },
+    {
+      "id": "insulation_walls",
+      "section": "abitazione",
+      "text_it": "Negli ultimi 15 anni sono stati fatti interventi di isolamento o miglioramento su: pareti esterne (cappotto)?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
+          "value": "no",
+          "label_it": "No"
+        },
+        {
+          "value": "dont_know",
+          "label_it": "Non so"
+        }
+      ]
+    },
+    {
+      "id": "insulation_roof",
+      "section": "abitazione",
+      "text_it": "Negli ultimi 15 anni sono stati fatti interventi di isolamento o miglioramento su: tetto o sottotetto?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
+          "value": "no",
+          "label_it": "No"
+        },
+        {
+          "value": "dont_know",
+          "label_it": "Non so"
+        }
+      ]
+    },
+    {
+      "id": "insulation_windows",
+      "section": "abitazione",
+      "text_it": "Negli ultimi 15 anni sono stati fatti interventi di isolamento o miglioramento su: serramenti (finestre sostituite)?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
+          "value": "no",
+          "label_it": "No"
+        },
+        {
+          "value": "dont_know",
+          "label_it": "Non so"
+        }
+      ]
+    },
+    {
+      "id": "cannot_keep_warm",
+      "section": "comfort_termico",
+      "text_it": "Nell'ultimo inverno la famiglia non ha potuto mantenere l'abitazione adeguatamente calda per motivi economici?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": true,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
+          "value": "no",
+          "label_it": "No"
+        }
+      ]
+    },
+    {
+      "id": "cannot_keep_cool",
+      "section": "comfort_termico",
+      "text_it": "Nell'ultima estate la famiglia non ha potuto mantenere l'abitazione adeguatamente fresca?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": true,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
+          "value": "no",
+          "label_it": "No"
+        }
+      ]
+    },
+    {
+      "id": "arrears_utility",
+      "section": "morosita",
+      "text_it": "Negli ultimi 12 mesi la famiglia è rimasta indietro con il pagamento delle bollette (luce, gas, acqua) per difficoltà economiche?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": true,
+      "values": [
+        {
+          "value": "no",
+          "label_it": "No"
+        },
+        {
+          "value": "once",
+          "label_it": "Sì, una volta"
+        },
+        {
+          "value": "twice_or_more",
+          "label_it": "Sì, due o più volte"
+        }
+      ]
+    },
+    {
+      "id": "energy_expenditure_band",
+      "section": "spesa_energetica",
+      "text_it": "Qual è la spesa mensile media della famiglia per energia (elettricità, gas, altri combustibili per la casa)?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": true,
+      "values": [
+        {
+          "value": "lt_50",
+          "label_it": "Meno di 50 euro"
+        },
+        {
+          "value": "50_99",
+          "label_it": "50-99 euro"
+        },
+        {
+          "value": "100_149",
+          "label_it": "100-149 euro"
+        },
+        {
+          "value": "150_249",
+          "label_it": "150-249 euro"
+        },
+        {
+          "value": "250_plus",
+          "label_it": "250 euro o più"
+        },
+        {
+          "value": "dont_know",
+          "label_it": "Non so"
+        }
+      ]
+    },
+    {
+      "id": "household_size_band",
+      "section": "famiglia",
+      "text_it": "Quante persone compongono la famiglia (conviventi)?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "1",
+          "label_it": "1 persona"
+        },
+        {
+          "value": "2",
+          "label_it": "2 persone"
+        },
+        {
+          "value": "3",
+          "label_it": "3 persone"
+        },
+        {
+          "value": "4",
+          "label_it": "4 persone"
+        },
+        {
+          "value": "5_plus",
+          "label_it": "5 o più persone"
+        }
+      ]
+    },
+    {
+      "id": "has_65_plus",
+      "section": "famiglia",
+      "text_it": "Nella famiglia vive almeno una persona di 65 anni o più?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
+          "value": "no",
+          "label_it": "No"
+        }
+      ]
+    },
+    {
+      "id": "has_0_11",
+      "section": "famiglia",
+      "text_it": "Nella famiglia vive almeno un bambino tra 0 e 11 anni?",
+      "type": "single_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
+          "value": "no",
+          "label_it": "No"
+        }
+      ]
+    },
+    {
+      "id": "income_band",
+      "section": "reddito",
+      "text_it": "In quale fascia rientra il reddito netto mensile della famiglia? (facoltativa)",
+      "type": "single_choice",
+      "required": false,
+      "sensitive": true,
+      "values": [
+        {
+          "value": "lt_1000",
+          "label_it": "Meno di 1.000 euro"
+        },
+        {
+          "value": "1000_1999",
+          "label_it": "1.000-1.999 euro"
+        },
+        {
+          "value": "2000_2999",
+          "label_it": "2.000-2.999 euro"
+        },
+        {
+          "value": "3000_plus",
+          "label_it": "3.000 euro o più"
+        },
+        {
+          "value": "prefer_not_say",
+          "label_it": "Preferisco non rispondere"
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,8 @@ SCHEMA_VERSION = "0.5-local-data-inventory-1"
 STATUS = "technical_draft_do_not_publish"
 DEFAULT_DIR = Path("work/dati-reali")
 RESERVED = "riservato"
+# Aggregated questionnaire counts (no row-level data); written by ``epah questionario aggrega``.
+AGGREGATE_DIR = "questionario-aggregato"
 # Files the v0.3/v0.4 atlas builders read directly from the pilot bundle root.
 PILOT_ROOT_FILES = ("release_manifest.json", "municipality_profile.csv",
                     "municipality_profile.geojson")
@@ -90,6 +92,15 @@ def _visible_files(directory: Path) -> list[Path]:
         if path.is_file():
             files.append(path)
     return files
+
+
+def _count_reserved(directory: Path) -> int:
+    """Count files in riservato/ only: never hashed, never named, never raising with a path."""
+    if not directory.is_dir():
+        return 0
+    return sum(1 for p in directory.rglob("*")
+               if p.is_file() and not p.is_symlink() and p.name not in _IGNORED_NAMES
+               and not any(part.startswith(".") for part in p.relative_to(directory).parts))
 
 
 def _digest(directory: Path, files: list[Path]) -> str:
@@ -164,8 +175,8 @@ def inventory(folder: Path = DEFAULT_DIR, *, root: Path = ROOT) -> dict:
                 item["problem"] = "H03 e H04 vanno forniti insieme dalla stessa estrazione"
                 item["sha256"] = None
     reserved = target / RESERVED
-    reserved_count = len(_visible_files(reserved)) if reserved.is_dir() else 0
-    known = {s.folder for s in SLOTS} | {RESERVED}
+    reserved_count = _count_reserved(reserved)
+    known = {s.folder for s in SLOTS} | {RESERVED, AGGREGATE_DIR}
     unknown = sorted(p.name for p in target.iterdir()
                      if p.name not in known and not p.name.startswith(".")
                      and p.name not in _IGNORED_NAMES)

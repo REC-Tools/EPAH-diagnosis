@@ -33,12 +33,14 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
-_DAILY = ("dati", "fonti", "outputs", "dashboard", "sito", "runs", "examples")
+_DAILY = ("dati", "questionario", "fonti", "outputs", "dashboard", "sito", "runs", "examples")
 _CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
 _HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
 _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah dati init                       crea work/dati-reali/ (una volta)
   epah dati inventario                 fonti presenti, lacune e problemi
+  epah questionario modello           modello CSV e codebook in riservato/questionario/
+  epah questionario controlla FILE     controlla l'esportazione del modulo; poi 'aggrega FILE'
   epah fonti istat-famiglie            famiglie per numero di componenti (ISTAT, online)
   epah fonti gas                       rete e consumo gas per Comune (Regione Piemonte, online)
   epah fonti ape-fg --installa         H05: APE residenziali F/G nella cartella dati (online)
@@ -118,6 +120,9 @@ def main(argv: list[str] | None = None) -> int:
 
     dati = command.add_parser("dati", help="Cartella dei dati reali: init e inventario di fonti e lacune")
     dati.add_argument("dati_args", nargs=argparse.REMAINDER, help="init|inventario [--dir work/dati-reali]")
+
+    questionario = command.add_parser("questionario", help="Questionario famiglie: modello, controllo e conteggi aggregati (dati riservati)")
+    questionario.add_argument("questionario_args", nargs=argparse.REMAINDER, help="modello|controlla FILE|aggrega FILE")
 
     methodology = command.add_parser("methodology", help="Check v0.5 proposal metadata; not scientific approval")
     methodology.add_argument("methodology_args", nargs=argparse.REMAINDER)
@@ -279,6 +284,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "dati":
         from .local_data_folder_v0_5 import main as data_folder_main
         return data_folder_main(args.dati_args)
+
+    if args.command == "questionario":
+        from .questionnaire.cli import main as questionnaire_main
+        return questionnaire_main(args.questionario_args)
 
     if args.command == "methodology":
         from .methodology_v0_5 import main as methodology_main

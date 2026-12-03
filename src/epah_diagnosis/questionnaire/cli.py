@@ -1,0 +1,72 @@
+"""``epah questionario modello|controlla|aggrega``."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from ..local_data_folder_v0_5 import DEFAULT_DIR, RESERVED, _check_location, _resolve
+from ..review_workflow_v0_4 import ROOT
+from .aggregate import aggregate
+from .check import check_file, format_report
+from .template import write_template
+
+SUBFOLDER = "questionario"
+
+
+def reserved_folder(data_dir: Path, *, root: Path = ROOT) -> Path:
+    target = _resolve(data_dir, root)
+    _check_location(target, root)
+    return target / RESERVED / SUBFOLDER
+
+
+def _input_file(file: Path, data_dir: Path, root: Path) -> Path:
+    """Row-level exports must already live inside riservato/."""
+    target = _resolve(data_dir, root)
+    _check_location(target, root)
+    path = (Path.cwd() / file).resolve()
+    if not path.is_relative_to((target / RESERVED).resolve()):
+        raise ValueError(f"Il file va tenuto in {target / RESERVED / SUBFOLDER} "
+                         "(materiale riservato, GDPR): spostarlo lì e ripetere. "
+                         "Non copiarlo altrove.")
+    return path
+
+
+def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
+    parser = argparse.ArgumentParser(prog="epah questionario",
+                                     description="Questionario famiglie: modello, controllo e conteggi aggregati")
+    actions = parser.add_subparsers(dest="action", required=True)
+    model = actions.add_parser("modello", help="Scrive CSV vuoto e codebook in riservato/questionario/")
+    check = actions.add_parser("controlla", help="Controlla un CSV esportato dal modulo (sola lettura)")
+    agg = actions.add_parser("aggrega", help="Conteggi per Comune con soppressione delle celle piccole")
+    for sub in (model, check, agg):
+        sub.add_argument("--dir", type=Path, default=DEFAULT_DIR, help="Cartella dati (predefinita work/dati-reali)")
+    for sub in (check, agg):
+        sub.add_argument("file", type=Path, help="CSV dentro riservato/")
+    check.add_argument("--json", action="store_true", help="Esito in JSON (senza valori delle celle)")
+    args = parser.parse_args(argv)
+    try:
+        if args.action == "modello":
+            folder = reserved_folder(args.dir, root=root)
+            written = write_template(folder)
+            print(f"Modello e codebook pronti in {folder} (materiale riservato, non pubblicare):")
+            print("\n".join(f"  {p.name}" for p in written))
+            return 0
+        path = _input_file(args.file, args.dir, root)
+        if args.action == "controlla":
+            result = check_file(path)
+            if args.json:
+                print(json.dumps({k: v for k, v in result.items() if k != "records"},
+                                 ensure_ascii=False, indent=2))
+            else:
+                print(format_report(result, path.name))
+            return 0 if result["status"] == "OK" else 2
+        done = aggregate(path, _resolve(args.dir, root))
+    except (ValueError, OSError) as exc:
+        parser.exit(2, f"BLOCKED: {exc}\n")
+    m = done["manifest"]
+    print("CONTEGGI DESCRITTIVI, NON STIME DI PREVALENZA - BOZZA TECNICA, NON PUBBLICARE")
+    print(f"Risposte: {m['n_responses']}; Comuni con campione insufficiente: "
+          f"{len(m['insufficient_municipalities'])}")
+    print(f"Scritto in {done['folder']} (nessun dato riga per riga fuori da riservato/)")
+    return 0

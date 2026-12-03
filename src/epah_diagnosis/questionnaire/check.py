@@ -1,0 +1,181 @@
+"""Validate a questionnaire CSV export against the schema; read-only.
+
+Messages never echo cell contents (a free-text cell could hold personal data):
+they name only the row number and the column.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import re
+from collections import defaultdict
+from pathlib import Path
+
+from .schema import columns, load_municipalities, load_schema
+
+MAX_BYTES = 20_000_000
+MAX_ROWS_SHOWN = 8
+_COMPACT_FORBIDDEN = ("email", "telefon", "phone", "indirizzo", "address", "cognome", "surname",
+                      "nominativo", "codicefiscale", "fiscalcode", "cellulare", "firstname",
+                      "lastname", "fullname", "nomecompleto", "postcode", "taxcode")
+_TOKEN_FORBIDDEN = {"nome", "name", "mail", "tel", "cell", "mobile", "via", "civico", "cf", "ssn",
+                    "iban", "ip", "cap", "zip", "contatto", "contact", "indirizzi", "whatsapp"}
+_EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[A-Za-z]{2,}")
+_FISCAL = re.compile(r"\b[A-Za-z]{6}\d{2}[A-Za-z]\d{2}[A-Za-z]\d{3}[A-Za-z]\b")
+_PHONE = re.compile(r"(?<!\d)\+?\d[\d .\-/]{7,}\d(?!\d)")
+
+
+def forbidden_header(name: str) -> bool:
+    """True when a header looks like a personal-data field (name, e-mail, phone, ...)."""
+    spaced = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name)
+    tokens = [t for t in re.split(r"[^A-Za-z0-9]+", spaced.lower()) if t]
+    compact = "".join(tokens)
+    return (any(t in _TOKEN_FORBIDDEN for t in tokens)
+            or any(word in compact for word in _COMPACT_FORBIDDEN))
+
+
+def looks_personal(value: str, *, phone: bool = True) -> bool:
+    return bool(_EMAIL.search(value) or _FISCAL.search(value) or (phone and _PHONE.search(value)))
+
+
+def _delimiter(text: str) -> str:
+    header = text.split("\n", 1)[0]
+    return ";" if header.count(";") > header.count(",") else ","
+
+
+def read_export(path: Path) -> tuple[str, str, list[str], list[list[str]]]:
+    """Return (sha256, delimiter, header, rows); raises ValueError with an Italian message."""
+    if not path.is_file():
+        raise ValueError(f"File non trovato: {path.name}")
+    if path.suffix.lower() != ".csv":
+        raise ValueError("Serve un file .csv (in Excel: Salva con nome, CSV UTF-8)")
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError("File troppo grande per un questionario locale (oltre 20 MB)")
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise ValueError("Il file non è in UTF-8: riesportarlo come 'CSV UTF-8'") from None
+    delimiter = _delimiter(text)
+    try:
+        table = [r for r in csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
+                 if any(cell.strip() for cell in r)]
+    except csv.Error:
+        raise ValueError("Il file non è un CSV leggibile") from None
+    if not table:
+        raise ValueError("Il file è vuoto")
+    return (hashlib.sha256(raw).hexdigest(), delimiter,
+            [h.strip() for h in table[0]], table[1:])
+
+
+def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = None,
+               municipalities: dict[str, str] | None = None) -> dict:
+    """Validate; returns {'blocked': [...], 'errors': [...], 'records': [...]} (Italian text)."""
+    schema = schema or load_schema()
+    municipalities = municipalities if municipalities is not None else load_municipalities()
+    questions = {q["id"]: q for q in schema["questions"]}
+    blocked: list[str] = []
+    issues: dict[tuple[str, str], list[int]] = defaultdict(list)
+
+    seen_headers = set()
+    for name in header:
+        if name in seen_headers:
+            issues[("colonna ripetuta", name)] = []
+        seen_headers.add(name)
+    forbidden = [h for h in header if h not in questions and forbidden_header(h)]
+    for name in forbidden:
+        blocked.append(f"colonna '{name}' sembra un dato personale (nome, recapito, indirizzo, "
+                       "codice fiscale): eliminarla dall'esportazione e dal modulo")
+    for name in header:
+        if name not in questions and name not in forbidden:
+            issues[("colonna non prevista dallo schema (eliminarla)", name)] = []
+    for name in columns(schema):
+        if name not in header:
+            issues[("colonna obbligatoria mancante", name)] = []
+    if not rows:
+        issues[("nessuna risposta nel file", "-")] = []
+
+    index = {h: i for i, h in enumerate(header)}
+    pii_hits: dict[str, list[int]] = defaultdict(list)
+    records: list[dict[str, str]] = []
+    record_rows: list[int] = []
+    first_row: dict[str, int] = {}
+    for number, cells in enumerate(rows, start=2):  # line 1 is the header
+        if len(cells) != len(header):
+            issues[("numero di celle diverso dall'intestazione", "-")].append(number)
+            continue
+        record = {h: cells[i].strip() for h, i in index.items()}
+        records.append(record)
+        record_rows.append(number)
+        for name, value in record.items():
+            if value and looks_personal(value, phone=name != "response_id"):
+                pii_hits[name].append(number)
+        for qid, q in questions.items():
+            if qid not in record:
+                continue
+            value = record[qid]
+            if not value:
+                if qid == "consent":
+                    issues[("consenso mancante: la riga non va esportata", qid)].append(number)
+                elif q["required"]:
+                    issues[("valore mancante", qid)].append(number)
+            elif q["type"] == "id":
+                if not re.fullmatch(q["pattern"], value) or re.fullmatch(r"\d{9,}", value):
+                    issues[("identificativo non ammesso (solo codice casuale, mai un recapito)", qid)].append(number)
+            elif q["type"] == "municipality":
+                if value not in municipalities:
+                    hint = " (zeri iniziali persi?)" if value.zfill(6) in municipalities else ""
+                    issues[("codice ISTAT non presente nel registro dei Comuni" + hint, qid)].append(number)
+            elif value not in {v["value"] for v in q["values"]}:
+                text = ("consenso non dato: la riga va esclusa dall'esportazione" if qid == "consent"
+                        else "valore non ammesso (vedi codebook)")
+                issues[(text, qid)].append(number)
+    for name, numbers in pii_hits.items():
+        blocked.append(f"colonna '{name}': righe {_rows(numbers)} contengono qualcosa che somiglia a "
+                       "e-mail, telefono o codice fiscale")
+    if "response_id" in index:
+        by_id: dict[str, list[int]] = defaultdict(list)
+        for number, rec in zip(record_rows, records):
+            if rec["response_id"]:
+                by_id[rec["response_id"]].append(number)
+        duplicated = [n for numbers in by_id.values() if len(numbers) > 1 for n in numbers[1:]]
+        if duplicated:
+            issues[("identificativo di risposta duplicato", "response_id")] = duplicated
+    errors = [(f"{label} · colonna '{col}'" if col != "-" else label)
+              + (f" · righe {_rows(nums)}" if nums else "") for (label, col), nums in issues.items()]
+    return {"blocked": blocked, "errors": errors, "records": records}
+
+
+def _rows(numbers: list[int]) -> str:
+    shown = ", ".join(map(str, numbers[:MAX_ROWS_SHOWN]))
+    return shown + (f" e altre {len(numbers) - MAX_ROWS_SHOWN}" if len(numbers) > MAX_ROWS_SHOWN else "")
+
+
+def check_file(path: Path, *, schema: dict | None = None,
+               municipalities: dict[str, str] | None = None) -> dict:
+    """Full validation of one export. status is OK or BLOCKED; never raises on bad content."""
+    schema = schema or load_schema()
+    try:
+        digest, delimiter, header, rows = read_export(path)
+    except ValueError as exc:
+        return {"status": "BLOCKED", "blocked": [], "errors": [str(exc)], "records": [],
+                "sha256": None, "n_rows": 0, "schema_version": schema["schema_version"]}
+    result = check_rows(header, rows, schema, municipalities)
+    result.update(sha256=digest, n_rows=len(rows), schema_version=schema["schema_version"],
+                  status="OK" if not (result["blocked"] or result["errors"]) else "BLOCKED")
+    return result
+
+
+def format_report(result: dict, file_name: str) -> str:
+    lines = [f"CONTROLLO QUESTIONARIO (schema v{result['schema_version']}) - {file_name}",
+             f"Righe di risposta: {result['n_rows']}"]
+    lines += [f"BLOCKED (dati personali): {m}" for m in result["blocked"]]
+    lines += [f"ERRORE: {m}" for m in result["errors"]]
+    if result["status"] == "OK":
+        lines.append("OK: file conforme allo schema, consenso presente in tutte le righe, nessun "
+                     "identificativo duplicato, nessuna colonna personale.")
+    else:
+        lines.append("BLOCKED: file NON utilizzabile. Correggere l'esportazione e ripetere il controllo. "
+                     "Nessun valore delle celle è mostrato qui, per tutela dei dati.")
+    return "\n".join(lines)
