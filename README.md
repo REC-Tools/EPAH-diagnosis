@@ -1,75 +1,116 @@
-# EPAH Diagnosis — Sinergie in Canavese
+# EPAH Diagnosis · Sinergie in Canavese
 
-**Versione software stabile: v0.5.0** · **Perimetro: 27 Comuni** · **Output territoriali: revisione tecnica, non pubblicazione istituzionale**
+![versione](https://img.shields.io/badge/software-v0.5.0-17324d) ![perimetro](https://img.shields.io/badge/perimetro-27%20Comuni-0b6e8a) ![stato](https://img.shields.io/badge/output-bozza%20tecnica%2C%20non%20pubblicare-a66a2c)
 
-Toolkit Python offline per una **diagnosi territoriale descrittiva della vulnerabilità alla povertà energetica** nei 27 Comuni della Green Community, nell'ambito dell'assistenza tecnica EPAH. Produce un atlante HTML, schede comunali PDF, CSV con provenienza e una dashboard per singolo Comune.
+Strumento offline per la **diagnosi territoriale della vulnerabilità alla povertà energetica** nei 27 Comuni della Green Community Sinergie in Canavese, nell'ambito dell'assistenza tecnica EPAH. Con pochi comandi produce:
 
-> **Limite essenziale:** gli indicatori sono proxy territoriali e non misurano direttamente la povertà energetica delle famiglie. Il software non produce graduatorie di rischio, indici compositi o autorizzazioni alla pubblicazione. Tutti gli output sono `technical_draft_do_not_publish`.
+- 🗺️ un **atlante** HTML con mappe e grafici per indicatore;
+- 🏘️ una **dashboard per Comune**, con tutti gli indicatori di un Comune in una pagina;
+- 📄 **schede comunali** PDF e CSV con fonti, anni e hash.
 
-## Inizia qui
+> [!IMPORTANT]
+> Gli indicatori descrivono il territorio, **non misurano la povertà energetica delle famiglie**. Niente graduatorie, punteggi compositi o autorizzazioni a pubblicare: ogni prodotto è marcato `technical_draft_do_not_publish`.
 
-Prerequisiti: Python **3.11+** e [uv](https://docs.astral.sh/uv/). Dalla cartella del repository:
+---
+
+## 🚀 Iniziare
+
+Servono Python **3.11+** e [uv](https://docs.astral.sh/uv/). Dalla cartella del repository:
 
 ```powershell
 uv sync --python 3.11 --locked
 ```
 
-### Provare senza dati reali
+**Solo per vedere com'è fatto**, senza dati reali:
 
 ```powershell
 uv run --locked epah examples synthetic --out-dir work/prova-01
 ```
 
-Aprire `work/prova-01/hub/index.html` (atlante e schede) e `work/prova-01/comuni/index.html` (vista per Comune). Comuni e valori sono fittizi. [Dettagli](docs/v0_4_synthetic_example.md).
+Aprire `work/prova-01/hub/index.html` e `work/prova-01/comuni/index.html`. Comuni e valori sono fittizi.
 
-### Lavorare con i dati reali (sul proprio computer)
+## 🧭 Con i dati reali, in cinque passi
 
-| Passo | Comando | Cosa fa |
+Tutto resta sul tuo computer, in `work/` (esclusa da Git).
+
+```powershell
+# 1. Una volta sola: crea work/dati-reali/ con una sottocartella per fonte
+uv run --locked epah dati init
+
+# 2. Copia il CONTENUTO del bundle pilota (non la cartella)
+Copy-Item "C:\percorso\v0.1.0-pilot\*" work\dati-reali\pilota\ -Recurse
+
+# 3. Controlla cosa c'è e cosa manca
+uv run --locked epah dati inventario
+
+# 4. Costruisci atlante, schede e controlli (nuova cartella in work/runs/)
+uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
+
+# 5. Apri la vista per Comune dell'ultima run riuscita
+uv run --locked epah dashboard comuni
+```
+
+Ogni run va in una cartella nuova con la data e le precedenti restano. `epah runs elenco` le mostra tutte.
+
+## 📊 Da dove arrivano i 16 indicatori dell'atlante
+
+| Indicatori | Come ottenerli | Cartella in `work/dati-reali/` |
 | --- | --- | --- |
-| 1. Una volta | `uv run --locked epah dati init` | Crea `work/dati-reali/` con una sottocartella per fonte. Git la esclude: i dati non vanno su GitHub |
-| 2. Copiare i dati | `Copy-Item "...\v0.1.0-pilot\*" work\dati-reali\pilota\ -Recurse` | Il **contenuto** del bundle pilota, non la cartella; le altre fonti nelle rispettive sottocartelle |
-| 3. Controllare | `uv run --locked epah dati inventario` | Fonti presenti, lacune e problemi; non modifica nulla |
-| 4. Costruire | `uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete` | Nuova cartella `work/runs/AAAAMMGG-HHMMSS` con atlante, schede, CSV e controlli |
-| 5. Vista per Comune | `uv run --locked epah dashboard comuni` | `comuni.html` nell'ultima run riuscita |
+| 9 indicatori della base pilota (anziani, reddito, edifici, gradi-giorno, altitudine, SNAI, accessibilità) | Bundle pilota v0.1 | `pilota/` |
+| **H05**, APE residenziali in classe F/G | `epah fonti ape-fg --installa` | `h05/` |
+| **Abitazioni non occupate da residenti** | `epah fonti abitazioni --installa` | `abitazioni/` |
+| **H47**, residenti 0–11 anni | ZIP del workflow GitHub *v0.3 ISTAT POSAS 2026 official source QA* ([come](docs/v0_3_visual_atlas.md)) | `h47/` |
+| **H50**, istruzione; **H46**, disoccupazione | Pacchetti di anteprima ISTAT ([H50](docs/v0_3_h50_education_candidate.md), [H46](docs/v0_3_h46_official_normalization_and_independent_audit.md)) | `h50/`, `h46/` |
+| **H03/H04**, gradi-giorno climatici | Griglie giornaliere ARPA ([guida](docs/v0_3_h03_nwioi_netcdf_extraction.md)) | `h03/`, `h04/` |
 
-Guide: [cartella dati e inventario](docs/v0_5_local_data_folder.md) · [dashboard per Comune](docs/v0_4_municipal_dashboard.md) · [guida sviluppatore](docs/v0_4_developer_guide.md).
+Gli indicatori mancanti restano visibili come "non acquisiti": un dato assente non vale mai zero.
 
-### Cosa si trova in una run
+## 🔎 Anteprime da fonti online
 
-| File | Uso |
+Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune in una sezione separata, **fuori dall'atlante**.
+
+| Comando | Cosa aggiunge |
 | --- | --- |
-| `hub/index.html` | Punto di ingresso: atlante, schede A4, sintesi PDF |
-| `comuni.html` | Tutti gli indicatori di un Comune, con assenze esplicite |
-| `run.json` | Stato (`technical_review_incomplete`/`_ready` = riuscita, `failed` = fermata), indicatori presenti e mancanti, hash |
-| `logs/` · `qa/` | Log di ogni passo e controlli indipendenti |
+| `epah fonti istat-famiglie` | Famiglie di una persona e di 5 o più componenti (ISTAT) |
+| `epah fonti gas` | Rete gas presente o "Comune non in gas"; consumo domestico per famiglia (Regione Piemonte) |
+| `epah fonti fermate` | Fermate autobus per Comune (registro regionale TPL) |
 
-### Se qualcosa si blocca
+Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
 
-- `!!` nell'inventario: la riga sotto spiega cosa correggere (ad esempio bundle copiato in una sottocartella).
-- `BLOCKED: Stage atlas failed`: leggere `work/runs/<ultima run>/logs/atlas.log`.
-- Ogni run usa una cartella nuova. `uv run --locked epah runs elenco` mostra lo stato di tutte; `epah runs pulisci` sposta quelle fallite in `work/runs/_da_cancellare/` (niente viene cancellato: svuotarla a mano).
+## 🛟 Se qualcosa si blocca
 
-## Come è organizzato il repository
+| Messaggio | Cosa fare |
+| --- | --- |
+| `!!` in `epah dati inventario` | La riga sotto spiega il problema, per esempio il bundle copiato in una sottocartella |
+| `BLOCKED: Stage atlas failed` | Leggere `work/runs/<ultima run>/logs/atlas.log` |
+| Tante run fallite | `epah runs pulisci` le sposta in `work/runs/_da_cancellare/`, da svuotare a mano |
+| Non ricordi un comando | `uv run --locked epah --help`: i comandi quotidiani sono in cima |
 
-| Cartella | Contenuto | Da guardare per primo |
-| --- | --- | --- |
-| [`docs/`](docs/index.md) | Guide, metodologia, indicatori, release e storico | [Indice della documentazione](docs/index.md) |
-| [`scripts/`](scripts/README.md) | Comandi Python, raggruppati per versione e funzione | [Guida agli script](scripts/README.md) |
-| `src/epah_diagnosis/` | Libreria e CLI `epah` | `workflow_cli.py` |
-| `config/` | Catalogo canonico dei 9 indicatori, fonti, configurazioni release | `indicators.json` |
-| `data/` | Registro dei 27 Comuni, serie canoniche validate, riferimenti e inventario EPAH v0.3 | `municipalities.csv`, `reference/epah_v0_3_*.csv` |
-| `tests/` | Test automatici su dati sintetici (nessun dato territoriale reale) | — |
-| `.github/workflows/` | CI, controlli dei dati protetti, pubblicazione manuale delle release | `ci.yml` |
+## 📚 Per approfondire
 
-`outputs/`, `data/downloads/`, `artifacts/` e `work/` sono **locali** e ignorati da Git.
+- **Guide d'uso:** [cartella dati](docs/v0_5_local_data_folder.md) · [dashboard per Comune](docs/v0_4_municipal_dashboard.md) · [fonti online](docs/v0_5_fonti_online.md) · [indice completo](docs/index.md)
+- **Metodo:** [metodologia v0.5](docs/v0_5_methodology.md) · [decisioni scientifiche aperte](docs/v0_4_scientific_decisions.md) · [governance](docs/governance.md)
+- **Storico:** [versioni v0.2–v0.4](docs/v0_5_storico_versioni.md) · [note di release v0.5.0](docs/releases/v0.5.0.md) · [workflow CI](docs/ci_workflows.md)
 
-## Stato dei dati
+<details>
+<summary><strong>🗂️ Com'è organizzato il repository</strong></summary>
 
-- **Base canonica:** 9 indicatori/descrittori per 27 Comuni (bundle pilota v0.1), accettati dall'esperto come release pilota tecnica, non come diagnosi istituzionale.
-- **Candidati EPAH:** H47, H50, H46, H03, H04, H05 e abitazioni non occupate hanno pipeline e, in parte, anteprime locali; nessuno entra nel catalogo canonico senza decisione esplicita. [Chiusura v0.4](docs/v0_4_technical_closeout.md) · [consegna v0.5 selezionata](docs/v0_4_v05_closeout_20261126.md) · [metodologia v0.5](docs/v0_5_methodology.md).
-- **Storico:** comandi e prodotti v0.2–v0.4 restano disponibili: [storico delle versioni](docs/v0_5_storico_versioni.md) · [note di release v0.5.0](docs/releases/v0.5.0.md).
+| Cartella | Contenuto |
+| --- | --- |
+| [`src/epah_diagnosis/`](src/epah_diagnosis) | Libreria e comando `epah` |
+| [`scripts/`](scripts/README.md) | Script per fonte e versione |
+| [`docs/`](docs/index.md) | Guide, metodologia, indicatori, release |
+| `config/` | Catalogo dei 9 indicatori canonici e configurazioni delle release |
+| `data/` | Registro dei 27 Comuni e serie canoniche validate |
+| `tests/` | Test su dati sintetici, nessun dato territoriale reale |
+| `.github/workflows/` | Controlli automatici ([mappa](docs/ci_workflows.md)) |
 
-## Contribuire e verificare
+`work/`, `outputs/`, `data/downloads/` e `artifacts/` sono locali e non vanno su GitHub.
+
+</details>
+
+<details>
+<summary><strong>🤝 Contribuire</strong></summary>
 
 ```powershell
 uv sync --python 3.11 --locked --group dev
@@ -77,6 +118,8 @@ uv run --locked pytest -q
 uv run --locked python scripts/check_documentation.py
 ```
 
-Regole in [CONTRIBUTING.md](CONTRIBUTING.md) e, per agenti automatici, in `AGENTS.md`: PR piccole e in bozza, nessuna modifica a `data/`, `config/` e release senza decisione umana. La suite verifica il software e le fixture; **non sostituisce** la revisione delle fonti territoriali né l'approvazione dell'Unione Montana o di EPAH. [Governance](docs/governance.md) · [protezione delle modifiche ai dati](docs/data_change_protection.md).
+Regole in [CONTRIBUTING.md](CONTRIBUTING.md) e, per gli agenti automatici, in `AGENTS.md`: PR piccole e in bozza, nessuna modifica a `data/`, `config/` o alle release senza decisione umana. I test verificano il software; **non sostituiscono** la revisione delle fonti né l'approvazione dell'Unione Montana o di EPAH ([protezione dei dati](docs/data_change_protection.md)).
 
-Le mappe GeoJSON usano CRS84/WGS84 e il rendering cartografico EPSG:32632. Non eseguire pulizie distruttive di `data/` o `outputs/`. [Licenza](LICENSE).
+</details>
+
+Mappe in CRS84/WGS84, rendering in EPSG:32632. Non eseguire pulizie distruttive di `data/` o `outputs/`. [Licenza](LICENSE).
