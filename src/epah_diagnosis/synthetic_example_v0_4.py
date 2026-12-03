@@ -71,6 +71,7 @@ def build(out_dir: Path) -> Path:
     from .output_quality_v0_4 import audit, _sha
     from .review_pack_v0_4 import build as build_review
     from .visual_atlas_v0_4 import _render_atlas, STATUS
+    from .municipal_dashboard_v0_5 import build as build_town_dashboard
 
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".epah-synthetic-", dir=out_dir.parent) as temporary:
@@ -85,6 +86,7 @@ def build(out_dir: Path) -> Path:
         _render_atlas(atlas, payload, manifest, registry, geometry, metrics=metrics, evidence={})
         review = build_review(atlas, registry, stage / "review")
         hub = build_hub(atlas, review, stage / "hub")
+        build_town_dashboard(hub / "atlas", stage / "comuni" / "index.html", hub / "sheets")
         qa = stage / "qa"
         qa.mkdir()
         _json(qa / "pack.json", audit(review, atlas=atlas))
@@ -100,12 +102,13 @@ def build(out_dir: Path) -> Path:
             "inputs_sha256": {p.name: _sha(p) for p in sorted((stage / "inputs").iterdir())},
             "artifacts_sha256": {name: _sha(stage / name) for name in (
                 "atlas/atlas_manifest.json", "review/manifest.json", "hub/manifest.json",
-                "qa/pack.json", "qa/hub.json")}}
+                "qa/pack.json", "qa/hub.json", "comuni/index.html")}}
         _json(stage / "run.json", receipt)
         (stage / "README_REVIEW.txt").write_text(
             "ESEMPIO SINTETICO - NON PUBBLICARE\n"
             "Comuni, geometrie e valori fittizi. Nessuna verifica di fonti territoriali.\n"
-            "Aprire hub/index.html. Input sintetici in inputs/, audit in qa/, ricevuta in run.json.\n",
+            "Aprire hub/index.html. Vista per singolo Comune: comuni/index.html.\n"
+            "Input sintetici in inputs/, audit in qa/, ricevuta in run.json.\n",
             encoding="utf-8")
         publish_directory(stage, out_dir)
     return out_dir

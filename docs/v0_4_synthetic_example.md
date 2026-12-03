@@ -38,6 +38,7 @@ synthetic-example-01/
   atlas/    rendering, catalogo, grafici e registro delle evidenze
   review/   osservazioni CSV, metadati e fascicolo HTML/PDF
   hub/      portale offline, sintesi e 27 schede da due pagine
+  comuni/   dashboard per singolo Comune (vedi v0_4_municipal_dashboard.md)
   qa/       audit del fascicolo e del portale, esterni ai prodotti
   run.json  esito, natura sintetica, disponibilità e hash
 ```
@@ -49,7 +50,9 @@ synthetic-example-01/
    dimostrazione, non lo stato delle acquisizioni territoriali reali.
 3. `review/observations.csv` contiene 432 slot, compresi zero e assenze:
    `not_acquired` non è zero. HTML, PDF e schede mostrano lo stesso snapshot.
-4. `qa/pack.json` e `qa/hub.json` conservano i risultati degli audit.
+4. `comuni/index.html` presenta lo stesso `atlas_data.json` del portale un Comune
+   alla volta, con link alle schede PDF; non calcola graduatorie né punteggi.
+5. `qa/pack.json` e `qa/hub.json` conservano i risultati degli audit.
    `run.json` lega con SHA-256 input, manifest dei prodotti e report QA;
    dichiara `source_ingestion_performed: false` e `synthetic_example_ready`.
 
