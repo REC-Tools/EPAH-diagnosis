@@ -101,8 +101,55 @@ dwellings_not_occupied_by_residents`. `--zip` o `--xlsx` usano file già
 scaricati; `--installa` copia in `work/dati-reali/abitazioni` solo se vuota.
 "Non occupate da residenti" **non** significa sfitte né seconde case.
 
+## H27: residenti entro 1 km da una fermata (sezioni di censimento)
+
+```powershell
+uv run --locked epah fonti fermate          # prima, se non c'è già una run fermate-*
+uv run --locked epah fonti fermate-1km
+```
+
+Indicatore **descrittivo di accessibilità, non misura la povertà energetica**.
+Risponde a: quale quota dei residenti vive in una sezione di censimento il cui
+punto rappresentativo dista al massimo 1 000 m, in linea retta, da una fermata
+autobus del registro regionale. Si ispira alla voce dell'Handbook 1 sulle persone
+che vivono a più di 1 km dalla stazione di trasporto pubblico più vicina.
+
+| Voce | Contenuto |
+| --- | --- |
+| Fermate | Pagine GML della run `fermate-*` più recente e completa in `work/fonti` (o `--fermate-run`, o `--pagine` offline). Si usano **tutte** le fermate del Piemonte, anche di Comuni fuori dai 27, perché una fermata oltre il confine comunale può servire una sezione di confine. Le pagine sono verificate contro gli SHA-256 del manifest. Data di riferimento: quella dello scarico (`fermate_run_created_at_utc`) |
+| Sezioni | ISTAT, Basi territoriali 2021, [`R01_21.zip`](https://www.istat.it/storage/cartografia/basi_territoriali/2021/R01_21.zip) (sezioni di censimento Piemonte, shapefile, WGS 84 UTM 32N, EPSG:32632), pagina [basi territoriali e variabili censuarie](https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/). `--zip` usa un file già scaricato |
+| Popolazione | Attributo `POP21` dello stesso shapefile: residenti al censimento 2021. Stesso anno della geometria, nessun incrocio tra file. I dati per sezione 2023 ([`Dati_regionali_2023.zip`](https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip), usato da `abitazioni`) usano le stesse basi 2021 e potrebbero sostituire `POP21` in una PR successiva |
+| Calcolo | Un punto per sezione (centroide di area; se cade fuori dalla sezione, un punto interno), distanza dalla fermata più vicina in EPSG:32632, soglia `<= 1000 m`. Solo `pyshp`, `pyproj` e matematica elementare (già nel lockfile) |
+| Tabelle | `fermate_entro_1km_per_comune.csv`: sezioni e residenti totali e entro 1 km (numeratore e denominatore), quote %, anno; `sezioni_distanza_fermate.csv`: una riga per sezione con punto, distanza e esito. Cartella `work/fonti/distanza-fermate-*`, scritta in staging e pubblicata solo se completa |
+| Dashboard | Scheda di anteprima per Comune, separata dai 16 indicatori dell'atlante, con l'etichetta "Indicatore descrittivo di accessibilità, non misura la povertà energetica" |
+
+Il comando si ferma, senza lasciare cartelle parziali, se mancano i campi
+`PRO_COM`, `SEZ21_ID`, `POP21`, se una sezione è ripetuta, se un Comune non ha
+sezioni con geometria, se una sezione con residenti non ha geometria o se le
+fermate non dichiarano il sistema di riferimento (`--crs-fermate` per indicarlo).
+I campi sono stati verificati sulla documentazione ISTAT (descrizione dei dati
+delle basi territoriali), **non** su un file reale scaricato: alla prima
+esecuzione sul PC controllare `manifest.json` (`campo_*`, `crs_sezioni`,
+`centroidi_fuori_sezione`, `sezioni_senza_geometria`).
+
+**Limiti del metodo.**
+
+- *Centroide, non popolazione.* La popolazione di una sezione è concentrata in un
+  punto che non conosce: il centroide può cadere lontano dalle case, soprattutto
+  nelle sezioni grandi e montane. Un baricentro pesato sulle abitazioni o sugli
+  edifici non è disponibile in forma aperta a livello di sezione.
+- *Linea retta, non percorso a piedi.* Dislivelli, fiumi, assenza di marciapiedi o
+  strade non sono considerati: in montagna la distanza a piedi è molto maggiore.
+- *Fermate senza frequenza.* Una fermata conta anche con poche corse al giorno o
+  servizio sospeso: "entro 1 km" non significa "servito".
+- *Soglia unica e brusca.* 1 000 m inclusi; una sezione a 1 001 m è "fuori".
+- *Anni diversi.* Residenti 2021, fermate allo scarico; sezioni 2021 contro confini
+  comunali successivi non sono riallineate.
+- *Bordo regionale.* Le fermate fuori Piemonte (per esempio in Valle d'Aosta) non
+  sono nel registro e possono far risultare "fuori" sezioni di confine.
+- Nessuna graduatoria né indice composto; non è una prevalenza di povertà energetica.
+
 ## Prossime fonti candidate
 
-Distanza di 1 km dalle fermate con le sezioni di censimento (H27), corse medie
-per nodo (H28), griglie climatiche ARPA per H03/H04. Ciascuna in
+Corse medie per nodo (H28; completerebbe la distanza di 1 km con la frequenza), griglie climatiche ARPA per H03/H04. Ciascuna in
 una PR separata con lo stesso schema.
