@@ -121,6 +121,25 @@ def load_previews(fonti_dir: Path | None) -> dict | None:
                  "year": year, "source": label, "flag": zero,
                  "note": ("Nessuna fermata nel registro regionale: non significa assenza di ogni servizio. "
                           if zero else "") + "Conta le fermate, non la distanza delle abitazioni né le corse."})
+    near = _latest(fonti_dir, "distanza-fermate", "fermate_entro_1km_per_comune.csv",
+                   lambda m: bool(m.get("coverage")) and m["coverage"].split("/")[0] == m["coverage"].split("/")[-1])
+    if near:
+        folder, manifest = near
+        label = "Regione Piemonte (fermate TPL) e ISTAT (sezioni di censimento 2021)"
+        sources.append(_source(folder, "fermate_entro_1km_per_comune.csv", label,
+                               manifest.get("reference_year_population", "")))
+        caveat = ("Indicatore descrittivo di accessibilità, non misura la povertà energetica. "
+                  "Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano "
+                  "la frequenza del servizio.")
+        for code, row in _rows(folder / "fermate_entro_1km_per_comune.csv").items():
+            empty = not row.get("quota_popolazione_entro_1km_pct")
+            by_code.setdefault(code, []).append(
+                {"id": "H27_1km", "label": "Residenti entro 1 km da una fermata autobus",
+                 "value": "" if empty else f"{_num(row['quota_popolazione_entro_1km_pct'])} %",
+                 "detail": f"{row['popolazione_entro_1km']} su {row['popolazione']} residenti; "
+                           f"{row['sezioni_entro_1km']} su {row['sezioni']} sezioni",
+                 "year": row.get("anno_popolazione", ""), "source": label, "flag": empty,
+                 "note": caveat})
     if not sources:
         return None
     return {"sources": sources, "by_code": by_code}
