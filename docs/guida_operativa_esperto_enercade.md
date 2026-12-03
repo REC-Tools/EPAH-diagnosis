@@ -1,0 +1,452 @@
+# Guida operativa per Windows (PowerShell): esperto EPAH ed Enercade
+
+Destinatari: l'esperto EPAH e Enercade, i primi due utenti che preparano gli
+output con dati reali sul proprio computer.
+
+Stato di tutto ciò che si produce: `technical_draft_do_not_publish`. Sono bozze
+tecniche, senza approvazione scientifica. Una run riuscita non significa che i
+risultati siano validi o pubblicabili.
+
+> [!IMPORTANT]
+> - I dati reali restano sul PC, nella cartella `work/` (esclusa da Git).
+> - La cartella `work/dati-reali/riservato/` **non esce mai dal PC**: niente
+>   questionari, contatti o materiale personale su GitHub, nel sito o in una PR.
+> - Gli indicatori descrivono il territorio. Non misurano la povertà energetica
+>   delle famiglie, e non ci sono graduatorie né punteggi compositi.
+
+Tutti i comandi si lanciano dalla cartella del repository, in PowerShell.
+I comandi sono verificati con `uv run --locked epah --help` e con `epah COMANDO --help`.
+I messaggi di errore citati qui vengono dal codice (`src/epah_diagnosis/`).
+
+---
+
+## 0. Cosa serve (una volta)
+
+- Windows con PowerShell.
+- **Git per Windows**, per `git pull` e per il push del sito.
+- **uv**, il gestore di Python e dei pacchetti usato dal progetto.
+- Connessione internet solo per i comandi `epah fonti ...` e per scaricare gli
+  artefatti di GitHub. Il resto funziona offline.
+
+### 0.1 Installare uv
+
+Aprire PowerShell e lanciare (il comando è quello della
+[documentazione ufficiale di uv](https://docs.astral.sh/uv/getting-started/installation/)):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Chiudere e riaprire PowerShell, poi verificare:
+
+```powershell
+uv --version
+```
+
+Se `uv` non viene trovato, riaprire PowerShell. Se resta non trovato, controllare
+il PATH con il manutentore (da verificare sul PC).
+
+---
+
+## 1. Aggiornare il repository
+
+Dalla cartella del repository (quella clonata da GitHub):
+
+```powershell
+git pull
+```
+
+Poi installare le dipendenze, con la versione bloccata nel file `uv.lock`:
+
+```powershell
+uv sync --python 3.11 --locked
+```
+
+- `--locked` usa esattamente le versioni del progetto. Non cambiarlo.
+- Il comando può scaricare anche l'interprete Python 3.11 (da verificare sul PC).
+- Se `git pull` segnala modifiche locali ai file tracciati, non forzare nulla:
+  chiedere al manutentore prima di proseguire.
+
+---
+
+## 2. Creare la cartella dei dati reali (una volta)
+
+```powershell
+uv run --locked epah dati init
+```
+
+- **Cosa fa:** crea `work/dati-reali/` con una sottocartella per ogni fonte e un file
+  `LEGGIMI.txt`. Non sovrascrive file già presenti, quindi si può ripetere.
+- **Dove va:** `work\dati-reali\`.
+- Le sottocartelle sono: `pilota`, `h47`, `h50`, `h46`, `h03`, `h04`, `h05`,
+  `abitazioni` e `riservato`.
+
+### 2.1 Copiare il bundle pilota
+
+Il bundle pilota v0.1 (`v0.1.0-pilot`) è obbligatorio. Copiare il **contenuto**
+della cartella, non la cartella stessa (da verificare dove si trova il bundle
+sul PC: chiederlo al manutentore):
+
+```powershell
+Copy-Item "C:\percorso\v0.1.0-pilot\*" work\dati-reali\pilota\ -Recurse
+```
+
+Dentro `pilota\` devono stare direttamente questi file:
+`release_manifest.json`, `municipality_profile.csv` e `municipality_profile.geojson`.
+
+Se la copia crea una sottocartella `v0.1.0-pilot` dentro `pilota\`, l'inventario
+lo segnala con un messaggio del tipo: *"I file del bundle sono nella sottocartella
+'...': spostare il suo contenuto direttamente in pilota/"*. Spostare i file a mano
+nella cartella `pilota\` e rilanciare l'inventario.
+
+### 2.2 Mettere lo ZIP di H47
+
+H47 (residenti 0-11 anni) viene dall'artefatto del workflow GitHub
+*v0.3 ISTAT POSAS 2026 official source QA*, con nome
+`posas-2026-h47-technical-review`. La procedura è descritta in
+[visual atlas v0.3](v0_3_visual_atlas.md) e nell'[audit H47](v0_3_h47_source_reproduction_audit.md).
+
+1. Aprire la pagina **Actions** del repository su GitHub e scegliere l'ultima
+   esecuzione riuscita del workflow *v0.3 ISTAT POSAS 2026 official source QA*.
+   Serve un account GitHub con accesso al repository.
+2. Scaricare l'artefatto `posas-2026-h47-technical-review`.
+3. Verificare che lo ZIP contenga il file `h47_independent_reproduction_audit.json`
+   con schema `2.0` e `sex_totals_verified` uguale a `true`. Un artefatto senza
+   questa ricevuta **non basta**.
+4. Mettere **un solo** file `.zip` in `work\dati-reali\h47\`, senza altri file.
+
+```powershell
+Copy-Item "$HOME\Downloads\posas-2026-h47-technical-review.zip" work\dati-reali\h47\
+```
+
+- Se l'artefatto è scaduto, rilanciare il workflow da GitHub Actions. Non
+  modificare a mano l'hash ufficiale ISTAT.
+- In `h47\` può esserci un solo ZIP. Con due file o con file diversi, lo stato
+  diventa `!!` (vedi sotto).
+
+---
+
+## 3. Controllare cosa c'è (inventario)
+
+```powershell
+uv run --locked epah dati inventario
+```
+
+- **Cosa fa:** elenca per ogni sottocartella se è presente, vuota o non valida, con
+  numero di file, dimensione e impronta SHA-256. Mostra anche le lacune. **Non
+  modifica nulla.**
+- **Dove va:** solo a schermo. Per il formato per i controlli automatici, aggiungere `--json`.
+- Legenda: `OK` presente · `--` vuota o assente · `!!` non valida (con la riga
+  `->` che spiega il problema).
+- La riga finale dice `Pronto: ...` oppure `BLOCCANTE: ...`.
+
+L'inventario controlla solo la **presenza** dei file, non il loro contenuto. La
+verifica vera la fanno i programmi di costruzione e di audit.
+
+---
+
+## 4. Fonti online (opzionali, una per una)
+
+Questi comandi scaricano fonti pubbliche e preparano anteprime da revisionare.
+Ogni comando crea una cartella **nuova** dentro `work\fonti\`, con la data e l'ora
+nel nome, quindi si può rilanciare senza perdere le prove precedenti.
+
+Dettagli e cautele di ogni fonte: [fonti pubbliche online](v0_5_fonti_online.md).
+
+| Comando | Cosa produce | Dove va |
+| --- | --- | --- |
+| `epah fonti istat-famiglie` | Famiglie di 1 persona e di 5 o più componenti (ISTAT) | `work\fonti\istat-famiglie-<data-ora>\famiglie_per_comune.csv` |
+| `epah fonti gas` | Rete gas e consumo domestico per Comune (Regione Piemonte) | `work\fonti\gas-<data-ora>\gas_per_comune.csv` |
+| `epah fonti ape-fg --installa` | H05: APE residenziali in classe F/G | `work\fonti\ape-fg-<data-ora>\h05\`, e con `--installa` copia in `work\dati-reali\h05\` |
+| `epah fonti abitazioni --installa` | Abitazioni non occupate da residenti (ISTAT 2023) | `work\fonti\abitazioni-<data-ora>\abitazioni\`, e con `--installa` copia in `work\dati-reali\abitazioni\` |
+| `epah fonti fermate` | Fermate autobus per Comune (registro regionale TPL) | `work\fonti\fermate-<data-ora>\fermate_per_comune.csv` |
+
+Ogni cartella contiene anche originali, codebook, manifest con SHA-256 e
+`riepilogo.json` quando la fonte lo prevede. La dashboard usa le anteprime più
+recenti che coprono i 27 Comuni.
+
+### 4.1 `epah fonti istat-famiglie`
+
+```powershell
+uv run --locked epah fonti istat-famiglie
+```
+
+- Scarica da ISTAT. Se la rete non funziona, usare un export già scaricato:
+  `--structure-file struttura.xml --data-file dati.csv`. Servono **entrambi**.
+- Le celle vuote possono diventare zero solo se le classi sommano al totale
+  del Comune; le ricostruzioni sono elencate in `zeri_ricostruiti`.
+- Anteprima per la revisione: non entra nell'atlante a 16 indicatori.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `Attesi 27 Comuni, trovati N` | Il registro Comuni non è quello atteso. Non correggere a mano: avvisare il manutentore. |
+| `Nessun anno con tutti i 27 Comuni` | La fonte non ha un anno completo. Il comando non inventa dati. Attendere o segnalare. |
+| `Non riesco a riconoscere senza ambiguità la dimensione 'numero di componenti'` | Le etichette ISTAT sono cambiate. Vedere `codebook.json` nella cartella di prova (`mapping_needed`) e chiedere al manutentore. |
+| `ISTAT HTTP ...` o `Errore di rete verso ISTAT` | Riprovare più tardi, oppure usare la modalità offline descritta sopra. |
+| `Per la modalità offline servono sia --structure-file sia --data-file` | Passare entrambi i file, non uno solo. |
+| `Destinazione già esistente` | Rilanciare senza `--out-dir`: il nome viene creato con data e ora. |
+
+Quando compare `Le prove sono in ...`, la cartella indicata contiene gli originali
+scaricati: conservarli e non cancellarli.
+
+### 4.2 `epah fonti gas`
+
+```powershell
+uv run --locked epah fonti gas
+```
+
+- Usa l'acquisizione verificata della Regione Piemonte. Gli anni sono gli ultimi sei;
+  per riusare una acquisizione già fatta senza rete: `--run <cartella>`.
+- `--anni` vale solo per un nuovo download. Con `--run` il comando si ferma.
+- "COMUNE NON IN GAS" è una dichiarazione della Regione. Uno zero di consumo
+  **non dimostra** l'assenza di rete.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `BLOCKED: --anni vale solo per un nuovo download, non con --run` | Togliere `--anni` oppure togliere `--run`. |
+| `La fonte gas non contiene righe per i 27 Comuni negli anni richiesti` | La fonte è incompleta per quegli anni. Provare altri anni con `--anni`, oppure segnalare. |
+| `BLOCKED: FileNotFoundError: ...` | La cartella indicata con `--run` non esiste o è incompleta. Controllare il percorso. |
+
+### 4.3 `epah fonti ape-fg --installa`
+
+```powershell
+uv run --locked epah fonti ape-fg --installa
+```
+
+- Scarica la fotografia corrente degli APE della Regione Piemonte e conta i certificati
+  validi per Comune. Il filtro "residenziale" **non è verificato**.
+- `--installa` copia il pacchetto in `work\dati-reali\h05\`, ma **solo se la cartella è vuota**.
+- Il pacchetto H05 non è una serie storica: la data di riferimento è quella della fotografia.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `BLOCKED: ValueError: H05 richiede certificati validi in tutti i 27 Comuni; mancano: ...` | Il comando non crea zeri per i Comuni mancanti. La cartella `work\fonti\ape-fg-<data-ora>\` resta con `riepilogo.json` che elenca i Comuni senza dati. Conservarla e segnalare. |
+| `BLOCKED: ValueError: La fotografia APE ha più date di riferimento` | La fonte è cambiata durante il download. Rilanciare il comando. |
+| `BLOCKED: FileNotFoundError: Cartella ... assente` | Eseguire prima `uv run --locked epah dati init`. |
+| `BLOCKED: FileExistsError: ... non è vuota` | `h05\` contiene già un pacchetto. Non cancellare i file alla cieca: spostarli in una cartella di copia (per esempio `work\dati-reali\h05-precedente\`) oppure chiedere al manutentore. |
+
+### 4.4 `epah fonti abitazioni --installa`
+
+```powershell
+uv run --locked epah fonti abitazioni --installa
+```
+
+- Scarica lo ZIP ISTAT dei dati per sezione di censimento (dicembre 2023) e somma per Comune
+  le categorie A2, A3 e A8. Se è già scaricato: `--zip <file>` oppure `--xlsx <file>`.
+- "Non occupate da residenti" **non** significa case vuote, sfitte o seconde case.
+- `--installa` copia in `work\dati-reali\abitazioni\`, solo se la cartella è vuota.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `Atteso un solo file Piemonte R01 2023 .xlsx nello ZIP` | Lo ZIP non è quello regionale atteso. Riscaricare o usare `--xlsx`. |
+| `File regionale anomalo: oltre 300 MB` oppure `ZIP ISTAT oltre il limite previsto` | Il file non è quello previsto. Non forzare: avvisare il manutentore. |
+| `A2 + A3 diverso da A8 per [...]: categorie da rivedere a mano` | Il comando si ferma per non nascondere errori. Serve una revisione manuale. |
+| `Comuni senza sezioni nel file` | Il file non copre tutti i 27 Comuni. Controllare la fonte. |
+
+### 4.5 `epah fonti fermate`
+
+```powershell
+uv run --locked epah fonti fermate
+```
+
+- Conta le fermate autobus per Comune dal registro regionale. È solo un primo passo
+  (H27): **non misura frequenza** del servizio (H28, non ancora fatto).
+- Il comando scarica le pagine una dopo l'altra. Se non riesce a completare la
+  lettura, si ferma e non scrive un risultato parziale.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `Il WFS regionale ha risposto con un errore` | Riprovare più tardi. |
+| `Paginazione non conclusa dopo N pagine: dati incompleti` | Non usare la cartella. Riprovare; se persiste, avvisare il manutentore. |
+| `Campo del codice ISTAT del Comune non identificabile` | La struttura della fonte è cambiata. Segnalare. |
+| `Il WFS non ha restituito fermate` | Fonte vuota o non raggiungibile. Riprovare. |
+
+---
+
+## 5. Costruire gli output
+
+```powershell
+uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
+```
+
+- **Cosa fa:** costruisce atlante, schede comunali, controlli e revisione, in sequenza.
+  Si ferma al primo errore.
+- **Dove va:** una cartella nuova `work\runs\AAAAMMGG-HHMMSS\`. Le run precedenti restano.
+- `--allow-incomplete` serve finché mancano dei candidati (per esempio H05 o H03/H04).
+  Le sezioni mancanti restano visibili come "non acquisito": un dato assente non vale zero.
+- In `run.json` la sezione `input_configuration` registra la cartella dati e
+  l'impronta dell'inventario: si sa con quali file è stata fatta la run.
+- Il comando stampa un riepilogo JSON. Il campo `status` in `run.json` può essere:
+  `technical_review_incomplete` o `technical_review_ready` (riuscita),
+  `failed` (fallita), `running` (in corso).
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `Manca il bundle pilota in pilota/: impossibile costruire gli output` | Tornare al punto 2.1. |
+| `Sottocartelle non valide: ... Controllare con 'epah dati inventario'` | Correggere le cartelle con `!!` indicate dall'inventario. |
+| `Do not mix...` oppure `Do not mix --data-dir with individual input options` | Non combinare `--data-dir` con altre opzioni di input (per esempio `--h47-zip`). |
+| `Run output must be outside the data folder` | Non usare una destinazione dentro `work\dati-reali\`. Lasciare il valore predefinito. |
+| `Choose a new run directory; preserve previous evidence` | La cartella indicata esiste già. Lasciare il valore predefinito, oppure scegliere un nome nuovo. |
+| `Incomplete inputs; recover missing candidates or explicitly use --allow-incomplete` | Mancano dei candidati. Aggiungere `--allow-incomplete`, oppure completare le fonti. |
+| `Stage <nome> failed; inspect this run's logs` (`BLOCKED: Stage atlas failed` nei messaggi storici) | Aprire `work\runs\<run>\logs\<nome>.log` e leggere l'ultima riga di errore. |
+| `Missing or unsuccessful independent audit: <file>` | Un controllo indipendente non ha prodotto il file. Non ignorarlo: leggere i log e segnalare. |
+| `Atlas does not satisfy the 27 x 16 technical snapshot contract` | L'atlante non ha 27 Comuni per 16 indicatori. Segnalare. |
+| `Missing reviewed script: ...; use a source checkout` | Non si sta usando un vero checkout del repository. Tornare alla cartella clonata e rilanciare. |
+
+Se la run finisce con `failed`, non ripetere il comando nella stessa cartella: il
+programma non la sovrascrive. Lanciare di nuovo senza `--out-dir`.
+
+---
+
+## 6. Vista per Comune
+
+```powershell
+uv run --locked epah dashboard comuni
+```
+
+- **Cosa fa:** crea `comuni.html` nell'ultima run riuscita (o in quella indicata con
+  `--run-dir work\runs\AAAAMMGG-HHMMSS`).
+- **Dove va:** dentro la cartella della run, per esempio `work\runs\<run>\comuni.html`.
+- Aprirlo con un doppio clic nel browser. La pagina porta la scritta
+  "BOZZA TECNICA - NON PUBBLICARE".
+- Le anteprime online (`work\fonti\`) compaiono in una sezione separata, fuori
+  dall'atlante. Per escluderle: `--senza-anteprime`.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `BLOCKED: Nessuna run riuscita in ...` | Lanciare prima `epah outputs run` (punto 5). |
+| `La run ... non contiene hub/atlas/atlas_data.json` | La run non è completa. Usare un'altra run o rilanciare. |
+| `Destinazione già esistente, scegliere un nuovo file` | Il file `comuni.html` c'è già nella run. Usare `--out` con un nome nuovo, oppure lasciare il percorso predefinito. |
+
+---
+
+## 7. Pubblicare le bozze sul sito (GitHub Pages)
+
+Il sito pubblica solo l'ultima run riuscita, con la barra "BOZZA TECNICA" in
+ogni pagina. La decisione di pubblicare è del manutentore (decisione del
+**3 dicembre 2026**, riportata in `AGENTS.md`): **prima di fare il push, confermare
+con il manutentore.** Il push su `main` avvia la pubblicazione.
+
+### 7.1 Preparare la cartella `site\`
+
+```powershell
+uv run --locked epah sito prepara
+```
+
+- **Cosa fa:** sostituisce la cartella `site\` con l'ultima run riuscita, ricrea
+  `comuni.html` e toglie i percorsi del PC (per esempio `C:\Users\...`).
+- Si ferma se trova un file della cartella `riservato` o un percorso locale rimasto.
+- Se `site\` esiste ma non è un sito EPAH, si ferma: non cancellare la cartella a mano.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (inizio) | Cosa fare |
+| --- | --- |
+| `File della cartella riservata nel sito: ...` | **Fermarsi.** Non pubblicare. Togliere il file dal sito e avvisare il manutentore. |
+| `Percorso locale rimasto in ...; sito non preparato` | Non pubblicare. Segnalare il file. |
+| `La run ... non contiene hub/index.html` | La run non è completa. Usarne un'altra. |
+| `... esiste ma non è un sito EPAH; scegliere un'altra cartella` | Usare `--out-dir` con un nome diverso, oppure chiedere al manutentore. |
+| `Nessuna run riuscita in ...` | Lanciare prima `epah outputs run`. |
+
+### 7.2 Commit e push
+
+Solo dopo aver preparato il sito con successo e aver avuto conferma:
+
+```powershell
+git add site
+git commit -m "sito: aggiorna"
+git push
+```
+
+- Il workflow `pages.yml` ricontrolla percorsi locali e cartella riservata, poi pubblica.
+- Dopo un paio di minuti il sito è su <https://rec-tools.github.io/EPAH-diagnosis/>.
+- Il push va fatto su `main` (direttamente o con una PR): la modalità va confermata
+  con il manutentore (da verificare).
+- Non aggiungere a Git nessun altro file: non `work\`, non `riservato\`, non `data\`.
+
+Riferimento: [sito GitHub Pages](v0_5_github_pages.md).
+
+---
+
+## 8. Gestire le run
+
+```powershell
+uv run --locked epah runs elenco
+uv run --locked epah runs pulisci --prova
+uv run --locked epah runs pulisci
+```
+
+- `elenco` mostra per ogni run stato, dimensione, indicatori presenti, se c'è
+  `comuni.html`, e il passo in cui una run fallita si è fermata. Segna l'ultima riuscita.
+- `pulisci --prova` mostra cosa sposterebbe, senza farlo. Usarlo sempre prima.
+- `pulisci` sposta **solo** le run con stato `failed` in `work\runs\_da_cancellare\`.
+  Nessun file viene cancellato. La cartella `_da_cancellare` si svuota a mano,
+  dopo aver controllato.
+- Le run riuscite, in corso o senza `run.json` leggibile non vengono toccate.
+
+---
+
+## 9. La cartella `riservato\`
+
+- `work\dati-reali\riservato\` serve per questionari, contatti e altro materiale personale.
+- I comandi non la leggono, non la elencano per nome e non la includono nella catena
+  degli output. L'inventario conta solo quanti file ci sono.
+- **Mai** copiare questo materiale nel repository, nel sito, in una PR o in una
+  chat. Il sito si ferma se la trova, ma la regola resta la nostra.
+
+---
+
+## 10. Riepilogo dei comandi, in ordine
+
+```powershell
+git pull
+uv sync --python 3.11 --locked
+uv run --locked epah dati init
+Copy-Item "C:\percorso\v0.1.0-pilot\*" work\dati-reali\pilota\ -Recurse
+uv run --locked epah dati inventario
+uv run --locked epah fonti istat-famiglie
+uv run --locked epah fonti gas
+uv run --locked epah fonti ape-fg --installa
+uv run --locked epah fonti abitazioni --installa
+uv run --locked epah fonti fermate
+uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
+uv run --locked epah dashboard comuni
+uv run --locked epah sito prepara
+git add site
+git commit -m "sito: aggiorna"
+git push
+uv run --locked epah runs elenco
+uv run --locked epah runs pulisci --prova
+```
+
+Le fonti del punto 4 sono opzionali. Ognuna va lanciata una volta alla volta e
+controllata prima della successiva.
+
+---
+
+## Quando chiedere aiuto
+
+Chiedere al manutentore prima di procedere se:
+
+- un messaggio non è nelle tabelle sopra;
+- `epah dati inventario` mostra `BLOCCANTE` dopo aver copiato il bundle;
+- una fonte cambia struttura (`mapping_needed`, `Attesi 27 Comuni`);
+- si vuole pubblicare il sito o cambiare file in `site\`;
+- un file del `riservato\` sembra finito fuori dalla sua cartella.
+
+Per la lista delle decisioni ancora aperte: [nota per il gruppo di lavoro](nota_decisioni_gruppo_di_lavoro.md).
+Per i comandi e la struttura del progetto: [cartella dati reali](v0_5_local_data_folder.md) e [fonti online](v0_5_fonti_online.md).

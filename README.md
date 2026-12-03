@@ -90,6 +90,8 @@ Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
 
 ## 📚 Per approfondire
 
+- **Guida per Windows (esperto EPAH ed Enercade):** [passo per passo in PowerShell](docs/guida_operativa_esperto_enercade.md)
+- **Per il gruppo di lavoro:** [nota delle decisioni aperte](docs/nota_decisioni_gruppo_di_lavoro.md)
 - **Guide d'uso:** [cartella dati](docs/v0_5_local_data_folder.md) · [dashboard per Comune](docs/v0_4_municipal_dashboard.md) · [fonti online](docs/v0_5_fonti_online.md) · [indice completo](docs/index.md)
 - **Metodo:** [metodologia v0.5](docs/v0_5_methodology.md) · [decisioni scientifiche aperte](docs/v0_4_scientific_decisions.md) · [governance](docs/governance.md)
 - **Storico:** [versioni v0.2–v0.4](docs/v0_5_storico_versioni.md) · [note di release v0.5.0](docs/releases/v0.5.0.md) · [workflow CI](docs/ci_workflows.md)
