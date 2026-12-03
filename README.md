@@ -47,7 +47,7 @@ Guide: [cartella dati e inventario](docs/v0_5_local_data_folder.md) · [dashboar
 
 - `!!` nell'inventario: la riga sotto spiega cosa correggere (ad esempio bundle copiato in una sottocartella).
 - `BLOCKED: Stage atlas failed`: leggere `work/runs/<ultima run>/logs/atlas.log`.
-- Ogni run usa una cartella nuova; quelle precedenti restano come traccia e si possono cancellare a mano.
+- Ogni run usa una cartella nuova. `uv run --locked epah runs elenco` mostra lo stato di tutte; `epah runs pulisci` sposta quelle fallite in `work/runs/_da_cancellare/` (niente viene cancellato: svuotarla a mano).
 
 ## Come è organizzato il repository
 
