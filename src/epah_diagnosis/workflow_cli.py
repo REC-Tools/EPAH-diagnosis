@@ -33,13 +33,45 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
+_DAILY = ("dati", "outputs", "dashboard", "examples")
+_CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
+_HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
+_HELP_EPILOG = """uso quotidiano con i dati reali:
+  epah dati init                       crea work/dati-reali/ (una volta)
+  epah dati inventario                 fonti presenti, lacune e problemi
+  epah outputs run --data-dir work/dati-reali --allow-incomplete
+  epah dashboard comuni                vista per Comune dell'ultima run riuscita
+
+prova senza dati reali:
+  epah examples synthetic --out-dir work/prova-01
+
+Dettagli: README.md (Inizia qui) e 'epah COMANDO --help'.
+Tutti gli output sono technical_draft_do_not_publish."""
+
+
+def _organise_help(command) -> None:
+    """Order the command list for readers and tag groups; parsing is unchanged."""
+    order = (*_DAILY, *_CHECKS, *_HISTORICAL)
+    actions = {action.dest: action for action in command._choices_actions}
+    if set(actions) != set(order):
+        raise RuntimeError("Help groups out of date: " + ", ".join(sorted(set(actions) ^ set(order))))
+    for name in _CHECKS:
+        actions[name].help = "[controlli] " + actions[name].help
+    for name in _HISTORICAL:
+        actions[name].help = "[storico v0.1-v0.2] " + actions[name].help
+    command._choices_actions[:] = [actions[name] for name in order]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="epah",
-        description="Guarded EPAH diagnosis commands (territorial workflows require source checkout)",
+        description="EPAH diagnosis - comandi protetti (i flussi territoriali richiedono il checkout dei sorgenti).",
+        epilog=_HELP_EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    command = parser.add_subparsers(dest="command", required=True)
+    command = parser.add_subparsers(dest="command", required=True, metavar="COMANDO",
+                                    title="comandi (uso quotidiano in cima, storici in fondo)")
 
     command.add_parser("status", help="Report pilot input availability and canonical readiness")
 
@@ -73,17 +105,17 @@ def main(argv: list[str] | None = None) -> int:
     pipeline.add_argument("pipeline_args", nargs=argparse.REMAINDER,
                           help="plan|run --profile <name> --out-dir <fresh-folder> ...")
 
-    outputs = command.add_parser("outputs", help="Plan or run the offline v0.4 output chain")
+    outputs = command.add_parser("outputs", help="Costruisce atlante, schede e controlli (usare --data-dir work/dati-reali)")
     outputs.add_argument("outputs_args", nargs=argparse.REMAINDER,
                          help="plan|run --bundle <pilot> --out-dir <new-run> ...")
 
-    dati = command.add_parser("dati", help="Fixed local real-data folder: init and source/gap inventory")
+    dati = command.add_parser("dati", help="Cartella dei dati reali: init e inventario di fonti e lacune")
     dati.add_argument("dati_args", nargs=argparse.REMAINDER, help="init|inventario [--dir work/dati-reali]")
 
     methodology = command.add_parser("methodology", help="Check v0.5 proposal metadata; not scientific approval")
     methodology.add_argument("methodology_args", nargs=argparse.REMAINDER)
 
-    examples = command.add_parser("examples", help="Generate audited fictional examples without source data")
+    examples = command.add_parser("examples", help="Esempio completo con dati fittizi, senza fonti reali")
     example_actions = examples.add_subparsers(dest="example_command", required=True)
     synthetic = example_actions.add_parser("synthetic", help="Build the offline v0.4 demonstration")
     synthetic.add_argument("--out-dir", type=Path, required=True, help="New output directory; never overwritten")
@@ -112,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     analysis_v02.add_argument("--bundle", type=Path)
     analysis_v02.add_argument("--out-dir", type=Path)
 
-    dashboard = command.add_parser("dashboard", help="Create offline technical dashboard")
+    dashboard = command.add_parser("dashboard", help="Vista per Comune dall'ultima run (comuni); v0.2 storica")
     dashboard_actions = dashboard.add_subparsers(dest="dashboard_version", required=True)
     dashboard_v02 = dashboard_actions.add_parser("v0.2")
     dashboard_v02.add_argument("--analysis-dir", type=Path)
@@ -144,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     compare.add_argument("first", type=Path)
     compare.add_argument("second", type=Path)
 
+    _organise_help(command)
     args = parser.parse_args(argv)
 
     if args.command == "status":

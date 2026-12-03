@@ -207,3 +207,33 @@ def test_synthetic_example_reports_existing_destination_as_failure(tmp_path, cap
     assert error.value.code == 2
     assert "BLOCKED:" in capsys.readouterr().err
     assert marker.read_bytes() == b"preserve"
+
+
+def test_help_lists_daily_commands_first_and_tags_historical(capsys):
+    with pytest.raises(SystemExit) as error:
+        cli.main(["--help"])
+    assert error.value.code == 0
+    text = capsys.readouterr().out
+    listed = [line.split()[0] for line in text.splitlines()
+              if line.startswith("    ") and line.split()[0] in cli._DAILY + cli._CHECKS + cli._HISTORICAL]
+    assert listed == [*cli._DAILY, *cli._CHECKS, *cli._HISTORICAL]
+    for name in cli._HISTORICAL:
+        assert any(line.split()[:1] == [name] for line in text.splitlines())
+    assert text.count("[storico v0.1-v0.2]") == len(cli._HISTORICAL)
+    assert "epah dati inventario" in text and "technical_draft_do_not_publish" in text
+
+
+def test_help_groups_cover_every_command():
+    import argparse
+    parser = argparse.ArgumentParser()
+    command = parser.add_subparsers()
+    command.add_parser("nuovo", help="x")
+    with pytest.raises(RuntimeError, match="nuovo"):
+        cli._organise_help(command)
+
+
+def test_historical_commands_still_parse(monkeypatch):
+    calls = []
+    monkeypatch.setattr(cli, "_script", lambda *args: calls.append(args) or 0)
+    assert cli.main(["audit", "v0.2", "--dir", "x"]) == 0
+    assert calls == [("check_v0_2_review_package.py", "--dir", "x")]
