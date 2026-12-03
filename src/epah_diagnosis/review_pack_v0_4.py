@@ -27,6 +27,7 @@ from epah_diagnosis.atlas_observations_v0_4 import build as export_observations,
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES, verify_artifacts
 from epah_diagnosis.brand_v0_5 import branded
+from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 
 STATUS = "technical_draft_do_not_publish"
 NOTICE = "BOZZA TECNICA - NON PUBBLICARE. Nessuna misura di povertà energetica familiare."
@@ -142,16 +143,36 @@ metric.addEventListener("change",redraw);query.addEventListener("input",redraw);
 
 def _pdf(path: Path, rows: list[dict[str, str]], metrics: list[dict], *, synthetic_fixture: bool = False) -> None:
     document = SimpleDocTemplate(str(path), pagesize=landscape(A4),
-                                 leftMargin=32, rightMargin=32, topMargin=38, bottomMargin=35,
+                                 leftMargin=32, rightMargin=32, topMargin=46, bottomMargin=34,
                                  title="EPAH v0.4 - Fascicolo tecnico non pubblicabile")
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="EPAHNote", parent=styles["Normal"], fontSize=8.4, leading=12))
-    styles.add(ParagraphStyle(name="EPAHCell", parent=styles["Normal"], fontSize=7, leading=8.5))
+    for name in ("Title", "Heading2", "Heading3"):
+        styles[name].textColor = brand_pdf.NAVY
+        styles[name].fontName = "Helvetica-Bold"
+    styles["Normal"].textColor = brand_pdf.INK
+    styles["Normal"].fontSize = 9.5
+    styles["Normal"].leading = 13
+    styles.add(ParagraphStyle(name="EPAHNote", parent=styles["Normal"], fontSize=9, leading=12))
+    styles.add(ParagraphStyle(name="EPAHCell", parent=styles["Normal"], fontSize=9, leading=10.2))
+    styles.add(ParagraphStyle(name="EPAHCellHead", parent=styles["EPAHCell"], fontName="Helvetica-Bold"))
+    styles.add(ParagraphStyle(name="EPAHWarn", parent=styles["Normal"], fontName="Helvetica-Bold",
+                              fontSize=10, leading=13))
+
+    def warning_box(text: str) -> Table:
+        box = Table([[Paragraph(pdf_escape(text), styles["EPAHWarn"])]], colWidths=[778], hAlign="LEFT")
+        box.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), brand_pdf.AMBER_BG),
+            ("LINEBEFORE", (0, 0), (0, -1), 5, brand_pdf.AMBER),
+            ("LEFTPADDING", (0, 0), (-1, -1), 12),
+            ("TOPPADDING", (0, 0), (-1, -1), 5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ]))
+        return box
     story = [
         Paragraph("ESEMPIO SINTETICO - Comuni e valori fittizi" if synthetic_fixture
                   else "Fascicolo territoriale v0.4", styles["Title"]),
         Spacer(1, 10),
-        Paragraph(pdf_escape(NOTICE), styles["Heading3"]),
+        warning_box(NOTICE),
         Spacer(1, 8),
         Paragraph("27 Comuni. Confronti descrittivi senza punteggi, soglie di rischio "
                   "o graduatorie di povertà energetica.", styles["Normal"]),
@@ -190,24 +211,27 @@ def _pdf(path: Path, rows: list[dict[str, str]], metrics: list[dict], *, synthet
             styles["EPAHNote"]))
         story.append(Spacer(1, 9))
         header = ["Comune", "ISTAT", "Periodo", "Valore", "N / D"]
-        entries = [[Paragraph(pdf_escape(v), styles["EPAHCell"]) for v in header]]
+        entries = [[Paragraph(pdf_escape(v), styles["EPAHCellHead"]) for v in header]]
         for row in selected:
             entries.append([Paragraph(pdf_escape(str(v)), styles["EPAHCell"])
                             for v in _format_row(row)])
         table = Table(entries, repeatRows=1, colWidths=[230, 72, 74, 160, 230], hAlign="LEFT")
         table.setStyle(TableStyle([
-            ("BACKGROUND", (0,0), (-1,0), colors.HexColor("#DDE9EF")),
+            ("BACKGROUND", (0,0), (-1,0), brand_pdf.PALE),
             ("VALIGN", (0,0), (-1,-1), "MIDDLE"),
-            ("BOTTOMPADDING", (0,0), (-1,-1), 3),
-            ("TOPPADDING", (0,0), (-1,-1), 3),
-            ("LINEBELOW", (0,0), (-1,-1), .25, colors.HexColor("#CDDCE2")),
-            ("ROWBACKGROUNDS", (0,1), (-1,-1), [colors.white, colors.HexColor("#F6F8FA")]),
+            ("BOTTOMPADDING", (0,0), (-1,-1), 1),
+            ("TOPPADDING", (0,0), (-1,-1), 1),
+            ("LINEBELOW", (0,0), (-1,-1), .5, brand_pdf.LINE),
+            ("LINEBELOW", (0,0), (-1,0), 1.2, brand_pdf.LINE),
         ]))
         story.append(table)
         story.append(Spacer(1, 8))
-        story.append(Paragraph(pdf_escape(NOTICE), styles["EPAHNote"]))
+        story.append(warning_box(NOTICE))
     def footer(canvas, doc):
+        page_width, page_height = landscape(A4)
+        brand_pdf.draw_header(canvas, page_width, page_height, 32)
         canvas.saveState()
+        canvas.setFillColor(brand_pdf.MUTED)
         canvas.setFont("Helvetica", 8)
         canvas.drawString(32, 18, "EPAH Diagnosis | Uso interno | Dati tecnici, non pubblicabili")
         canvas.drawRightString(landscape(A4)[0] - 32, 18, str(doc.page))
