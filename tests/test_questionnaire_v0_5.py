@@ -1,0 +1,234 @@
+"""Synthetic regressions for the questionnaire framework; no real responses."""
+from __future__ import annotations
+
+import csv
+import json
+import random
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+
+from epah_diagnosis import local_data_folder_v0_5 as folder
+from epah_diagnosis import workflow_cli as cli
+from epah_diagnosis.questionnaire import aggregate as agg
+from epah_diagnosis.questionnaire import check as chk
+from epah_diagnosis.questionnaire.cli import main as qmain
+from epah_diagnosis.questionnaire.schema import columns, load_municipalities, load_schema
+
+SCHEMA = load_schema()
+CODES = sorted(load_municipalities())
+
+
+def fake_row(i: int, code: str, rng: random.Random) -> dict:
+    row = {"response_id": f"r-{i:04d}", "municipality_istat": code, "consent": "yes"}
+    for q in SCHEMA["questions"]:
+        if q["id"] not in row:
+            row[q["id"]] = rng.choice([v["value"] for v in q["values"]])
+    return row
+
+
+def write_csv(path: Path, rows: list[dict], header: list[str] | None = None, delimiter=",") -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    header = header or columns(SCHEMA)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=header, delimiter=delimiter, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+@pytest.fixture
+def data(tmp_path):
+    target = tmp_path / "dati"
+    folder.init(target)
+    return target
+
+
+@pytest.fixture
+def export(data):
+    """12 responses in the first municipality, 3 in the second."""
+    rng = random.Random(7)
+    rows = [fake_row(i, CODES[0], rng) for i in range(12)] + \
+           [fake_row(100 + i, CODES[1], rng) for i in range(3)]
+    return write_csv(data / "riservato" / "questionario" / "export.csv", rows), rows
+
+
+def test_schema_has_required_sections_and_no_free_text():
+    assert SCHEMA["schema_version"] == "0.1"
+    assert {s["id"] for s in SCHEMA["sections"]} >= {
+        "abitazione", "comfort_termico", "morosita", "spesa_energetica", "famiglia", "reddito", "consenso"}
+    for q in SCHEMA["questions"]:
+        assert {"id", "text_it", "type", "required", "sensitive"} <= set(q)
+        assert q["type"] in {"id", "municipality", "single_choice"}  # no free text
+        assert not chk.forbidden_header(q["id"])
+    assert next(q for q in SCHEMA["questions"] if q["id"] == "income_band")["required"] is False
+
+
+def test_modello_writes_template_and_codebook_without_overwriting(data, capsys):
+    assert qmain(["modello", "--dir", str(data)]) == 0
+    target = data / "riservato" / "questionario"
+    header = (target / "modello_questionario_v0_1.csv").read_text(encoding="utf-8").strip().split(",")
+    assert header == columns(SCHEMA)
+    book = (target / "codebook_questionario_v0_1.md").read_text(encoding="utf-8")
+    assert "cannot_keep_warm" in book and "001007" in book and "Sì" in book
+    with pytest.raises(SystemExit) as error:
+        qmain(["modello", "--dir", str(data)])
+    assert error.value.code == 2 and "non sovrascritti" in capsys.readouterr().err
+
+
+def test_controlla_accepts_valid_export_and_semicolon_delimiter(export, data, capsys):
+    path, rows = export
+    assert qmain(["controlla", str(path), "--dir", str(data)]) == 0
+    assert "OK:" in capsys.readouterr().out
+    semi = write_csv(data / "riservato" / "questionario" / "semi.csv", rows, delimiter=";")
+    assert chk.check_file(semi)["status"] == "OK"
+
+
+def test_controlla_reports_problems_in_italian_without_cell_values(data, capsys):
+    rng = random.Random(1)
+    rows = [fake_row(i, CODES[0], rng) for i in range(4)]
+    rows[0]["heating_system"] = "VALORE-SEGRETO"
+    rows[1]["municipality_istat"] = "999999"
+    rows[2]["consent"] = "no"
+    rows[3]["response_id"] = rows[0]["response_id"]
+    path = write_csv(data / "riservato" / "questionario" / "bad.csv", rows)
+    code = qmain(["controlla", str(path), "--dir", str(data)])
+    out = capsys.readouterr().out
+    assert code == 2 and "BLOCKED" in out
+    for text in ("valore non ammesso", "codice ISTAT", "consenso non dato", "duplicato"):
+        assert text in out
+    assert "VALORE-SEGRETO" not in out and "Traceback" not in out
+
+
+@pytest.mark.parametrize("name", ["nome", "Cognome", "email", "E-mail", "telefono", "phone",
+                                  "indirizzo", "via", "codice_fiscale", "CodiceFiscale", "cellulare",
+                                  "fullName", "address"])
+def test_forbidden_columns_are_blocked(data, name):
+    rng = random.Random(2)
+    rows = [{**fake_row(i, CODES[0], rng), name: "x"} for i in range(3)]
+    path = write_csv(data / "riservato" / "questionario" / "p.csv", rows, columns(SCHEMA) + [name])
+    result = chk.check_file(path)
+    assert result["status"] == "BLOCKED" and any(name in m for m in result["blocked"])
+
+
+def test_personal_looking_content_is_blocked_and_never_echoed(data):
+    rng = random.Random(3)
+    rows = [fake_row(i, CODES[0], rng) for i in range(2)]
+    rows[0]["response_id"] = "mario.rossi@example.org"
+    rows[1]["response_id"] = "3331234567"
+    path = write_csv(data / "riservato" / "questionario" / "p.csv", rows)
+    result = chk.check_file(path)
+    text = chk.format_report(result, path.name)
+    assert result["status"] == "BLOCKED" and result["blocked"]
+    assert "mario.rossi" not in text and "3331234567" not in text
+
+
+def test_missing_required_and_leading_zero_loss(data):
+    rng = random.Random(4)
+    rows = [fake_row(i, CODES[0], rng) for i in range(2)]
+    rows[0]["municipality_istat"] = CODES[0].lstrip("0")
+    rows[1]["surface_band"] = ""
+    rows[1]["income_band"] = ""  # optional: allowed
+    result = chk.check_file(write_csv(data / "riservato" / "questionario" / "e.csv", rows))
+    joined = " | ".join(result["errors"])
+    assert "zeri iniziali" in joined and "valore mancante · colonna 'surface_band'" in joined
+    assert "income_band" not in joined
+    unknown = write_csv(data / "riservato" / "questionario" / "u.csv", rows,
+                        columns(SCHEMA)[:-1] + ["extra"])
+    assert any("non prevista" in e for e in chk.check_file(unknown)["errors"])
+    assert any("mancante" in e for e in chk.check_file(unknown)["errors"])
+
+
+@pytest.mark.parametrize("content,message", [(b"", "vuoto"), (b"\xff\xfe\x00bad", "UTF-8")])
+def test_unreadable_files_give_clear_messages(data, content, message):
+    path = data / "riservato" / "questionario" / "x.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(content)
+    result = chk.check_file(path)
+    assert result["status"] == "BLOCKED" and message in result["errors"][0]
+
+
+def test_file_outside_riservato_is_refused(export, data, tmp_path, capsys):
+    path, _ = export
+    outside = tmp_path / "fuori.csv"
+    outside.write_bytes(path.read_bytes())
+    with pytest.raises(SystemExit) as error:
+        qmain(["controlla", str(outside), "--dir", str(data)])
+    assert error.value.code == 2 and "riservato" in capsys.readouterr().err
+
+
+def test_suppression_rules():
+    assert agg.suppress({"a": 12, "b": 3, "c": 0}) == {"a": 12, "b": "<5", "c": "<5"}
+    one = agg.suppress({"yes": 9, "no": 3})
+    assert one == {"yes": "n.d.", "no": "<5"}  # 9 would reveal 3 via the total
+    assert agg.suppress({"a": 6, "b": 6}) == {"a": 6, "b": 6}
+
+
+def test_aggregate_writes_outside_riservato_with_manifest(export, data):
+    path, rows = export
+    done = agg.aggregate(path, data, now=datetime(2026, 12, 3, 10, 0, 0))
+    out = done["folder"]
+    assert out == data / "questionario-aggregato" / "20261203-100000"
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == "0.1" and manifest["n_responses"] == 15
+    import hashlib
+    assert manifest["input_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert manifest["suppression_rule"]["cell_min"] == 5
+    assert manifest["suppression_rule"]["municipality_min"] == 10
+    assert manifest["nature"] == "descriptive_counts_not_prevalence_estimates"
+    assert manifest["publication_allowed"] is False
+    sample = list(csv.DictReader((out / "campione_per_comune.csv").open(encoding="utf-8")))
+    states = {r["istat_code"]: r for r in sample}
+    assert states[CODES[0]]["stato"] == "ok" and states[CODES[0]]["n_risposte"] == "12"
+    assert states[CODES[1]]["stato"] == "campione insufficiente"
+    counts = list(csv.DictReader((out / "conteggi_per_comune.csv").open(encoding="utf-8")))
+    assert {r["istat_code"] for r in counts} == {CODES[0]}  # insufficient sample: no counts
+    assert all(r["conteggio"] in {"<5", "n.d."} or int(r["conteggio"]) >= 5 for r in counts)
+    assert all("prevalenza" in r["nota"] for r in counts)
+    # no row-level data: no response id anywhere in the aggregate folder
+    assert not any("r-0001" in p.read_text(encoding="utf-8") for p in out.iterdir())
+    assert not out.resolve().is_relative_to((data / "riservato").resolve())
+    again = agg.aggregate(path, data, now=datetime(2026, 12, 3, 10, 0, 0))
+    assert again["folder"] != out and out.exists()  # never overwritten
+
+
+def test_aggregate_refuses_invalid_export_and_writes_nothing(data, capsys):
+    rng = random.Random(5)
+    rows = [fake_row(i, CODES[0], rng) for i in range(10)]
+    rows[0]["consent"] = "no"
+    path = write_csv(data / "riservato" / "questionario" / "bad.csv", rows)
+    with pytest.raises(SystemExit) as error:
+        qmain(["aggrega", str(path), "--dir", str(data)])
+    assert error.value.code == 2 and "controlla" in capsys.readouterr().err
+    assert not (data / "questionario-aggregato").exists()
+
+
+def test_cli_aggrega_end_to_end(export, data, capsys):
+    path, _ = export
+    assert qmain(["aggrega", str(path), "--dir", str(data)]) == 0
+    out = capsys.readouterr().out
+    assert "NON STIME DI PREVALENZA" in out and "Traceback" not in out
+    assert len(list((data / "questionario-aggregato").iterdir())) == 1
+
+
+def test_inventory_never_lists_reserved_contents(export, data):
+    (data / "riservato" / "cognome_mario_rossi.csv").write_text("x", encoding="utf-8")
+    agg.aggregate(export[0], data)
+    report = folder.inventory(data)
+    blob = json.dumps(report, ensure_ascii=False) + folder.format_inventory(report)
+    assert report["reserved_files"] == 2
+    assert "cognome_mario_rossi" not in blob and "export.csv" not in blob
+    assert "questionario-aggregato" not in report["unrecognised_entries"]
+
+
+def test_questionario_is_a_daily_help_command_and_dispatches(monkeypatch, capsys):
+    assert "questionario" in cli._DAILY
+    with pytest.raises(SystemExit):
+        cli.main(["--help"])
+    assert "epah questionario controlla" in capsys.readouterr().out
+    calls = []
+    import epah_diagnosis.questionnaire.cli as qcli
+    monkeypatch.setattr(qcli, "main", lambda argv: calls.append(argv) or 0)
+    assert cli.main(["questionario", "modello", "--dir", "x"]) == 0
+    assert calls == [["modello", "--dir", "x"]]
