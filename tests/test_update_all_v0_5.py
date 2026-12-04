@@ -49,3 +49,43 @@ def test_cli_entry_is_registered():
     from epah_diagnosis import workflow_cli as cli
     assert "aggiorna" in cli._DAILY
     assert "epah aggiorna" in cli._HELP_EPILOG
+
+
+def test_climate_is_skipped_by_choice_without_mask(tmp_path):
+    cli_main, calls = _fake({})
+    out = io.StringIO()
+    assert update.run(cli_main, data_dir=tmp_path, with_sources=True, with_site=False, out=out) == 0
+    assert not any(c[:2] == ["fonti", "clima"] for c in calls)
+    text = out.getvalue()
+    assert "Saltata per scelta: clima, manca --maschera" in text
+    assert "tranne le fonti online" not in text  # a skip is not a failure
+
+
+def test_climate_gets_the_mask_and_is_never_installed(tmp_path):
+    mask = tmp_path / "maschera_NWIOI.nc"
+    cli_main, calls = _fake({})
+    out = io.StringIO()
+    assert update.run(cli_main, data_dir=tmp_path, with_sources=True, with_site=False,
+                      mask=mask, out=out) == 0
+    clima = [c for c in calls if c[:2] == ["fonti", "clima"]]
+    assert clima == [["fonti", "clima", "--maschera", str(mask)]]
+    assert "--installa" not in clima[0]
+    assert "Saltata per scelta" not in out.getvalue()
+
+
+def test_failed_climate_is_reported_like_other_sources(tmp_path):
+    cli_main, _ = _fake({"fonti clima": 2})
+    out = io.StringIO()
+    assert update.run(cli_main, data_dir=tmp_path, with_sources=True, with_site=False,
+                      mask=tmp_path / "m.nc", out=out) == 0
+    assert "tranne le fonti online: Fonte online: clima" in out.getvalue()
+
+
+def test_mask_option_is_checked_before_running(tmp_path, capsys):
+    import pytest
+    with pytest.raises(SystemExit) as stop:
+        update.main(["--maschera", str(tmp_path / "m.nc")])
+    assert stop.value.code == 2 and "--con-fonti" in capsys.readouterr().err
+    with pytest.raises(SystemExit) as stop:
+        update.main(["--con-fonti", "--maschera", str(tmp_path / "assente.nc")])
+    assert stop.value.code == 2 and "maschera non trovata" in capsys.readouterr().err
