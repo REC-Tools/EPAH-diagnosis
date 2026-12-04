@@ -444,13 +444,19 @@ Quando la cartella dei dati è già pronta, i passi 3, 5, 6 e la preparazione di
 
 ```powershell
 uv run --locked epah aggiorna              # inventario, run, dashboard, site\
-uv run --locked epah aggiorna --con-fonti  # prima scarica istat-famiglie, gas, fermate, fermate-1km
+uv run --locked epah aggiorna --con-fonti  # prima scarica istat-famiglie, gas, fermate, fermate-1km, frequenza-bus
+uv run --locked epah aggiorna --con-fonti --maschera C:\percorso\maschera_NWIOI.nc  # anche il clima (H03/H04)
 uv run --locked epah aggiorna --senza-sito # tutto tranne site\
 ```
 
 Ogni passo stampa `[n/N] nome del passo`. Se un passo si blocca, il comando si
 ferma e scrive `BLOCKED al passo n (nome)`: il messaggio subito sopra dice cosa
 fare. Una fonte online non riuscita non blocca: viene segnalata e saltata.
+La fonte clima parte solo con `--maschera FILE` (la maschera ARPA NWIOI si
+scarica a mano, vedi [fonti online](v0_5_fonti_online.md)); senza, il riepilogo
+finale scrive `Saltata per scelta: clima`, che non è un errore. Da `aggiorna` il
+clima resta un'anteprima in `work\fonti\clima-<data>\`: non viene mai copiato
+in `h03\` e `h04\`.
 `ape-fg --installa` e `abitazioni --installa` restano manuali, perché scrivono in
 `work\dati-reali\`. Il comando non fa mai `git push`: per pubblicare il sito
 servono ancora `git add site`, `git commit` e `git push`.

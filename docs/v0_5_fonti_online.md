@@ -109,6 +109,10 @@ fuori dal Piemonte, dove le interpolazioni non sono attendibili. Non è stato
 verificato alcun URL diretto: il comando si ferma con `BLOCKED` se manca
 `--maschera FILE`; scaricarla a mano dalla
 [pagina del dataset](https://www.arpa.piemonte.it/scheda-informativa/dataset-griglia-nwioi).
+Con `epah aggiorna --con-fonti --maschera FILE` il clima entra nella catena
+quotidiana, ma senza `--installa`: il pacchetto resta in
+`work/fonti/clima-<data>/` e `h03/`/`h04/` si riempiono solo a mano con questo
+comando. Senza `--maschera`, `aggiorna` salta il clima e lo dice nel riepilogo.
 
 **Poligoni comunali.** Usa `data/geography/municipalities_2026.geojson` (o
 `--confini FILE`); in assenza, prova il GeoJSON del bundle pilota se valido.
