@@ -129,6 +129,25 @@
       "limiti_aperti": [
         "Metodo dell'eccesso di mortalità stagionale non deciso: nessun eccesso viene calcolato."
       ]
+    },
+    {
+      "indicatore": "decessi-stagionali",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": false,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "decessi-stagionali-20261207-151239",
+        "tabella_sha256": "05528088e8b1c03b3ea77a583cda23c9d6e0672ef6bea89ea0a6518516b8567a"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Metodo dell'eccesso di mortalità stagionale non deciso: nessun eccesso viene calcolato."
+      ]
     }
   ]
 }
