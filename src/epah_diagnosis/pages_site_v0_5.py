@@ -23,7 +23,9 @@ from .directory_publication import _rename_with_retry, publish_directory
 
 MARKER = ".epah-site.json"
 BACKUP_SUFFIX = ".precedente"
-TEXT_SUFFIXES = {".html", ".json", ".txt", ".csv", ".md", ".svg", ".geojson"}
+TEXT_SUFFIXES = {".html", ".json", ".txt", ".csv", ".md", ".svg", ".geojson", ".js", ".css", ".xml"}
+# Files that cannot be rewritten safely: a leftover local path blocks the site.
+BINARY_SCAN_SUFFIXES = {".pdf"}
 # Absolute paths that would reveal the maintainer's PC (raw or JSON-escaped).
 LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)\b|/(?:home|Users)/[^/\s\"']+/")
 BANNER_ID = "epah-bozza"
@@ -68,6 +70,20 @@ def _check(site: Path) -> None:
         if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
             if LOCAL_PATH.search(path.read_text(encoding="utf-8", errors="replace")):
                 raise ValueError(f"Percorso locale rimasto in {path.relative_to(site)}; sito non preparato")
+        if path.is_file() and path.suffix.lower() in BINARY_SCAN_SUFFIXES and _binary_has_local_path(path):
+            raise ValueError(
+                f"Percorso locale nel file {path.relative_to(site)} (per esempio nei metadati del PDF); "
+                "rigenerare il file senza il percorso del PC prima di preparare il sito")
+
+
+def _binary_has_local_path(path: Path) -> bool:
+    """Look for a PC path in a file that is not rewritten (PDF metadata, plain text streams).
+
+    Compressed PDF streams are not inflated; NUL bytes are dropped so UTF-16
+    metadata strings are read as well.
+    """
+    raw = path.read_bytes()
+    return any(LOCAL_PATH.search(form.decode("latin-1")) for form in (raw, raw.replace(b"\x00", b"")))
 
 
 def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path | None) -> Path:
