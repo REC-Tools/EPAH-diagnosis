@@ -25,6 +25,21 @@ l'ultima voce per indicatore; le voci precedenti restano come storia.
    `git commit` e `git push`, uno per riga. Senza anteprima si blocca, salvo
    `--senza-dati`.
 
+## Dal sito: pagina Decisioni
+
+La pagina `atlas/decisioni.html` ("Decisioni sugli indicatori", link
+"Decisioni" nella barra del sito, nella Dashboard per Comune e nella sezione
+integrativa) mostra per ogni comando `epah fonti` l'ultima decisione (data,
+chi, scelta, voci ammesse, atlante, limiti aperti), l'ultima anteprima e se la
+tabella attuale coincide con l'impronta registrata (uguale / diversa / non
+registrata). Il sito è statico e **non scrive nel registro**: i pulsanti
+Approva, Sospendi e Respingi aprono il modulo GitHub già compilato (parametri
+dell'URL con gli `id` dei campi del modulo), e il blocco "Oppure dal PC" dà il
+comando `epah decisioni` da copiare. La decisione vale solo dopo il comando sul
+PC e il commit del registro. Il nucleo dei 16 indicatori è mostrato in sola
+lettura: il suo stato dipende dal contratto delle release. Codice:
+`src/epah_diagnosis/pannello_decisioni_v0_5.py`; manifest `atlas/decisioni.json`.
+
 ## Che cosa significa "approvato"
 
 - L'indicatore può essere usato come **indicatore tecnico**: nella Dashboard
