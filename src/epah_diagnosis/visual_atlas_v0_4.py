@@ -368,7 +368,10 @@ def build(bundle: Path, out_dir: Path, *, registry_path: Path = v3.REGISTRY,
             evidence[metric.id] = proof
         for item in payload["municipalities"]:
             for identifier, by_code in new_values.items():
-                item["values"][identifier] = by_code[item["code"]]
+                # A Comune absent from a partial series (e.g. H05 without valid EPC,
+                # decision of 2026-12-03) stays without a value: "dato mancante", never zero.
+                if item["code"] in by_code:
+                    item["values"][identifier] = by_code[item["code"]]
         for metric in NEW:
             series = new_values.get(metric.id, {})
             payload["indicators"].append({
