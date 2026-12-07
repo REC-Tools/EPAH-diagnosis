@@ -1,0 +1,420 @@
+{
+  "schema_version": "0.5-pannello-decisioni-1",
+  "status": "technical_draft_do_not_publish",
+  "publication_allowed": false,
+  "scientific_approval": false,
+  "no_ranking": true,
+  "no_composite_score": true,
+  "core_indicator_slots": 16,
+  "core_changed": false,
+  "page": "decisioni.html",
+  "nota": "Decisioni tecniche del manutentore, non approvazione scientifica. La pagina non scrive nel registro: i pulsanti aprono un modulo GitHub precompilato, il registro cambia con 'epah decisioni' sul PC.",
+  "repository": "https://github.com/REC-Tools/EPAH-diagnosis",
+  "modulo_issue": "decisione_indicatore.yml",
+  "registro": "docs/v0_5_decisioni_indicatori.json",
+  "registro_presente": true,
+  "registro_sha256": "a4771e96c5eb01ebc16eec497a1ed188d1b8065a92b0635f2cd539f1719cec0d",
+  "indicatori": [
+    {
+      "indicatore": "ape-ab",
+      "descrizione": "APE residenziali in classe migliore di B (A4-A1 e A4-B), da snapshot APE (online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "solo A4–A1 (classe B esclusa)",
+        "voci_approvate": [
+          "APE_A"
+        ],
+        "atlante": true,
+        "limiti_aperti": [],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "ape-ab-20261207-150920",
+        "creata_utc": "2026-12-07T14:09:20+00:00",
+        "copertura": "25/27",
+        "tabella": "ape_ab_per_comune.csv",
+        "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20approvato&indicator=ape-ab&decision=approvato&atlas=s%C3%AC&choice=solo%20A4%E2%80%93A1%20%28classe%20B%20esclusa%29&items=APE_A",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20sospeso&indicator=ape-ab&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20respinto&indicator=ape-ab&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva ape-ab --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi ape-ab --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi ape-ab --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "consumi-elettrici",
+      "descrizione": "consumo elettrico domestico medio provincia di Torino / Italia (ARERA, contesto) (online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": false,
+        "limiti_aperti": [
+          "Il comando non funziona ancora sui file reali ARERA 2024 (la provincia di Torino non viene riconosciuta)."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20approvato&indicator=consumi-elettrici&decision=approvato&atlas=s%C3%AC&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20sospeso&indicator=consumi-elettrici&decision=sospeso&atlas=no&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20respinto&indicator=consumi-elettrici&decision=respinto&atlas=no&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva consumi-elettrici --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi consumi-elettrici --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi consumi-elettrici --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "decessi-stagionali",
+      "descrizione": "decessi estate/inverno, somma dei 27 Comuni, ISTAT (online o --file)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "solo conteggi descrittivi dell'area (somma dei 27 Comuni)",
+        "voci_approvate": [],
+        "atlante": false,
+        "limiti_aperti": [
+          "Metodo dell'eccesso di mortalità stagionale non deciso: nessun eccesso viene calcolato."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "decessi-stagionali-20261207-151239",
+        "creata_utc": "2026-12-07T14:16:03+00:00",
+        "copertura": null,
+        "tabella": "decessi_stagionali_area.csv",
+        "tabella_sha256": "05528088e8b1c03b3ea77a583cda23c9d6e0672ef6bea89ea0a6518516b8567a"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20approvato&indicator=decessi-stagionali&decision=approvato&atlas=s%C3%AC&choice=solo%20conteggi%20descrittivi%20dell%27area%20%28somma%20dei%2027%20Comuni%29&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20sospeso&indicator=decessi-stagionali&decision=sospeso&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20respinto&indicator=decessi-stagionali&decision=respinto&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva decessi-stagionali --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi decessi-stagionali --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi decessi-stagionali --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "impianti-termici",
+      "descrizione": "gruppi termici CIT Piemonte: quota gasolio/GPL, solidi, almeno 20 anni (online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Denominatore: i gruppi termici \"altro\", \"termica\" e \"policombustibile\" restano nel totale, come nel parser attuale.",
+          "Età dei gruppi termici: si usa il limite inferiore della classe di età della fonte.",
+          "Pont Canavese resta in quarantena finché la fonte non è chiarita."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "impianti-termici-20261207-154008",
+        "creata_utc": "2026-12-07T14:40:14+00:00",
+        "copertura": "26/27",
+        "tabella": "impianti_termici_per_comune.csv",
+        "tabella_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20impianti-termici%3A%20approvato&indicator=impianti-termici&decision=approvato&atlas=s%C3%AC&limits=Denominatore%3A%20i%20gruppi%20termici%20%22altro%22%2C%20%22termica%22%20e%20%22policombustibile%22%20restano%20nel%20totale%2C%20come%20nel%20parser%20attuale.%0AEt%C3%A0%20dei%20gruppi%20termici%3A%20si%20usa%20il%20limite%20inferiore%20della%20classe%20di%20et%C3%A0%20della%20fonte.%0APont%20Canavese%20resta%20in%20quarantena%20finch%C3%A9%20la%20fonte%20non%20%C3%A8%20chiarita.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20impianti-termici%3A%20sospeso&indicator=impianti-termici&decision=sospeso&atlas=no&limits=Denominatore%3A%20i%20gruppi%20termici%20%22altro%22%2C%20%22termica%22%20e%20%22policombustibile%22%20restano%20nel%20totale%2C%20come%20nel%20parser%20attuale.%0AEt%C3%A0%20dei%20gruppi%20termici%3A%20si%20usa%20il%20limite%20inferiore%20della%20classe%20di%20et%C3%A0%20della%20fonte.%0APont%20Canavese%20resta%20in%20quarantena%20finch%C3%A9%20la%20fonte%20non%20%C3%A8%20chiarita.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20impianti-termici%3A%20respinto&indicator=impianti-termici&decision=respinto&atlas=no&limits=Denominatore%3A%20i%20gruppi%20termici%20%22altro%22%2C%20%22termica%22%20e%20%22policombustibile%22%20restano%20nel%20totale%2C%20come%20nel%20parser%20attuale.%0AEt%C3%A0%20dei%20gruppi%20termici%3A%20si%20usa%20il%20limite%20inferiore%20della%20classe%20di%20et%C3%A0%20della%20fonte.%0APont%20Canavese%20resta%20in%20quarantena%20finch%C3%A9%20la%20fonte%20non%20%C3%A8%20chiarita."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva impianti-termici --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi impianti-termici --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi impianti-termici --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "ondate-calore-freddo",
+      "descrizione": "giorni di ondata di calore e di freddo per Comune (proiezioni Copernicus C3S, --file)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
+          "Metodo di passaggio dalla griglia al Comune da confermare.",
+          "Sono proiezioni climatiche, non osservazioni."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "ondate-calore-freddo-20261207-152804",
+        "creata_utc": "2026-12-07T14:28:05+00:00",
+        "copertura": "27/27",
+        "tabella": "ondate_calore_freddo_per_comune.csv",
+        "tabella_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20approvato&indicator=ondate-calore-freddo&decision=approvato&atlas=s%C3%AC&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20sospeso&indicator=ondate-calore-freddo&decision=sospeso&atlas=no&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20respinto&indicator=ondate-calore-freddo&decision=respinto&atlas=no&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva ondate-calore-freddo --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi ondate-calore-freddo --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi ondate-calore-freddo --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "patto-sindaci",
+      "descrizione": "Patto dei Sindaci: firmatari, PAESC e misure povertà energetica (raccolta guidata)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [],
+        "dati_verificati": null
+      },
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20patto-sindaci%3A%20approvato&indicator=patto-sindaci&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20patto-sindaci%3A%20sospeso&indicator=patto-sindaci&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20patto-sindaci%3A%20respinto&indicator=patto-sindaci&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva patto-sindaci --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi patto-sindaci --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi patto-sindaci --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "tensione-abitativa",
+      "descrizione": "Comuni ad alta tensione abitativa (CIPE 2003) e classi di disagio abitativo (DGR 2019), Regione Piemonte (online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "tensione-abitativa-20261207-151626",
+        "creata_utc": "2026-12-07T14:16:32+00:00",
+        "copertura": "27/27",
+        "tabella": "tensione_abitativa_per_comune.csv",
+        "tabella_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20tensione-abitativa%3A%20approvato&indicator=tensione-abitativa&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20tensione-abitativa%3A%20sospeso&indicator=tensione-abitativa&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20tensione-abitativa%3A%20respinto&indicator=tensione-abitativa&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva tensione-abitativa --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi tensione-abitativa --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi tensione-abitativa --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "urbanizzazione",
+      "descrizione": "grado di urbanizzazione DEGURBA per Comune (Eurostat LAU, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-07",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "urbanizzazione-20261207-154014",
+        "creata_utc": "2026-12-07T14:41:47+00:00",
+        "copertura": "27/27",
+        "tabella": "urbanizzazione_per_comune.csv",
+        "tabella_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20urbanizzazione%3A%20approvato&indicator=urbanizzazione&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20urbanizzazione%3A%20sospeso&indicator=urbanizzazione&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20urbanizzazione%3A%20respinto&indicator=urbanizzazione&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva urbanizzazione --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi urbanizzazione --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi urbanizzazione --da \"Nome Cognome\""
+      }
+    }
+  ],
+  "nucleo": {
+    "fonte": "atlas_data.json",
+    "sola_lettura": true,
+    "nota": "Lo stato di questi indicatori è definito dal contratto delle release e non si cambia da qui",
+    "indicatori": [
+      {
+        "id": "population_65_plus",
+        "name": "Residenti con 65 anni e più",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "income_vulnerability",
+        "name": "Contribuenti con reddito fino a 15.000 €",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "old_building_stock",
+        "name": "Edifici residenziali precedenti al 1981",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "heating_degree_days",
+        "name": "Gradi-giorno normativi DPR 412",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "mean_altitude",
+        "name": "Altitudine media comunale",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "dea_accessibility",
+        "name": "Tempo stradale verso DEA I/II",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "upper_secondary_accessibility",
+        "name": "Tempo stradale verso scuola superiore",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "rail_accessibility",
+        "name": "Tempo stradale verso ferrovia",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "snai_classification",
+        "name": "Classe SNAI 2020",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_pilot"
+      },
+      {
+        "id": "H47",
+        "name": "Residenti 0–11 anni",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_v0_3_candidate"
+      },
+      {
+        "id": "H50",
+        "name": "Adulti 25–64 senza licenza media",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_v0_3_candidate"
+      },
+      {
+        "id": "H46",
+        "name": "Disoccupati sulle forze di lavoro 15+",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_v0_3_candidate"
+      },
+      {
+        "id": "H03",
+        "name": "HDD climatici stimati 2025",
+        "available": false,
+        "count": 0,
+        "evidence": "not_available"
+      },
+      {
+        "id": "H04",
+        "name": "CDD climatici annui stimati 2025",
+        "available": false,
+        "count": 0,
+        "evidence": "not_available"
+      },
+      {
+        "id": "H05",
+        "name": "APE residenziali validi in classe F/G",
+        "available": true,
+        "count": 25,
+        "evidence": "technical_v0_4_candidate_unreviewed"
+      },
+      {
+        "id": "ADD-HOUSING-01",
+        "name": "Abitazioni non occupate da residenti",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_v0_4_candidate_unreviewed"
+      }
+    ]
+  }
+}
