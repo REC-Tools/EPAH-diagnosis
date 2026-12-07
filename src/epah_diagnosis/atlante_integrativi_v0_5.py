@@ -335,7 +335,7 @@ def _remove_previous(atlas_dir: Path) -> None:
 
 def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | None = None,
           boundaries: dict | None = None, boundaries_label: str = "",
-          comuni_href: str | None = None, draw=None) -> Path | None:
+          comuni_href: str | None = None, decisioni_href: str | None = None, draw=None) -> Path | None:
     """Write `atlas/integrativi.html`, `atlas/integrativi.json` and the maps; None if nothing applies.
 
     ``boundaries`` is a GeoJSON FeatureCollection of the 27 Comuni (property
@@ -418,6 +418,8 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
         links = {"Atlante dei 27 Comuni (16 indicatori)": "index.html"}
         if comuni_href:
             links["Dashboard per Comune"] = comuni_href
+        if decisioni_href:
+            links["Decisioni sugli indicatori"] = decisioni_href
         page = render_page(sections, boundaries_label=boundaries_label if (boundaries and any_map) else None,
                            links=links)
         (stage / PAGE).write_text(page, encoding="utf-8", newline="\n")

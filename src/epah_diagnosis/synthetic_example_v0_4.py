@@ -86,7 +86,9 @@ def build(out_dir: Path) -> Path:
         _render_atlas(atlas, payload, manifest, registry, geometry, metrics=metrics, evidence={})
         review = build_review(atlas, registry, stage / "review")
         hub = build_hub(atlas, review, stage / "hub")
-        build_town_dashboard(hub / "atlas", stage / "comuni" / "index.html", hub / "sheets")
+        # No atlas/decisioni.html here: the audited hub keeps exactly its manifest's files.
+        build_town_dashboard(hub / "atlas", stage / "comuni" / "index.html", hub / "sheets",
+                             decisions_page=False)
         qa = stage / "qa"
         qa.mkdir()
         _json(qa / "pack.json", audit(review, atlas=atlas))

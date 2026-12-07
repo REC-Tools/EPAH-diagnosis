@@ -8,7 +8,8 @@ Sono **bozze tecniche senza approvazione scientifica**: la pubblicazione è una
 scelta del manutentore. Ogni pagina ha in alto una barra "BOZZA TECNICA" con i
 collegamenti Home · 27 Comuni · Singolo Comune, più "Indicatori integrativi"
 quando esiste la [sezione integrativa](v0_5_atlante_integrativi.md)
-`atlas/integrativi.html`.
+`atlas/integrativi.html`, e "Decisioni" quando esiste la pagina
+`atlas/decisioni.html` ([decisioni sugli indicatori](v0_5_decisioni_indicatori.md#dal-sito-pagina-decisioni)).
 
 ## Impostazione (una volta)
 1. Su GitHub: Settings → Pages → **Build and deployment → Source: GitHub Actions**.
