@@ -29,6 +29,11 @@ cartella `riservato/` o percorsi locali rimasti. Il push su `main` di file in
 `site/` avvia il workflow: dopo un paio di minuti il sito è su
 `https://rec-tools.github.io/EPAH-diagnosis/`.
 
+Per sapere prima cosa verrebbe pubblicato, senza toccare `site/`:
+`uv run --locked epah sito prepara --solo-controllo`. Il comando esegue gli
+stessi controlli e stampa run, stato, numero di pagine HTML e PDF, dimensione
+e file per cartella.
+
 Il push va fatto su `main` (direttamente o con una PR). Il workflow controlla di
 nuovo percorsi locali e cartella riservata prima di pubblicare.
 

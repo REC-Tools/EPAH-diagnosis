@@ -86,13 +86,19 @@ def _binary_has_local_path(path: Path) -> bool:
     return any(LOCAL_PATH.search(form.decode("latin-1")) for form in (raw, raw.replace(b"\x00", b"")))
 
 
-def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path | None) -> Path:
+def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path | None,
+            preview: bool = False) -> Path | dict:
+    """Build the site in a staging folder, check it and publish it as `site_dir`.
+
+    With ``preview=True`` the same build and checks run, `site_dir` is left
+    untouched and a summary of what would be published is returned instead.
+    """
     from .municipal_dashboard_v0_5 import build
 
     hub = run_dir / "hub"
     if not (hub / "index.html").is_file():
         raise FileNotFoundError(f"La run {run_dir} non contiene hub/index.html")
-    if site_dir.exists() and not (site_dir / MARKER).is_file():
+    if not preview and site_dir.exists() and not (site_dir / MARKER).is_file():
         raise FileExistsError(f"{site_dir} esiste ma non è un sito EPAH; scegliere un'altra cartella")
     run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     roots = sorted({str(repo_root.resolve()), str(repo_root), str(run_dir.resolve().parents[2])},
@@ -117,8 +123,39 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
             "prepared_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }, indent=2) + "\n", encoding="utf-8")
         _check(stage)
+        if preview:
+            return _summary(stage, run_dir, run)
         _replace_site(stage, site_dir)
     return site_dir
+
+
+def _summary(stage: Path, run_dir: Path, run: dict) -> dict:
+    files = [path for path in stage.rglob("*") if path.is_file()]
+    folders: dict[str, int] = {}
+    for path in files:
+        parts = path.relative_to(stage).parts
+        key = parts[0] + "/" if len(parts) > 1 else "(pagina iniziale)"
+        folders[key] = folders.get(key, 0) + 1
+    return {
+        "run": run_dir.name,
+        "run_status": run.get("status"),
+        "files": len(files),
+        "html": sum(path.suffix.lower() == ".html" for path in files),
+        "pdf": sum(path.suffix.lower() == ".pdf" for path in files),
+        "bytes": sum(path.stat().st_size for path in files),
+        "folders": dict(sorted(folders.items())),
+    }
+
+
+def _print_summary(summary: dict, site_dir: Path) -> None:
+    print(f"SOLO CONTROLLO: {site_dir} non è stato toccato. Con `epah sito prepara` verrebbero pubblicati:")
+    print(f"  run {summary['run']} (stato {summary['run_status']})")
+    print(f"  {summary['files']} file, {summary['bytes'] / 1_000_000:.1f} MB: "
+          f"{summary['html']} pagine HTML, {summary['pdf']} PDF")
+    for folder, count in summary["folders"].items():
+        print(f"    {folder:<24} {count} file")
+    print("  Controlli superati: barra BOZZA TECNICA su ogni pagina, nessun percorso del PC, "
+          "nessun file di riservato/.")
 
 
 def _backup_path(site_dir: Path) -> Path:
@@ -165,14 +202,20 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--out-dir", type=Path, default=ROOT / "site")
     prep.add_argument("--fonti-dir", type=Path, default=ROOT / "work" / "fonti")
     prep.add_argument("--senza-anteprime", action="store_true")
+    prep.add_argument("--solo-controllo", action="store_true",
+                      help="prepara e controlla il sito senza toccare site/: dice solo cosa verrebbe pubblicato")
     args = parser.parse_args(argv)
     try:
         atlas, _, _ = run_targets(args.run_dir, root=ROOT)
         site = prepare(atlas.parents[1], args.out_dir, repo_root=ROOT,
-                       fonti_dir=None if args.senza_anteprime else args.fonti_dir)
+                       fonti_dir=None if args.senza_anteprime else args.fonti_dir,
+                       preview=args.solo_controllo)
     except (OSError, ValueError) as error:
         print(f"BLOCKED: {error}", file=sys.stderr)
         return 2
+    if args.solo_controllo:
+        _print_summary(site, args.out_dir)
+        return 0
     print(f"Sito pronto in {site} (run {atlas.parents[1].name}).")
     # One command per line: Windows PowerShell 5.1 does not accept `&&`.
     print("Per pubblicarlo, un comando alla volta:")
