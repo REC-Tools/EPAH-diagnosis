@@ -330,8 +330,10 @@
       "family": "Edifici",
       "description": "Quota fra soli APE residenziali validi forniti nella fonte, non fra tutte le abitazioni.",
       "source": "Piemonte SICEE/SIPEE o SIAPE · fonte da verificare",
-      "available": false,
-      "years": [],
+      "available": true,
+      "years": [
+        "2026-12-04"
+      ],
       "editorial": {
         "role": "proxy_prestazione_edilizia_candidato",
         "population_reference": "Solo attestati APE residenziali validi nell'export filtrato",
