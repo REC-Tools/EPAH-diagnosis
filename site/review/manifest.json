@@ -7,7 +7,7 @@
   "indicator_slots": 16,
   "reference_atlas_sha256": {
     "atlas_data.json": "4b7311bac6911823faed7b723a7657efa418c8680bb3bafaae79d81e3c191c91",
-    "atlas_manifest.json": "74d675f71e35a36ac15faa3d6b929375d0c7033d9e4545a42f87bd34a1421705",
+    "atlas_manifest.json": "795d5a7d4a5c43b724cb41dc23d61d3a8663dc7570cbfb252662df37d87da204",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
@@ -17,9 +17,9 @@
     "indicator_review_template.csv": "ace01460b743683e7b193e4d85d2984b34096c2ef60e7325c2a196c4f38d8108",
     "metadata.json": "06764d76e45094502e2ba639a847e99c39c2e68c1297280e2b7010886e2944f5",
     "observations.csv": "d7abce576e024c7b751eecdcead469f2c258ff7996aaeabb62eef3c7270e7aba",
-    "observations_manifest.json": "7f2a7a1db1d4518baac2a426fdcd0efbc35aa7a6ff18f5bc767211ef861357e1",
+    "observations_manifest.json": "8c6351cd826d12289aa65507854a3e46bf0cc7916e341b37b1131a5bad674c92",
     "README_REVIEW.txt": "3d685be64a088dbc1e764f413e7d090cc06aec393e4b31cd1f25a0fdefa6abd4",
     "review.html": "0cb831b878afcbff9de12e691bc32fcba629516e17d0b2ec710d6d4841dc4811",
-    "review.pdf": "4bdbbaf53a455fa496cb51f58074ade88759f537bde92ae2d50000b427497984"
+    "review.pdf": "4f8090352a1e1f65a5f8acfb494e5b64622e7b53abb53fe4dcc1a384cf920a56"
   }
 }
