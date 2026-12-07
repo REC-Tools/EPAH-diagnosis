@@ -104,8 +104,17 @@ def test_dashboard_shows_both_items_and_note_states_the_decision(tmp_path):
     for note in (items["APE_A"]["note"], items["APE_AB"]["note"]):
         assert "solo la quota A4–A1" in note and "2026-12-07" in note and "Decisione aperta" not in note
     assert "approval" not in items["APE_A"]
-    # The repository register (2026-12-07): only A4-A1 approved, class B excluded.
-    approved = load_previews(fonti_dir)["by_code"][code]
+    # A register like the repository one (2026-12-07): only A4-A1 approved, class B excluded.
+    # Synthetic, so later decisions recorded by the maintainer do not change this test.
+    from epah_diagnosis import decisioni_indicatori_v0_5 as dec
+    register = tmp_path / "decisioni.json"
+    register.write_text(json.dumps({"schema_version": dec.SCHEMA_VERSION, "status": "technical_draft",
+                                    "scientific_approval": False, "decisioni": [{
+        "indicatore": "ape-ab", "decisione": "approvato", "scelta": "solo A4–A1 (classe B esclusa)",
+        "voci_approvate": ["APE_A"], "atlante": True, "approvato_da": "Persona di prova",
+        "ruolo": "manutentore", "data": "2026-12-07", "origine": "chat", "dati_verificati": None,
+        "note": "", "limiti_aperti": []}]}, ensure_ascii=False), encoding="utf-8")
+    approved = load_previews(fonti_dir, decisions_path=register)["by_code"][code]
     assert [item["id"] for item in approved] == ["APE_A"]
     assert approved[0]["approval"].startswith("Approvato da manutentore il 2026-12-07")
 
