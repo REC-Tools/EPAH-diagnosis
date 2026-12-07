@@ -33,7 +33,7 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
-_DAILY = ("aggiorna", "dati", "questionario", "fonti", "outputs", "dashboard", "sito", "runs", "examples")
+_DAILY = ("aggiorna", "dati", "questionario", "fonti", "decisioni", "outputs", "dashboard", "sito", "runs", "examples")
 _CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
 _HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
 _HELP_EPILOG = """uso quotidiano con i dati reali:
@@ -50,6 +50,8 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah fonti fermate-1km               residenti entro 1 km da una fermata (sezioni ISTAT 2021, online)
   epah fonti clima --maschera FILE --installa   H03/H04: gradi-giorno da griglie ARPA NWIOI (online)
   epah fonti frequenza-bus             H28 candidata: corse bus in un giorno feriale per Comune (GTFS, online)
+  epah decisioni elenco                decisioni del manutentore sugli indicatori di 'epah fonti'
+  epah decisioni approva IND --da NOME  registra una decisione (anche respingi / sospendi)
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
   epah sito prepara                    copia l'ultima run in site/ per GitHub Pages (bozza)
@@ -81,7 +83,7 @@ def _help_epilog() -> str:
     extra = help_lines()
     if not extra:
         return _HELP_EPILOG
-    marker = "  epah outputs run"
+    marker = "  epah decisioni elenco"
     head, tail = _HELP_EPILOG.split(marker, 1)
     return head + "\n".join(extra) + "\n" + marker + tail
 
@@ -148,6 +150,10 @@ def main(argv: list[str] | None = None) -> int:
 
     fonti = command.add_parser("fonti", help="Scarica fonti pubbliche online (es. istat-famiglie) in work/fonti/")
     fonti.add_argument("fonti_args", nargs=argparse.REMAINDER, help="istat-famiglie [--out-dir ...]")
+
+    decisioni = command.add_parser("decisioni", help="Registro delle decisioni sugli indicatori di 'epah fonti' (elenco, mostra, approva)")
+    decisioni.add_argument("decisioni_args", nargs=argparse.REMAINDER,
+                           help="elenco|mostra IND|approva IND --da NOME|respingi IND|sospendi IND")
 
     update = command.add_parser("aggiorna", help="Inventario, run, Dashboard per Comune e site/ in un comando")
     update.add_argument("aggiorna_args", nargs=argparse.REMAINDER, help="[--con-fonti] [--senza-sito] [--data-dir ...]")
@@ -293,6 +299,10 @@ def main(argv: list[str] | None = None) -> int:
         from importlib import import_module
         module = import_module(f".{sources[args.fonti_args[0]]}", __package__)
         return module.main(args.fonti_args[1:])
+
+    if args.command == "decisioni":
+        from .decisioni_indicatori_v0_5 import main as decisioni_main
+        return decisioni_main(args.decisioni_args)
 
     if args.command == "sito":
         from .pages_site_v0_5 import main as site_main

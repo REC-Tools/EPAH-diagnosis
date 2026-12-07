@@ -196,7 +196,7 @@ button{width:auto;cursor:pointer;background:var(--ink);color:#fff;border-color:v
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;break-inside:avoid}
 .card h3{font-size:1rem;margin:0 0 6px}.value{font-size:1.5rem;font-weight:700}.missing{color:var(--ink);font-weight:700;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:inline-block}
-.meta{color:var(--muted);font-size:.9rem;margin:4px 0}.ctx{font-size:.85rem;color:var(--muted)}.ctx.flag{border-left:4px solid __AMBER__;padding-left:8px}
+.meta{color:var(--muted);font-size:.9rem;margin:4px 0}.meta.approval{color:var(--ink);font-weight:600}.ctx{font-size:.85rem;color:var(--muted)}.ctx.flag{border-left:4px solid __AMBER__;padding-left:8px}
 svg{display:block;width:100%;height:auto;margin-top:6px}
 svg.strip{overflow:visible;touch-action:pan-y}svg.strip:focus-visible{outline-offset:4px;border-radius:4px}
 .track{stroke:var(--line);stroke-width:2}.dot{fill:var(--dot);fill-opacity:.6;stroke:var(--surface);stroke-width:1.5}
@@ -232,7 +232,7 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 <div id="groups"></div>
 <section id="previews" hidden aria-labelledby="previews-title">
 <h2 id="previews-title">Anteprime da fonti online</h2>
-<p class="banner"><strong>Da revisionare.</strong> Valori preparati con <code>epah fonti</code> da fonti pubbliche: non fanno parte dell'atlante a 16 indicatori, non sono approvati e non vanno sommati agli altri indicatori.</p>
+<p class="banner"><strong>Da revisionare.</strong> Valori preparati con <code>epah fonti</code> da fonti pubbliche, fuori dal nucleo dei 16 indicatori dell'atlante. Alcune voci sono approvate dal manutentore come indicatori tecnici (lo dice la scheda della voce); restano bozze tecniche, senza approvazione scientifica, da non sommare agli altri indicatori.</p>
 <div id="preview-cards" class="cards"></div>
 <p id="preview-sources" class="meta"></p></section>
 </section>
@@ -363,6 +363,7 @@ function drawPreviews(town){
     if(it.detail)c.append(el('p','meta',it.detail));
     c.append(el('p','meta','Anno: '+(it.year||'n.d.')+' · '+it.source));
     if(it.note)c.append(el('p',it.flag?'ctx flag':'ctx',(it.flag?'Attenzione: ':'')+it.note));
+    if(it.approval)c.append(el('p','meta approval',it.approval));
     box.append(c)}
   $('preview-sources').textContent='Cartelle usate: '+pv.sources.map(s=>s.folder+' ('+s.year+', SHA-256 '+s.sha256.slice(0,12)+'…)').join('; ');
 }
