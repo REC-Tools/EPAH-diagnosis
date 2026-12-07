@@ -46,16 +46,19 @@ scaduti, classe e date validi). I conteggi per classe passano da
 | `APE_A` | APE residenziali validi in classe A4–A1 (migliori di B) | "n su N APE validi" |
 | `APE_AB` | APE residenziali validi in classe A4–B (B o migliori) | "n su N APE validi" |
 
-## Indicatore EPAH collegato e decisione aperta
+## Indicatore EPAH collegato e decisione
 
 L'Handbook EPAH 1 elenca tra gli indicatori aggiuntivi Facilities/Housing
 "EPC bands of dwelling higher than B": *percentage of dwellings with EPC higher
 than B out of total dwellings with certificate*
 ([Handbook EPAH 1](https://energy-poverty.ec.europa.eu/system/files/2024-05/EPAHhandbook_diagnosis_finalpdf.pdf)).
 "Higher than B" può voler dire **B esclusa** (A4–A1) o **B inclusa** (A4–B).
-**Decisione aperta del gruppo di lavoro**: finché non è presa, la Dashboard
-mostra entrambe le quote e la nota lo dichiara. Le due voci **approssimano**
-l'indicatore, non lo sostituiscono.
+**Decisione del manutentore del 2026-12-07** (registro
+[`v0_5_decisioni_indicatori.json`](v0_5_decisioni_indicatori.json)): si usa
+solo la quota A4–A1, classe B esclusa. Il comando calcola ancora entrambe le
+colonne per trasparenza, ma la Dashboard e la sezione integrativa dell'atlante
+mostrano solo `APE_A`; la nota della voce lo dichiara. La voce **approssima**
+l'indicatore, non lo sostituisce.
 
 ## Limiti
 

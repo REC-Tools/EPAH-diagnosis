@@ -92,7 +92,7 @@ _PALETTE = {
 
 @branded
 def render(payload: dict, sheet_links: dict[str, str] | None = None,
-           previews: dict | None = None) -> str:
+           previews: dict | None = None, integrativi_href: str | None = None) -> str:
     """Return one self-contained HTML page; all text is inserted with textContent."""
     validate_snapshot(payload)
     synthetic = payload.get("synthetic_fixture") is True
@@ -100,6 +100,10 @@ def render(payload: dict, sheet_links: dict[str, str] | None = None,
     template = _TEMPLATE
     for token, colour in _PALETTE.items():  # before __DATA__: data is never rewritten
         template = template.replace(token, colour)
+    template = template.replace("__INTEGRATIVI__", (
+        f'<p class="meta noprint"><a href="{html.escape(integrativi_href, quote=True)}">Indicatori integrativi '
+        "approvati</a>: mappe e tabelle dei 27 Comuni per gli indicatori delle nuove fonti approvati dal "
+        "manutentore, fuori dal nucleo dei 16 indicatori.</p>") if integrativi_href else "")
     return template.replace("__TITLE__", html.escape(title)).replace(
         "__DATA__", _embedded(payload, sheet_links or {}, previews))
 
@@ -155,8 +159,14 @@ def next_free(path: Path) -> Path:
 
 
 def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
-          fonti_dir: Path | None = None) -> Path:
-    """Write the dashboard to a new file; never overwrite an existing path."""
+          fonti_dir: Path | None = None, *, run_dir: Path | None = None) -> Path:
+    """Write the dashboard to a new file; never overwrite an existing path.
+
+    It also (re)writes the atlas section `atlas/integrativi.html` from the
+    approved `epah fonti` indicators (atlante_integrativi_v0_5), linked from
+    the dashboard when it exists. ``run_dir`` is where the run's municipal
+    polygons are looked for (default: the folder above `hub/atlas`).
+    """
     if out_path.exists() or out_path.is_symlink():
         raise FileExistsError(f"Destinazione già esistente, scegliere un nuovo file: {out_path}")
     source = atlas_dir / "atlas_data.json"
@@ -167,7 +177,17 @@ def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
     links = _sheet_links(sheets_dir, out_path.resolve(),
                          [t["code"] for t in payload["municipalities"]])
     from .online_previews_v0_5 import load_previews
-    page = render(payload, links, load_previews(fonti_dir))
+    from . import atlante_integrativi_v0_5 as integrativi
+    if run_dir is None and len(atlas_dir.parents) > 1:
+        run_dir = atlas_dir.parents[1]
+    found = integrativi.resolve_boundaries(run_dir)
+    section = integrativi.build(
+        atlas_dir, fonti_dir, boundaries=found[0] if found else None,
+        boundaries_label=found[1] if found else "",
+        comuni_href=Path(os.path.relpath(out_path.resolve(), atlas_dir.resolve())).as_posix())
+    href = (Path(os.path.relpath(section.resolve(), out_path.resolve().parent)).as_posix()
+            if section else None)
+    page = render(payload, links, load_previews(fonti_dir), href)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
@@ -215,6 +235,7 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 <main>
 <p id="synthetic" class="banner" hidden><strong>ESEMPIO SINTETICO:</strong> Comuni e valori fittizi, nessuna fonte territoriale verificata.</p>
 <p class="banner"><strong>BOZZA TECNICA — NON PUBBLICARE.</strong> Indicatori territoriali descrittivi: non misurano la povertà energetica delle famiglie, non formano un punteggio e non stabiliscono priorità. Un dato mancante non vale zero.</p>
+__INTEGRATIVI__
 <section class="panel controls" aria-label="Scelta del Comune">
 <div><label for="town">Comune</label><select id="town"></select></div>
 <div class="noprint" style="flex:0 1 auto;display:flex;gap:8px;flex-wrap:wrap">

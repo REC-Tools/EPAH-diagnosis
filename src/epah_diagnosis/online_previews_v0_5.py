@@ -2,7 +2,8 @@
 
 Previews are shown apart from the 16 atlas slots: they come from public online
 sources prepared with `epah fonti`, are still under review and never enter the
-atlas, a score or a ranking. Only complete, nonpublishable runs are used.
+16-slot atlas core, a score or a ranking (approved ones may appear in the separate
+atlas section built by atlante_integrativi_v0_5). Only complete, nonpublishable runs are used.
 """
 from __future__ import annotations
 

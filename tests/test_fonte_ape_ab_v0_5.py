@@ -71,7 +71,7 @@ def test_download_gives_both_shares_and_missing_is_not_zero(tmp_path):
     assert manifest["origin"] == "download" and manifest["coverage"] == "25/27"
     assert manifest["status"] == "technical_draft_do_not_publish" and manifest["publication_allowed"] is False
     assert manifest["residential_filter_verified"] is False and len(manifest["municipalities_without_eligible_certificates"]) == 2
-    assert "open_decision" in manifest["epah_indicator"] and manifest["preview"]["complete"] is True
+    assert "solo A4-A1" in manifest["epah_indicator"]["decision"] and manifest["preview"]["complete"] is True
     assert set(manifest["raw_sha256"]) == {"run.json", "coverage.csv", "qa.json", "ape_classi_normalizzate.csv"}
     table = rows(folder)
     assert len(table) == 27
@@ -90,7 +90,7 @@ def test_download_gives_both_shares_and_missing_is_not_zero(tmp_path):
     assert gap in missing
 
 
-def test_dashboard_shows_both_items_with_open_decision_note(tmp_path):
+def test_dashboard_shows_both_items_and_note_states_the_decision(tmp_path):
     fonti_dir = tmp_path / "fonti"
     ape_ab.build(fonti_dir / "ape-ab-20261203-110000", download=True, fonti_dir=fonti_dir,
                  registry_path=REGISTRY, fetch=fetcher(ape_payload()), now=CLOCK)
@@ -100,7 +100,9 @@ def test_dashboard_shows_both_items_with_open_decision_note(tmp_path):
     assert set(items) == {"APE_A", "APE_AB"}
     assert items["APE_A"]["value"] == "25,0 %" and "esclusa" in items["APE_A"]["note"]
     assert items["APE_AB"]["value"] == "50,0 %" and "inclusa" in items["APE_AB"]["note"]
-    assert "Decisione aperta" in items["APE_A"]["note"] and "non abitazioni" in items["APE_AB"]["note"]
+    assert "non abitazioni" in items["APE_AB"]["note"]
+    for note in (items["APE_A"]["note"], items["APE_AB"]["note"]):
+        assert "solo la quota A4–A1" in note and "2026-12-07" in note and "Decisione aperta" not in note
     assert "approval" not in items["APE_A"]
     # The repository register (2026-12-07): only A4-A1 approved, class B excluded.
     approved = load_previews(fonti_dir)["by_code"][code]
