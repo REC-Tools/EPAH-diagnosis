@@ -148,6 +148,80 @@
       "limiti_aperti": [
         "Metodo dell'eccesso di mortalità stagionale non deciso: nessun eccesso viene calcolato."
       ]
+    },
+    {
+      "indicatore": "ape-ab",
+      "decisione": "approvato",
+      "scelta": "solo A4–A1 (classe B esclusa)",
+      "voci_approvate": [
+        "APE_A"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "ape-ab-20261207-150920",
+        "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913"
+      },
+      "note": "",
+      "limiti_aperti": []
+    },
+    {
+      "indicatore": "impianti-termici",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "impianti-termici-20261207-154008",
+        "tabella_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Denominatore: i gruppi termici \"altro\", \"termica\" e \"policombustibile\" restano nel totale, come nel parser attuale.",
+        "Età dei gruppi termici: si usa il limite inferiore della classe di età della fonte.",
+        "Pont Canavese resta in quarantena finché la fonte non è chiarita."
+      ]
+    },
+    {
+      "indicatore": "tensione-abitativa",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "tensione-abitativa-20261207-151626",
+        "tabella_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534"
+      },
+      "note": "",
+      "limiti_aperti": []
+    },
+    {
+      "indicatore": "urbanizzazione",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "urbanizzazione-20261207-154014",
+        "tabella_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0"
+      },
+      "note": "",
+      "limiti_aperti": []
     }
   ]
 }
