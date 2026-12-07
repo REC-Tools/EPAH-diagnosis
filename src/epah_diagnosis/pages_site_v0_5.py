@@ -19,9 +19,10 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .directory_publication import publish_directory
+from .directory_publication import _rename_with_retry, publish_directory
 
 MARKER = ".epah-site.json"
+BACKUP_SUFFIX = ".precedente"
 TEXT_SUFFIXES = {".html", ".json", ".txt", ".csv", ".md", ".svg", ".geojson"}
 # Absolute paths that would reveal the maintainer's PC (raw or JSON-escaped).
 LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)\b|/(?:home|Users)/[^/\s\"']+/")
@@ -100,10 +101,41 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
             "prepared_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }, indent=2) + "\n", encoding="utf-8")
         _check(stage)
-        if site_dir.exists():
-            shutil.rmtree(site_dir)
-        publish_directory(stage, site_dir)
+        _replace_site(stage, site_dir)
     return site_dir
+
+
+def _backup_path(site_dir: Path) -> Path:
+    return site_dir.with_name(f".{site_dir.name}{BACKUP_SUFFIX}")
+
+
+def _replace_site(stage: Path, site_dir: Path) -> None:
+    """Swap the new site in, keeping the old one until the new one is in place.
+
+    The previous `site/` is renamed to `.site.precedente` (same folder, so the
+    rename is atomic) and deleted only after the new site is published. If the
+    publication fails (on Windows an antivirus or OneDrive may hold a file), the
+    previous site is renamed back and the error is reported.
+    """
+    backup = _backup_path(site_dir)
+    if backup.exists() or backup.is_symlink():
+        raise FileExistsError(
+            f"Copia di riserva di una preparazione interrotta: {backup}. "
+            f"Se {site_dir.name}/ è a posto cancellarla a mano, altrimenti rinominarla in {site_dir.name}/")
+    if not site_dir.exists():
+        publish_directory(stage, site_dir)
+        return
+    _rename_with_retry(site_dir, backup)
+    try:
+        publish_directory(stage, site_dir)
+    except BaseException:
+        if not site_dir.exists():
+            _rename_with_retry(backup, site_dir)
+        raise
+    shutil.rmtree(backup, ignore_errors=True)
+    if backup.exists():
+        print(f"Avviso: non è stato possibile cancellare {backup}; cancellarlo a mano "
+              "(non va aggiunto a git).", file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -126,7 +158,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"BLOCKED: {error}", file=sys.stderr)
         return 2
     print(f"Sito pronto in {site} (run {atlas.parents[1].name}).")
-    print("Per pubblicarlo: git add site && git commit -m \"sito: aggiorna\" && git push")
+    # One command per line: Windows PowerShell 5.1 does not accept `&&`.
+    print("Per pubblicarlo, un comando alla volta:")
+    print("  git add site")
+    print("  git commit -m \"sito: aggiorna\"")
+    print("  git push")
     return 0
 
 

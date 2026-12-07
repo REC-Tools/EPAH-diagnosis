@@ -56,6 +56,53 @@ def test_prepare_refuses_foreign_folder_reserved_data_and_leftover_paths(tmp_pat
     assert not (tmp_path / "site").exists()
 
 
+def test_failed_publication_keeps_previous_site(tmp_path, monkeypatch):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    before = (out / site.MARKER).read_text()
+
+    def locked(stage, destination):  # e.g. antivirus holding a file on Windows
+        raise PermissionError("[WinError 5] Accesso negato")
+
+    monkeypatch.setattr(site, "publish_directory", locked)
+    with pytest.raises(PermissionError):
+        site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
+    assert (out / site.MARKER).read_text() == before
+    assert (out / "comuni.html").is_file()
+    assert not site._backup_path(out).exists()
+
+
+def test_successful_publication_removes_backup(tmp_path):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    (out / "vecchio.html").write_text("<html><body>vecchio</body></html>")
+    site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
+    assert not (out / "vecchio.html").exists()
+    assert not site._backup_path(out).exists()
+    assert sorted(p.name for p in tmp_path.iterdir() if p.name.startswith(".")) == []
+
+
+def test_leftover_backup_blocks_without_touching_site(tmp_path):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    before = (out / site.MARKER).read_text()
+    site._backup_path(out).mkdir()
+    with pytest.raises(FileExistsError, match="preparazione interrotta"):
+        site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
+    assert (out / site.MARKER).read_text() == before
+
+
+def test_cli_prints_git_commands_one_per_line(tmp_path, monkeypatch, capsys):
+    import epah_diagnosis.review_workflow_v0_4 as review
+    run = _hub(tmp_path)
+    monkeypatch.setattr(review, "ROOT", tmp_path)
+    assert site.main(["prepara", "--run-dir", str(run), "--senza-anteprime"]) == 0
+    printed = capsys.readouterr().out
+    assert "&&" not in printed
+    lines = [line.strip() for line in printed.splitlines()]
+    assert {"git add site", 'git commit -m "sito: aggiorna"', "git push"} <= set(lines)
+
+
 def test_cli_reports_blocked_without_runs(tmp_path, monkeypatch, capsys):
     from epah_diagnosis import workflow_cli as cli
     import epah_diagnosis.review_workflow_v0_4 as review
