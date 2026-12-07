@@ -24,6 +24,9 @@ più fonti si possono sviluppare in parallelo senza toccare gli stessi file.
 
 La Dashboard per Comune mostra l'ultima cartella completa di ogni prefisso,
 nella sezione "Anteprime da fonti online", fuori dall'atlante.
+Le decisioni del manutentore su ogni indicatore (approvato, respinto, sospeso)
+stanno nel registro descritto in [decisioni sugli indicatori](v0_5_decisioni_indicatori.md)
+e si registrano con `epah decisioni approva`.
 
 ## Regole che valgono per ogni fonte
 

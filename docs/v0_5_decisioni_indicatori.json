@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.5-decisioni-indicatori-1",
+  "descrizione": "Registro delle decisioni tecniche sugli indicatori prodotti dai comandi 'epah fonti'. Vale l'ultima voce per indicatore. Una decisione 'approvato' non è un'approvazione scientifica: le uscite restano bozze tecniche (technical_draft_do_not_publish). Vedi docs/v0_5_decisioni_indicatori.md.",
+  "status": "technical_draft",
+  "scientific_approval": false,
+  "decisioni": [
+    {
+      "indicatore": "ape-ab",
+      "decisione": "approvato",
+      "scelta": "solo A4–A1 (classe B esclusa)",
+      "voci_approvate": [
+        "APE_A"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Lettura letterale di EPAH \"EPC higher than B\": la classe B è esclusa, la quota A4–B (APE_AB) non viene mostrata. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": []
+    },
+    {
+      "indicatore": "impianti-termici",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Denominatore: i gruppi termici \"altro\", \"termica\" e \"policombustibile\" restano nel totale, come nel parser attuale.",
+        "Età dei gruppi termici: si usa il limite inferiore della classe di età della fonte.",
+        "Pont Canavese resta in quarantena finché la fonte non è chiarita."
+      ]
+    },
+    {
+      "indicatore": "ondate-calore-freddo",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
+        "Metodo di passaggio dalla griglia al Comune da confermare.",
+        "Sono proiezioni climatiche, non osservazioni."
+      ]
+    },
+    {
+      "indicatore": "urbanizzazione",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": []
+    },
+    {
+      "indicatore": "tensione-abitativa",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": []
+    },
+    {
+      "indicatore": "consumi-elettrici",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": false,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Valore provinciale uguale per i 27 Comuni: è contesto, non una mappa comunale, quindi resta fuori dall'atlante. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Il comando non funziona ancora sui file reali ARERA 2024 (la provincia di Torino non viene riconosciuta)."
+      ]
+    },
+    {
+      "indicatore": "patto-sindaci",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Resta vuoto finché i Comuni sono 'da_verificare' nella raccolta guidata. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": []
+    },
+    {
+      "indicatore": "decessi-stagionali",
+      "decisione": "approvato",
+      "scelta": "solo conteggi descrittivi dell'area (somma dei 27 Comuni)",
+      "voci_approvate": [],
+      "atlante": false,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-07",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Approvato solo come conteggi descrittivi dell'area, nessun valore per Comune. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Metodo dell'eccesso di mortalità stagionale non deciso: nessun eccesso viene calcolato."
+      ]
+    }
+  ]
+}

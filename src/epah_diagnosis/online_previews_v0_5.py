@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 
 STATUS = "technical_draft_do_not_publish"
+# Maintainer decisions on the `epah fonti` indicators (see decisioni_indicatori_v0_5).
+DECISIONS_PATH = Path(__file__).resolve().parents[2] / "docs" / "v0_5_decisioni_indicatori.json"
 
 
 def _manifest(folder: Path) -> dict | None:
@@ -46,8 +48,12 @@ def _source(folder: Path, table: str, label: str, year: str) -> dict:
             "sha256": hashlib.sha256((folder / table).read_bytes()).hexdigest()}
 
 
-def load_previews(fonti_dir: Path | None) -> dict | None:
-    """Return {"sources": [...], "by_code": {code: [item, ...]}} or None."""
+def load_previews(fonti_dir: Path | None, decisions_path: Path | None = DECISIONS_PATH) -> dict | None:
+    """Return {"sources": [...], "by_code": {code: [item, ...]}} or None.
+
+    ``decisions_path`` is the register of maintainer decisions applied to the generic
+    previews; None applies no decision (every item shown as before).
+    """
     if fonti_dir is None or not fonti_dir.is_dir():
         return None
     by_code: dict[str, list[dict]] = {}
@@ -162,7 +168,11 @@ def load_previews(fonti_dir: Path | None) -> dict | None:
                            f"{row['fermate_nel_comune']}; giorno {row['giorno']}",
                  "year": row["giorno"][:4], "source": label, "flag": flag,
                  "note": notes.get(row["esito"], "") + extra + caveat})
-    _generic(fonti_dir, sources, by_code)
+    decisions = {}
+    if decisions_path is not None:
+        from .decisioni_indicatori_v0_5 import decisions_by_prefix
+        decisions = decisions_by_prefix(decisions_path)
+    _generic(fonti_dir, sources, by_code, decisions)
     if not sources:
         return None
     return {"sources": sources, "by_code": by_code}
@@ -172,7 +182,8 @@ def load_previews(fonti_dir: Path | None) -> dict | None:
 ITEM_COLUMNS = ("valore", "dettaglio", "anno", "nota", "segnala")
 
 
-def _generic(fonti_dir: Path, sources: list[dict], by_code: dict[str, list[dict]]) -> None:
+def _generic(fonti_dir: Path, sources: list[dict], by_code: dict[str, list[dict]],
+             decisions: dict[str, dict] | None = None) -> None:
     """Previews declared in the manifest, so a new source needs no change here.
 
     The manifest of a `work/fonti/<prefisso>-<data>/` folder carries
@@ -180,7 +191,12 @@ def _generic(fonti_dir: Path, sources: list[dict], by_code: dict[str, list[dict]
     "note"}]}``. The table has `codice_istat` and, for each item id, the display-ready columns
     `<id>_valore`, `<id>_dettaglio`, `<id>_anno`, `<id>_nota` and `<id>_segnala` ("True"
     when the value needs care). Only the newest complete folder of each prefix is shown.
+
+    ``decisions`` maps a prefix to the latest maintainer decision: "respinto" hides the
+    preview, "approvato" keeps only `voci_approvate` (all when empty) and adds an
+    `approval` line to each item; "sospeso" or no decision leaves it as it is.
     """
+    decisions = decisions or {}
     newest: dict[str, tuple[Path, dict]] = {}
     for folder in sorted((p for p in fonti_dir.iterdir() if p.is_dir()), reverse=True):
         manifest = _manifest(folder)
@@ -194,9 +210,19 @@ def _generic(fonti_dir: Path, sources: list[dict], by_code: dict[str, list[dict]
             newest[prefix] = (folder, preview)
     for prefix in sorted(newest):
         folder, preview = newest[prefix]
+        decision = decisions.get(prefix) or {}
+        if decision.get("decisione") == "respinto":
+            continue
+        approved = decision.get("decisione") == "approvato"
         label = preview.get("source", prefix)
         sources.append(_source(folder, preview["table"], label, str(preview.get("year", ""))))
         items = [item for item in preview.get("items", []) if isinstance(item, dict) and item.get("id")]
+        if approved and decision.get("voci_approvate"):
+            items = [item for item in items if item["id"] in decision["voci_approvate"]]
+        extra = {}
+        if approved:
+            from .decisioni_indicatori_v0_5 import approval_label
+            extra = {"approval": approval_label(decision)}
         for code, row in _rows(folder / preview["table"]).items():
             for item in items:
                 key = item["id"]
@@ -206,4 +232,4 @@ def _generic(fonti_dir: Path, sources: list[dict], by_code: dict[str, list[dict]
                      "year": row.get(f"{key}_anno", ""), "source": label,
                      "flag": row.get(f"{key}_segnala") == "True",
                      "note": " ".join(part for part in (row.get(f"{key}_nota", ""), item.get("note", ""))
-                                      if part)})
+                                      if part), **extra})

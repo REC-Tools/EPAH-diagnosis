@@ -94,13 +94,18 @@ def test_dashboard_shows_both_items_with_open_decision_note(tmp_path):
     fonti_dir = tmp_path / "fonti"
     ape_ab.build(fonti_dir / "ape-ab-20261203-110000", download=True, fonti_dir=fonti_dir,
                  registry_path=REGISTRY, fetch=fetcher(ape_payload()), now=CLOCK)
-    previews = load_previews(fonti_dir)
+    previews = load_previews(fonti_dir, decisions_path=None)  # no decision register applied
     code = sorted(r["istat_code"].zfill(6) for r in municipalities())[0]
     items = {item["id"]: item for item in previews["by_code"][code]}
     assert set(items) == {"APE_A", "APE_AB"}
     assert items["APE_A"]["value"] == "25,0 %" and "esclusa" in items["APE_A"]["note"]
     assert items["APE_AB"]["value"] == "50,0 %" and "inclusa" in items["APE_AB"]["note"]
     assert "Decisione aperta" in items["APE_A"]["note"] and "non abitazioni" in items["APE_AB"]["note"]
+    assert "approval" not in items["APE_A"]
+    # The repository register (2026-12-07): only A4-A1 approved, class B excluded.
+    approved = load_previews(fonti_dir)["by_code"][code]
+    assert [item["id"] for item in approved] == ["APE_A"]
+    assert approved[0]["approval"].startswith("Approvato da manutentore il 2026-12-07")
 
 
 def test_reuses_newest_ape_fg_snapshot_without_network(tmp_path):

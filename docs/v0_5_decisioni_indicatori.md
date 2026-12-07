@@ -1,0 +1,51 @@
+# Decisioni sugli indicatori di `epah fonti`
+
+Per il manutentore e per chi costruisce dashboard e atlante. I nuovi indicatori
+per Comune prodotti da `epah fonti` si approvano, si respingono o si sospendono
+in un registro versionato:
+[`v0_5_decisioni_indicatori.json`](v0_5_decisioni_indicatori.json). Vale
+l'ultima voce per indicatore; le voci precedenti restano come storia.
+
+## Il processo in 3 passi
+
+1. **Discutere** nel modulo GitHub "Decisione su un indicatore" (Issues → New
+   issue): indicatore, decisione, variante scelta, voci ammesse, atlante sì/no,
+   limiti ancora aperti, chi decide.
+2. **Guardare i dati** sul PC:
+   `uv run --locked epah decisioni mostra <indicatore>` mostra l'ultima
+   anteprima in `work/fonti/` (cartella, data, copertura, voci, tre righe
+   d'esempio) e la decisione già registrata con i limiti aperti.
+   `uv run --locked epah decisioni elenco` dà il quadro di tutti gli indicatori.
+3. **Registrare**:
+   `uv run --locked epah decisioni approva <indicatore> --da "Nome Cognome"`
+   (opzioni: `--ruolo`, `--scelta`, `--voci ID ...`, `--senza-atlante`,
+   `--nota`, `--limite`; per le altre decisioni `respingi` o `sospendi`).
+   Il comando mostra un riepilogo, chiede conferma, salva l'impronta SHA-256
+   della tabella dell'anteprima esaminata e stampa i comandi `git add`,
+   `git commit` e `git push`, uno per riga. Senza anteprima si blocca, salvo
+   `--senza-dati`.
+
+## Che cosa significa "approvato"
+
+- L'indicatore può essere usato come **indicatore tecnico**: nella Dashboard
+  per Comune la scheda della voce dice "Approvato da manutentore il …", e se
+  `voci_approvate` non è vuota compaiono solo quelle voci. Un indicatore
+  "respinto" non compare; "sospeso" o senza decisione resta come anteprima.
+- `atlante: true` vuol dire che entrerà nella sezione "Indicatori integrativi
+  approvati" dell'atlante: questa sezione arriva con una PR successiva.
+
+## Che cosa NON significa
+
+- Non è un'approvazione scientifica: `scientific_approval` resta `false` nei
+  manifest e lo stato resta `technical_draft_do_not_publish`.
+- La barra **BOZZA TECNICA** del sito non cambia.
+- Non entra nel nucleo dei 16 indicatori, non forma punteggi né classifiche e
+  non va sommato agli altri indicatori.
+- I limiti elencati in `limiti_aperti` restano decisioni metodologiche aperte.
+
+## Le decisioni del 2026-12-07
+
+Il manutentore ha approvato in chat gli otto indicatori delle nuove fonti
+(`ape-ab` solo A4–A1, classe B esclusa; `consumi-elettrici` e
+`decessi-stagionali` fuori dall'atlante). L'impronta dei dati verrà aggiunta
+con `epah decisioni approva` sul PC, sulle anteprime reali.

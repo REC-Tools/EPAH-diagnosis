@@ -1,0 +1,72 @@
+name: Decisione su un indicatore
+description: Approva, respingi o sospendi un indicatore prodotto da `epah fonti` (decisione tecnica, non approvazione scientifica)
+title: "[Decisione] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prima di decidere, guardare l'anteprima sul PC con `uv run --locked epah decisioni mostra <indicatore>`.
+        Una decisione "approvato" è tecnica: le uscite restano bozze tecniche e la barra BOZZA TECNICA resta.
+  - type: dropdown
+    id: indicator
+    attributes:
+      label: Indicatore (comando epah fonti)
+      options:
+        - ape-ab
+        - impianti-termici
+        - ondate-calore-freddo
+        - urbanizzazione
+        - tensione-abitativa
+        - consumi-elettrici
+        - patto-sindaci
+        - decessi-stagionali
+        - altro
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Decisione
+      options:
+        - approvato
+        - respinto
+        - sospeso
+    validations:
+      required: true
+  - type: textarea
+    id: choice
+    attributes:
+      label: Scelta o variante
+      description: Per esempio "solo A4–A1 (classe B esclusa)". Lasciare vuoto se non ci sono varianti.
+  - type: input
+    id: items
+    attributes:
+      label: Voci approvate
+      description: Id delle voci dell'anteprima ammesse, separati da spazi (per esempio APE_A). Vuoto = tutte.
+  - type: dropdown
+    id: atlas
+    attributes:
+      label: Entra nell'atlante (sezione "Indicatori integrativi approvati")
+      options:
+        - "sì"
+        - "no"
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limiti noti e decisioni metodologiche ancora aperte
+      description: Uno per riga (denominatore, anni, metodo, Comuni in quarantena...).
+  - type: input
+    id: who
+    attributes:
+      label: Chi decide e ruolo
+      description: Nome e cognome, ruolo (per esempio manutentore)
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Dopo la decisione il manutentore esegue sul PC: `uv run --locked epah decisioni approva <indicatore> --da "Nome"` e fa commit del registro.
+        (Per le altre decisioni: `epah decisioni respingi` oppure `epah decisioni sospendi`.)
