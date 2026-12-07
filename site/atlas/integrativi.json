@@ -12,7 +12,7 @@
   "ordine_tabelle": "codice ISTAT, mai per valore",
   "confini": "confini comunali del bundle pilota usato dalla run, gli stessi delle mappe dell'atlante (municipality_profile.geojson)",
   "registro": "docs/v0_5_decisioni_indicatori.json",
-  "registro_sha256": "681d6a13e4145d1629538faefb3e4f551f75fcc7993899d85d6e9499d442238e",
+  "registro_sha256": "6ea3b57733321fafe8df9b86bce083159356f5d80f4b80daca14c745c4515930",
   "indicatori": [
     {
       "indicatore": "ape-ab",
@@ -32,7 +32,7 @@
           "valori_da": "colonne della tabella"
         }
       },
-      "dati_verificati_coincidono": null,
+      "dati_verificati_coincidono": true,
       "decisione": {
         "decisione": "approvato",
         "scelta": "solo A4–A1 (classe B esclusa)",
@@ -42,8 +42,11 @@
         "atlante": true,
         "ruolo": "manutentore",
         "data": "2026-12-07",
-        "origine": "chat",
-        "dati_verificati": null,
+        "origine": "comando",
+        "dati_verificati": {
+          "cartella": "ape-ab-20261207-150920",
+          "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913"
+        },
         "limiti_aperti": []
       }
     },
@@ -79,7 +82,7 @@
           "valori_da": "colonne della tabella"
         }
       },
-      "dati_verificati_coincidono": null,
+      "dati_verificati_coincidono": true,
       "decisione": {
         "decisione": "approvato",
         "scelta": "",
@@ -87,8 +90,11 @@
         "atlante": true,
         "ruolo": "manutentore",
         "data": "2026-12-07",
-        "origine": "chat",
-        "dati_verificati": null,
+        "origine": "comando",
+        "dati_verificati": {
+          "cartella": "impianti-termici-20261207-154008",
+          "tabella_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440"
+        },
         "limiti_aperti": [
           "Denominatore: i gruppi termici \"altro\", \"termica\" e \"policombustibile\" restano nel totale, come nel parser attuale.",
           "Età dei gruppi termici: si usa il limite inferiore della classe di età della fonte.",
@@ -157,7 +163,7 @@
           "valori_da": "valore mostrato"
         }
       },
-      "dati_verificati_coincidono": null,
+      "dati_verificati_coincidono": true,
       "decisione": {
         "decisione": "approvato",
         "scelta": "",
@@ -165,8 +171,11 @@
         "atlante": true,
         "ruolo": "manutentore",
         "data": "2026-12-07",
-        "origine": "chat",
-        "dati_verificati": null,
+        "origine": "comando",
+        "dati_verificati": {
+          "cartella": "tensione-abitativa-20261207-151626",
+          "tabella_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534"
+        },
         "limiti_aperti": []
       }
     },
@@ -188,7 +197,7 @@
           "valori_da": "colonne della tabella"
         }
       },
-      "dati_verificati_coincidono": null,
+      "dati_verificati_coincidono": true,
       "decisione": {
         "decisione": "approvato",
         "scelta": "",
@@ -196,8 +205,11 @@
         "atlante": true,
         "ruolo": "manutentore",
         "data": "2026-12-07",
-        "origine": "chat",
-        "dati_verificati": null,
+        "origine": "comando",
+        "dati_verificati": {
+          "cartella": "urbanizzazione-20261207-154014",
+          "tabella_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0"
+        },
         "limiti_aperti": []
       }
     }

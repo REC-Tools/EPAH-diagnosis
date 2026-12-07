@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "681d6a13e4145d1629538faefb3e4f551f75fcc7993899d85d6e9499d442238e",
+  "registro_sha256": "6ea3b57733321fafe8df9b86bce083159356f5d80f4b80daca14c745c4515930",
   "indicatori": [
     {
       "indicatore": "ape-ab",
@@ -24,14 +24,17 @@
         "data": "2026-12-07",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "solo A4–A1 (classe B esclusa)",
         "voci_approvate": [
           "APE_A"
         ],
         "atlante": true,
         "limiti_aperti": [],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "ape-ab-20261207-150920",
+          "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913"
+        }
       },
       "anteprima": {
         "cartella": "ape-ab-20261207-150920",
@@ -40,7 +43,7 @@
         "tabella": "ape_ab_per_comune.csv",
         "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20approvato&indicator=ape-ab&decision=approvato&atlas=s%C3%AC&choice=solo%20A4%E2%80%93A1%20%28classe%20B%20esclusa%29&items=APE_A",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20sospeso&indicator=ape-ab&decision=sospeso&atlas=no",
@@ -132,7 +135,7 @@
         "data": "2026-12-07",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "",
         "voci_approvate": [],
         "atlante": true,
@@ -141,7 +144,10 @@
           "Età dei gruppi termici: si usa il limite inferiore della classe di età della fonte.",
           "Pont Canavese resta in quarantena finché la fonte non è chiarita."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "impianti-termici-20261207-154008",
+          "tabella_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440"
+        }
       },
       "anteprima": {
         "cartella": "impianti-termici-20261207-154008",
@@ -150,7 +156,7 @@
         "tabella": "impianti_termici_per_comune.csv",
         "tabella_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20impianti-termici%3A%20approvato&indicator=impianti-termici&decision=approvato&atlas=s%C3%AC&limits=Denominatore%3A%20i%20gruppi%20termici%20%22altro%22%2C%20%22termica%22%20e%20%22policombustibile%22%20restano%20nel%20totale%2C%20come%20nel%20parser%20attuale.%0AEt%C3%A0%20dei%20gruppi%20termici%3A%20si%20usa%20il%20limite%20inferiore%20della%20classe%20di%20et%C3%A0%20della%20fonte.%0APont%20Canavese%20resta%20in%20quarantena%20finch%C3%A9%20la%20fonte%20non%20%C3%A8%20chiarita.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20impianti-termici%3A%20sospeso&indicator=impianti-termici&decision=sospeso&atlas=no&limits=Denominatore%3A%20i%20gruppi%20termici%20%22altro%22%2C%20%22termica%22%20e%20%22policombustibile%22%20restano%20nel%20totale%2C%20come%20nel%20parser%20attuale.%0AEt%C3%A0%20dei%20gruppi%20termici%3A%20si%20usa%20il%20limite%20inferiore%20della%20classe%20di%20et%C3%A0%20della%20fonte.%0APont%20Canavese%20resta%20in%20quarantena%20finch%C3%A9%20la%20fonte%20non%20%C3%A8%20chiarita.",
@@ -239,12 +245,15 @@
         "data": "2026-12-07",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "",
         "voci_approvate": [],
         "atlante": true,
         "limiti_aperti": [],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "tensione-abitativa-20261207-151626",
+          "tabella_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534"
+        }
       },
       "anteprima": {
         "cartella": "tensione-abitativa-20261207-151626",
@@ -253,7 +262,7 @@
         "tabella": "tensione_abitativa_per_comune.csv",
         "tabella_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20tensione-abitativa%3A%20approvato&indicator=tensione-abitativa&decision=approvato&atlas=s%C3%AC",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20tensione-abitativa%3A%20sospeso&indicator=tensione-abitativa&decision=sospeso&atlas=no",
@@ -274,12 +283,15 @@
         "data": "2026-12-07",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "",
         "voci_approvate": [],
         "atlante": true,
         "limiti_aperti": [],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "urbanizzazione-20261207-154014",
+          "tabella_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0"
+        }
       },
       "anteprima": {
         "cartella": "urbanizzazione-20261207-154014",
@@ -288,7 +300,7 @@
         "tabella": "urbanizzazione_per_comune.csv",
         "tabella_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20urbanizzazione%3A%20approvato&indicator=urbanizzazione&decision=approvato&atlas=s%C3%AC",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20urbanizzazione%3A%20sospeso&indicator=urbanizzazione&decision=sospeso&atlas=no",
