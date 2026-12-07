@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "a4771e96c5eb01ebc16eec497a1ed188d1b8065a92b0635f2cd539f1719cec0d",
+  "registro_sha256": "681d6a13e4145d1629538faefb3e4f551f75fcc7993899d85d6e9499d442238e",
   "indicatori": [
     {
       "indicatore": "ape-ab",
@@ -92,14 +92,17 @@
         "data": "2026-12-07",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
-        "scelta": "solo conteggi descrittivi dell'area (somma dei 27 Comuni)",
+        "origine": "comando",
+        "scelta": "",
         "voci_approvate": [],
         "atlante": false,
         "limiti_aperti": [
           "Metodo dell'eccesso di mortalità stagionale non deciso: nessun eccesso viene calcolato."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "decessi-stagionali-20261207-151239",
+          "tabella_sha256": "05528088e8b1c03b3ea77a583cda23c9d6e0672ef6bea89ea0a6518516b8567a"
+        }
       },
       "anteprima": {
         "cartella": "decessi-stagionali-20261207-151239",
@@ -108,9 +111,9 @@
         "tabella": "decessi_stagionali_area.csv",
         "tabella_sha256": "05528088e8b1c03b3ea77a583cda23c9d6e0672ef6bea89ea0a6518516b8567a"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20approvato&indicator=decessi-stagionali&decision=approvato&atlas=s%C3%AC&choice=solo%20conteggi%20descrittivi%20dell%27area%20%28somma%20dei%2027%20Comuni%29&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20approvato&indicator=decessi-stagionali&decision=approvato&atlas=s%C3%AC&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20sospeso&indicator=decessi-stagionali&decision=sospeso&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20respinto&indicator=decessi-stagionali&decision=respinto&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato."
       },

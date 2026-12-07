@@ -12,7 +12,7 @@
   "ordine_tabelle": "codice ISTAT, mai per valore",
   "confini": "confini comunali del bundle pilota usato dalla run, gli stessi delle mappe dell'atlante (municipality_profile.geojson)",
   "registro": "docs/v0_5_decisioni_indicatori.json",
-  "registro_sha256": "a4771e96c5eb01ebc16eec497a1ed188d1b8065a92b0635f2cd539f1719cec0d",
+  "registro_sha256": "681d6a13e4145d1629538faefb3e4f551f75fcc7993899d85d6e9499d442238e",
   "indicatori": [
     {
       "indicatore": "ape-ab",
