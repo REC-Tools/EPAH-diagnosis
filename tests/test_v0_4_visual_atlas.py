@@ -74,7 +74,7 @@ def climate_inputs(tmp_path, registry, names):
     return h03, h04
 
 
-def housing_input(tmp_path, registry, names, kind):
+def housing_input(tmp_path, registry, names, kind, gaps=()):
     folder = tmp_path / kind
     source = mod.HOUSING[kind]
     date = "2023-12-31" if kind == "ADD-HOUSING-01" else "2025-10-31"
@@ -84,6 +84,9 @@ def housing_input(tmp_path, registry, names, kind):
         "numerator": "3", "denominator": "10", "value_pct": "30.00",
         "status": mod.STATUS,
     } for code, name in names.items()]
+    for row in rows:
+        if row["municipality_code"] in gaps:  # explicit H05 gap (decision of 2026-12-03)
+            row.update(numerator="", denominator="0", value_pct="")
     preview(folder, source + "_preview.csv", rows,
             {"indicator_id": source, "source_mapping_verified": False,
              "original_export_sha256": "a" * 64, "normalized_csv_sha256": "b" * 64},
@@ -135,7 +138,8 @@ def test_housing_counts_and_missing_period_rejected(tmp_path, kind):
         mod.load_housing(folder, kind, names, registry)
 
 
-def test_new_atlas_has_sixteen_slots_and_no_fake_values(tmp_path, monkeypatch):
+@pytest.mark.parametrize("gaps", [(), ("001002", "001027")])
+def test_new_atlas_has_sixteen_slots_and_no_fake_values(tmp_path, monkeypatch, gaps):
     registry, names = make_registry(tmp_path)
     bundle = tmp_path / "bundle"
     bundle.mkdir()
@@ -177,7 +181,7 @@ def test_new_atlas_has_sixteen_slots_and_no_fake_values(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "select_map_labels", lambda *args, **kwargs: [])
     monkeypatch.setattr(mod, "render_thematic_map", lambda geometry, metric, series, output, suffix, labels: (output.write_text("synthetic"), [])[1])
     monkeypatch.setattr(mod.v3, "_make_distribution", lambda *args: args[-2].write_text("synthetic"))
-    h05 = housing_input(tmp_path, registry, names, "H05")
+    h05 = housing_input(tmp_path, registry, names, "H05", gaps)
     output = mod.build(bundle, tmp_path / "atlas", registry_path=registry,
                        h05_dir=h05)
     ledger = json.loads((output / "evidence_ledger.json").read_text())
@@ -196,6 +200,11 @@ def test_new_atlas_has_sixteen_slots_and_no_fake_values(tmp_path, monkeypatch):
     assert payload["municipalities"][0]["values"]["H05"]["denominator"] == "10"
     assert "H04" not in payload["municipalities"][0]["values"]
     assert "ADD-HOUSING-01" not in payload["municipalities"][0]["values"]
+    towns = {town["code"]: town for town in payload["municipalities"]}
+    for code in gaps:  # a Comune without valid EPC stays missing, never zero
+        assert "H05" not in towns[code]["values"]
+    h05_slot = next(item for item in payload["indicators"] if item["id"] == "H05")
+    assert h05_slot["count"] == 27 - len(gaps)
     html = (output / "index.html").read_text(encoding="utf-8")
     assert "16</strong>" in html
     assert 'id="municipality-choice"' in html
