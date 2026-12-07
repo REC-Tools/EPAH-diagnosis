@@ -127,6 +127,39 @@ def test_cli_prints_git_commands_one_per_line(tmp_path, monkeypatch, capsys):
     assert {"git add site", 'git commit -m "sito: aggiorna"', "git push"} <= set(lines)
 
 
+def test_preview_checks_without_touching_site(tmp_path):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    before = {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    (run / "hub" / "sheets").mkdir()
+    (run / "hub" / "sheets" / "001003.pdf").write_bytes(b"%PDF-1.4\n%%EOF\n")
+    summary = site.prepare(run, out, repo_root=tmp_path, fonti_dir=None, preview=True)
+    assert summary["run"] == run.name and summary["run_status"] == "technical_review_incomplete"
+    assert summary["pdf"] == 1 and summary["html"] >= 3
+    assert summary["folders"]["sheets/"] >= 1 and "atlas/" in summary["folders"]
+    assert {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()} == before
+    assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
+
+
+def test_preview_still_blocks_and_ignores_missing_site(tmp_path):
+    run = _hub(tmp_path)
+    (run / "hub" / "note.txt").write_text("C:\\Users\\qualcuno\\Desktop\\dati.csv")
+    with pytest.raises(ValueError, match="Percorso locale"):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None, preview=True)
+    assert not (tmp_path / "site").exists()
+
+
+def test_cli_solo_controllo_prints_summary(tmp_path, monkeypatch, capsys):
+    import epah_diagnosis.review_workflow_v0_4 as review
+    run = _hub(tmp_path)
+    monkeypatch.setattr(review, "ROOT", tmp_path)
+    args = ["prepara", "--run-dir", str(run), "--senza-anteprime", "--solo-controllo"]
+    assert site.main(args) == 0
+    printed = capsys.readouterr().out
+    assert "SOLO CONTROLLO" in printed and run.name in printed and "git add" not in printed
+    assert not (tmp_path / "site").exists()
+
+
 def test_cli_reports_blocked_without_runs(tmp_path, monkeypatch, capsys):
     from epah_diagnosis import workflow_cli as cli
     import epah_diagnosis.review_workflow_v0_4 as review
