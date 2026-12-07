@@ -31,16 +31,14 @@ l'ultima voce per indicatore; le voci precedenti restano come storia.
   per Comune la scheda della voce dice "Approvato da manutentore il …", e se
   `voci_approvate` non è vuota compaiono solo quelle voci. Un indicatore
   "respinto" non compare; "sospeso" o senza decisione resta come anteprima.
-- `atlante: true` vuol dire che l'indicatore entra nella sezione "Indicatori
-  integrativi approvati" dell'atlante (`atlas/integrativi.html`), con mappa e
-  tabella dei 27 Comuni: vedi [sezione integrativa](v0_5_atlante_integrativi.md).
+- `atlante: true` vuol dire che entrerà nella sezione "Indicatori integrativi
+  approvati" dell'atlante: questa sezione arriva con una PR successiva.
 
 ## Che cosa NON significa
 
 - Non è un'approvazione scientifica: `scientific_approval` resta `false` nei
   manifest e lo stato resta `technical_draft_do_not_publish`.
-- La barra **BOZZA TECNICA** del sito resta (si aggiunge solo il link alla
-  sezione integrativa).
+- La barra **BOZZA TECNICA** del sito non cambia.
 - Non entra nel nucleo dei 16 indicatori, non forma punteggi né classifiche e
   non va sommato agli altri indicatori.
 - I limiti elencati in `limiti_aperti` restano decisioni metodologiche aperte.

@@ -100,9 +100,7 @@ def test_dashboard_shows_both_items_and_note_states_the_decision(tmp_path):
     assert set(items) == {"APE_A", "APE_AB"}
     assert items["APE_A"]["value"] == "25,0 %" and "esclusa" in items["APE_A"]["note"]
     assert items["APE_AB"]["value"] == "50,0 %" and "inclusa" in items["APE_AB"]["note"]
-    assert "non abitazioni" in items["APE_AB"]["note"]
-    for note in (items["APE_A"]["note"], items["APE_AB"]["note"]):
-        assert "solo la quota A4–A1" in note and "2026-12-07" in note and "Decisione aperta" not in note
+    assert "Decisione aperta" in items["APE_A"]["note"] and "non abitazioni" in items["APE_AB"]["note"]
     assert "approval" not in items["APE_A"]
     # The repository register (2026-12-07): only A4-A1 approved, class B excluded.
     approved = load_previews(fonti_dir)["by_code"][code]

@@ -23,9 +23,7 @@ più fonti si possono sviluppare in parallelo senza toccare gli stessi file.
    pagina `docs/v0_5_fonte_<comando>.md`.
 
 La Dashboard per Comune mostra l'ultima cartella completa di ogni prefisso,
-nella sezione "Anteprime da fonti online", fuori dal nucleo dei 16 indicatori
-dell'atlante; gli indicatori approvati con `atlante: true` compaiono anche nella
-[sezione integrativa dell'atlante](v0_5_atlante_integrativi.md).
+nella sezione "Anteprime da fonti online", fuori dall'atlante.
 Le decisioni del manutentore su ogni indicatore (approvato, respinto, sospeso)
 stanno nel registro descritto in [decisioni sugli indicatori](v0_5_decisioni_indicatori.md)
 e si registrano con `epah decisioni approva`.

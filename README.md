@@ -84,7 +84,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
 
-Le nuove fonti si approvano, respingono o sospendono con `epah decisioni elenco` / `mostra` / `approva` (decisione tecnica, la bozza resta bozza): [decisioni sugli indicatori](docs/v0_5_decisioni_indicatori.md). Quelli approvati per l'atlante compaiono nella [sezione integrativa](docs/v0_5_atlante_integrativi.md) `atlas/integrativi.html`.
+Le nuove fonti si approvano, respingono o sospendono con `epah decisioni elenco` / `mostra` / `approva` (decisione tecnica, la bozza resta bozza): [decisioni sugli indicatori](docs/v0_5_decisioni_indicatori.md).
 
 ## 🛟 Se qualcosa si blocca
 
