@@ -41,21 +41,30 @@ def _entry(indicatore, decisione="approvato", **changes):
 
 
 def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
+    # The register is append-only: the chat decisions of 2026-12-07 stay in its history
+    # even after the maintainer records newer ones (e.g. with `epah decisioni approva`).
     payload = dec.load(dec.REGISTRY_PATH)
     assert payload["scientific_approval"] is False and payload["status"] == "technical_draft"
-    latest = dec.latest(payload)
-    assert set(latest) == NEW_SOURCES == set(dec.indicators())
-    for name, entry in latest.items():
-        assert entry["decisione"] == "approvato" and entry["data"] == "2026-12-07"
+    chat = {e["indicatore"]: e for e in payload["decisioni"]
+            if e["origine"] == "chat" and e["data"] == "2026-12-07"}
+    assert set(chat) == NEW_SOURCES == set(dec.indicators())
+    for name, entry in chat.items():
+        assert entry["decisione"] == "approvato"
         assert entry["approvato_da"] == "Tommaso Ferrucci" and entry["ruolo"] == "manutentore"
-        assert entry["origine"] == "chat" and entry["dati_verificati"] is None
-        assert "epah decisioni approva" in entry["note"]
-    assert latest["ape-ab"]["voci_approvate"] == ["APE_A"] and "B esclusa" in latest["ape-ab"]["scelta"]
-    assert {n for n, e in latest.items() if not e["atlante"]} == {"consumi-elettrici", "decessi-stagionali"}
-    assert len(latest["impianti-termici"]["limiti_aperti"]) == 3
-    assert len(latest["ondate-calore-freddo"]["limiti_aperti"]) == 3
-    assert "ARERA 2024" in latest["consumi-elettrici"]["limiti_aperti"][0]
-    assert "eccesso" in latest["decessi-stagionali"]["limiti_aperti"][0]
+        assert entry["dati_verificati"] is None and "epah decisioni approva" in entry["note"]
+    assert chat["ape-ab"]["voci_approvate"] == ["APE_A"] and "B esclusa" in chat["ape-ab"]["scelta"]
+    assert {n for n, e in chat.items() if not e["atlante"]} == {"consumi-elettrici", "decessi-stagionali"}
+    assert len(chat["impianti-termici"]["limiti_aperti"]) == 3
+    assert len(chat["ondate-calore-freddo"]["limiti_aperti"]) == 3
+    assert "ARERA 2024" in chat["consumi-elettrici"]["limiti_aperti"][0]
+    assert "eccesso" in chat["decessi-stagionali"]["limiti_aperti"][0]
+    # Every indicator still has a latest decision; decisions recorded later by command
+    # carry the fingerprint of the data they approve.
+    latest = dec.latest(payload)
+    assert set(latest) == NEW_SOURCES
+    for entry in payload["decisioni"]:
+        if entry["origine"] == "comando" and entry["decisione"] == "approvato":
+            assert entry["dati_verificati"] and len(entry["dati_verificati"]["tabella_sha256"]) == 64
     text = dec.REGISTRY_PATH.read_text(encoding="utf-8")
     assert text.endswith("}\n") and not text.endswith("\n\n")
 
