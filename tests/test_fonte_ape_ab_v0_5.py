@@ -71,7 +71,7 @@ def test_download_gives_both_shares_and_missing_is_not_zero(tmp_path):
     assert manifest["origin"] == "download" and manifest["coverage"] == "25/27"
     assert manifest["status"] == "technical_draft_do_not_publish" and manifest["publication_allowed"] is False
     assert manifest["residential_filter_verified"] is False and len(manifest["municipalities_without_eligible_certificates"]) == 2
-    assert "open_decision" in manifest["epah_indicator"] and manifest["preview"]["complete"] is True
+    assert "solo A4-A1" in manifest["epah_indicator"]["decision"] and manifest["preview"]["complete"] is True
     assert set(manifest["raw_sha256"]) == {"run.json", "coverage.csv", "qa.json", "ape_classi_normalizzate.csv"}
     table = rows(folder)
     assert len(table) == 27
@@ -90,7 +90,7 @@ def test_download_gives_both_shares_and_missing_is_not_zero(tmp_path):
     assert gap in missing
 
 
-def test_dashboard_shows_both_items_with_open_decision_note(tmp_path):
+def test_dashboard_shows_both_items_and_note_states_the_decision(tmp_path):
     fonti_dir = tmp_path / "fonti"
     ape_ab.build(fonti_dir / "ape-ab-20261203-110000", download=True, fonti_dir=fonti_dir,
                  registry_path=REGISTRY, fetch=fetcher(ape_payload()), now=CLOCK)

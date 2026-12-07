@@ -40,8 +40,10 @@ COMMON_NOTE = ("Descrive certificati APE, non abitazioni: un edificio può avern
                "abitazioni non ne hanno. Filtro residenziale del produttore (flag S) non verificato; "
                "solo APE validi alla data della fotografia. Approssima l'indicatore aggiuntivo EPAH "
                "\"EPC bands of dwelling higher than B\" (Handbook 1, Facilities/Housing). "
-               "Decisione aperta del gruppo di lavoro: \"higher than B\" esclude o include la classe B? "
-               "Per questo sono mostrate entrambe le quote. Bozza tecnica, nessuna graduatoria.")
+               "Decisione del manutentore del 2026-12-07 (registro docs/v0_5_decisioni_indicatori.json): "
+               "si usa solo la quota A4–A1, classe B esclusa (lettura letterale di \"higher than B\"); "
+               "la quota A4–B resta calcolata nella tabella solo per trasparenza e non è approvata. "
+               "Bozza tecnica, nessuna graduatoria.")
 ITEMS = [
     {"id": "APE_A", "label": "APE residenziali validi in classe A4–A1 (migliori di B)",
      "note": "Lettura \"higher than B\" = B esclusa. " + COMMON_NOTE},
@@ -154,7 +156,9 @@ def build(out_dir: Path, *, run: Path | None = None, download: bool = False,
         "epah_indicator": {"handbook": "EPAH Handbook 1, indicatori aggiuntivi Facilities/Housing",
                            "name": "EPC bands of dwelling higher than B",
                            "relation": "approssima (certificati, non abitazioni)",
-                           "open_decision": "\"higher than B\": B esclusa (APE_A, A4-A1) o inclusa (APE_AB, A4-B)"},
+                           "decision": "solo A4-A1 (APE_A, classe B esclusa): decisione del manutentore del 2026-12-07 "
+                                       "nel registro docs/v0_5_decisioni_indicatori.json; APE_AB (A4-B) "
+                                       "calcolata solo per trasparenza, non approvata"},
         "residential_filter_verified": False, "unit_of_count": "certificati APE validi, non abitazioni",
         "municipalities_without_eligible_certificates": gaps,
     }
@@ -181,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.exit(2, f"BLOCKED: {type(exc).__name__}: {exc}\n")
     print(f"BOZZA TECNICA - NON PUBBLICARE ({STATUS}): {out_dir / TABLE}")
     print(f"Fotografia APE del {manifest['reference_date']} ({manifest['origin']}: {manifest['ape_run']}); "
-          f"copertura {manifest['coverage']}. Quote A4-A1 e A4-B mostrate entrambe: decisione aperta.")
+          f"copertura {manifest['coverage']}. Approvata solo la quota A4-A1 (decisione del 2026-12-07); A4-B calcolata per trasparenza.")
     if manifest["municipalities_without_eligible_certificates"]:
         print("Dato mancante (non zero) per " + ", ".join(manifest["municipalities_without_eligible_certificates"]))
     return 0

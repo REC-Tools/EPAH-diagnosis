@@ -6,7 +6,9 @@ l'atlante dei 27 Comuni (`atlas/`), le schede comunali (`sheets/`), la revisione
 
 Sono **bozze tecniche senza approvazione scientifica**: la pubblicazione è una
 scelta del manutentore. Ogni pagina ha in alto una barra "BOZZA TECNICA" con i
-collegamenti Home · 27 Comuni · Singolo Comune.
+collegamenti Home · 27 Comuni · Singolo Comune, più "Indicatori integrativi"
+quando esiste la [sezione integrativa](v0_5_atlante_integrativi.md)
+`atlas/integrativi.html`.
 
 ## Impostazione (una volta)
 1. Su GitHub: Settings → Pages → **Build and deployment → Source: GitHub Actions**.
@@ -23,7 +25,8 @@ git commit -m "sito: aggiorna"
 git push
 ```
 `epah sito prepara` sostituisce la cartella `site/` con l'ultima run riuscita,
-ricrea `comuni.html` con le anteprime delle fonti online di `work/fonti/`,
+ricrea `comuni.html` con le anteprime delle fonti online di `work/fonti/`
+e la sezione `atlas/integrativi.html` con gli indicatori approvati per l'atlante,
 toglie i percorsi del PC (`C:\Users\...`) e si ferma se trova file della
 cartella `riservato/` o percorsi locali rimasti. Il push su `main` di file in
 `site/` avvia il workflow: dopo un paio di minuti il sito è su

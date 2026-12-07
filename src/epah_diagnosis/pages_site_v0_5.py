@@ -31,14 +31,16 @@ LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)
 BANNER_ID = "epah-bozza"
 
 
-def _banner(prefix: str) -> str:
+def _banner(prefix: str, integrativi: bool = False) -> str:
+    extra = (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/integrativi.html">Indicatori integrativi</a>'
+             if integrativi else "")
     return (
         f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#FFBE5C;color:#152737;border-bottom:2px solid #1D3557;'
         'font:14px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:16px;flex-wrap:wrap">'
         "<strong>BOZZA TECNICA · dati non validati scientificamente, non usare per decisioni</strong>"
         f'<a style="color:#0D47A1;font-weight:600" href="{prefix}index.html">Home</a>'
         f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/index.html">27 Comuni</a>'
-        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}comuni.html">Singolo Comune</a></div>'
+        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}comuni.html">Singolo Comune</a>{extra}</div>'
     )
 
 
@@ -47,7 +49,7 @@ def _add_banner(path: Path, site: Path) -> None:
     if BANNER_ID in text:
         return
     depth = len(path.relative_to(site).parts) - 1
-    banner = _banner("../" * depth)
+    banner = _banner("../" * depth, (site / "atlas" / "integrativi.html").is_file())
     match = re.search(r"<body[^>]*>", text, re.IGNORECASE)
     text = text[:match.end()] + banner + text[match.end():] if match else banner + text
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -108,7 +110,7 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
     with tempfile.TemporaryDirectory(prefix=".epah-site-", dir=site_dir.parent) as temp:
         stage = Path(temp) / "site"
         shutil.copytree(hub, stage)
-        build(stage / "atlas", stage / "comuni.html", stage / "sheets", fonti_dir)
+        build(stage / "atlas", stage / "comuni.html", stage / "sheets", fonti_dir, run_dir=run_dir)
         for path in stage.rglob("*"):
             if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
                 _strip_local_paths(path, roots)
