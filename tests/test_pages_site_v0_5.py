@@ -56,6 +56,30 @@ def test_prepare_refuses_foreign_folder_reserved_data_and_leftover_paths(tmp_pat
     assert not (tmp_path / "site").exists()
 
 
+@pytest.mark.parametrize("title", [
+    b"/Title (C:\\\\Users\\\\qualcuno\\\\Desktop\\\\sintesi.pdf)",
+    b"/Author (/home/qualcuno/epah/)",
+    b"/Title (\xfe\xff" + "C:\\Users\\qualcuno\\x".encode("utf-16-be") + b")",
+])
+def test_prepare_blocks_local_path_in_pdf(tmp_path, title):
+    run = _hub(tmp_path)
+    (run / "hub" / "sintesi.pdf").write_bytes(b"%PDF-1.4\n1 0 obj << " + title + b" >> endobj\n%%EOF\n")
+    with pytest.raises(ValueError, match="sintesi.pdf"):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    assert not (tmp_path / "site").exists()
+
+
+def test_prepare_accepts_pdf_without_paths_and_strips_js_css(tmp_path):
+    run = _hub(tmp_path)
+    (run / "hub" / "sintesi.pdf").write_bytes(b"%PDF-1.4\n1 0 obj << /Title (EPAH v0.4) >> endobj\n%%EOF\n")
+    (run / "hub" / "atlas" / "app.js").write_text(f"const fonte = {json.dumps(str(tmp_path) + '/work/x.csv')};")
+    (run / "hub" / "stile.css").write_text(f"/* {tmp_path}/work/stile.css */ body {{}}")
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    assert (out / "sintesi.pdf").is_file()
+    for name in ("atlas/app.js", "stile.css"):
+        assert str(tmp_path) not in (out / name).read_text()
+
+
 def test_failed_publication_keeps_previous_site(tmp_path, monkeypatch):
     run = _hub(tmp_path)
     out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
