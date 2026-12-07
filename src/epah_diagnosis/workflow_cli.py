@@ -75,6 +75,16 @@ def _organise_help(command) -> None:
     command._choices_actions[:] = [actions[name] for name in order]
 
 
+def _help_epilog() -> str:
+    """Static daily commands plus the `epah fonti` sources found by the registry."""
+    from .fonti_registry_v0_5 import help_lines
+    extra = help_lines()
+    if not extra:
+        return _HELP_EPILOG
+    marker = "  epah outputs run"
+    head, tail = _HELP_EPILOG.split(marker, 1)
+    return head + "\n".join(extra) + "\n" + marker + tail
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv[:1] == ["aggiorna"]:
@@ -84,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="epah",
         description="EPAH diagnosis - comandi protetti (i flussi territoriali richiedono il checkout dei sorgenti).",
-        epilog=_HELP_EPILOG,
+        epilog=_help_epilog(),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -276,11 +286,8 @@ def main(argv: list[str] | None = None) -> int:
         return outputs_main(args.outputs_args)
 
     if args.command == "fonti":
-        sources = {"istat-famiglie": "istat_household_intake_v0_5", "gas": "gas_summary_v0_5",
-                   "ape-fg": "ape_fg_bridge_v0_5", "abitazioni": "housing_sections_bridge_v0_5",
-                   "fermate": "bus_stops_v0_5", "fermate-1km": "bus_stops_1km_v0_5",
-                   "clima": "clima_nwioi_bridge_v0_5",
-                   "frequenza-bus": "bus_frequency_v0_5"}
+        from .fonti_registry_v0_5 import sources as fonti_sources
+        sources = fonti_sources()
         if not args.fonti_args or args.fonti_args[0] not in sources:
             parser.exit(2, "BLOCKED: fonti disponibili: " + ", ".join(sorted(sources)) + "\n")
         from importlib import import_module

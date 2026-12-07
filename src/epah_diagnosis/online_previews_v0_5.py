@@ -162,6 +162,48 @@ def load_previews(fonti_dir: Path | None) -> dict | None:
                            f"{row['fermate_nel_comune']}; giorno {row['giorno']}",
                  "year": row["giorno"][:4], "source": label, "flag": flag,
                  "note": notes.get(row["esito"], "") + extra + caveat})
+    _generic(fonti_dir, sources, by_code)
     if not sources:
         return None
     return {"sources": sources, "by_code": by_code}
+
+
+# Columns a `fonte_*` module writes for each preview item <id> (see _generic).
+ITEM_COLUMNS = ("valore", "dettaglio", "anno", "nota", "segnala")
+
+
+def _generic(fonti_dir: Path, sources: list[dict], by_code: dict[str, list[dict]]) -> None:
+    """Previews declared in the manifest, so a new source needs no change here.
+
+    The manifest of a `work/fonti/<prefisso>-<data>/` folder carries
+    ``"preview": {"prefix", "table", "source", "year", "complete", "items": [{"id", "label",
+    "note"}]}``. The table has `codice_istat` and, for each item id, the display-ready columns
+    `<id>_valore`, `<id>_dettaglio`, `<id>_anno`, `<id>_nota` and `<id>_segnala` ("True"
+    when the value needs care). Only the newest complete folder of each prefix is shown.
+    """
+    newest: dict[str, tuple[Path, dict]] = {}
+    for folder in sorted((p for p in fonti_dir.iterdir() if p.is_dir()), reverse=True):
+        manifest = _manifest(folder)
+        preview = (manifest or {}).get("preview")
+        if not isinstance(preview, dict) or preview.get("complete") is not True:
+            continue
+        prefix, table = preview.get("prefix"), preview.get("table")
+        if not prefix or not table or not folder.name.startswith(prefix + "-") or prefix in newest:
+            continue
+        if (folder / table).is_file():
+            newest[prefix] = (folder, preview)
+    for prefix in sorted(newest):
+        folder, preview = newest[prefix]
+        label = preview.get("source", prefix)
+        sources.append(_source(folder, preview["table"], label, str(preview.get("year", ""))))
+        items = [item for item in preview.get("items", []) if isinstance(item, dict) and item.get("id")]
+        for code, row in _rows(folder / preview["table"]).items():
+            for item in items:
+                key = item["id"]
+                by_code.setdefault(code, []).append(
+                    {"id": key, "label": item.get("label", key),
+                     "value": row.get(f"{key}_valore", ""), "detail": row.get(f"{key}_dettaglio", ""),
+                     "year": row.get(f"{key}_anno", ""), "source": label,
+                     "flag": row.get(f"{key}_segnala") == "True",
+                     "note": " ".join(part for part in (row.get(f"{key}_nota", ""), item.get("note", ""))
+                                      if part)})
