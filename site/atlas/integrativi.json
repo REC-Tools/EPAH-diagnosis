@@ -1,0 +1,262 @@
+{
+  "schema_version": "0.5-atlante-integrativi-1",
+  "status": "technical_draft_do_not_publish",
+  "publication_allowed": false,
+  "scientific_approval": false,
+  "no_ranking": true,
+  "no_composite_score": true,
+  "core_indicator_slots": 16,
+  "core_changed": false,
+  "page": "integrativi.html",
+  "nota": "Sezione integrativa: indicatori tecnici approvati dal manutentore, fuori dal nucleo dei 16 indicatori; non sommare, non confrontare come punteggio.",
+  "ordine_tabelle": "codice ISTAT, mai per valore",
+  "confini": "confini comunali del bundle pilota usato dalla run, gli stessi delle mappe dell'atlante (municipality_profile.geojson)",
+  "registro": "docs/v0_5_decisioni_indicatori.json",
+  "registro_sha256": "a4771e96c5eb01ebc16eec497a1ed188d1b8065a92b0635f2cd539f1719cec0d",
+  "indicatori": [
+    {
+      "indicatore": "ape-ab",
+      "prefisso": "ape-ab",
+      "cartella": "ape-ab-20261207-150920",
+      "tabella": "ape_ab_per_comune.csv",
+      "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913",
+      "copertura": "25/27",
+      "voci": [
+        "APE_A"
+      ],
+      "mappe": {
+        "APE_A": {
+          "file": "integrativi/ape-ab-APE_A.png",
+          "sha256": "aa7be8ce8fc9e426b5945de6d753b119dbf5e8cfbfe45dd1cdce9b70d8503685",
+          "tipo": "numerica",
+          "valori_da": "colonne della tabella"
+        }
+      },
+      "dati_verificati_coincidono": null,
+      "decisione": {
+        "decisione": "approvato",
+        "scelta": "solo A4–A1 (classe B esclusa)",
+        "voci_approvate": [
+          "APE_A"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-07",
+        "origine": "chat",
+        "dati_verificati": null,
+        "limiti_aperti": []
+      }
+    },
+    {
+      "indicatore": "impianti-termici",
+      "prefisso": "impianti-termici",
+      "cartella": "impianti-termici-20261207-154008",
+      "tabella": "impianti_termici_per_comune.csv",
+      "tabella_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
+      "copertura": "26/27",
+      "voci": [
+        "CIT01",
+        "CIT02",
+        "CIT03"
+      ],
+      "mappe": {
+        "CIT01": {
+          "file": "integrativi/impianti-termici-CIT01.png",
+          "sha256": "817564fda4dcc109a6a4ca73bfe293a001ddb0325fedeee94f2fdc7a48d85840",
+          "tipo": "numerica",
+          "valori_da": "colonne della tabella"
+        },
+        "CIT02": {
+          "file": "integrativi/impianti-termici-CIT02.png",
+          "sha256": "cb5a8f1ccd518450ef0cecf51d254372f7b7e4ea93e37210fb4cd2b528f9b64f",
+          "tipo": "numerica",
+          "valori_da": "colonne della tabella"
+        },
+        "CIT03": {
+          "file": "integrativi/impianti-termici-CIT03.png",
+          "sha256": "d2ad3ebd36cb0881066996b34d06c0e624fe2bd5bb6ec3ba38a70e5ede9720b8",
+          "tipo": "numerica",
+          "valori_da": "colonne della tabella"
+        }
+      },
+      "dati_verificati_coincidono": null,
+      "decisione": {
+        "decisione": "approvato",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-07",
+        "origine": "chat",
+        "dati_verificati": null,
+        "limiti_aperti": [
+          "Denominatore: i gruppi termici \"altro\", \"termica\" e \"policombustibile\" restano nel totale, come nel parser attuale.",
+          "Età dei gruppi termici: si usa il limite inferiore della classe di età della fonte.",
+          "Pont Canavese resta in quarantena finché la fonte non è chiarita."
+        ]
+      }
+    },
+    {
+      "indicatore": "ondate-calore-freddo",
+      "prefisso": "ondate-calore-freddo",
+      "cartella": "ondate-calore-freddo-20261207-152804",
+      "tabella": "ondate_calore_freddo_per_comune.csv",
+      "tabella_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
+      "copertura": "27/27",
+      "voci": [
+        "ondate_calore",
+        "ondate_freddo"
+      ],
+      "mappe": {
+        "ondate_calore": {
+          "file": "integrativi/ondate-calore-freddo-ondate_calore.png",
+          "sha256": "f2aaa1881b156f2eb03d5747e64eec9d031b8149263d499413e94338c2eda260",
+          "tipo": "numerica",
+          "valori_da": "colonne della tabella"
+        }
+      },
+      "dati_verificati_coincidono": null,
+      "decisione": {
+        "decisione": "approvato",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-07",
+        "origine": "chat",
+        "dati_verificati": null,
+        "limiti_aperti": [
+          "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
+          "Metodo di passaggio dalla griglia al Comune da confermare.",
+          "Sono proiezioni climatiche, non osservazioni."
+        ]
+      }
+    },
+    {
+      "indicatore": "tensione-abitativa",
+      "prefisso": "tensione-abitativa",
+      "cartella": "tensione-abitativa-20261207-151626",
+      "tabella": "tensione_abitativa_per_comune.csv",
+      "tabella_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
+      "copertura": "27/27",
+      "voci": [
+        "ATA",
+        "ADA"
+      ],
+      "mappe": {
+        "ATA": {
+          "file": "integrativi/tensione-abitativa-ATA.png",
+          "sha256": "f4e5489c1f408cd0b4b30ac502ab1f8099f3b3660c5d8dd02a68433ec8286fe2",
+          "tipo": "categoriale",
+          "valori_da": "colonne della tabella"
+        },
+        "ADA": {
+          "file": "integrativi/tensione-abitativa-ADA.png",
+          "sha256": "4a408866fbecfc7cbe85d9573016164c0fb1801564ab482c1b4d1e5cf24cfd4d",
+          "tipo": "categoriale",
+          "valori_da": "valore mostrato"
+        }
+      },
+      "dati_verificati_coincidono": null,
+      "decisione": {
+        "decisione": "approvato",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-07",
+        "origine": "chat",
+        "dati_verificati": null,
+        "limiti_aperti": []
+      }
+    },
+    {
+      "indicatore": "urbanizzazione",
+      "prefisso": "urbanizzazione",
+      "cartella": "urbanizzazione-20261207-154014",
+      "tabella": "urbanizzazione_per_comune.csv",
+      "tabella_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
+      "copertura": "27/27",
+      "voci": [
+        "degurba"
+      ],
+      "mappe": {
+        "degurba": {
+          "file": "integrativi/urbanizzazione-degurba.png",
+          "sha256": "d8b90f69746c087024f87e8da56b6abd27903b930cd1ce489e01c038d2d91f11",
+          "tipo": "categoriale",
+          "valori_da": "colonne della tabella"
+        }
+      },
+      "dati_verificati_coincidono": null,
+      "decisione": {
+        "decisione": "approvato",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-07",
+        "origine": "chat",
+        "dati_verificati": null,
+        "limiti_aperti": []
+      }
+    }
+  ],
+  "decisioni_applicate": [
+    {
+      "indicatore": "ape-ab",
+      "decisione": "approvato",
+      "atlante": true,
+      "data": "2026-12-07",
+      "voci": [
+        "APE_A"
+      ]
+    },
+    {
+      "indicatore": "impianti-termici",
+      "decisione": "approvato",
+      "atlante": true,
+      "data": "2026-12-07",
+      "voci": [
+        "CIT01",
+        "CIT02",
+        "CIT03"
+      ]
+    },
+    {
+      "indicatore": "ondate-calore-freddo",
+      "decisione": "approvato",
+      "atlante": true,
+      "data": "2026-12-07",
+      "voci": [
+        "ondate_calore",
+        "ondate_freddo"
+      ]
+    },
+    {
+      "indicatore": "tensione-abitativa",
+      "decisione": "approvato",
+      "atlante": true,
+      "data": "2026-12-07",
+      "voci": [
+        "ATA",
+        "ADA"
+      ]
+    },
+    {
+      "indicatore": "urbanizzazione",
+      "decisione": "approvato",
+      "atlante": true,
+      "data": "2026-12-07",
+      "voci": [
+        "degurba"
+      ]
+    }
+  ],
+  "decisioni_senza_anteprima": [
+    {
+      "indicatore": "patto-sindaci",
+      "motivo": "nessuna anteprima completa con voci in work/fonti"
+    }
+  ]
+}

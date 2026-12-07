@@ -353,8 +353,10 @@
       "family": "Edifici",
       "description": "Abitazioni non occupate da persone residenti: non equivale a case vuote o seconde case.",
       "source": "ISTAT Censimento 2023 · fonte da verificare",
-      "available": false,
-      "years": [],
+      "available": true,
+      "years": [
+        "2023-12-31"
+      ],
       "editorial": {
         "role": "descrittore_abitativo_candidato",
         "population_reference": "Abitazioni rilevate nel Censimento ISTAT 2023",

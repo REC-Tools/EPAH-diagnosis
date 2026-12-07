@@ -6,20 +6,20 @@
   "municipalities": 27,
   "indicator_slots": 16,
   "reference_atlas_sha256": {
-    "atlas_data.json": "9ac30643ebed2db821140ee3e604cf11062ea54377d3a4d1ca4517d83ac30fd6",
-    "atlas_manifest.json": "b2f16886566bb03f5d95dbf2e3e11b2aff0b4c475f954af6eaa75b9670f0c29f",
+    "atlas_data.json": "4b7311bac6911823faed7b723a7657efa418c8680bb3bafaae79d81e3c191c91",
+    "atlas_manifest.json": "74d675f71e35a36ac15faa3d6b929375d0c7033d9e4545a42f87bd34a1421705",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
-    "catalogo_editoriale.json": "01120ea365056079d887d789edf51279007123e6616b8c8e82ee90952b2013c5",
-    "evidence_ledger.html": "f0b2d0c79ad10c43ba54a8770048cb8eaaddfce0ce146b5f231e309ac587fbc4",
-    "evidence_ledger.json": "29b3f1e9e12bf915125b3289e508fb57870f0335a470cb09776a90813e2dcdbd",
-    "indicator_review_template.csv": "dc64ff9499882abff47b297c3cb00a1bbde499eb72c029f3410bd6c93e498b54",
-    "metadata.json": "67e74fe8027b81d81bb471f0da9345408e004deba6f394641e1e913127337a7d",
-    "observations.csv": "29e5de5d94c813f3c49ca9219b716149cdbbab4ea63fb2186601403c07b895d2",
-    "observations_manifest.json": "eadd3f4eb47e415344648427c91cc20d0ff8e9aa8e9b135e412e9cae924db180",
+    "catalogo_editoriale.json": "daa472ad9830160a117ac77cf0ddd5f8b6b42961cc7841171cd73de3f71d263e",
+    "evidence_ledger.html": "97edfa6d1fdbbdf24f825d8446dbc1c051afe88af461e9165779d28ce7453636",
+    "evidence_ledger.json": "626a0acd67f899fef279556b646810f42bc92254a8f3980a7efa03b0b27d0709",
+    "indicator_review_template.csv": "ace01460b743683e7b193e4d85d2984b34096c2ef60e7325c2a196c4f38d8108",
+    "metadata.json": "06764d76e45094502e2ba639a847e99c39c2e68c1297280e2b7010886e2944f5",
+    "observations.csv": "d7abce576e024c7b751eecdcead469f2c258ff7996aaeabb62eef3c7270e7aba",
+    "observations_manifest.json": "7f2a7a1db1d4518baac2a426fdcd0efbc35aa7a6ff18f5bc767211ef861357e1",
     "README_REVIEW.txt": "3d685be64a088dbc1e764f413e7d090cc06aec393e4b31cd1f25a0fdefa6abd4",
-    "review.html": "208479aded66a4c4303f6d42f405480867dbf66f40135276b83eba5098bcc22b",
-    "review.pdf": "400a9cf9417f623263b8d5723d7835c03bc29790cb4a670078a576e981f0eaba"
+    "review.html": "0cb831b878afcbff9de12e691bc32fcba629516e17d0b2ec710d6d4841dc4811",
+    "review.pdf": "4bdbbaf53a455fa496cb51f58074ade88759f537bde92ae2d50000b427497984"
   }
 }

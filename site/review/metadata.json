@@ -125,9 +125,11 @@
     },
     {
       "indicator_id": "ADD-HOUSING-01",
-      "available": false,
-      "municipalities": 0,
-      "reference_periods": []
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2023-12-31"
+      ]
     }
   ],
   "enriched_candidates": [
