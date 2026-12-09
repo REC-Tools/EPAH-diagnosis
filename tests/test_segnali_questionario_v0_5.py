@@ -1,0 +1,96 @@
+"""Synthetic regressions for the page "Segnali per il questionario" (atlas/segnali.html)."""
+from __future__ import annotations
+
+import json
+import re
+
+import pytest
+
+from epah_diagnosis import segnali_questionario_v0_5 as segnali
+
+LOCAL = re.compile(r"/home/|/Users/|/tmp/|[A-Za-z]:\\\\?Users")
+
+
+def _catalog(tmp_path):
+    path = tmp_path / "indicators.json"
+    path.write_text(json.dumps({"indicators": [
+        {"id": "anziani", "interpretation_direction": "higher"},
+        {"id": "altitudine", "interpretation_direction": "contextual"},
+        {"id": "tempo", "interpretation_direction": "higher"},
+    ]}), encoding="utf-8")
+    return path
+
+
+def _atlas(tmp_path, values):
+    atlas = tmp_path / "atlas"
+    atlas.mkdir()
+    payload = {
+        "status": "technical_draft_do_not_publish",
+        "identical_numeric_series": [["tempo", "anziani"]],
+        "indicators": [{"id": "anziani", "name": "Anziani <65+>", "unit": "%"},
+                       {"id": "altitudine", "name": "Altitudine", "unit": "m"},
+                       {"id": "tempo", "name": "Tempo", "unit": "min"},
+                       {"id": "nuovo", "name": "Senza verso", "unit": "%"}],
+        # Deliberately not in ISTAT order: the page must sort by code, never by value.
+        "municipalities": [
+            {"code": f"00100{i}", "name": f"Comune {i}",
+             "values": {"anziani": {"value": a}, "altitudine": {"value": 500.0 + i},
+                        "tempo": {"value": t}, "nuovo": {"value": 1.0}}}
+            for i, (a, t) in sorted(values.items(), reverse=True)
+        ],
+    }
+    (atlas / "atlas_data.json").write_text(json.dumps(payload), encoding="utf-8")
+    return atlas
+
+
+VALUES = {1: (10.0, 5.0), 2: (20.0, None), 3: (30.0, 15.0), 4: (40.0, 25.0), 5: (50.0, 35.0)}
+
+
+def test_signals_mark_least_favourable_quarter_only_for_directed_indicators(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    page = segnali.build(atlas, catalog_path=_catalog(tmp_path))
+    manifest = json.loads((atlas / segnali.MANIFEST).read_text(encoding="utf-8"))
+
+    assert [i["id"] for i in manifest["usati"]] == ["anziani", "tempo"]
+    assert {i["id"] for i in manifest["esclusi"]} == {"altitudine", "nuovo"}
+    assert manifest["usati"][0]["soglia"] == pytest.approx(40.0)  # Q3 inclusive of 10..50
+    codes = [r["codice"] for r in manifest["comuni"]]
+    assert codes == sorted(codes)
+    flags = {r["codice"]: r["celle"]["anziani"]["segnale"] for r in manifest["comuni"]}
+    assert flags == {"001001": False, "001002": False, "001003": False, "001004": True, "001005": True}
+    missing = next(r for r in manifest["comuni"] if r["codice"] == "001002")["celle"]["tempo"]
+    assert missing == {"valore": None, "segnale": None}
+    assert manifest["no_ranking"] and manifest["no_composite_score"] and manifest["no_signal_count"]
+
+    text = page.read_text(encoding="utf-8")
+    assert "dato mancante" in text and "Anziani &lt;65+&gt;" in text
+    assert "technical_draft_do_not_publish" in text
+    assert not re.search(r"(?i)punteggio totale|classifica dei comuni|totale segnali", text)
+    assert not LOCAL.search(text)
+
+
+def test_without_catalog_no_indicator_is_used(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    segnali.build(atlas, catalog_path=tmp_path / "manca.json")
+    manifest = json.loads((atlas / segnali.MANIFEST).read_text(encoding="utf-8"))
+    assert manifest["usati"] == [] and len(manifest["esclusi"]) == 4
+    assert "nessun segnale" in (atlas / segnali.PAGE).read_text(encoding="utf-8")
+
+
+def test_rebuild_replaces_own_files_but_not_foreign_ones(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    catalog = _catalog(tmp_path)
+    segnali.build(atlas, catalog_path=catalog)
+    segnali.build(atlas, catalog_path=catalog)
+    (atlas / segnali.MANIFEST).write_text("{}", encoding="utf-8")
+    with pytest.raises(FileExistsError):
+        segnali.build(atlas, catalog_path=catalog)
+
+
+def test_rejects_publishable_snapshot(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    data = json.loads((atlas / "atlas_data.json").read_text(encoding="utf-8"))
+    data["status"] = "published"
+    (atlas / "atlas_data.json").write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError):
+        segnali.build(atlas, catalog_path=_catalog(tmp_path))
