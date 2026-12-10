@@ -302,7 +302,8 @@ formatter_class=argparse.RawDescriptionHelpFormatter)
             print(fonti_listing())
             return 0
         if args.fonti_args[0] not in sources:
-            parser.exit(2, f"BLOCKED: fonte sconosciuta '{args.fonti_args[0]}'.\n" + fonti_listing() + "\n")
+            parser.exit(2, f"BLOCKED: fonte sconosciuta '{args.fonti_args[0]}'; fonti disponibili:\n"
+                        + fonti_listing() + "\n")
         from importlib import import_module
         module = import_module(f".{sources[args.fonti_args[0]]}", __package__)
         return module.main(args.fonti_args[1:])

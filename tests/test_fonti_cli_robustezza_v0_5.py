@@ -49,6 +49,8 @@ def test_unknown_source_is_blocked_with_list(capsys):
     err = capsys.readouterr().err
     assert stop.value.code == 2 and err.startswith("BLOCKED: fonte sconosciuta 'inesistente'")
     assert "consumi-elettrici" in err and "Esempio:" in err
+    # scripts/smoke_daily_commands.py (CI smoke, Windows) looks for this phrase.
+    assert "fonti disponibili" in err
 
 
 def test_builtin_descriptions_match_main_help():
