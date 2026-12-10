@@ -1,3 +1,5 @@
+> **Archivio storico (v0.1–v0.3):** testo originale di una fase di sviluppo precedente. Non usarlo come guida attuale; vedere [indice documentazione](../../index.md).
+
 # Confronto tecnico CIT su 26/27 Comuni - solo QA
 
 Il 30/10/2026 i due parser CIT con \`--quarantine-conflicts\` sono terminati correttamente sui due CSV originali Regione Piemonte con SHA verificati. Entrambi indicano \`26/27\` e Pont Canavese (ISTAT \`001199\`) escluso per conteggi **discordanti**, senza alcuna risoluzione artificiale.

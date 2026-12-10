@@ -117,9 +117,8 @@ Documentazione necessaria per ricostruire gli input della v0.2, ma non percorso 
 Esperimenti di indicatori e fonti, conservati per riproducibilità e sviluppo futuro:
 
 - Indicatori 10–15: [APE F/G tutte le destinazioni](indicator_10_ape_fg_all_uses.md), [carenza impianti di riscaldamento](indicator_10_heating_facilities_gap.md), [prestazione APE SIPEE](indicator_11_sipee_ape_performance.md), [gradi-giorno di raffrescamento](indicator_12_cooling_degree_days.md), [giorni di stress termico](indicator_13_heat_stress_days.md), [mix dei combustibili](indicator_14_heating_fuel_mix.md), [accessibilità economica dell'energia](indicator_15_local_energy_affordability.md).
-- APE e SIPEE: [anteprima APE nel report](v0_2_ape_pdf_preview.md), [specifica di estrazione SIPEE](sipee_extraction_specification.md).
-- CIT Piemonte (**in quarantena**): [indicatori CIT](v0_2_piemonte_cit_indicators.md), [anteprima tecnica](v0_2_cit_technical_preview.md), [schemi CSV osservati](v0_2_cit_actual_wide_source_schemas.md), [confronto su 26/27 Comuni](v0_2_cit_26town_quality_review.md), [dossier Pont Canavese](cit_source_review_packet.md).
-- [Roadmap degli indicatori v0.2](v0_2_epah_indicator_research.md), superata dal registro v0.3.
+- SIPEE: [specifica di estrazione SIPEE](sipee_extraction_specification.md).
+- CIT Piemonte (**in quarantena**): [schemi CSV osservati](v0_2_cit_actual_wide_source_schemas.md), [dossier Pont Canavese](cit_source_review_packet.md).
 
 ## 7. Storia, revisioni datate e manutenzione
 
@@ -127,4 +126,4 @@ Documenti datati che descrivono lo stato **di quel giorno**: non usarli come ist
 
 - Revisioni delle fonti: [CPA 2011, 29 ottobre](building_2011_source_review_20261029.md), [bozze di accessibilità, 30 ottobre](accessibility_candidate_review_20261030.md), [DEA Piemonte vs Ministero 2025, 30 ottobre](dea_2025_ministry_reconciliation_20261030.md), [recupero delle 81 osservazioni prioritarie](priority_81_evidence_recovery.md), [audit delle tre fonti prioritarie](priority_source_audit.md).
 - Manutenzione: [audit di script e artefatti](repository_hygiene.md), [inventario dei file locali](local_artifact_inventory.md).
-- [Archivio tecnico](archive/README.md) (audit di pipeline, migrazioni, note di promozione) e [review firmate](reviews/v0_1_owner_acceptance_20261030.md). Gli audit del 26–29 ottobre riportano stati **precedenti** al catalogo 9/243. Non cancellare le evidenze o gli originali.
+- [Archivio tecnico](archive/README.md) (audit di pipeline, migrazioni, note di promozione; nella sottocartella `archive/v0_1-v0_3/` le note superate delle versioni v0.1–v0.3: anteprima APE v0.2, primi passi CIT e roadmap v0.2) e [review firmate](reviews/v0_1_owner_acceptance_20261030.md). Gli audit del 26–29 ottobre riportano stati **precedenti** al catalogo 9/243. Non cancellare le evidenze o gli originali.

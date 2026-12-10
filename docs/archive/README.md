@@ -32,3 +32,15 @@ Questi file restano recuperabili come evidenza del percorso di sviluppo, **non s
 - [Dossier di promozione delle 81 osservazioni del 29 ottobre](2026-10/priority_81_promotion_20261029.md) — le istruzioni originali sulle review GitHub non costituiscono una regola attuale. Fare riferimento alla [protezione PR aggiornata](../data_change_protection.md).
 
 Per la pipeline corrente usare [guida operativa v0.2](../operational_guide.md), [contratto logico](../pipeline.md), [contratto dati](../data_contract.md) e [catalogo](../indicator_catalog.md).
+
+## Note delle versioni v0.1–v0.3
+
+Note di PR, anteprime e roadmap delle versioni v0.1–v0.3 che non descrivono più lo stato attuale. **Non sono procedure correnti**; il contenuto originale è invariato, con la sola nota di archivio in testa e i link relativi aggiornati:
+
+- [Anteprima APE nel report v0.2](v0_1-v0_3/v0_2_ape_pdf_preview.md) — primo capitolo PDF APE; per le fonti APE attuali vedere l'[indice](../index.md).
+- [Primi indicatori CIT Piemonte](v0_1-v0_3/v0_2_piemonte_cit_indicators.md) — ETL scritto prima di conoscere lo schema reale dei CSV.
+- [Prima anteprima territoriale CIT](v0_1-v0_3/v0_2_cit_technical_preview.md) — collaudata solo su fixture sintetiche.
+- [Confronto CIT su 26/27 Comuni del 30 ottobre](v0_1-v0_3/v0_2_cit_26town_quality_review.md) — QA datato; il CIT resta in quarantena. Gli schemi osservati sono ancora in [schemi CSV CIT](../v0_2_cit_actual_wide_source_schemas.md).
+- [Roadmap degli indicatori v0.2](v0_1-v0_3/v0_2_epah_indicator_research.md) — superata dal [registro scientifico v0.3](../v0_3_scientific_scope.md).
+
+Gli altri documenti `v0_1_*`, `v0_2_*` e `v0_3_*` restano in `docs/` perché descrivono comandi ancora supportati o candidati v0.3 correnti, oppure sono richiamati da script, workflow, note di release o review firmate.
