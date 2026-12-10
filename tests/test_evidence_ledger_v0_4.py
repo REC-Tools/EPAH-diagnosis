@@ -112,11 +112,12 @@ def test_rehashed_tampered_evidence_blocks_packaging(tmp_path, mutation):
     assert not (tmp_path / "blocked").exists()
 
 
-def test_v04_inventory_must_have_sixteen_slots(tmp_path):
+def test_v04_inventory_must_follow_the_atlas_registry(tmp_path):
+    # Two synthetic indicators only: incomplete core and IDs not in the registry.
     atlas, registry, payload, save = inputs(tmp_path)
     payload["schema_version"] = "0.4-technical-atlas"
     save()
-    with pytest.raises(ValueError, match="16 indicator"):
+    with pytest.raises(ValueError, match="Registro delle evidenze.*config/atlas_indicators.json"):
         export(atlas, registry, tmp_path / "blocked")
 
 

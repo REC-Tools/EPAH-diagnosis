@@ -7,8 +7,10 @@ atlas (`epah fonti` + `epah decisioni`). For each one it records name, unit,
 group, type, origin, the `epah fonti` command and the reading direction used
 by the Signals page.
 
-This module only reads and validates the registry; the atlas builders still
-use their own fixed lists until they are switched to it (v0.6 plan). The
+This module only reads and validates the registry. Since v0.6 PR 2 the v0.4
+editorial catalog, evidence ledger, run contract, municipal sheets and browser
+checks derive their admitted indicators and counts from it; the builders still
+produce only the core until open-source indicators enter the atlas. The
 procedure to add an indicator is in `docs/v0_6_aggiungere_indicatore.md`.
 Outputs stay `technical_draft_do_not_publish`: no score, no ranking.
 """

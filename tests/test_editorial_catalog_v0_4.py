@@ -10,8 +10,10 @@ from pypdf import PdfReader
 from epah_diagnosis.editorial_catalog_v0_4 import (
     CATALOG, CANONICAL, CANDIDATES, VERSION, annotate_v04, snapshot,
 )
+from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 from epah_diagnosis.atlas_observations_v0_4 import _sha
 from epah_diagnosis.municipality_sheets_v0_4 import build as build_sheets
+from epah_diagnosis.output_bundle_quality_v0_4 import audit_bundle
 from epah_diagnosis.output_hub_v0_4 import build as build_hub
 from epah_diagnosis.review_pack_v0_4 import build as build_review
 from test_v0_4_visual_atlas import mod as atlas_module
@@ -85,9 +87,20 @@ def test_silently_edited_crosswalk_refused():
         snapshot(enriched)
 
 
-def synthetic_atlas(tmp_path, *, with_values=False):
+def open_definitions(ids):
+    """Synthetic metric definitions for open-source IDs of config/atlas_indicators.json."""
+    items = {item["id"]: item for item in atlas_registry.load()}
+    return [{
+        "id": iid, "name": items[iid]["nome"], "source": "Synthetic open source (fictional)",
+        "unit": items[iid]["unita"], "family": items[iid]["gruppo"],
+        "description": "Synthetic open-source test indicator.",
+        "available": False, "count": 0, "years": [], "evidence": "not_available",
+    } for iid in ids]
+
+
+def synthetic_atlas(tmp_path, *, with_values=False, extra=()):
     atlas, registry, payload, _ = inputs(tmp_path)
-    metrics = definitions()
+    metrics = definitions() + open_definitions(extra)
     for metric in metrics:
         if with_values:
             metric.update(available=True, count=27, years=["2024"],
@@ -117,7 +130,7 @@ def synthetic_atlas(tmp_path, *, with_values=False):
         "status": "technical_draft_do_not_publish",
         "publication_allowed": False, "scientific_approval": False,
         "no_composite_score": True, "municipalities": 27,
-        "indicator_slots": 16,
+        "indicator_slots": len(metrics),
         "registry_sha256": _sha(registry),
         "indicators_available": [m["id"] for m in metrics if m["available"]],
         "indicators_pending": [m["id"] for m in metrics if not m["available"]],
@@ -179,3 +192,78 @@ def test_rehashed_mismatched_editorial_receipt_blocks_hub(tmp_path):
     with pytest.raises(ValueError, match="editorial crosswalk"):
         build_hub(atlas, review, tmp_path / "blocked")
     assert not (tmp_path / "blocked").exists()
+
+
+# --- v0.6: no fixed 16 slots, the list comes from config/atlas_indicators.json ---
+
+OPEN_EXTRA = ("APE_A", "CIT01")
+
+
+def test_core_plus_registry_open_indicators_are_annotated_from_registry():
+    assert all(i in atlas_registry.open_ids() for i in OPEN_EXTRA)
+    original = definitions() + open_definitions(OPEN_EXTRA)
+    enriched = annotate_v04(original)
+    assert [m["id"] for m in enriched] == list(CATALOG) + list(OPEN_EXTRA)
+    for metric in enriched[:16]:
+        assert {k: v for k, v in metric["editorial"].items()
+                if k not in ("provenance_class", "publication_allowed")} == CATALOG[metric["id"]]
+    items = {item["id"]: item for item in atlas_registry.load()}
+    for metric in enriched[16:]:
+        editorial = metric["editorial"]
+        assert editorial["role"] == "indicatore_da_fonte_aperta"
+        assert editorial["provenance_class"] == "open_source_technical_not_canonical"
+        assert editorial["publication_allowed"] is False
+        assert items[metric["id"]]["nome"] in editorial["operational_meaning"]
+        assert items[metric["id"]]["comando"] in editorial["interpretation_limit"]
+        assert editorial["epah_dimension"] == items[metric["id"]]["gruppo"]
+    receipt = snapshot(enriched)
+    assert len(receipt["indicators"]) == 18 and receipt["scientific_approval"] is False
+
+
+@pytest.mark.parametrize("ids", [
+    list(CATALOG) + ["NON_NEL_REGISTRO"],          # unknown ID
+    list(CATALOG) + ["CIT01", "APE_A"],            # open indicators out of registry order
+    ["APE_A"] + list(CATALOG),                     # open indicator before the core
+    list(CATALOG)[:-1] + ["APE_A"],                # incomplete core
+    list(CATALOG) + ["APE_A", "APE_A"],            # repeated ID
+])
+def test_ids_outside_registry_or_out_of_order_are_refused(ids):
+    known = {m["id"]: m for m in definitions() + open_definitions(OPEN_EXTRA)}
+    source = [dict(known.get(i) or {**known["APE_A"], "id": i}) for i in ids]
+    with pytest.raises(ValueError, match="config/atlas_indicators.json"):
+        annotate_v04(source)
+
+
+def test_registry_editorial_for_unknown_id_cannot_be_forged():
+    enriched = annotate_v04(definitions() + open_definitions(OPEN_EXTRA))
+    enriched[-1]["id"] = "NON_NEL_REGISTRO"
+    with pytest.raises(ValueError, match="Editorial crosswalk"):
+        snapshot(enriched)
+
+
+@pytest.mark.parametrize("with_values", [False, True])
+def test_core_plus_two_open_indicators_flow_through_ledger_sheets_and_hub(tmp_path, with_values):
+    atlas, registry = synthetic_atlas(tmp_path, with_values=with_values, extra=OPEN_EXTRA)
+    review = tmp_path / "review"
+    build_review(atlas, registry, review)
+    ledger = json.loads((review / "evidence_ledger.json").read_text(encoding="utf-8"))
+    assert ledger["indicator_slots"] == 18
+    assert [i["indicator_id"] for i in ledger["indicators"]][-2:] == list(OPEN_EXTRA)
+    sheets = tmp_path / "sheets"
+    build_sheets(atlas, review, sheets)
+    metadata = json.loads((sheets / "metadata.json").read_text(encoding="utf-8"))
+    assert metadata["pages_per_municipality"] == 3 and metadata["combined_book_pages"] == 81
+    assert len(PdfReader(str(sheets / "schede_27_comuni.pdf")).pages) == 81
+    assert "81 pagine" in (sheets / "index.html").read_text(encoding="utf-8")
+    pages = [p.extract_text() or "" for p in PdfReader(str(sheets / "pdf" / "001001.pdf")).pages]
+    assert len(pages) == 3 and "1/3" in pages[0] and "3/3" in pages[2]
+    assert "(segue)" in pages[2] and "(segue)" not in pages[1]
+    assert all(i in pages[2] for i in OPEN_EXTRA)
+    assert all(i in pages[1] for i in CATALOG) and not any(i in pages[1] for i in OPEN_EXTRA)
+    hub = tmp_path / "hub"
+    build_hub(atlas, review, hub)
+    assert "(81 pagine)" in (hub / "index.html").read_text(encoding="utf-8")
+    if not with_values:  # the minimal fixture renders no charts for available series
+        result = audit_bundle(hub)
+        assert result["indicator_slots"] == 18 and result["pages_per_sheet"] == 3
+        assert result["combined_pages"] == 81 and result["municipal_pdf_csv_display_match"]

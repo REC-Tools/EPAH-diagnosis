@@ -23,8 +23,22 @@ async function main() {
   await fs.mkdir(path.dirname(output), {recursive: true});
   await fs.mkdir(output); // Fail instead of overwriting a prior QA record.
   const payload = JSON.parse(await fs.readFile(path.join(root, 'atlas/atlas_data.json'), 'utf8'));
-  assert(payload.municipalities.length === 27 && payload.indicators.length === 16,
-    'Browser acceptance run requires the complete 27 x 16 atlas');
+  // Indicator list from config/atlas_indicators.json: complete core, then optional
+  // open-source indicators of the registry, in registry order (no fixed 16).
+  const registry = JSON.parse(await fs.readFile(
+    path.join(__dirname, '..', 'config', 'atlas_indicators.json'), 'utf8')).indicatori;
+  const coreIds = registry.filter(item => item.origine === 'nucleo_v0_4').map(item => item.id);
+  const openIds = registry.filter(item => item.origine === 'fonte_aperta').map(item => item.id);
+  const atlasIds = payload.indicators.map(item => item.id);
+  const extraIds = atlasIds.slice(coreIds.length);
+  assert(payload.municipalities.length === 27
+    && coreIds.every((id, index) => atlasIds[index] === id)
+    && new Set(atlasIds).size === atlasIds.length
+    && extraIds.every(id => openIds.includes(id))
+    && extraIds.every((id, index) => !index || openIds.indexOf(extraIds[index - 1]) < openIds.indexOf(id)),
+    'Browser acceptance run requires 27 Comuni x (complete core + optional indicators of ' +
+    'config/atlas_indicators.json, in registry order)');
+  const indicatorCount = atlasIds.length;
   assert(payload.publication_allowed === false && payload.status === 'technical_draft_do_not_publish',
     'Only an unpublished technical atlas is supported');
   const report = {
@@ -86,7 +100,7 @@ async function main() {
       await page.screenshot({path:path.join(output, 'portal-' + width + '.png')});
       await page.getByRole('link', {name:"Apri l'atlante HTML", exact:true}).click();
       await page.locator('#indicator option').last().waitFor({state:'attached'});
-      assert(await page.locator('#indicator option').count() === 16, 'Missing atlas options');
+      assert(await page.locator('#indicator option').count() === indicatorCount, 'Missing atlas options');
       await page.keyboard.press('Tab');
       assert(await page.locator('.skip-link').evaluate(el => el === document.activeElement),
         'The first Tab must reach the skip link');
@@ -197,9 +211,9 @@ async function main() {
       if (width === 390) assert(table.scroll > table.width, 'Mobile table scroll region is missing');
       await page.screenshot({path:path.join(output, 'atlas-' + width + '.png')});
       await page.getByRole('link', {name:/Registro delle evidenze: fonti/}).click();
-      assert(await page.locator('section').count() === 16, 'Ledger lacks indicator sections');
+      assert(await page.locator('section').count() === indicatorCount, 'Ledger lacks indicator sections');
       await page.screenshot({path:path.join(output, 'ledger-' + width + '.png')});
-      report.viewports.push({width, indicators_checked:16, municipalities:27, available, absent,
+      report.viewports.push({width, indicators_checked:indicatorCount, municipalities:27, available, absent,
         keyboard_checks:true, table_matches_snapshot:true, chart_links_checked:true,
         sampled_text_contrast:contrast.map(item => ({selector:item.selector,ratio:+item.ratio.toFixed(2)}))});
     }

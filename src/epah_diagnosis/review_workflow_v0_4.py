@@ -16,6 +16,9 @@ import subprocess
 import sys
 import tempfile
 
+from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
+from epah_diagnosis.editorial_catalog_v0_4 import check_layout
+
 ROOT = Path(__file__).resolve().parents[2]
 STATUS = "technical_draft_do_not_publish"
 CANDIDATES = ("h47_zip", "h50_dir", "h46_dir", "h03_dir", "h04_dir", "h05_dir", "housing_dir")
@@ -143,6 +146,32 @@ def _json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _check_atlas_contract(atlas: dict, pending, available) -> None:
+    """27 Comuni x (complete core + optional registry indicators), from config/atlas_indicators.json.
+
+    The manifest splits IDs into available/pending, so only membership is checked
+    here; the builder already enforced registry order (editorial_catalog_v0_4).
+    """
+    label = atlas_registry.REGISTRY_LABEL
+    if (atlas.get("municipalities") != 27 or atlas.get("status") != STATUS
+            or atlas.get("publication_allowed") is not False
+            or not isinstance(pending, list) or not isinstance(available, list)):
+        raise ValueError("L'atlante non rispetta il contratto dello snapshot tecnico: "
+                         "servono 27 Comuni, stato di bozza e pubblicazione non consentita")
+    ids = pending + available
+    items = atlas_registry.load()
+    order = [item["id"] for item in items]
+    if (len(set(ids)) != len(ids) or atlas.get("indicator_slots") != len(ids)
+            or any(i not in order for i in ids)):
+        raise ValueError(f"L'atlante non rispetta il contratto 27 Comuni × indicatori di {label}: "
+                         "indicatori ripetuti, sconosciuti o in numero diverso da indicator_slots")
+    try:
+        check_layout(sorted(ids, key=order.index), items=items)
+    except ValueError as exc:
+        raise ValueError(f"L'atlante non rispetta il contratto 27 Comuni × (nucleo completo + "
+                         f"eventuali indicatori di {label}): {exc}") from exc
+
+
 def run(inputs: ReviewInputs, out_dir: Path, *, root: Path = ROOT,
         allow_incomplete: bool = False, runner=None, input_configuration: dict | None = None) -> dict:
     """Run the allowlisted chain, stopping at the first failure and retaining QA."""
@@ -177,11 +206,7 @@ def run(inputs: ReviewInputs, out_dir: Path, *, root: Path = ROOT,
         atlas = _json(target / "atlas/atlas_manifest.json")
         pending = atlas.get("indicators_pending")
         available = atlas.get("indicators_available")
-        if (atlas.get("indicator_slots") != 16 or atlas.get("municipalities") != 27
-                or atlas.get("status") != STATUS or atlas.get("publication_allowed") is not False
-                or not isinstance(pending, list) or not isinstance(available, list)
-                or len(set(pending + available)) != 16 or len(pending + available) != 16):
-            raise ValueError("Atlas does not satisfy the 27 x 16 technical snapshot contract")
+        _check_atlas_contract(atlas, pending, available)
         for filename, expected in (("pack.json", "technical_output_consistency_passed"),
                                    ("hub.json", "technical_bundle_consistency_passed")):
             audit = _json(target / "qa" / filename)

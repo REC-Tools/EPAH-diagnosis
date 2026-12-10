@@ -17,7 +17,7 @@ import shutil
 import tempfile
 
 from epah_diagnosis import visual_atlas_v0_3 as v3
-from epah_diagnosis.editorial_catalog_v0_4 import annotate_v04, snapshot, VERSION
+from epah_diagnosis.editorial_catalog_v0_4 import CATALOG, annotate_v04, snapshot, VERSION
 from epah_diagnosis.atlas_observations_v0_4 import build as export_observations
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
 from epah_diagnosis.atlas_accessibility_v0_4 import enhance_atlas_html
@@ -191,6 +191,8 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     """Render an assembled snapshot; source validation remains in build()."""
     registry = v3.read_registry(registry_path)
     payload["indicators"] = annotate_v04(payload["indicators"])
+    # Open-source indicators of config/atlas_indicators.json after the core (none today).
+    extra = sum(1 for m in payload["indicators"] if m["id"] not in CATALOG)
     payload["editorial_catalog_version"] = VERSION
     payload["schema_version"] = "0.4-technical-atlas"
     payload["no_composite_score"] = True
@@ -322,7 +324,10 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
         json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     (stage / "README_REVIEW.txt").write_text(
         "EPAH v0.4 ATLANTE TECNICO — NON PUBBLICARE\n"
-        "16 slot: 9 indicatori pilota, 4 candidati v0.3, 3 slot nuovi H04/H05/ADD-HOUSING-01.\n"
+        f"{len(payload['indicators'])} slot: 9 indicatori pilota, 4 candidati v0.3, "
+        "3 slot nuovi H04/H05/ADD-HOUSING-01"
+        + (f", {extra} indicatori da fonti aperte di config/atlas_indicators.json" if extra else "")
+        + ".\n"
         "Assenza fonte significa dato non acquisito; nessuna imputazione o approvazione scientifica.\n"
         "H04 richiede stesso dato giornaliero di H03; le classi APE non rappresentano l'intero patrimonio.\n"
         "Eseguire revisione delle fonti originali, geometria, periodo e limiti prima di condividere risultati.\n",
