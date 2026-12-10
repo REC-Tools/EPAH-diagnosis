@@ -1,0 +1,264 @@
+{
+  "schema_version": "0.6-atlas-indicators-1",
+  "descrizione": "Elenco unico degli indicatori dell'atlante dei 27 Comuni: i 16 del nucleo v0.4 (ordine del builder) e gli indicatori da fonti aperte approvati per l'atlante. Il verso di lettura viene da config/indicators.json (che vale per primo) e da docs/v0_5_versi_segnali.json: qui è ripetuto e un test controlla che coincida. Aggiungere un indicatore: docs/v0_6_aggiungere_indicatore.md. Le uscite restano bozze tecniche (technical_draft_do_not_publish).",
+  "status": "technical_draft",
+  "scientific_approval": false,
+  "no_composite_score": true,
+  "decisione": {
+    "da": "Tommaso Ferrucci (manutentore)",
+    "data": "2026-12-10",
+    "nota": "atlante unico: tutti gli indicatori approvati, non più un nucleo fisso di 16"
+  },
+  "indicatori": [
+    {
+      "id": "population_65_plus",
+      "nome": "Residenti con 65 anni e più",
+      "unita": "%",
+      "gruppo": "Demografia",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "income_vulnerability",
+      "nome": "Contribuenti con reddito fino a 15.000 €",
+      "unita": "%",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "old_building_stock",
+      "nome": "Edifici residenziali precedenti al 1981",
+      "unita": "%",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "heating_degree_days",
+      "nome": "Gradi-giorno normativi DPR 412",
+      "unita": "GG",
+      "gruppo": "Clima",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "contesto"
+    },
+    {
+      "id": "mean_altitude",
+      "nome": "Altitudine media comunale",
+      "unita": "m",
+      "gruppo": "Territorio",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "contesto"
+    },
+    {
+      "id": "dea_accessibility",
+      "nome": "Tempo stradale verso DEA I/II",
+      "unita": "min",
+      "gruppo": "Servizi",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "upper_secondary_accessibility",
+      "nome": "Tempo stradale verso scuola superiore",
+      "unita": "min",
+      "gruppo": "Servizi",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "rail_accessibility",
+      "nome": "Tempo stradale verso ferrovia",
+      "unita": "min",
+      "gruppo": "Servizi",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "snai_classification",
+      "nome": "Classe SNAI 2020",
+      "unita": "categoria",
+      "gruppo": "Territorio",
+      "tipo": "categorical",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "contesto"
+    },
+    {
+      "id": "H47",
+      "nome": "Residenti 0–11 anni",
+      "unita": "%",
+      "gruppo": "Demografia",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "contesto"
+    },
+    {
+      "id": "H50",
+      "nome": "Adulti 25–64 senza licenza media",
+      "unita": "%",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "H46",
+      "nome": "Disoccupati sulle forze di lavoro 15+",
+      "unita": "%",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "H03",
+      "nome": "HDD climatici stimati 2025",
+      "unita": "°C·giorno",
+      "gruppo": "Clima",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": null
+    },
+    {
+      "id": "H04",
+      "nome": "CDD climatici annui stimati 2025",
+      "unita": "°C·giorno",
+      "gruppo": "Clima",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": null
+    },
+    {
+      "id": "H05",
+      "nome": "APE residenziali validi in classe F/G",
+      "unita": "%",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "higher"
+    },
+    {
+      "id": "ADD-HOUSING-01",
+      "nome": "Abitazioni non occupate da residenti",
+      "unita": "%",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "nucleo_v0_4",
+      "comando": null,
+      "verso": "contesto"
+    },
+    {
+      "id": "APE_A",
+      "nome": "APE residenziali validi in classe A4–A1 (migliori di B)",
+      "unita": "% dei certificati APE validi",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti ape-ab",
+      "verso": "lower"
+    },
+    {
+      "id": "CIT01",
+      "nome": "Gruppi termici a gasolio o GPL",
+      "unita": "% dei gruppi termici",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti impianti-termici",
+      "verso": "higher"
+    },
+    {
+      "id": "CIT02",
+      "nome": "Gruppi termici a combustibili solidi",
+      "unita": "% dei gruppi termici",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti impianti-termici",
+      "verso": "higher"
+    },
+    {
+      "id": "CIT03",
+      "nome": "Gruppi termici con almeno 20 anni",
+      "unita": "% dei gruppi termici (valore minimo)",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti impianti-termici",
+      "verso": "higher"
+    },
+    {
+      "id": "ondate_calore",
+      "nome": "Giorni di ondata di calore all'anno (proiezione)",
+      "unita": "giorni/anno (proiezione)",
+      "gruppo": "Clima",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti ondate-calore-freddo",
+      "verso": "higher"
+    },
+    {
+      "id": "ondate_freddo",
+      "nome": "Giorni di ondata di freddo all'anno (proiezione)",
+      "unita": "giorni/anno (proiezione)",
+      "gruppo": "Clima",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti ondate-calore-freddo",
+      "verso": "higher"
+    },
+    {
+      "id": "ATA",
+      "nome": "Comune ad alta tensione abitativa (CIPE 2003)",
+      "unita": "",
+      "gruppo": "Abitazione",
+      "tipo": "categorical",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti tensione-abitativa",
+      "verso": "categoria"
+    },
+    {
+      "id": "ADA",
+      "nome": "Classe di disagio abitativo (DGR 2019)",
+      "unita": "",
+      "gruppo": "Abitazione",
+      "tipo": "categorical",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti tensione-abitativa",
+      "verso": "contesto"
+    },
+    {
+      "id": "degurba",
+      "nome": "Grado di urbanizzazione (DEGURBA, Eurostat)",
+      "unita": "",
+      "gruppo": "Territorio",
+      "tipo": "categorical",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti urbanizzazione",
+      "verso": "contesto"
+    }
+  ]
+}

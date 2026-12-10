@@ -14,6 +14,8 @@ Affitto: [acquisizione limitata per Comune e replay della fonte](v0_5_tenure_int
 
 Questionario alle famiglie: [segnali per scegliere i Comuni da cui partire](v0_5_segnali_questionario.md).
 
+Atlante v0.6: [aggiungere un indicatore e registro unico `config/atlas_indicators.json`](v0_6_aggiungere_indicatore.md).
+
 Affitto e ISAC: [inventario degli originali ISTAT 2023 e limiti](v0_5_istat_section_review.md).
 
 Richiesta dati ERP: [generare il pacchetto dei 27 Comuni](v0_5_erp_request_packet.md).

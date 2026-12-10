@@ -25,6 +25,13 @@ reader and be testable without real local raw data.
   Treat these as protected even if a particular branch guard permits it.
 - Do NOT alter CI permissions, branch protections, repository secrets,
   workflows, or this AGENTS.md without explicit human authorization.
+- Adding an indicator to the atlas is allowed (maintainer decision,
+  2026-12-10): follow `docs/v0_6_aggiungere_indicatore.md`. A new entry may
+  be appended to `config/atlas_indicators.json` and
+  `docs/v0_5_versi_segnali.json` only after the maintainer has recorded the
+  approval (`epah decisioni approva`, atlas "sì") and stated the reading
+  direction. Existing entries are never changed silently; the atlas has no
+  fixed number of slots, and there is still no composite score or ranking.
 - Do NOT upload private original datasets, local paths, tokens, keys, or
   test results as if they were real evidence.
 - Do NOT merge PRs, tag releases or change canonical verification status.
