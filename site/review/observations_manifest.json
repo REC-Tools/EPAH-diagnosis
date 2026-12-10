@@ -5,7 +5,7 @@
   "scientific_approval": false,
   "inputs_sha256": {
     "atlas_data.json": "4b7311bac6911823faed7b723a7657efa418c8680bb3bafaae79d81e3c191c91",
-    "atlas_manifest.json": "795d5a7d4a5c43b724cb41dc23d61d3a8663dc7570cbfb252662df37d87da204",
+    "atlas_manifest.json": "0b5d2358dd9582b5427036a3c30462f9181a6f00373f3ec12f0971da786f7d5a",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "candidate_preview_integrity_receipts": {
