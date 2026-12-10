@@ -1,4 +1,4 @@
-"""Synthetic regressions for the atlas section "Indicatori integrativi approvati"."""
+"""Synthetic regressions for the atlas section "Indicatori da fonti aperte"."""
 from __future__ import annotations
 
 import hashlib
@@ -239,13 +239,13 @@ def test_site_includes_section_with_banner_link(tmp_path, monkeypatch):
     monkeypatch.setattr(integ, "render_map", _fake_draw([]))
     out_dir = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=fonti)
     page = (out_dir / "atlas" / "integrativi.html").read_text(encoding="utf-8")
-    assert site.BANNER_ID in page and 'href="../atlas/integrativi.html">Indicatori integrativi' in page
+    assert site.BANNER_ID in page and 'href="../atlas/integrativi.html">Indicatori da fonti aperte' in page
     assert "inputs/municipality_profile.geojson" in page and 'href="../comuni.html"' in page
-    assert 'href="atlas/integrativi.html">Indicatori integrativi' in (out_dir / "index.html").read_text()
+    assert 'href="atlas/integrativi.html">Indicatori da fonti aperte' in (out_dir / "index.html").read_text()
     comuni = (out_dir / "comuni.html").read_text(encoding="utf-8")
-    assert 'href="atlas/integrativi.html">Indicatori integrativi approvati' in comuni
+    assert 'href="atlas/integrativi.html">Indicatori da fonti aperte' in comuni
     assert (out_dir / "atlas" / "integrativi" / "impianti-termici-CIT01.png").is_file()
     # Without approved previews the banner has no link to the section.
     other = site.prepare(run, tmp_path / "site2", repo_root=tmp_path, fonti_dir=None)
     assert not (other / "atlas" / "integrativi.html").exists()
-    assert "Indicatori integrativi" not in (other / "index.html").read_text()
+    assert "Indicatori da fonti aperte" not in (other / "index.html").read_text()

@@ -94,3 +94,59 @@ def test_rejects_publishable_snapshot(tmp_path):
     (atlas / "atlas_data.json").write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError):
         segnali.build(atlas, catalog_path=_catalog(tmp_path))
+
+
+def _versi(tmp_path, versi):
+    path = tmp_path / "versi.json"
+    path.write_text(json.dumps({"schema_version": segnali.VERSI_SCHEMA, "deciso_da": "Prova", "data": "2026-12-10",
+                                "versi": versi}), encoding="utf-8")
+    return path
+
+
+def _integrativi(atlas):
+    (atlas / "integrativi.json").write_text(json.dumps({
+        "status": "technical_draft_do_not_publish",
+        "indicatori": [{"indicatore": "fonte-prova", "valori_per_voce": {
+            "CLASSE_A": {"etichetta": "APE classe A", "tipo": "numeric", "unita": "%",
+                         "valori": {"001001": 1.0, "001002": 2.0, "001003": 3.0, "001004": 4.0, "001005": 5.0}},
+            "ATA": {"etichetta": "Elenco ATA", "tipo": "categorical", "unita": "",
+                    "valori": {"001001": "Sì", "001003": "No"}},
+            "CTX": {"etichetta": "Contesto", "tipo": "numeric", "unita": "", "valori": {"001001": 1.0}},
+        }}]}), encoding="utf-8")
+
+
+def test_open_source_items_join_with_lower_and_category_directions(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    _integrativi(atlas)
+    versi = _versi(tmp_path, {"CLASSE_A": {"verso": "lower"}, "nuovo": {"verso": "higher"},
+                              "ATA": {"verso": "categoria", "categorie": ["Sì"]}, "CTX": {"verso": "contesto"}})
+    page = segnali.build(atlas, catalog_path=_catalog(tmp_path), versi_path=versi)
+    manifest = json.loads((atlas / segnali.MANIFEST).read_text(encoding="utf-8"))
+
+    used = {i["id"]: i for i in manifest["usati"]}
+    assert set(used) == {"anziani", "tempo", "CLASSE_A", "ATA"}
+    assert "stesso valore" in next(i["motivo"] for i in manifest["esclusi"] if i["id"] == "nuovo")
+    assert used["CLASSE_A"]["soglia"] == pytest.approx(2.0) and used["CLASSE_A"]["fonte_verso"] == "registro dei versi"
+    assert used["anziani"]["fonte_verso"] == "catalogo"
+    cells = {r["codice"]: r["celle"] for r in manifest["comuni"]}
+    assert [cells[c]["CLASSE_A"]["segnale"] for c in sorted(cells)] == [True, True, False, False, False]
+    assert cells["001001"]["ATA"] == {"valore": "Sì", "segnale": True}
+    assert cells["001003"]["ATA"]["segnale"] is False and cells["001002"]["ATA"]["valore"] is None
+    assert "CTX" in {i["id"] for i in manifest["esclusi"]}
+    assert manifest["versi_decisi_da"] == "Prova"
+    text = page.read_text(encoding="utf-8")
+    assert "soglia ≤ 2" in text and "segnale se: Sì" in text and "integrativ" not in text.lower()
+
+
+def test_invalid_direction_register_is_refused(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    with pytest.raises(ValueError):
+        segnali.build(atlas, catalog_path=_catalog(tmp_path), versi_path=_versi(tmp_path, {"X": {"verso": "alto"}}))
+    with pytest.raises(ValueError):
+        segnali.build(atlas, catalog_path=_catalog(tmp_path),
+                      versi_path=_versi(tmp_path, {"X": {"verso": "categoria"}}))
+
+
+def test_repository_direction_register_is_valid():
+    versi = segnali.load_versi()
+    assert versi["deciso_da"] and versi["versi"]["APE_A"]["verso"] == "lower"
