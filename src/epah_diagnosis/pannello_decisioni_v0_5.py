@@ -32,6 +32,7 @@ from urllib.parse import quote, urlencode
 from . import convalide_enti_v0_5 as convalide
 from . import decisioni_indicatori_v0_5 as decisioni
 from . import fonti_registry_v0_5 as fonti_registry
+from . import atlas_registry_v0_6 as atlas_registry
 from .brand_v0_5 import branded
 
 # Single place for the repository URL used by the HTML outputs.
@@ -363,7 +364,7 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
     manifest = {
         "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
         "scientific_approval": False, "no_ranking": True, "no_composite_score": True,
-        "core_indicator_slots": 16, "core_changed": False, "page": PAGE,
+        "core_indicator_slots": len(atlas_registry.core_ids()), "core_changed": False, "page": PAGE,
         "nota": "Decisioni tecniche del manutentore, non approvazione scientifica. La pagina non scrive nel "
                 "registro: i pulsanti aprono un modulo GitHub precompilato, il registro cambia con "
                 "'epah decisioni' sul PC.",

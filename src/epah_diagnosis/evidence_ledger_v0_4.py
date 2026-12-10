@@ -9,7 +9,7 @@ from collections import Counter
 from html import escape
 import json
 
-from epah_diagnosis.editorial_catalog_v0_4 import CANONICAL, CANDIDATES, snapshot
+from epah_diagnosis.editorial_catalog_v0_4 import check_layout, snapshot
 from epah_diagnosis.brand_v0_5 import branded
 
 FILES = ("evidence_ledger.json", "evidence_ledger.html")
@@ -21,8 +21,12 @@ def derive(payload: dict, rows: list[dict], atlas_sha256: str,
     metrics = payload["indicators"]
     snapshot(metrics)  # Validate any editorial labels rather than inferring them.
     if payload.get("schema_version") == "0.4-technical-atlas":
-        if [m["id"] for m in metrics] != list(CANONICAL) + list(CANDIDATES):
-            raise ValueError("Full v0.4 ledger requires exactly 16 indicator slots")
+        try:
+            check_layout([m["id"] for m in metrics])
+        except ValueError as exc:
+            raise ValueError("Registro delle evidenze v0.4: l'atlante deve avere il nucleo completo "
+                             "seguito da eventuali indicatori di config/atlas_indicators.json, "
+                             f"in ordine ({exc})") from exc
     expected = {(t["code"], m["id"]) for t in payload["municipalities"] for m in metrics}
     if (len(payload["municipalities"]) != 27 or len(expected) != 27 * len(metrics)
             or len(rows) != len(expected)

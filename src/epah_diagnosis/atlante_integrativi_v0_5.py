@@ -26,6 +26,7 @@ import tempfile
 from types import SimpleNamespace
 
 from . import brand_v0_5 as brand
+from . import atlas_registry_v0_6 as atlas_registry
 from .brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
@@ -428,7 +429,7 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
         manifest = {
             "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
             "scientific_approval": False, "no_ranking": True, "no_composite_score": True,
-            "core_indicator_slots": 16, "core_changed": False, "page": PAGE,
+            "core_indicator_slots": len(atlas_registry.core_ids()), "core_changed": False, "page": PAGE,
             "nota": SECTION_NOTE, "ordine_tabelle": "codice ISTAT, mai per valore",
             "confini": boundaries_label if (boundaries and any_map) else None,
             "registro": "docs/v0_5_decisioni_indicatori.json",

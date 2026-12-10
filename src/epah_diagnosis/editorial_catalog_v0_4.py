@@ -4,10 +4,18 @@ Stable IDs, metric names, source strings, units, years, and values are owned by
 the atlas builders. This file describes how to READ those metrics, not how to
 recalculate them or whether their territorial sources are scientifically valid.
 Its H.. labels are internal EPAH-handbook mapping, not official EPAH codes.
+
+The admitted indicators come from `config/atlas_indicators.json` (v0.6 single
+atlas): the complete v0.4 core in registry order, optionally followed by
+open-source indicators of the registry, in registry order. Open-source
+indicators get minimal editorial metadata built from the registry (name, unit,
+group); their definitions stay in the documentation of their `epah fonti` command.
 """
 from __future__ import annotations
 
 from copy import deepcopy
+
+from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 
 VERSION = "0.4-editorial-crosswalk-1"
 CANONICAL = (
@@ -114,25 +122,82 @@ CATALOG = {
         "abitazioni_ed_edifici"),
 }
 
-assert len(CATALOG) == 16 and set(CATALOG) == set(CANONICAL) | set(CANDIDATES)
+assert list(CATALOG) == list(CANONICAL) + list(CANDIDATES)
+
+OPEN_SOURCE_ROLE = "indicatore_da_fonte_aperta"
+
+
+def registry_items() -> list[dict]:
+    """Registry entries; the core must coincide with this hand-written catalog."""
+    items = atlas_registry.load()
+    if atlas_registry.core_ids(items) != list(CATALOG):
+        raise ValueError(f"{atlas_registry.REGISTRY_LABEL}: il nucleo del registro non coincide "
+                         "con il catalogo editoriale v0.4")
+    return items
+
+
+def check_layout(ids: list, *, items: list[dict] | None = None) -> list[str]:
+    """Validate atlas indicator IDs against `config/atlas_indicators.json`.
+
+    Admitted: the complete v0.4 core in registry order, followed by zero or more
+    open-source indicators of the registry, in registry order. Returns the
+    open-source IDs present; raises ValueError with an Italian message otherwise.
+    """
+    items = registry_items() if items is None else items
+    core, extra = atlas_registry.core_ids(items), atlas_registry.open_ids(items)
+    label = atlas_registry.REGISTRY_LABEL
+    ids = list(ids)
+    unknown = [str(i) for i in ids if i not in core and i not in extra]
+    if unknown:
+        raise ValueError(f"Catalogo editoriale: indicatori non presenti in {label}: "
+                         + ", ".join(unknown))
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"Catalogo editoriale: indicatori ripetuti rispetto a {label}")
+    if ids[:len(core)] != core:
+        raise ValueError(f"Catalogo editoriale: servono tutti i {len(core)} indicatori del nucleo "
+                         f"nell'ordine di {label}, prima di ogni indicatore da fonte aperta")
+    rest = ids[len(core):]
+    if rest != [i for i in extra if i in rest]:
+        raise ValueError("Catalogo editoriale: gli indicatori da fonti aperte vanno nell'ordine "
+                         f"di {label}")
+    return rest
+
+
+def editorial_entry(indicator_id: str, *, items: list[dict] | None = None) -> dict[str, str]:
+    """Editorial metadata: hand-written for the core, built from the registry otherwise."""
+    if indicator_id in CATALOG:
+        return deepcopy(CATALOG[indicator_id])
+    items = registry_items() if items is None else items
+    item = next((i for i in items
+                 if i["id"] == indicator_id and i["origine"] == "fonte_aperta"), None)
+    if item is None:
+        raise ValueError(f"Catalogo editoriale: {indicator_id!r} non è in "
+                         f"{atlas_registry.REGISTRY_LABEL}")
+    unit = item["unita"] or "categoria"
+    return _entry(
+        OPEN_SOURCE_ROLE,
+        f"Universo dichiarato dalla fonte aperta ({item['comando']})", "Fonte aperta",
+        f"{item['nome']} ({unit}); indicatore da fonte aperta, gruppo {item['gruppo']}.",
+        "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di "
+        f"'{item['comando']}'. Non sommare agli altri indicatori.",
+        item["gruppo"])
 
 
 def annotate_v04(indicators: list[dict]) -> list[dict]:
     """Return a deep copy with additive metadata. Refuse unknown/reordered slots."""
-    keys = [item.get("id") for item in indicators]
-    if (keys != list(CANONICAL) + list(CANDIDATES[:4]) + list(CANDIDATES[4:])
-            or len(keys) != 16):
-        raise ValueError("v0.4 editorial catalog expects the 16 original indicator IDs in builder order")
+    items = registry_items()
+    check_layout([item.get("id") for item in indicators], items=items)
     enriched = deepcopy(indicators)
     for item in enriched:
         if (not all(isinstance(item.get(key), str) and item[key].strip()
                     for key in ("id", "name", "unit", "family", "source", "description"))
                 or item.get("available") not in (True, False)):
             raise ValueError(f"Incomplete original indicator metadata for {item.get('id')}")
-        item["editorial"] = deepcopy(CATALOG[item["id"]])
+        item["editorial"] = editorial_entry(item["id"], items=items)
         item["editorial"]["provenance_class"] = (
             "historical_pilot_technical" if item["id"] in CANONICAL
-            else "candidate_technical_not_canonical"
+            else "candidate_technical_not_canonical" if item["id"] in CATALOG
+            else "open_source_technical_not_canonical"
         )
         item["editorial"]["publication_allowed"] = False
     return enriched
@@ -141,13 +206,19 @@ def annotate_v04(indicators: list[dict]) -> list[dict]:
 def snapshot(indicators: list[dict]) -> dict:
     """Serialize only fields already bound to the atlas, without editorial inference."""
     rows = []
+    items = None
     for metric in indicators:
         label = metric.get("editorial")
         if label is None:
             continue
-        if (metric.get("id") not in CATALOG
-                or not isinstance(label, dict)
-                or any(label.get(key) != value for key, value in CATALOG[metric["id"]].items())):
+        if metric.get("id") not in CATALOG and items is None:
+            items = registry_items()
+        try:
+            expected = editorial_entry(metric.get("id"), items=items)
+        except (ValueError, TypeError):
+            expected = None
+        if (expected is None or not isinstance(label, dict)
+                or any(label.get(key) != value for key, value in expected.items())):
             raise ValueError("Editorial crosswalk on atlas is incomplete or inconsistent")
         rows.append({
             "id": metric["id"], "name": metric["name"],

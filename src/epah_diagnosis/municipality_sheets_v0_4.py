@@ -40,6 +40,17 @@ RULE = brand_pdf.LINE
 SURFACE = brand_pdf.PALE
 WARNING = "BOZZA TECNICA - NON PUBBLICARE"
 WIDTH, HEIGHT = A4
+# A4 capacity of one inventory page (two columns of eight rows). This is a
+# layout limit, not the number of atlas indicators: the list comes from
+# config/atlas_indicators.json and continues on extra pages in the same style.
+ROWS_PER_INVENTORY_PAGE = 16
+
+
+def pages_per_sheet(indicators: int) -> int:
+    """Page one plus as many inventory pages as needed (2 for 1..16 indicators)."""
+    if indicators < 1:
+        raise ValueError("Una scheda comunale richiede almeno un indicatore")
+    return 1 + -(-indicators // ROWS_PER_INVENTORY_PAGE)
 
 
 def _para(c: canvas.Canvas, text: str, x: float, y: float, width: float,
@@ -55,7 +66,8 @@ def _para(c: canvas.Canvas, text: str, x: float, y: float, width: float,
     return y - height
 
 
-def _frame(c: canvas.Canvas, name: str, code: str, page: int, *, synthetic_fixture: bool = False) -> float:
+def _frame(c: canvas.Canvas, name: str, code: str, page: int, *, synthetic_fixture: bool = False,
+           total: int = 2) -> float:
     brand_pdf.draw_header(c, WIDTH, HEIGHT)
     c.setFont("Helvetica", 8.4)
     c.setFillColor(MUTED)
@@ -66,7 +78,7 @@ def _frame(c: canvas.Canvas, name: str, code: str, page: int, *, synthetic_fixtu
     c.line(42, 55, WIDTH - 42, 55)
     c.setFont("Helvetica", 8.2)
     c.drawString(42, 42, "Uso tecnico interno  |  Analisi descrittiva non approvata")
-    c.drawRightString(WIDTH - 42, 42, f"ISTAT {code}  |  {page}/2")
+    c.drawRightString(WIDTH - 42, 42, f"ISTAT {code}  |  {page}/{total}")
     return HEIGHT - 78
 
 
@@ -76,8 +88,8 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
     if not isinstance(metrics, list) or not isinstance(towns, list):
         raise ValueError("Missing atlas indicators or municipality inventory")
     ids = [metric.get("id") for metric in metrics]
-    if not ids or len(ids) > 16 or len(ids) != len(set(ids)):
-        raise ValueError("The two-page layout supports between 1 and 16 unique indicators")
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError("The municipal sheets require at least one indicator and unique IDs")
     if len(towns) != 27 or len({t.get("code") for t in towns}) != 27:
         raise ValueError("Expected 27 unique municipalities in the atlas")
     towns_by_code = {}
@@ -169,7 +181,8 @@ def _shown_value(row: dict) -> str:
 def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
                    records: list[dict], *, synthetic_fixture: bool = False) -> None:
     name, code = town["name"], town["code"]
-    top = _frame(c, name, code, 1, synthetic_fixture=synthetic_fixture)
+    top = _frame(c, name, code, 1, synthetic_fixture=synthetic_fixture,
+                 total=pages_per_sheet(len(records)))
     top = _para(c, name, 42, top, WIDTH - 84, size=19.5, leading=24, bold=True, color=NAVY) - 5
     top = _para(c, f"Comune ISTAT {code}  |  Profilo descrittivo del territorio",
                 42, top, WIDTH - 84, size=10.2, color=MUTED) - 20
@@ -238,10 +251,13 @@ def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
 
 
 def _draw_page_two(c: canvas.Canvas, town: dict, metrics: list[dict],
-                   records: list[dict], *, has_evidence: bool = False, synthetic_fixture: bool = False) -> None:
+                   records: list[dict], *, has_evidence: bool = False, synthetic_fixture: bool = False,
+                   page: int = 2, total: int = 2) -> None:
+    """Draw one inventory page; page 2 and any continuation pages share this style."""
     name, code = town["name"], town["code"]
-    top = _frame(c, name, code, 2, synthetic_fixture=synthetic_fixture)
-    top = _para(c, "Indicatori, fonti e periodi", 42, top, WIDTH - 84,
+    top = _frame(c, name, code, page, synthetic_fixture=synthetic_fixture, total=total)
+    title = "Indicatori, fonti e periodi" + ("" if page == 2 else " (segue)")
+    top = _para(c, title, 42, top, WIDTH - 84,
                 size=17.2, leading=22, bold=True, color=NAVY) - 4
     top = _para(c, f"{name} ({code})  |  Tutti gli indicatori previsti",
                 42, top, WIDTH - 84, size=9.5, leading=12, color=MUTED) - 16
@@ -284,15 +300,20 @@ def _one_pdf(path: Path, town: dict, metrics: list[dict],
              records: list[dict], *, has_evidence: bool = False, synthetic_fixture: bool = False) -> None:
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
     c.setTitle(f"EPAH v0.4 - Profilo {town['name']} (non pubblicabile)")
+    total = pages_per_sheet(len(records))
     _draw_page_one(c, town, metrics, records, synthetic_fixture=synthetic_fixture)
-    _draw_page_two(c, town, metrics, records, has_evidence=has_evidence, synthetic_fixture=synthetic_fixture)
+    for index, start in enumerate(range(0, len(records), ROWS_PER_INVENTORY_PAGE)):
+        _draw_page_two(c, town, metrics, records[start:start + ROWS_PER_INVENTORY_PAGE],
+                       has_evidence=has_evidence, synthetic_fixture=synthetic_fixture,
+                       page=2 + index, total=total)
     c.save()
-    if len(PdfReader(str(path)).pages) != 2:
-        raise ValueError("Municipal PDF must contain exactly 2 pages")
+    if len(PdfReader(str(path)).pages) != total:
+        raise ValueError(f"Municipal PDF must contain exactly {total} pages")
 
 
 @branded
-def _index(towns: list[dict], *, has_catalog: bool = False, synthetic_fixture: bool = False) -> str:
+def _index(towns: list[dict], *, has_catalog: bool = False, synthetic_fixture: bool = False,
+           pages: int = 2) -> str:
     links = "\n".join(
         '<li><a href="pdf/' + t["code"] + '.pdf">' +
         html_escape(t["name"], quote=True) + ' <small>ISTAT ' + t["code"] +
@@ -312,14 +333,16 @@ a:focus-visible{outline:3px solid #bc7035;outline-offset:4px}
 small{display:block;color:#526879;margin-top:4px}
 .warning{border-left:4px solid #bd854b;background:#fff8eb;padding:14px}
 </style></head><body><header><h1>Le 27 schede comunali</h1>
-<p>Profili A4 di due pagine · Revisione tecnica v0.4</p></header>
+<p>Profili A4 di __PAGES_WORD__ pagine · Revisione tecnica v0.4</p></header>
 <main><p class="warning"><strong>BOZZA TECNICA - NON PUBBLICARE.</strong>
 Questi profili non misurano direttamente la povertà energetica delle famiglie.
 Gli indicatori mancanti non equivalgono a zero.</p>
-<p><a href="schede_27_comuni.pdf">Scarica il fascicolo unico: 54 pagine</a></p>
+<p><a href="schede_27_comuni.pdf">Scarica il fascicolo unico: __BOOK_PAGES__ pagine</a></p>
 <p>Per fonte, metodo e provenienza consultare anche il rapporto tecnico, i CSV
 e i manifest del pacchetto integrato.</p>__CATALOG__<ul>__LIST__</ul></main></body></html>""".replace(
     "__LIST__", links).replace(
+    "__PAGES_WORD__", "due" if pages == 2 else str(pages)).replace(
+    "__BOOK_PAGES__", str(27 * pages)).replace(
     "__CATALOG__", '<p><a href="catalogo_editoriale.json">Catalogo editoriale: universi e limiti</a></p>'
     if has_catalog else "").replace("Le 27 schede comunali",
         "ESEMPIO SINTETICO - Comuni e valori fittizi" if synthetic_fixture else "Le 27 schede comunali")
@@ -336,6 +359,8 @@ def render_verified(atlas_payload: dict, review_csv: Path, out_dir: Path,
     out_dir.mkdir(parents=True)
     pdf_dir = out_dir / "pdf"
     pdf_dir.mkdir()
+    per_sheet = pages_per_sheet(len(metrics))
+    book_pages = 27 * per_sheet
     combined = PdfWriter()
     for town in towns:
         sheet = pdf_dir / (town["code"] + ".pdf")
@@ -343,12 +368,13 @@ def render_verified(atlas_payload: dict, review_csv: Path, out_dir: Path,
                  synthetic_fixture=atlas_payload.get("synthetic_fixture") is True)
         combined.append(str(sheet))
         if evidence_dir is not None:
-            for annotation in combined.pages[-1].get("/Annots", []):
-                action = annotation.get_object().get("/A")
-                if action and action.get("/URI") == "../evidence_ledger.html":
-                    action[NameObject("/URI")] = TextStringObject("evidence_ledger.html")
-    if len(combined.pages) != 54:
-        raise ValueError("The combined book must have 54 A4 pages")
+            for page in combined.pages[-(per_sheet - 1):]:
+                for annotation in page.get("/Annots", []):
+                    action = annotation.get_object().get("/A")
+                    if action and action.get("/URI") == "../evidence_ledger.html":
+                        action[NameObject("/URI")] = TextStringObject("evidence_ledger.html")
+    if len(combined.pages) != book_pages:
+        raise ValueError(f"The combined book must have {book_pages} A4 pages")
     with (out_dir / "schede_27_comuni.pdf").open("wb") as handle:
         combined.write(handle)
     combined.close()
@@ -356,12 +382,13 @@ def render_verified(atlas_payload: dict, review_csv: Path, out_dir: Path,
         json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out_dir / "index.html").write_text(
         _index(towns, has_catalog=bool(catalog["indicators"]),
-               synthetic_fixture=atlas_payload.get("synthetic_fixture") is True), encoding="utf-8")
+               synthetic_fixture=atlas_payload.get("synthetic_fixture") is True,
+               pages=per_sheet), encoding="utf-8")
     metadata = {
         "schema_version": "0.4-two-page-sheets",
         "status": STATUS, "scientific_approval": False, "publication_allowed": False,
         "municipalities": 27, "indicator_slots": len(metrics),
-        "pages_per_municipality": 2, "combined_book_pages": 54,
+        "pages_per_municipality": per_sheet, "combined_book_pages": book_pages,
         "reference_atlas_data_sha256": atlas_sha256,
         "reference_observations_csv_sha256": observations_sha256,
         "municipality_codes": [t["code"] for t in towns],

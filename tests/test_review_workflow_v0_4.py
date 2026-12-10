@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from epah_diagnosis.atlas_registry_v0_6 import core_ids, open_ids
 from epah_diagnosis.review_workflow_v0_4 import CANDIDATES, ReviewInputs, make_plan, run
 
 
@@ -38,15 +39,17 @@ def write(path, data):
     path.write_text(json.dumps(data), encoding="utf-8")
 
 
-def successful_runner(target, *, incomplete=False, bad_audit=False):
+def successful_runner(target, *, incomplete=False, bad_audit=False, ids=None):
+    # Registry IDs (config/atlas_indicators.json): the contract now checks them.
+    ids = list(core_ids()) if ids is None else ids
     def runner(command, **kwargs):
         script = Path(command[2]).name
         if script == "build_v0_4_visual_atlas.py":
             write(target / "atlas/atlas_manifest.json", {
                 "synthetic_fixture": True, "status": "technical_draft_do_not_publish",
-                "municipalities": 27, "indicator_slots": 16, "publication_allowed": False,
-                "indicators_available": [f"synthetic_{i}" for i in range(15 if incomplete else 16)],
-                "indicators_pending": ["synthetic_15"] if incomplete else [],
+                "municipalities": 27, "indicator_slots": len(ids), "publication_allowed": False,
+                "indicators_available": ids[:-1] if incomplete else ids,
+                "indicators_pending": ids[-1:] if incomplete else [],
             })
         elif script == "build_v0_4_review_pack.py":
             write(target / "review/manifest.json", {"synthetic_fixture": True})
@@ -180,3 +183,25 @@ def test_climate_pair_is_not_silently_separated(tmp_path):
     root, inputs, target = setup(tmp_path)
     with pytest.raises(ValueError, match="H03 and H04 together"):
         make_plan(replace(inputs, h04_dir=None), target, root=root, allow_incomplete=True)
+
+
+def test_run_contract_accepts_core_plus_registry_open_indicators(tmp_path):
+    root, inputs, target = setup(tmp_path)
+    extra = ["APE_A", "CIT01"]
+    assert all(i in open_ids() for i in extra)
+    receipt = run(inputs, target, root=root,
+                  runner=successful_runner(target, ids=list(core_ids()) + extra))
+    assert receipt["status"] == "technical_review_ready"
+    assert receipt["indicators_available"][-2:] == extra
+
+
+@pytest.mark.parametrize("ids", [
+    lambda: list(core_ids())[:-1],                       # incomplete core
+    lambda: list(core_ids()) + ["NON_NEL_REGISTRO"],     # unknown ID
+    lambda: list(core_ids()) + ["APE_A", "APE_A"],       # repeated ID
+])
+def test_run_contract_rejects_ids_outside_the_registry(tmp_path, ids):
+    root, inputs, target = setup(tmp_path)
+    with pytest.raises(ValueError, match="config/atlas_indicators.json"):
+        run(inputs, target, root=root, runner=successful_runner(target, ids=ids()))
+    assert json.loads((target / "run.json").read_text())["status"] == "failed"

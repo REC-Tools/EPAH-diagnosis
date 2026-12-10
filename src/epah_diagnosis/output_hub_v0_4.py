@@ -27,7 +27,7 @@ from reportlab.platypus import Paragraph
 from epah_diagnosis.review_pack_v0_4 import STATUS, _verified_atlas_files
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES, derive, html as ledger_html
-from epah_diagnosis.municipality_sheets_v0_4 import render_verified
+from epah_diagnosis.municipality_sheets_v0_4 import pages_per_sheet, render_verified
 from epah_diagnosis.brand_v0_5 import branded
 from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 
@@ -351,7 +351,7 @@ misure certificate della povertà energetica delle famiglie. Dati mancanti non e
 <article><h2>3 · Schede dei 27 Comuni</h2>
 <p>Due pagine A4 per Comune: profilo descrittivo e tutte le fonti e i periodi, senza graduatorie.</p>
 <ul><li><a href="sheets/index.html">Apri le 27 schede comunali</a></li>
-<li><a href="sheets/schede_27_comuni.pdf">Scarica il fascicolo unico (54 pagine)</a></li></ul></article>
+<li><a href="sheets/schede_27_comuni.pdf">Scarica il fascicolo unico (__BOOK_PAGES__ pagine)</a></li></ul></article>
 <article><h2>4 · Dati, provenienza e audit</h2>
 <p>CSV, indicatori, periodi e metadati esattamente collegati allo snapshot originale.</p>
 <ul><li><a href="review/observations.csv">Osservazioni CSV</a></li>
@@ -365,6 +365,7 @@ La sintesi non aggiunge valori, punteggi o approvazioni. Per la pubblicazione è
 una revisione scientifica e istituzionale separata.</p></footer></main></body></html>""".replace(
         "__AVAILABLE__", str(available)).replace(
         "__PENDING__", str(pending)).replace(
+        "__BOOK_PAGES__", str(27 * pages_per_sheet(len(metrics)))).replace(
         "__EDITORIAL_LINK__",
         '<li><a href="review/catalogo_editoriale.json">Catalogo editoriale degli indicatori</a></li>'
         if has_catalog else "").replace(
