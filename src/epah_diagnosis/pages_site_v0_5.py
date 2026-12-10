@@ -5,12 +5,15 @@ municipalities, sheets, review, PDF) and a fresh "Dashboard per Comune" into
 `site/`. The maintainer decided on 2026-12-03 to publish the technical drafts:
 every page keeps a visible "bozza tecnica" bar, local paths are stripped, and
 nothing from the reserved folder (`riservato/`) can enter the site.
+The home page opens with a short bilingual block (English, then Italian) for
+the EPAH reviewers, linking only to the pages that exist in the site.
 The `.github/workflows/pages.yml` workflow deploys `site/` after a push to main.
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import shutil
@@ -58,6 +61,89 @@ def _add_banner(path: Path, site: Path) -> None:
     match = re.search(r"<body[^>]*>", text, re.IGNORECASE)
     text = text[:match.end()] + banner + text[match.end():] if match else banner + text
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+WELCOME_ID = "epah-benvenuto"
+# Home welcome for the EPAH reviewers (English first, then Italian). Each point
+# lists pages as (page, {"en": (label, text), "it": (label, text)}); a page is
+# linked only if it exists, a point is shown only if at least one of its pages does.
+_WELCOME_POINTS = (
+    (("atlas/index.html", {
+        "en": ("Atlas of the 27 municipalities",
+               "maps, indicators and charts for the whole territory, with source and period of each series."),
+        "it": ("Atlante dei 27 Comuni",
+               "mappe, indicatori e grafici per tutto il territorio, con fonte e periodo di ogni serie.")}),),
+    (("comuni.html", {
+        "en": ("Dashboard by municipality", "the indicators of one municipality at a time."),
+        "it": ("Dashboard per Comune", "gli indicatori di un Comune alla volta.")}),),
+    (("atlas/segnali.html", {
+        "en": ("Signals for choosing the survey municipalities",
+               "the 16 atlas indicators and the open-data indicators side by side, with no composite "
+               "score and no ranking. The choice of municipalities rests with the Unione Montana."),
+        "it": ("Segnali per scegliere i Comuni del questionario",
+               "i 16 indicatori dell'atlante e gli indicatori da fonti aperte affiancati, senza punteggio "
+               "composito né graduatoria. La scelta dei Comuni spetta all'Unione Montana.")}),),
+    (("atlas/integrativi.html", {
+        "en": ("Open-data indicators", "supplementary indicators from open sources"),
+        "it": ("Indicatori da fonti aperte", "indicatori aggiuntivi da fonti aperte")}),
+     ("atlas/decisioni.html", {
+         "en": ("Decisions", "status of the technical decisions on the indicators, not a scientific approval"),
+         "it": ("Decisioni", "stato delle decisioni tecniche sugli indicatori, non un'approvazione scientifica")})),
+)
+
+
+def _welcome(site: Path) -> str:
+    """Short bilingual block for the home page, linking only to pages that exist."""
+    esc = html.escape
+    items: dict[str, list[str]] = {"en": [], "it": []}
+    for point in _WELCOME_POINTS:
+        present = [(page, texts) for page, texts in point if (site / page).is_file()]
+        if not present:
+            continue
+        for lang in items:
+            parts = [f'<a style="color:#0D47A1;font-weight:600" href="{esc(page)}">{esc(texts[lang][0])}</a>: '
+                     f'{esc(texts[lang][1])}' for page, texts in present]
+            body = "; ".join(parts)
+            items[lang].append(f'<li style="margin:0 0 6px">{body}{"" if body.endswith(".") else "."}</li>')
+
+    def column(lang: str, title: str, lead: str, draft: str, scope: str) -> str:
+        return (
+            f'<div lang="{lang}" style="flex:1 1 300px;min-width:0">'
+            f'<h2 style="font-size:1.15rem;margin:0 0 6px;color:#1D3557">{esc(title)}</h2>'
+            f'<p style="margin:0 0 8px">{esc(lead)}</p>'
+            f'<p style="margin:0 0 8px;background:#FFF6E5;border-left:6px solid #FFBE5C;padding:6px 10px">'
+            f'<strong>{esc(draft)}</strong> {esc(scope)}</p>'
+            f'<ul style="margin:0;padding-left:20px">{"".join(items[lang])}</ul></div>')
+
+    return (
+        f'<section id="{WELCOME_ID}" aria-label="About this site / Informazioni sul sito" '
+        'style="background:#fff;border:1px solid #D1D9F1;border-left:6px solid #1D3557;border-radius:10px;'
+        'padding:16px 18px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:12px 28px;'
+        'overflow-wrap:anywhere;line-height:1.5">'
+        + column("en", "About this site",
+                 "EPAH Technical Assistance, 27 municipalities of the Green Community Sinergie in Canavese.",
+                 "Technical draft, not validated scientifically, do not use for decisions.",
+                 "The indicators describe the territory; they do not measure the energy poverty of households.")
+        + column("it", "Cosa trovate in questo sito",
+                 "Assistenza tecnica EPAH, 27 Comuni della Green Community Sinergie in Canavese.",
+                 "Bozza tecnica, dati non validati scientificamente, non usare per decisioni.",
+                 "Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.")
+        + "</section>")
+
+
+def _add_welcome(home: Path, site: Path) -> None:
+    """Put the welcome block at the top of the home content (start of <main>, else after the bar)."""
+    text = home.read_text(encoding="utf-8")
+    if WELCOME_ID in text:
+        return
+    block = _welcome(site)
+    match = re.search(r"<main[^>]*>", text, re.IGNORECASE)
+    if match:
+        at = match.end()
+    else:  # the bar is one <div> without nested divs, added just after <body>
+        bar = text.find(f'id="{BANNER_ID}"')
+        at = text.find("</div>", bar) + len("</div>") if bar >= 0 else 0
+    home.write_text(text[:at] + block + text[at:], encoding="utf-8", newline="\n")
 
 
 def _strip_local_paths(path: Path, roots: list[str]) -> None:
@@ -121,6 +207,7 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
                 _strip_local_paths(path, roots)
                 if path.suffix.lower() == ".html":
                     _add_banner(path, stage)
+        _add_welcome(stage / "index.html", stage)
         (stage / ".nojekyll").write_text("", encoding="utf-8")
         (stage / MARKER).write_text(json.dumps({
             "run": run_dir.name,
