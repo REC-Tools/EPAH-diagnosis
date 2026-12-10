@@ -29,6 +29,7 @@ import re
 import tempfile
 from urllib.parse import quote, urlencode
 
+from . import convalide_enti_v0_5 as convalide
 from . import decisioni_indicatori_v0_5 as decisioni
 from . import fonti_registry_v0_5 as fonti_registry
 from .brand_v0_5 import branded
@@ -292,7 +293,8 @@ def _core_section(found: dict | None) -> str:
 
 @branded
 def render_page(records: list[dict], *, registry_present: bool, core_found: dict | None,
-                fonti_given: bool, links: dict[str, str], form: dict) -> str:
+                fonti_given: bool, links: dict[str, str], form: dict,
+                validations: list[dict] | None = None) -> str:
     decided = sum(1 for r in records if r["entry"] is not None)
     if not registry_present:
         state = "Nessuna decisione registrata: il registro delle decisioni non c'è ancora."
@@ -310,7 +312,8 @@ def render_page(records: list[dict], *, registry_present: bool, core_found: dict
     back = " · ".join(f'<a href="{_e(href)}">{_e(text)}</a>' for text, href in links.items())
     return (_TEMPLATE.replace("__STATE__", _e(state)).replace("__WARN__", warn).replace("__NAV__", nav)
             .replace("__CARDS__", cards).replace("__CORE__", _core_section(core_found))
-            .replace("__BACK__", back).replace("__REGISTRY__", _e(REGISTRY_LABEL)))
+            .replace("__BACK__", back).replace("__REGISTRY__", _e(REGISTRY_LABEL))
+            .replace("__CONVALIDE__", convalide.html_block(validations or [])))
 
 
 def _remove_previous(atlas_dir: Path) -> None:
@@ -325,7 +328,7 @@ def _remove_previous(atlas_dir: Path) -> None:
 
 def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | None = None,
           comuni_href: str | None = None, integrativi_href: str | None = None,
-          form_path: Path = ISSUE_TEMPLATE_PATH) -> Path:
+          form_path: Path = ISSUE_TEMPLATE_PATH, validations_path: Path = convalide.REGISTER_PATH) -> Path:
     """Write `atlas/decisioni.html` and `atlas/decisioni.json`; raise ValueError on an invalid register."""
     from .online_previews_v0_5 import DECISIONS_PATH
     decisions_path = decisions_path or DECISIONS_PATH
@@ -337,8 +340,10 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
         links["Indicatori integrativi approvati"] = integrativi_href
     if comuni_href:
         links["Dashboard per Comune"] = comuni_href
+    validations = convalide.load(validations_path)
     page = render_page(records, registry_present=present, core_found=found,
-                       fonti_given=fonti_dir is not None and Path(fonti_dir).is_dir(), links=links, form=form)
+                       fonti_given=fonti_dir is not None and Path(fonti_dir).is_dir(), links=links, form=form,
+                       validations=validations)
     indicators = []
     for r in records:
         entry, preview = r["entry"], r["preview"]
@@ -365,6 +370,7 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
         "repository": REPO_URL, "modulo_issue": ISSUE_TEMPLATE,
         "registro": REGISTRY_LABEL, "registro_presente": present,
         "registro_sha256": hashlib.sha256(decisions_path.read_bytes()).hexdigest() if present else None,
+        "convalide": validations, "registro_convalide": convalide.REGISTER_LABEL,
         "indicatori": indicators,
         "nucleo": ({"fonte": "atlas_data.json", "sola_lettura": True, "nota": CORE_NOTE,
                     "indicatori": found["indicators"]} if found else None),
@@ -425,6 +431,7 @@ nav ul{columns:2 260px;margin:6px 0;padding-left:20px}
 <p id="copied" class="meta" role="status" aria-live="polite"></p>
 </section>
 __WARN__
+__CONVALIDE__
 <section aria-labelledby="nuovi"><h2 id="nuovi">Nuovi indicatori (epah fonti)</h2>
 <nav aria-label="Indicatori"><ul>__NAV__</ul></nav>
 __CARDS__

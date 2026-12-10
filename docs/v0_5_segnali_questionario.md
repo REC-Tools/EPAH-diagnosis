@@ -31,3 +31,11 @@ territorio, non misurano la povertà energetica delle famiglie. Lo stato resta
   finché il verso non è deciso: questa pagina non lo sceglie.
 - Serie numericamente identiche nell'atlante (scuola superiore e ferrovia) mostrano
   lo stesso segnale in due colonne: la pagina lo dichiara.
+
+## Convalide degli enti
+
+Le pagine Segnali e Decisioni mostrano il riquadro "Convalide degli enti", letto dal
+registro pubblico `docs/v0_5_convalide_enti.json`. Nel registro vanno solo le convalide
+che gli enti hanno autorizzato a citare in pubblico: ente, data, oggetto e dove è
+conservata l'evidenza scritta (documentazione interna, mai nella repo). Una convalida
+non cambia lo stato delle uscite, che restano bozze tecniche.

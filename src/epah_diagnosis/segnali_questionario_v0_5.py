@@ -27,6 +27,7 @@ from pathlib import Path
 import statistics
 import tempfile
 
+from . import convalide_enti_v0_5 as convalide
 from .brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
@@ -102,7 +103,7 @@ def _fmt(value: float) -> str:
 
 
 @branded
-def render_page(result: dict, *, identical: list, links: dict[str, str]) -> str:
+def render_page(result: dict, *, identical: list, links: dict[str, str], validations: list[dict] | None = None) -> str:
     used = result["usati"]
     head = "".join(f'<th scope="col">{_e(i["nome"])}<br><span class="meta">soglia ≥ {_e(_fmt(i["soglia"]))} '
                    f'{_e(i["unita"])}</span></th>' for i in used)
@@ -130,7 +131,8 @@ def render_page(result: dict, *, identical: list, links: dict[str, str]) -> str:
     back = " · ".join(f'<a href="{_e(href)}">{_e(text)}</a>' for text, href in links.items())
     return (_TEMPLATE.replace("__NOTE__", _e(NOTE)).replace("__METHOD__", _e(METHOD))
             .replace("__TABLE__", table).replace("__EXCLUDED__", excluded or "<li>nessuno</li>")
-            .replace("__SAME__", same_block).replace("__BACK__", back))
+            .replace("__SAME__", same_block).replace("__BACK__", back)
+            .replace("__CONVALIDE__", convalide.html_block(validations or [])))
 
 
 def _remove_previous(atlas_dir: Path) -> None:
@@ -143,7 +145,8 @@ def _remove_previous(atlas_dir: Path) -> None:
             (atlas_dir / name).unlink(missing_ok=True)
 
 
-def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: str | None = None) -> Path:
+def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: str | None = None,
+          validations_path: Path = convalide.REGISTER_PATH) -> Path:
     """Write `atlas/segnali.html` and `atlas/segnali.json` from the run's `atlas_data.json`."""
     payload = json.loads((atlas_dir / "atlas_data.json").read_text(encoding="utf-8"))
     if payload.get("status") != STATUS:
@@ -152,12 +155,15 @@ def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: st
     links = {"Atlante dei 27 Comuni (16 indicatori)": "index.html"}
     if comuni_href:
         links["Dashboard per Comune"] = comuni_href
-    page = render_page(result, identical=payload.get("identical_numeric_series") or [], links=links)
+    validations = convalide.load(validations_path)
+    page = render_page(result, identical=payload.get("identical_numeric_series") or [], links=links,
+                       validations=validations)
     manifest = {
         "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
         "scientific_approval": False, "no_ranking": True, "no_composite_score": True,
         "no_signal_count": True, "page": PAGE, "nota": NOTE, "metodo": METHOD,
         "catalogo": "config/indicators.json (interpretation_direction)", "ordine_tabelle": "codice ISTAT",
+        "convalide": validations, "registro_convalide": convalide.REGISTER_LABEL,
         **result,
     }
     with tempfile.TemporaryDirectory(prefix=".segnali-", dir=atlas_dir) as temp:
@@ -194,6 +200,7 @@ footer{max-width:1200px;margin:0 auto;padding:16px;font-size:.9rem}
 <p>Bozza tecnica · technical_draft_do_not_publish</p></header>
 <main>
 <p class="banner">__NOTE__</p>
+__CONVALIDE__
 <h2>Metodo</h2><p>__METHOD__</p>
 <h2>27 Comuni per codice ISTAT</h2>
 __TABLE__

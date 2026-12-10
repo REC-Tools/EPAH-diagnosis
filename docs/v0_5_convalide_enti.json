@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.5-convalide-enti-1",
+  "descrizione": "Convalide degli enti del gruppo di lavoro, che gli enti hanno autorizzato a citare in pubblico. Non cambiano lo stato delle uscite: restano bozze tecniche (technical_draft_do_not_publish), senza approvazione scientifica.",
+  "convalide": [
+    {
+      "ente": "Unione Montana Valle Orco e Soana",
+      "data": "2026-12-09",
+      "oggetto": [
+        "set di indicatori della diagnosi: 16 indicatori dell'atlante e indicatori integrativi approvati",
+        "protocollo dati e privacy della diagnosi",
+        "metodo dei segnali per scegliere i Comuni del questionario"
+      ],
+      "evidenza": "conferma scritta del 2026-12-10, conservata nella documentazione interna del progetto"
+    }
+  ]
+}
