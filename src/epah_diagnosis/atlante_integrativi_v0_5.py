@@ -1,4 +1,4 @@
-"""Atlas section "Indicatori integrativi approvati" (`atlas/integrativi.html`).
+"""Atlas page "Indicatori da fonti aperte" (`atlas/integrativi.html`).
 
 Reader: the maintainer and the municipal technicians who open the atlas and
 want to see, Comune by Comune, the `epah fonti` indicators the maintainer
@@ -34,8 +34,8 @@ PAGE = "integrativi.html"
 MANIFEST = "integrativi.json"
 MAPS_DIR = "integrativi"
 MISSING = "dato mancante"
-SECTION_NOTE = ("Sezione integrativa: indicatori tecnici approvati dal manutentore, fuori dal nucleo dei "
-                "16 indicatori; non sommare, non confrontare come punteggio.")
+SECTION_NOTE = ("Indicatori da fonti aperte approvati dal manutentore, letti insieme ai 16 indicatori "
+                "nella pagina Segnali; non sommare, non confrontare come punteggio.")
 LEVEL = "Comune: un valore per ciascuno dei 27 Comuni (salvo note della voce)"
 
 # Machine-readable columns written by the `fonte_*_v0_5.py` commands (extra_columns):
@@ -199,7 +199,7 @@ def _render_categorical(geojson: dict, title: str, values: dict, output: Path,
     render_thematic_map({**geojson, "features": features}, "_categoria", title, "", output,
                         category_colors={keys[k]: v for k, v in colors.items()},
                         category_labels={keys[k]: v for k, v in labels.items()},
-                        footer="BOZZA TECNICA · indicatore integrativo · colori = categorie, non priorità")
+                        footer="BOZZA TECNICA · indicatore da fonte aperta · colori = categorie, non priorità")
 
 
 def render_map(geojson: dict, title: str, data: dict, source: str, output: Path) -> None:
@@ -365,11 +365,13 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
             codes = {row["codice_istat"] for row in rows}
             source, year = str(block.get("source") or found["name"]), str(block.get("year") or "")
             anchor = "ind-" + re.sub(r"[^a-z0-9-]", "-", found["name"].lower())
-            cards, maps = [], {}
+            cards, maps, item_data = [], {}, {}
             for item in found["items"]:
                 item_id = item["id"]
                 label = item.get("label") or item_id
                 data = item_values(item_id, rows)
+                item_data[item_id] = {"etichetta": label, "tipo": data["kind"], "unita": data["unit"],
+                                      "valori": data["values"]}
                 present = sum(1 for r in rows if (r.get(f"{item_id}_valore") or "").strip())
                 card = {"anchor": f"{anchor}-{re.sub(r'[^A-Za-z0-9_-]', '-', item_id)}", "label": label,
                         "source": source, "year": year, "approval": approval_label(entry),
@@ -410,7 +412,7 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
                 "indicatore": found["name"], "prefisso": found["prefix"], "cartella": preview.folder.name,
                 "tabella": preview.table, "tabella_sha256": preview.sha256,
                 "copertura": preview.manifest.get("coverage"),
-                "voci": [i["id"] for i in found["items"]], "mappe": maps,
+                "voci": [i["id"] for i in found["items"]], "mappe": maps, "valori_per_voce": item_data,
                 "dati_verificati_coincidono": (checked["tabella_sha256"] == preview.sha256) if checked else None,
                 "decisione": {k: entry[k] for k in ("decisione", "scelta", "voci_approvate", "atlante", "ruolo",
                                                     "data", "origine", "dati_verificati", "limiti_aperti")},
@@ -453,7 +455,7 @@ _TEMPLATE = r"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Indicatori integrativi approvati</title>
+<title>Indicatori da fonti aperte</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{padding:24px 16px}header h1{margin:0;font-size:1.7rem}header p{margin:4px 0 0;opacity:.9}
@@ -473,7 +475,7 @@ td.v{white-space:nowrap;font-weight:600}.missing{font-weight:600;background:__MI
 nav ul{columns:2 260px;margin:6px 0;padding-left:20px}
 @media print{.scroll{overflow:visible}details{display:block}}
 </style></head><body>
-<header><h1>Indicatori integrativi approvati</h1><p>EPAH Technical Assistance · Sinergie in Canavese · sezione dell'atlante dei 27 Comuni · uso interno tecnico</p></header>
+<header><h1>Indicatori da fonti aperte</h1><p>EPAH Technical Assistance · Sinergie in Canavese · sezione dell'atlante dei 27 Comuni · uso interno tecnico</p></header>
 <main>
 <p class="banner"><strong>BOZZA TECNICA — NON PUBBLICARE.</strong> __NOTE__ Nessuna classifica, nessun punteggio, nessuna prevalenza di povertà energetica. Un dato mancante non vale zero.</p>
 <section class="panel"><h2 style="margin-top:0">Che cosa contiene</h2>

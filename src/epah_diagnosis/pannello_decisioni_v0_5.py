@@ -337,7 +337,7 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
     found = core(atlas_dir)
     links = {"Atlante dei 27 Comuni (16 indicatori)": "index.html"}
     if integrativi_href:
-        links["Indicatori integrativi approvati"] = integrativi_href
+        links["Indicatori da fonti aperte"] = integrativi_href
     if comuni_href:
         links["Dashboard per Comune"] = comuni_href
     validations = convalide.load(validations_path)

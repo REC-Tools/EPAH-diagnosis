@@ -278,7 +278,7 @@ def _print_decision(entry: dict | None, history: int) -> None:
     if entry["scelta"]:
         print(f"  Scelta: {entry['scelta']}")
     print(f"  Voci ammesse: {', '.join(entry['voci_approvate']) or 'tutte'}")
-    print(f"  Atlante (sezione 'Indicatori integrativi approvati'): {'sì' if entry['atlante'] else 'no'}")
+    print(f"  Atlante (pagina 'Indicatori da fonti aperte'): {'sì' if entry['atlante'] else 'no'}")
     checked = entry["dati_verificati"]
     print("  Dati verificati: " + (f"{checked['cartella']} (SHA-256 {checked['tabella_sha256'][:12]}…)"
                                    if checked else "nessuna impronta registrata"))

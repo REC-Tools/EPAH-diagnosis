@@ -32,7 +32,7 @@ BANNER_ID = "epah-bozza"
 
 
 def _banner(prefix: str, integrativi: bool = False, decisioni: bool = False, segnali: bool = False) -> str:
-    extra = (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/integrativi.html">Indicatori integrativi</a>'
+    extra = (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/integrativi.html">Indicatori da fonti aperte</a>'
              if integrativi else "")
     extra += (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/decisioni.html">Decisioni</a>'
               if decisioni else "")

@@ -9,16 +9,21 @@ questionario alle famiglie (Task 4 del piano di lavoro).
 
 ## Metodo
 
-- Si usano solo gli indicatori dell'atlante con verso definito nel catalogo
-  (`config/indicators.json`, `interpretation_direction` = `higher`): per questi un
-  valore più alto è il lato meno favorevole.
-- Per ciascuno, un Comune ha un **segnale** se il suo valore è nel quarto meno
-  favorevole dei Comuni con un valore: pari o superiore al terzo quartile
-  (`statistics.quantiles`, metodo `inclusive`). Con valori uguali il segnale può
-  riguardare più di un quarto dei Comuni.
+- Si usano **tutti gli indicatori insieme**: i 16 dell'atlante e quelli delle fonti aperte
+  approvate (letti da `atlas/integrativi.json`), senza distinzione.
+- Il **verso** di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo
+  `config/indicators.json`, che vale per primo, e per gli altri dal registro
+  `docs/v0_5_versi_segnali.json` (deciso dal manutentore il 10 dicembre 2026):
+  `higher` (valori alti sfavorevoli), `lower` (valori bassi sfavorevoli), `categoria`
+  (categorie indicate) o `contesto` (non usato).
+- Un Comune ha un **segnale** se il suo valore è nel quarto meno favorevole dei Comuni con un
+  valore: pari o superiore al terzo quartile per `higher`, pari o inferiore al primo quartile per
+  `lower` (`statistics.quantiles`, metodo `inclusive`); per `categoria`, se è in una categoria
+  indicata. Con valori uguali il segnale può riguardare più di un quarto dei Comuni; una serie con
+  lo stesso valore per tutti i Comuni non è usata.
 - La tabella elenca i 27 Comuni per codice ISTAT, una colonna per indicatore.
   I segnali **non si sommano, non si contano e non formano una graduatoria**.
-- Gli indicatori contestuali o senza verso nel catalogo sono elencati come non usati.
+- Gli indicatori di contesto o senza verso sono elencati come non usati.
   Un valore mancante è scritto "dato mancante", mai zero.
 
 La scelta dei Comuni spetta all'Unione Montana. Gli indicatori descrivono il
@@ -27,8 +32,10 @@ territorio, non misurano la povertà energetica delle famiglie. Lo stato resta
 
 ## Limiti
 
-- Indicatori senza verso nel catalogo (per esempio H05, H46, H47, H50) restano fuori
-  finché il verso non è deciso: questa pagina non lo sceglie.
+- Cambiare un verso è una decisione di metodo: si modifica il registro con una PR e la
+  data della decisione.
+- Gli indicatori delle fonti aperte entrano solo dopo `epah aggiorna`, che riscrive
+  `atlas/integrativi.json` con i valori per Comune.
 - Serie numericamente identiche nell'atlante (scuola superiore e ferrovia) mostrano
   lo stesso segnale in due colonne: la pagina lo dichiara.
 

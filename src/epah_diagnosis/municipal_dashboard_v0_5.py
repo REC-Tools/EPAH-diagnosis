@@ -102,9 +102,9 @@ def render(payload: dict, sheet_links: dict[str, str] | None = None,
     for token, colour in _PALETTE.items():  # before __DATA__: data is never rewritten
         template = template.replace(token, colour)
     template = template.replace("__INTEGRATIVI__", (
-        f'<p class="meta noprint"><a href="{html.escape(integrativi_href, quote=True)}">Indicatori integrativi '
-        "approvati</a>: mappe e tabelle dei 27 Comuni per gli indicatori delle nuove fonti approvati dal "
-        "manutentore, fuori dal nucleo dei 16 indicatori.</p>") if integrativi_href else "")
+        f'<p class="meta noprint"><a href="{html.escape(integrativi_href, quote=True)}">Indicatori da fonti '
+        "aperte</a>: mappe e tabelle dei 27 Comuni per gli indicatori delle fonti aperte approvati dal "
+        "manutentore, letti insieme ai 16 dell'atlante nella pagina Segnali.</p>") if integrativi_href else "")
     template = template.replace("__DECISIONI__", (
         f'<p class="meta noprint"><a href="{html.escape(decisioni_href, quote=True)}">Decisioni sugli '
         "indicatori</a>: stato delle decisioni tecniche del manutentore sui nuovi indicatori e link per "

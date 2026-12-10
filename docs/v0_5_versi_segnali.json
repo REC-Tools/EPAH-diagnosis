@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.5-versi-segnali-1",
+  "descrizione": "Verso di lettura degli indicatori per la pagina Segnali: da che parte sta il lato meno favorevole. Completa config/indicators.json, che vale per primo, per gli indicatori senza verso e per quelli delle fonti aperte. 'higher' = segnale nel quarto con i valori più alti; 'lower' = segnale nel quarto con i valori più bassi; 'categoria' = segnale per le categorie elencate; 'contesto' = non usato per i segnali. Le uscite restano bozze tecniche (technical_draft_do_not_publish).",
+  "deciso_da": "Tommaso Ferrucci (manutentore)",
+  "data": "2026-12-10",
+  "versi": {
+    "H05": {"verso": "higher", "nota": "quota di APE residenziali in classe F/G"},
+    "H46": {"verso": "higher", "nota": "disoccupati sulle forze di lavoro"},
+    "H50": {"verso": "higher", "nota": "adulti 25-64 senza licenza media"},
+    "H47": {"verso": "contesto", "nota": "residenti 0-11 anni: profilo demografico"},
+    "ADD-HOUSING-01": {"verso": "contesto", "nota": "abitazioni non occupate da residenti: non sono case sfitte"},
+    "APE_A": {"verso": "lower", "nota": "quota di APE in classe A: pochi edifici efficienti"},
+    "CIT01": {"verso": "higher", "nota": "gruppi termici a gasolio o GPL"},
+    "CIT02": {"verso": "higher", "nota": "gruppi termici a combustibili solidi"},
+    "CIT03": {"verso": "higher", "nota": "gruppi termici con almeno 20 anni (valore minimo)"},
+    "ondate_calore": {"verso": "higher", "nota": "giorni di ondata di calore (proiezione)"},
+    "ondate_freddo": {"verso": "higher", "nota": "giorni di ondata di freddo (proiezione)"},
+    "ATA": {"verso": "categoria", "categorie": ["Sì (nell'elenco ATA)"], "nota": "Comune ad alta tensione abitativa"},
+    "ADA": {"verso": "contesto", "nota": "classi di disagio abitativo"},
+    "degurba": {"verso": "contesto", "nota": "grado di urbanizzazione"}
+  }
+}
