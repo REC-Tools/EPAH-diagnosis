@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -34,6 +35,62 @@ def test_prepare_copies_hub_adds_dashboard_banner_and_strips_paths(tmp_path):
     # A second run replaces the previous site without asking.
     site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
     assert (out / "index.html").read_text().count(site.BANNER_ID) == 1
+
+
+def _welcome_block(home: str) -> str:
+    start = home.index(f'id="{site.WELCOME_ID}"')
+    return home[start:home.index("</section>", start)]
+
+
+def test_home_welcome_is_bilingual_and_links_only_existing_pages(tmp_path):
+    run = _hub(tmp_path)
+    (run / "hub" / "index.html").write_text(
+        "<html><body><a class=skip href='#c'>salta</a><header><h1>EPAH</h1></header>"
+        "<main id=c><p>contenuti</p></main></body></html>")
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    home = (out / "index.html").read_text()
+    # Bar still first, block at the top of <main>, before the existing content.
+    assert home.index(site.BANNER_ID) < home.index("<main id=c>") < home.index(site.WELCOME_ID) \
+        < home.index("<p>contenuti</p>")
+    block = _welcome_block(home)
+    assert block.index('lang="en"') < block.index('lang="it"')
+    for text in ("Technical draft, not validated scientifically, do not use for decisions.",
+                 "Bozza tecnica", "do not measure the energy poverty of households",
+                 "non misurano la povertà energetica delle famiglie",
+                 "EPAH Technical Assistance, 27 municipalities of the Green Community Sinergie in Canavese",
+                 "no composite score", "Unione Montana"):
+        assert text in block
+    assert "'" not in block.replace("&#x27;", "")  # apostrophes are escaped
+    links = set(re.findall(r'href="([^"]+)"', block))
+    assert links == {p for p in ("atlas/index.html", "comuni.html", "atlas/segnali.html",
+                                 "atlas/integrativi.html", "atlas/decisioni.html") if (out / p).is_file()}
+    assert {"atlas/index.html", "comuni.html"} <= links
+    assert "atlas/integrativi.html" not in links  # not built without approved open-data indicators
+    assert str(tmp_path) not in home and not site.LOCAL_PATH.search(home)
+    assert "http" not in block and "<script" not in block and "<img" not in block
+    # Idempotent: a second preparation keeps one bar and one block.
+    site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
+    home = (out / "index.html").read_text()
+    assert home.count(site.BANNER_ID) == 1 and home.count(site.WELCOME_ID) == 1
+
+
+def test_home_welcome_without_main_follows_bar_and_skips_missing_pages(tmp_path):
+    run = _hub(tmp_path)
+    pages = tmp_path / "pagine"
+    (pages / "atlas").mkdir(parents=True)
+    (pages / "atlas" / "decisioni.html").write_text("<html></html>")
+    block = site._welcome(pages)
+    assert re.findall(r'href="([^"]+)"', block) == ["atlas/decisioni.html"] * 2
+    assert "Signals" not in block and "Atlas of the 27" not in block and "Open-data" not in block
+    (pages / "atlas" / "integrativi.html").write_text("<html></html>")
+    block = site._welcome(pages)
+    assert re.findall(r'href="([^"]+)"', block) == ["atlas/integrativi.html", "atlas/decisioni.html"] * 2
+    assert block.count("<li") == 2  # one point per language
+
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    home = (out / "index.html").read_text()
+    bar_end = home.index("</div>", home.index(site.BANNER_ID)) + len("</div>")
+    assert home[bar_end:].startswith(f'<section id="{site.WELCOME_ID}"')
 
 
 def test_prepare_refuses_foreign_folder_reserved_data_and_leftover_paths(tmp_path):
