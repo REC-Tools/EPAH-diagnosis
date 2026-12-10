@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import io
 from pathlib import Path
 import re
@@ -309,6 +310,9 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.out_dir or out.default_out_dir(PREFIX)
     try:
         manifest = run(out_dir, file=args.file, year=args.anno, url=args.url, timeout=args.timeout)
+    except http.client.HTTPException as exc:
+        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica il file "
+                       f"a mano da {PAGE} e usa --file\n")
     except (ValueError, OSError, RuntimeError, csv.Error) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / TABLE}")

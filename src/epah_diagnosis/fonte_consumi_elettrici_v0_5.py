@@ -26,6 +26,7 @@ from collections import defaultdict
 import csv
 from datetime import datetime
 import hashlib
+import http.client
 import io
 from pathlib import Path
 import re
@@ -364,14 +365,17 @@ def download(url: str, target: Path, *, opener=urlopen, timeout: int = 300) -> P
         if declared and int(declared) > MAX_BYTES:
             raise Blocked(f"{url}: file dichiarato di {int(declared)} byte, oltre il limite di {MAX_BYTES}")
         size = 0
-        with partial.open("wb") as stream:
-            for chunk in iter(lambda: response.read(1 << 20), b""):
-                size += len(chunk)
-                if size > MAX_BYTES:
-                    stream.close()
-                    partial.unlink()
-                    raise Blocked(f"{url}: scaricamento oltre {MAX_BYTES} byte, interrotto")
-                stream.write(chunk)
+        try:
+            with partial.open("wb") as stream:
+                for chunk in iter(lambda: response.read(1 << 20), b""):
+                    size += len(chunk)
+                    if size > MAX_BYTES:
+                        raise Blocked(f"{url}: scaricamento oltre {MAX_BYTES} byte, interrotto")
+                    stream.write(chunk)
+        except BaseException:
+            # Interrupted download (IncompleteRead, network error, Ctrl+C): no half file left behind.
+            partial.unlink(missing_ok=True)
+            raise
     partial.replace(target)
     return target
 
@@ -434,10 +438,23 @@ def preview_item(result: dict) -> dict:
     return out.item(f"{_kwh(result['torino_kwh'])} kWh/anno per cliente residente", detail, year, note)
 
 
+def _download_year(year: int, *, opener, cache: Path, timeout: int) -> Accumulator:
+    """Regional files, then provincial parts until Torino is found, for one known year."""
+    acc = Accumulator()
+    for name in URLS[year]["regione"]:
+        read_file(download(BASE + name, cache / name, opener=opener, timeout=timeout), acc, BASE + name)
+    for name in URLS[year]["provincia"]:
+        read_file(download(BASE + name, cache / name, opener=opener, timeout=timeout), acc, BASE + name)
+        if acc.has_torino:
+            break
+    return acc
+
+
 def build(out_dir: Path, *, files: list[Path] | None = None, year: int | None = None,
           municipalities: dict[str, str] | None = None, opener=urlopen, cache: Path = CACHE,
           timeout: int = 300) -> dict:
     acc = Accumulator()
+    fallback_from = None
     if files:
         for path in files:
             read_file(path, acc)
@@ -446,12 +463,14 @@ def build(out_dir: Path, *, files: list[Path] | None = None, year: int | None = 
         wanted = year or max(URLS)
         if wanted not in URLS:
             raise Blocked(f"anno {wanted} non tra i file noti ({sorted(URLS)}): scaricalo a mano e usa --file")
-        for name in URLS[wanted]["regione"]:
-            read_file(download(BASE + name, cache / name, opener=opener, timeout=timeout), acc, BASE + name)
-        for name in URLS[wanted]["provincia"]:
-            read_file(download(BASE + name, cache / name, opener=opener, timeout=timeout), acc, BASE + name)
-            if acc.has_torino:
-                break
+        acc = _download_year(wanted, opener=opener, cache=cache, timeout=timeout)
+        months = sorted(acc.monthly("torino", wanted)[0]) if acc.has_torino else None
+        if year is None and months is not None and len(months) != 12 and wanted - 1 in URLS:
+            # "Ultimo anno completo": one step back only, said on screen and in the manifest.
+            print(f"Anno {wanted} incompleto per Torino (mesi presenti: {months or 'nessuno'}): "
+                  f"provo l'anno precedente {wanted - 1}.", flush=True)
+            fallback_from, wanted = wanted, wanted - 1
+            acc = _download_year(wanted, opener=opener, cache=cache, timeout=timeout)
         origin = "download"
         year = wanted
     result = compute(acc, year)
@@ -468,6 +487,7 @@ def build(out_dir: Path, *, files: list[Path] | None = None, year: int | None = 
                            "per cliente residente: contesto, non valore comunale"),
         "territorial_level": "provincia (Città metropolitana di Torino); stesso valore per i 27 Comuni",
         "method": METHOD, "method_to_confirm": True, "input_files": acc.files,
+        "year_fallback_from": fallback_from,
         "torino_labels_matched": sorted(acc.torino_labels),
         "residence_values_seen": sorted(acc.residence_values)[:30],
         "rows_read": acc.rows_read, "rows_resident_used": acc.rows_resident,
@@ -490,6 +510,9 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.out_dir or out.default_out_dir(PREFIX)
     try:
         manifest = build(out_dir, files=args.file, year=args.anno)
+    except http.client.HTTPException as exc:
+        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica gli ZIP "
+                       f"a mano da {PAGE} e usa --file\n")
     except (Blocked, ValueError, OSError, zipfile.BadZipFile) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     result = manifest["result"]

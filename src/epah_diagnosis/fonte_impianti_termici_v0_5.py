@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import importlib.util
 import json
 import sys
@@ -110,7 +111,7 @@ def _get(url: str, urlopen, *, limit: int | None = None) -> bytes:
             if expected and int(expected) > limit:
                 raise Blocked(f"{url}: {expected} byte, oltre il limite di {limit}")
             data = response.read(limit + 1)
-    except (urllib.error.URLError, OSError) as exc:
+    except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
         raise Blocked(f"Download di {url} non riuscito ({type(exc).__name__}: {exc}). "
                       "Scaricare il CSV a mano e usare --file-combustibili / --file-installazione.") from exc
     if len(data) > limit:
@@ -335,6 +336,9 @@ def main(argv: list[str] | None = None, *, urlopen=None) -> int:
     out_dir = args.out_dir or out.default_out_dir(PREFIX)
     try:
         manifest = build(out_dir, files=files, declared_date=args.data_riferimento, urlopen=urlopen)
+    except http.client.HTTPException as exc:
+        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica i CSV "
+                       "a mano e usa --file-combustibili / --file-installazione\n")
     except (Blocked, ValueError, OSError, csv.Error) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / TABLE}")
