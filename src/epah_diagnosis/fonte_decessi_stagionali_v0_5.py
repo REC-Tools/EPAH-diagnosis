@@ -30,6 +30,7 @@ import calendar
 import csv
 from datetime import datetime, timezone
 import hashlib
+import http.client
 import io
 import json
 from pathlib import Path
@@ -344,6 +345,9 @@ def main(argv: list[str] | None = None) -> int:
         manifest = build(out_dir, file=args.file, url=args.url, provisional_from=args.primo_anno_provvisorio)
     except Blocked as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
+    except http.client.HTTPException as exc:
+        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica lo ZIP "
+                       f"a mano da {PAGE_URL} e usa --file\n")
     except (ValueError, OSError, csv.Error, zipfile.BadZipFile) as exc:
         parser.exit(2, f"BLOCKED: {type(exc).__name__}: {exc}\n")
     print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / TABLE}")

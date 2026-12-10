@@ -148,8 +148,12 @@ def main(argv: list[str] | None = None) -> int:
     methodology = command.add_parser("methodology", help="Check v0.5 proposal metadata; not scientific approval")
     methodology.add_argument("methodology_args", nargs=argparse.REMAINDER)
 
-    fonti = command.add_parser("fonti", help="Scarica fonti pubbliche online (es. istat-famiglie) in work/fonti/")
-    fonti.add_argument("fonti_args", nargs=argparse.REMAINDER, help="istat-famiglie [--out-dir ...]")
+    from .fonti_registry_v0_5 import listing as fonti_listing
+    fonti = command.add_parser("fonti", help="Scarica fonti pubbliche online in work/fonti/ (senza NOME: elenco)",
+                               usage="epah fonti [-h] [NOME [opzioni]]", epilog=fonti_listing(),
+formatter_class=argparse.RawDescriptionHelpFormatter)
+    fonti.add_argument("fonti_args", nargs=argparse.REMAINDER, metavar="NOME [opzioni]",
+                       help="una delle fonti elencate sotto, poi le sue opzioni ('epah fonti NOME --help')")
 
     decisioni = command.add_parser("decisioni", help="Registro delle decisioni sugli indicatori di 'epah fonti' (elenco, mostra, approva)")
     decisioni.add_argument("decisioni_args", nargs=argparse.REMAINDER,
@@ -292,10 +296,13 @@ def main(argv: list[str] | None = None) -> int:
         return outputs_main(args.outputs_args)
 
     if args.command == "fonti":
-        from .fonti_registry_v0_5 import sources as fonti_sources
+        from .fonti_registry_v0_5 import listing as fonti_listing, sources as fonti_sources
         sources = fonti_sources()
-        if not args.fonti_args or args.fonti_args[0] not in sources:
-            parser.exit(2, "BLOCKED: fonti disponibili: " + ", ".join(sorted(sources)) + "\n")
+        if not args.fonti_args:
+            print(fonti_listing())
+            return 0
+        if args.fonti_args[0] not in sources:
+            parser.exit(2, f"BLOCKED: fonte sconosciuta '{args.fonti_args[0]}'.\n" + fonti_listing() + "\n")
         from importlib import import_module
         module = import_module(f".{sources[args.fonti_args[0]]}", __package__)
         return module.main(args.fonti_args[1:])

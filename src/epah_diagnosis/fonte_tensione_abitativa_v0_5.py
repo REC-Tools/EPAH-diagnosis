@@ -21,6 +21,7 @@ import argparse
 import csv
 from datetime import datetime
 from html.parser import HTMLParser
+import http.client
 import io
 from pathlib import Path
 import re
@@ -320,7 +321,7 @@ def resolve_urls(opener=urlopen, timeout: int = 60) -> dict[str, str]:
     """Links currently on the regional page; the known links when the page cannot be read."""
     try:
         links = page_links(_decode(fetch(PAGE_URL, opener, timeout)))
-    except (OSError, Blocked) as exc:
+    except (OSError, http.client.HTTPException, Blocked) as exc:
         print(f"Pagina regionale non letta ({exc}); uso gli indirizzi noti", flush=True)
         return {"ATA": ATA_URL, "ADA": ADA_URL}
     result = {}
@@ -405,6 +406,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         manifest = build(out_dir, ata_file=args.file_ata, ada_file=args.file_ada,
                          ata_url=args.url_ata, ada_url=args.url_ada)
+    except http.client.HTTPException as exc:
+        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica gli "
+                       f"elenchi a mano da {PAGE_URL} e usa --file-ata / --file-ada\n")
     except (ValueError, OSError, csv.Error) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / TABLE}")
