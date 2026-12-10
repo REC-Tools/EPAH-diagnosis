@@ -31,11 +31,13 @@ LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)
 BANNER_ID = "epah-bozza"
 
 
-def _banner(prefix: str, integrativi: bool = False, decisioni: bool = False) -> str:
+def _banner(prefix: str, integrativi: bool = False, decisioni: bool = False, segnali: bool = False) -> str:
     extra = (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/integrativi.html">Indicatori integrativi</a>'
              if integrativi else "")
     extra += (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/decisioni.html">Decisioni</a>'
               if decisioni else "")
+    extra += (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/segnali.html">Segnali per il questionario</a>'
+              if segnali else "")
     return (
         f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#FFBE5C;color:#152737;border-bottom:2px solid #1D3557;'
         'font:14px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:16px;flex-wrap:wrap">'
@@ -52,7 +54,7 @@ def _add_banner(path: Path, site: Path) -> None:
         return
     depth = len(path.relative_to(site).parts) - 1
     banner = _banner("../" * depth, (site / "atlas" / "integrativi.html").is_file(),
-                     (site / "atlas" / "decisioni.html").is_file())
+                     (site / "atlas" / "decisioni.html").is_file(), (site / "atlas" / "segnali.html").is_file())
     match = re.search(r"<body[^>]*>", text, re.IGNORECASE)
     text = text[:match.end()] + banner + text[match.end():] if match else banner + text
     path.write_text(text, encoding="utf-8", newline="\n")

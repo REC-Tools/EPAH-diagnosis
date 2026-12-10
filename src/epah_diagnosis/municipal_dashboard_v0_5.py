@@ -202,6 +202,8 @@ def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
     if decisions_page:
         written = pannello.build(atlas_dir, fonti_dir, comuni_href=comuni_href,
                                  integrativi_href=section.name if section else None)
+        from . import segnali_questionario_v0_5 as segnali
+        segnali.build(atlas_dir, comuni_href=comuni_href)
         decisions_href = Path(os.path.relpath(written.resolve(), out_path.resolve().parent)).as_posix()
     page = render(payload, links, load_previews(fonti_dir), href, decisions_href)
     out_path.parent.mkdir(parents=True, exist_ok=True)
