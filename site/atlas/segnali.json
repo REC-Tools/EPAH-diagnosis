@@ -1,0 +1,2031 @@
+{
+  "schema_version": "0.5-segnali-questionario-1",
+  "status": "technical_draft_do_not_publish",
+  "publication_allowed": false,
+  "scientific_approval": false,
+  "no_ranking": true,
+  "no_composite_score": true,
+  "no_signal_count": true,
+  "page": "segnali.html",
+  "nota": "Strumento di lettura per scegliere i Comuni da cui partire con il questionario. I segnali non si sommano, non si contano e non formano una graduatoria: la scelta dei Comuni spetta all'Unione Montana. Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.",
+  "metodo": "Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo config/indicators.json e, per gli altri, dal registro docs/v0_5_versi_segnali.json. Un Comune ha un segnale se il suo valore è nel quarto meno favorevole dei Comuni con un valore: pari o superiore al terzo quartile quando il lato sfavorevole è quello alto, pari o inferiore al primo quartile quando è quello basso (metodo 'inclusive'); per gli indicatori a categorie, se il Comune è in una categoria indicata nel registro. Con valori uguali il segnale può riguardare più di un quarto dei Comuni.",
+  "catalogo": "config/indicators.json (interpretation_direction)",
+  "registro_versi": "docs/v0_5_versi_segnali.json",
+  "versi_decisi_da": "Tommaso Ferrucci (manutentore)",
+  "versi_data": "2026-12-10",
+  "ordine_tabelle": "codice ISTAT",
+  "convalide": [
+    {
+      "ente": "Unione Montana Valle Orco e Soana",
+      "data": "2026-12-09",
+      "oggetto": [
+        "set di indicatori della diagnosi: 16 indicatori dell'atlante e indicatori da fonti aperte approvati",
+        "protocollo dati e privacy della diagnosi",
+        "metodo dei segnali per scegliere i Comuni del questionario"
+      ],
+      "evidenza": "conferma scritta del 2026-12-10, conservata nella documentazione interna del progetto"
+    }
+  ],
+  "registro_convalide": "docs/v0_5_convalide_enti.json",
+  "usati": [
+    {
+      "id": "population_65_plus",
+      "nome": "Residenti con 65 anni e più",
+      "origine": "atlante",
+      "unita": "%",
+      "verso": "higher",
+      "fonte_verso": "catalogo",
+      "soglia": 33.275000000000006,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "income_vulnerability",
+      "nome": "Contribuenti con reddito fino a 15.000 €",
+      "origine": "atlante",
+      "unita": "%",
+      "verso": "higher",
+      "fonte_verso": "catalogo",
+      "soglia": 31.985,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "old_building_stock",
+      "nome": "Edifici residenziali precedenti al 1981",
+      "origine": "atlante",
+      "unita": "%",
+      "verso": "higher",
+      "fonte_verso": "catalogo",
+      "soglia": 94.93,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "dea_accessibility",
+      "nome": "Tempo stradale verso DEA I/II",
+      "origine": "atlante",
+      "unita": "min",
+      "verso": "higher",
+      "fonte_verso": "catalogo",
+      "soglia": 45.5,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "upper_secondary_accessibility",
+      "nome": "Tempo stradale verso scuola superiore",
+      "origine": "atlante",
+      "unita": "min",
+      "verso": "higher",
+      "fonte_verso": "catalogo",
+      "soglia": 30.5,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "rail_accessibility",
+      "nome": "Tempo stradale verso ferrovia",
+      "origine": "atlante",
+      "unita": "min",
+      "verso": "higher",
+      "fonte_verso": "catalogo",
+      "soglia": 30.5,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "H50",
+      "nome": "Adulti 25–64 senza licenza media",
+      "origine": "atlante",
+      "unita": "%",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 4.8,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "H46",
+      "nome": "Disoccupati sulle forze di lavoro 15+",
+      "origine": "atlante",
+      "unita": "%",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 7.959999999999999,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "H05",
+      "nome": "APE residenziali validi in classe F/G",
+      "origine": "atlante",
+      "unita": "%",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 80.6,
+      "comuni_con_valore": 25
+    },
+    {
+      "id": "APE_A",
+      "nome": "APE residenziali validi in classe A4–A1 (migliori di B)",
+      "origine": "fonte aperta: ape-ab",
+      "unita": "% dei certificati APE validi",
+      "verso": "lower",
+      "fonte_verso": "registro dei versi",
+      "soglia": 3.1963470319634704,
+      "comuni_con_valore": 25
+    },
+    {
+      "id": "CIT01",
+      "nome": "Gruppi termici a gasolio o GPL",
+      "origine": "fonte aperta: impianti-termici",
+      "unita": "% dei gruppi termici",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 85.50575657894737,
+      "comuni_con_valore": 26
+    },
+    {
+      "id": "CIT02",
+      "nome": "Gruppi termici a combustibili solidi",
+      "origine": "fonte aperta: impianti-termici",
+      "unita": "% dei gruppi termici",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 12.555478502080444,
+      "comuni_con_valore": 26
+    },
+    {
+      "id": "CIT03",
+      "nome": "Gruppi termici con almeno 20 anni",
+      "origine": "fonte aperta: impianti-termici",
+      "unita": "% dei gruppi termici (valore minimo)",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 39.640957446808514,
+      "comuni_con_valore": 26
+    },
+    {
+      "id": "ondate_calore",
+      "nome": "Giorni di ondata di calore all'anno (proiezione)",
+      "origine": "fonte aperta: ondate-calore-freddo",
+      "unita": "giorni/anno (proiezione)",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 13.909,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "ATA",
+      "nome": "Comune ad alta tensione abitativa (CIPE 2003)",
+      "origine": "fonte aperta: tensione-abitativa",
+      "unita": "",
+      "verso": "categoria",
+      "fonte_verso": "registro dei versi",
+      "categorie": [
+        "Sì (nell'elenco ATA)"
+      ],
+      "soglia": null,
+      "comuni_con_valore": 27
+    }
+  ],
+  "esclusi": [
+    {
+      "id": "heating_degree_days",
+      "nome": "Gradi-giorno normativi DPR 412",
+      "origine": "atlante",
+      "motivo": "verso 'contextual' (catalogo): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "mean_altitude",
+      "nome": "Altitudine media comunale",
+      "origine": "atlante",
+      "motivo": "verso 'contextual' (catalogo): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "snai_classification",
+      "nome": "Classe SNAI 2020",
+      "origine": "atlante",
+      "motivo": "verso 'ordinal_contextual' (catalogo): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "H47",
+      "nome": "Residenti 0–11 anni",
+      "origine": "atlante",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "H03",
+      "nome": "HDD climatici stimati 2025",
+      "origine": "atlante",
+      "motivo": "verso non definito"
+    },
+    {
+      "id": "H04",
+      "nome": "CDD climatici annui stimati 2025",
+      "origine": "atlante",
+      "motivo": "verso non definito"
+    },
+    {
+      "id": "ADD-HOUSING-01",
+      "nome": "Abitazioni non occupate da residenti",
+      "origine": "atlante",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "ondate_freddo",
+      "nome": "Giorni di ondata di freddo all'anno (proiezione)",
+      "origine": "fonte aperta: ondate-calore-freddo",
+      "motivo": "solo 0 Comuni con un valore numerico"
+    },
+    {
+      "id": "ADA",
+      "nome": "Classe di disagio abitativo (DGR 2019)",
+      "origine": "fonte aperta: tensione-abitativa",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "degurba",
+      "nome": "Grado di urbanizzazione (DEGURBA, Eurostat)",
+      "origine": "fonte aperta: urbanizzazione",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    }
+  ],
+  "comuni": [
+    {
+      "codice": "001007",
+      "comune": "Alpette",
+      "celle": {
+        "population_65_plus": {
+          "valore": 37.02,
+          "segnale": true
+        },
+        "income_vulnerability": {
+          "valore": 26.06,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 84.79,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 42.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 27.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 27.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 1.57,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 7.89,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 78.0,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 1.0,
+          "segnale": true
+        },
+        "CIT01": {
+          "valore": 14.772727272727273,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 1.1363636363636365,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 38.56382978723404,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.536,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001029",
+      "comune": "Borgiallo",
+      "celle": {
+        "population_65_plus": {
+          "valore": 26.75,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 30.21,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 87.28,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 32.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 17.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 17.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 3.92,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 6.03,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 68.97,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 13.793103448275861,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 87.6923076923077,
+          "segnale": true
+        },
+        "CIT02": {
+          "valore": 3.8461538461538463,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 28.830645161290324,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 13.909,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001052",
+      "comune": "Canischio",
+      "celle": {
+        "population_65_plus": {
+          "valore": 33.46,
+          "segnale": true
+        },
+        "income_vulnerability": {
+          "valore": 24.04,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 91.21,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 35.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 23.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 23.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 2.27,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 5.92,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 73.97,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 9.58904109589041,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 88.0,
+          "segnale": true
+        },
+        "CIT02": {
+          "valore": 6.0,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 12.676056338028168,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.536,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001066",
+      "comune": "Castellamonte",
+      "celle": {
+        "population_65_plus": {
+          "valore": 26.22,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 27.46,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 87.48,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 24.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 9.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 9.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 3.63,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 8.03,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 48.5,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 9.81516889738687,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 20.28094820017559,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 3.336259877085163,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 28.367944621938236,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 13.909,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001067",
+      "comune": "Castelnuovo Nigra",
+      "celle": {
+        "population_65_plus": {
+          "valore": 33.81,
+          "segnale": true
+        },
+        "income_vulnerability": {
+          "valore": 33.75,
+          "segnale": true
+        },
+        "old_building_stock": {
+          "valore": 95.88,
+          "segnale": true
+        },
+        "dea_accessibility": {
+          "valore": 35.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 23.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 23.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 3.77,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 6.76,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 67.44,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 6.2015503875969,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 83.60655737704919,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 13.114754098360656,
+          "segnale": true
+        },
+        "CIT03": {
+          "valore": 13.77551020408163,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 13.909,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001073",
+      "comune": "Ceresole Reale",
+      "celle": {
+        "population_65_plus": {
+          "valore": 33.09,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 29.32,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 77.04,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 71.0,
+          "segnale": true
+        },
+        "upper_secondary_accessibility": {
+          "valore": 56.0,
+          "segnale": true
+        },
+        "rail_accessibility": {
+          "valore": 56.0,
+          "segnale": true
+        },
+        "H50": {
+          "valore": 0.0,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 3.16,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 43.04,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 6.962025316455696,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 90.2654867256637,
+          "segnale": true
+        },
+        "CIT02": {
+          "valore": 7.079646017699115,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 26.582278481012654,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 8.018,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001079",
+      "comune": "Chiesanuova",
+      "celle": {
+        "population_65_plus": {
+          "valore": 25.33,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 35.26,
+          "segnale": true
+        },
+        "old_building_stock": {
+          "valore": 82.19,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 37.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 21.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 21.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 6.9,
+          "segnale": true
+        },
+        "H46": {
+          "valore": 10.56,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 76.79,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 3.571428571428571,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 91.11111111111111,
+          "segnale": true
+        },
+        "CIT02": {
+          "valore": 6.666666666666667,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 38.139534883720934,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 13.909,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001084",
+      "comune": "Cintano",
+      "celle": {
+        "population_65_plus": {
+          "valore": 29.33,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 29.76,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 84.29,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 33.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 18.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 18.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 1.75,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 5.1,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 74.14,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 8.620689655172415,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 85.9375,
+          "segnale": true
+        },
+        "CIT02": {
+          "valore": 10.9375,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 41.0,
+          "segnale": true
+        },
+        "ondate_calore": {
+          "valore": 13.909,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001091",
+      "comune": "Colleretto Castelnuovo",
+      "celle": {
+        "population_65_plus": {
+          "valore": 26.27,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 28.63,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 90.99,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 33.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 17.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 17.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 4.12,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 8.54,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 73.68,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 7.894736842105263,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 80.0,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 12.857142857142856,
+          "segnale": true
+        },
+        "CIT03": {
+          "valore": 27.27272727272727,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 13.909,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001098",
+      "comune": "Cuorgnè",
+      "celle": {
+        "population_65_plus": {
+          "valore": 27.51,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 26.82,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 87.03,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 30.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 15.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 15.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 5.15,
+          "segnale": true
+        },
+        "H46": {
+          "valore": 7.55,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 50.63,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 6.366366366366366,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 10.772626931567329,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 2.251655629139073,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 25.668330560177484,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.536,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001107",
+      "comune": "Forno Canavese",
+      "celle": {
+        "population_65_plus": {
+          "valore": 30.08,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 25.98,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 92.08,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 27.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 21.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 21.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 4.89,
+          "segnale": true
+        },
+        "H46": {
+          "valore": 8.79,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 66.95,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 3.7894736842105265,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 9.880239520958083,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 4.04191616766467,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 31.763590391908973,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.795,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001108",
+      "comune": "Frassinetto",
+      "celle": {
+        "population_65_plus": {
+          "valore": 32.35,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 36.41,
+          "segnale": true
+        },
+        "old_building_stock": {
+          "valore": 93.98,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 47.0,
+          "segnale": true
+        },
+        "upper_secondary_accessibility": {
+          "valore": 32.0,
+          "segnale": true
+        },
+        "rail_accessibility": {
+          "valore": 32.0,
+          "segnale": true
+        },
+        "H50": {
+          "valore": 3.42,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 3.78,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 55.22,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 16.417910447761194,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 80.58252427184466,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 11.650485436893204,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 44.747899159663866,
+          "segnale": true
+        },
+        "ondate_calore": {
+          "valore": 14.389,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001121",
+      "comune": "Ingria",
+      "celle": {
+        "population_65_plus": {
+          "valore": 43.18,
+          "segnale": true
+        },
+        "income_vulnerability": {
+          "valore": 18.75,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 99.23,
+          "segnale": true
+        },
+        "dea_accessibility": {
+          "valore": 50.0,
+          "segnale": true
+        },
+        "upper_secondary_accessibility": {
+          "valore": 35.0,
+          "segnale": true
+        },
+        "rail_accessibility": {
+          "valore": 35.0,
+          "segnale": true
+        },
+        "H50": {
+          "valore": 11.11,
+          "segnale": true
+        },
+        "H46": {
+          "valore": 12.99,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 85.71,
+          "segnale": true
+        },
+        "APE_A": {
+          "valore": 4.761904761904762,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 66.66666666666666,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 33.33333333333333,
+          "segnale": true
+        },
+        "CIT03": {
+          "valore": 100.0,
+          "segnale": true
+        },
+        "ondate_calore": {
+          "valore": 14.389,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001133",
+      "comune": "Levone",
+      "celle": {
+        "population_65_plus": {
+          "valore": 30.04,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 26.17,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 96.28,
+          "segnale": true
+        },
+        "dea_accessibility": {
+          "valore": 18.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 18.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 18.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 6.75,
+          "segnale": true
+        },
+        "H46": {
+          "valore": 6.05,
+          "segnale": false
+        },
+        "H05": {
+          "valore": null,
+          "segnale": null
+        },
+        "APE_A": {
+          "valore": null,
+          "segnale": null
+        },
+        "CIT01": {
+          "valore": 7.333333333333333,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 3.3333333333333335,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 31.944444444444443,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.795,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001134",
+      "comune": "Locana",
+      "celle": {
+        "population_65_plus": {
+          "valore": 37.58,
+          "segnale": true
+        },
+        "income_vulnerability": {
+          "valore": 26.56,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 82.59,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 44.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 29.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 29.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 2.55,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 5.12,
+          "segnale": false
+        },
+        "H05": {
+          "valore": null,
+          "segnale": null
+        },
+        "APE_A": {
+          "valore": null,
+          "segnale": null
+        },
+        "CIT01": {
+          "valore": 32.58426966292135,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 4.044943820224719,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 21.88679245283019,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 9.471,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001165",
+      "comune": "Noasca",
+      "celle": {
+        "population_65_plus": {
+          "valore": 42.27,
+          "segnale": true
+        },
+        "income_vulnerability": {
+          "valore": 36.26,
+          "segnale": true
+        },
+        "old_building_stock": {
+          "valore": 96.34,
+          "segnale": true
+        },
+        "dea_accessibility": {
+          "valore": 60.0,
+          "segnale": true
+        },
+        "upper_secondary_accessibility": {
+          "valore": 45.0,
+          "segnale": true
+        },
+        "rail_accessibility": {
+          "valore": 45.0,
+          "segnale": true
+        },
+        "H50": {
+          "valore": 4.08,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 3.26,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 80.6,
+          "segnale": true
+        },
+        "APE_A": {
+          "valore": 0.0,
+          "segnale": true
+        },
+        "CIT01": {
+          "valore": 76.19047619047619,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 23.809523809523807,
+          "segnale": true
+        },
+        "CIT03": {
+          "valore": 42.68292682926829,
+          "segnale": true
+        },
+        "ondate_calore": {
+          "valore": 7.541,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001187",
+      "comune": "Pertusio",
+      "celle": {
+        "population_65_plus": {
+          "valore": 26.61,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 25.67,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 99.45,
+          "segnale": true
+        },
+        "dea_accessibility": {
+          "valore": 23.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 13.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 13.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 1.28,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 5.13,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 57.89,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 13.157894736842104,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 12.432432432432433,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 3.783783783783784,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 34.935064935064936,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.536,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001199",
+      "comune": "Pont Canavese",
+      "celle": {
+        "population_65_plus": {
+          "valore": 30.66,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 24.98,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 92.09,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 35.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 19.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 19.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 4.5,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 7.04,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 67.53,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 4.317789291882556,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": null,
+          "segnale": null
+        },
+        "CIT02": {
+          "valore": null,
+          "segnale": null
+        },
+        "CIT03": {
+          "valore": null,
+          "segnale": null
+        },
+        "ondate_calore": {
+          "valore": 12.536,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001206",
+      "comune": "Prascorsano",
+      "celle": {
+        "population_65_plus": {
+          "valore": 31.63,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 28.94,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 84.55,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 29.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 19.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 19.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 1.44,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 4.57,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 61.25,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 13.750000000000002,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 51.85185185185185,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 2.4691358024691357,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 40.0,
+          "segnale": true
+        },
+        "ondate_calore": {
+          "valore": 12.536,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001207",
+      "comune": "Pratiglione",
+      "celle": {
+        "population_65_plus": {
+          "valore": 32.21,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 28.96,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 82.14,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 29.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 23.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 23.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 6.3,
+          "segnale": true
+        },
+        "H46": {
+          "valore": 5.89,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 87.95,
+          "segnale": true
+        },
+        "APE_A": {
+          "valore": 2.4096385542168677,
+          "segnale": true
+        },
+        "CIT01": {
+          "valore": 84.21052631578947,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 14.035087719298245,
+          "segnale": true
+        },
+        "CIT03": {
+          "valore": 44.84536082474227,
+          "segnale": true
+        },
+        "ondate_calore": {
+          "valore": 10.681,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001212",
+      "comune": "Ribordone",
+      "celle": {
+        "population_65_plus": {
+          "valore": 53.49,
+          "segnale": true
+        },
+        "income_vulnerability": {
+          "valore": 41.46,
+          "segnale": true
+        },
+        "old_building_stock": {
+          "valore": 96.31,
+          "segnale": true
+        },
+        "dea_accessibility": {
+          "valore": 48.0,
+          "segnale": true
+        },
+        "upper_secondary_accessibility": {
+          "valore": 33.0,
+          "segnale": true
+        },
+        "rail_accessibility": {
+          "valore": 33.0,
+          "segnale": true
+        },
+        "H50": {
+          "valore": 0.0,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 9.67,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 91.89,
+          "segnale": true
+        },
+        "APE_A": {
+          "valore": 1.3513513513513513,
+          "segnale": true
+        },
+        "CIT01": {
+          "valore": 50.0,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 33.33333333333333,
+          "segnale": true
+        },
+        "CIT03": {
+          "valore": 33.33333333333333,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 10.681,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001216",
+      "comune": "Rivara",
+      "celle": {
+        "population_65_plus": {
+          "valore": 28.21,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 25.47,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 80.95,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 22.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 16.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 16.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 3.35,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 6.54,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 61.38,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 6.58682634730539,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 15.781487101669194,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 2.4279210925644916,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 23.204419889502763,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.795,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001224",
+      "comune": "Ronco Canavese",
+      "celle": {
+        "population_65_plus": {
+          "valore": 28.98,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 43.56,
+          "segnale": true
+        },
+        "old_building_stock": {
+          "valore": 99.63,
+          "segnale": true
+        },
+        "dea_accessibility": {
+          "valore": 55.0,
+          "segnale": true
+        },
+        "upper_secondary_accessibility": {
+          "valore": 40.0,
+          "segnale": true
+        },
+        "rail_accessibility": {
+          "valore": 40.0,
+          "segnale": true
+        },
+        "H50": {
+          "valore": 8.0,
+          "segnale": true
+        },
+        "H46": {
+          "valore": 10.83,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 83.44,
+          "segnale": true
+        },
+        "APE_A": {
+          "valore": 1.2269938650306749,
+          "segnale": true
+        },
+        "CIT01": {
+          "valore": 90.17857142857143,
+          "segnale": true
+        },
+        "CIT02": {
+          "valore": 6.25,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 37.17948717948718,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.096,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001238",
+      "comune": "San Colombano Belmonte",
+      "celle": {
+        "population_65_plus": {
+          "valore": 22.84,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 30.22,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 76.73,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 33.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 19.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 19.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 2.02,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 6.21,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 64.44,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 8.88888888888889,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 39.473684210526315,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 6.578947368421052,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 29.92125984251969,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 12.536,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001267",
+      "comune": "Sparone",
+      "celle": {
+        "population_65_plus": {
+          "valore": 30.12,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 28.77,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 77.71,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 37.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 22.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 22.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 4.29,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 6.5,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 80.82,
+          "segnale": true
+        },
+        "APE_A": {
+          "valore": 3.1963470319634704,
+          "segnale": true
+        },
+        "CIT01": {
+          "valore": 16.27906976744186,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 3.488372093023256,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 17.911877394636015,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 10.681,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001287",
+      "comune": "Valperga",
+      "celle": {
+        "population_65_plus": {
+          "valore": 27.44,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 26.49,
+          "segnale": false
+        },
+        "old_building_stock": {
+          "valore": 92.02,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 25.0,
+          "segnale": false
+        },
+        "upper_secondary_accessibility": {
+          "valore": 13.0,
+          "segnale": false
+        },
+        "rail_accessibility": {
+          "valore": 13.0,
+          "segnale": false
+        },
+        "H50": {
+          "valore": 4.71,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 6.46,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 50.22,
+          "segnale": false
+        },
+        "APE_A": {
+          "valore": 12.723214285714285,
+          "segnale": false
+        },
+        "CIT01": {
+          "valore": 15.563298490127758,
+          "segnale": false
+        },
+        "CIT02": {
+          "valore": 2.5551684088269457,
+          "segnale": false
+        },
+        "CIT03": {
+          "valore": 22.196598443355434,
+          "segnale": false
+        },
+        "ondate_calore": {
+          "valore": 13.909,
+          "segnale": true
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    },
+    {
+      "codice": "001288",
+      "comune": "Valprato Soana",
+      "celle": {
+        "population_65_plus": {
+          "valore": 28.41,
+          "segnale": false
+        },
+        "income_vulnerability": {
+          "valore": 37.93,
+          "segnale": true
+        },
+        "old_building_stock": {
+          "valore": 90.25,
+          "segnale": false
+        },
+        "dea_accessibility": {
+          "valore": 59.0,
+          "segnale": true
+        },
+        "upper_secondary_accessibility": {
+          "valore": 44.0,
+          "segnale": true
+        },
+        "rail_accessibility": {
+          "valore": 44.0,
+          "segnale": true
+        },
+        "H50": {
+          "valore": 0.0,
+          "segnale": false
+        },
+        "H46": {
+          "valore": 4.72,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 93.58,
+          "segnale": true
+        },
+        "APE_A": {
+          "valore": 0.9174311926605505,
+          "segnale": true
+        },
+        "CIT01": {
+          "valore": 86.48648648648648,
+          "segnale": true
+        },
+        "CIT02": {
+          "valore": 13.513513513513514,
+          "segnale": true
+        },
+        "CIT03": {
+          "valore": 40.44117647058824,
+          "segnale": true
+        },
+        "ondate_calore": {
+          "valore": 9.842,
+          "segnale": false
+        },
+        "ATA": {
+          "valore": "No",
+          "segnale": false
+        }
+      }
+    }
+  ]
+}

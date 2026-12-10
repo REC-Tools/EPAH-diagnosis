@@ -8,7 +8,7 @@
   "core_indicator_slots": 16,
   "core_changed": false,
   "page": "integrativi.html",
-  "nota": "Sezione integrativa: indicatori tecnici approvati dal manutentore, fuori dal nucleo dei 16 indicatori; non sommare, non confrontare come punteggio.",
+  "nota": "Indicatori da fonti aperte approvati dal manutentore, letti insieme ai 16 indicatori nella pagina Segnali; non sommare, non confrontare come punteggio.",
   "ordine_tabelle": "codice ISTAT, mai per valore",
   "confini": "confini comunali del bundle pilota usato dalla run, gli stessi delle mappe dell'atlante (municipality_profile.geojson)",
   "registro": "docs/v0_5_decisioni_indicatori.json",
@@ -30,6 +30,40 @@
           "sha256": "aa7be8ce8fc9e426b5945de6d753b119dbf5e8cfbfe45dd1cdce9b70d8503685",
           "tipo": "numerica",
           "valori_da": "colonne della tabella"
+        }
+      },
+      "valori_per_voce": {
+        "APE_A": {
+          "etichetta": "APE residenziali validi in classe A4–A1 (migliori di B)",
+          "tipo": "numeric",
+          "unita": "% dei certificati APE validi",
+          "valori": {
+            "001007": 1.0,
+            "001029": 13.793103448275861,
+            "001052": 9.58904109589041,
+            "001066": 9.81516889738687,
+            "001067": 6.2015503875969,
+            "001073": 6.962025316455696,
+            "001079": 3.571428571428571,
+            "001084": 8.620689655172415,
+            "001091": 7.894736842105263,
+            "001098": 6.366366366366366,
+            "001107": 3.7894736842105265,
+            "001108": 16.417910447761194,
+            "001121": 4.761904761904762,
+            "001165": 0.0,
+            "001187": 13.157894736842104,
+            "001199": 4.317789291882556,
+            "001206": 13.750000000000002,
+            "001207": 2.4096385542168677,
+            "001212": 1.3513513513513513,
+            "001216": 6.58682634730539,
+            "001224": 1.2269938650306749,
+            "001238": 8.88888888888889,
+            "001267": 3.1963470319634704,
+            "001287": 12.723214285714285,
+            "001288": 0.9174311926605505
+          }
         }
       },
       "dati_verificati_coincidono": true,
@@ -82,6 +116,107 @@
           "valori_da": "colonne della tabella"
         }
       },
+      "valori_per_voce": {
+        "CIT01": {
+          "etichetta": "Gruppi termici a gasolio o GPL",
+          "tipo": "numeric",
+          "unita": "% dei gruppi termici",
+          "valori": {
+            "001007": 14.772727272727273,
+            "001029": 87.6923076923077,
+            "001052": 88.0,
+            "001066": 20.28094820017559,
+            "001067": 83.60655737704919,
+            "001073": 90.2654867256637,
+            "001079": 91.11111111111111,
+            "001084": 85.9375,
+            "001091": 80.0,
+            "001098": 10.772626931567329,
+            "001107": 9.880239520958083,
+            "001108": 80.58252427184466,
+            "001121": 66.66666666666666,
+            "001133": 7.333333333333333,
+            "001134": 32.58426966292135,
+            "001165": 76.19047619047619,
+            "001187": 12.432432432432433,
+            "001206": 51.85185185185185,
+            "001207": 84.21052631578947,
+            "001212": 50.0,
+            "001216": 15.781487101669194,
+            "001224": 90.17857142857143,
+            "001238": 39.473684210526315,
+            "001267": 16.27906976744186,
+            "001287": 15.563298490127758,
+            "001288": 86.48648648648648
+          }
+        },
+        "CIT02": {
+          "etichetta": "Gruppi termici a combustibili solidi",
+          "tipo": "numeric",
+          "unita": "% dei gruppi termici",
+          "valori": {
+            "001007": 1.1363636363636365,
+            "001029": 3.8461538461538463,
+            "001052": 6.0,
+            "001066": 3.336259877085163,
+            "001067": 13.114754098360656,
+            "001073": 7.079646017699115,
+            "001079": 6.666666666666667,
+            "001084": 10.9375,
+            "001091": 12.857142857142856,
+            "001098": 2.251655629139073,
+            "001107": 4.04191616766467,
+            "001108": 11.650485436893204,
+            "001121": 33.33333333333333,
+            "001133": 3.3333333333333335,
+            "001134": 4.044943820224719,
+            "001165": 23.809523809523807,
+            "001187": 3.783783783783784,
+            "001206": 2.4691358024691357,
+            "001207": 14.035087719298245,
+            "001212": 33.33333333333333,
+            "001216": 2.4279210925644916,
+            "001224": 6.25,
+            "001238": 6.578947368421052,
+            "001267": 3.488372093023256,
+            "001287": 2.5551684088269457,
+            "001288": 13.513513513513514
+          }
+        },
+        "CIT03": {
+          "etichetta": "Gruppi termici con almeno 20 anni",
+          "tipo": "numeric",
+          "unita": "% dei gruppi termici (valore minimo)",
+          "valori": {
+            "001007": 38.56382978723404,
+            "001029": 28.830645161290324,
+            "001052": 12.676056338028168,
+            "001066": 28.367944621938236,
+            "001067": 13.77551020408163,
+            "001073": 26.582278481012654,
+            "001079": 38.139534883720934,
+            "001084": 41.0,
+            "001091": 27.27272727272727,
+            "001098": 25.668330560177484,
+            "001107": 31.763590391908973,
+            "001108": 44.747899159663866,
+            "001121": 100.0,
+            "001133": 31.944444444444443,
+            "001134": 21.88679245283019,
+            "001165": 42.68292682926829,
+            "001187": 34.935064935064936,
+            "001206": 40.0,
+            "001207": 44.84536082474227,
+            "001212": 33.33333333333333,
+            "001216": 23.204419889502763,
+            "001224": 37.17948717948718,
+            "001238": 29.92125984251969,
+            "001267": 17.911877394636015,
+            "001287": 22.196598443355434,
+            "001288": 40.44117647058824
+          }
+        }
+      },
       "dati_verificati_coincidono": true,
       "decisione": {
         "decisione": "approvato",
@@ -121,6 +256,48 @@
           "valori_da": "colonne della tabella"
         }
       },
+      "valori_per_voce": {
+        "ondate_calore": {
+          "etichetta": "Giorni di ondata di calore all'anno (proiezione)",
+          "tipo": "numeric",
+          "unita": "giorni/anno (proiezione)",
+          "valori": {
+            "001007": 12.536,
+            "001029": 13.909,
+            "001052": 12.536,
+            "001066": 13.909,
+            "001067": 13.909,
+            "001073": 8.018,
+            "001079": 13.909,
+            "001084": 13.909,
+            "001091": 13.909,
+            "001098": 12.536,
+            "001107": 12.795,
+            "001108": 14.389,
+            "001121": 14.389,
+            "001133": 12.795,
+            "001134": 9.471,
+            "001165": 7.541,
+            "001187": 12.536,
+            "001199": 12.536,
+            "001206": 12.536,
+            "001207": 10.681,
+            "001212": 10.681,
+            "001216": 12.795,
+            "001224": 12.096,
+            "001238": 12.536,
+            "001267": 10.681,
+            "001287": 13.909,
+            "001288": 9.842
+          }
+        },
+        "ondate_freddo": {
+          "etichetta": "Giorni di ondata di freddo all'anno (proiezione)",
+          "tipo": "numeric",
+          "unita": "giorni/anno (proiezione)",
+          "valori": {}
+        }
+      },
       "dati_verificati_coincidono": null,
       "decisione": {
         "decisione": "approvato",
@@ -152,15 +329,85 @@
       "mappe": {
         "ATA": {
           "file": "integrativi/tensione-abitativa-ATA.png",
-          "sha256": "f4e5489c1f408cd0b4b30ac502ab1f8099f3b3660c5d8dd02a68433ec8286fe2",
+          "sha256": "77a8e60991bd4f0cd63a699c7747aed91e48c16f6f9f2c65654dbeb5e2135b33",
           "tipo": "categoriale",
           "valori_da": "colonne della tabella"
         },
         "ADA": {
           "file": "integrativi/tensione-abitativa-ADA.png",
-          "sha256": "4a408866fbecfc7cbe85d9573016164c0fb1801564ab482c1b4d1e5cf24cfd4d",
+          "sha256": "ea7f9b904d3de53ae5d5e19dac379915b3df8924c33423a316622eab3ae1658a",
           "tipo": "categoriale",
           "valori_da": "valore mostrato"
+        }
+      },
+      "valori_per_voce": {
+        "ATA": {
+          "etichetta": "Comune ad alta tensione abitativa (CIPE 2003)",
+          "tipo": "categorical",
+          "unita": "",
+          "valori": {
+            "001007": "No",
+            "001029": "No",
+            "001052": "No",
+            "001066": "No",
+            "001067": "No",
+            "001073": "No",
+            "001079": "No",
+            "001084": "No",
+            "001091": "No",
+            "001098": "No",
+            "001107": "No",
+            "001108": "No",
+            "001121": "No",
+            "001133": "No",
+            "001134": "No",
+            "001165": "No",
+            "001187": "No",
+            "001199": "No",
+            "001206": "No",
+            "001207": "No",
+            "001212": "No",
+            "001216": "No",
+            "001224": "No",
+            "001238": "No",
+            "001267": "No",
+            "001287": "No",
+            "001288": "No"
+          }
+        },
+        "ADA": {
+          "etichetta": "Classe di disagio abitativo (DGR 2019)",
+          "tipo": "categorical",
+          "unita": "",
+          "valori": {
+            "001007": "BDA",
+            "001029": "BDA",
+            "001052": "BDA",
+            "001066": "MDA",
+            "001067": "BDA",
+            "001073": "BDA",
+            "001079": "BDA",
+            "001084": "BDA",
+            "001091": "BDA",
+            "001098": "MDA",
+            "001107": "BDA",
+            "001108": "BDA",
+            "001121": "BDA",
+            "001133": "BDA",
+            "001134": "BDA",
+            "001165": "BDA",
+            "001187": "BDA",
+            "001199": "BDA",
+            "001206": "BDA",
+            "001207": "BDA",
+            "001212": "BDA",
+            "001216": "BDA",
+            "001224": "BDA",
+            "001238": "BDA",
+            "001267": "BDA",
+            "001287": "BDA",
+            "001288": "BDA"
+          }
         }
       },
       "dati_verificati_coincidono": true,
@@ -192,9 +439,45 @@
       "mappe": {
         "degurba": {
           "file": "integrativi/urbanizzazione-degurba.png",
-          "sha256": "d8b90f69746c087024f87e8da56b6abd27903b930cd1ce489e01c038d2d91f11",
+          "sha256": "68c5ff579d9be67baf2bf7e43db0409113d34d9e1f5bf92cc09256719b6bd1f5",
           "tipo": "categoriale",
           "valori_da": "colonne della tabella"
+        }
+      },
+      "valori_per_voce": {
+        "degurba": {
+          "etichetta": "Grado di urbanizzazione (DEGURBA, Eurostat)",
+          "tipo": "categorical",
+          "unita": "",
+          "valori": {
+            "001007": "Aree rurali (3)",
+            "001029": "Aree rurali (3)",
+            "001052": "Aree rurali (3)",
+            "001066": "Piccole città e sobborghi (2)",
+            "001067": "Aree rurali (3)",
+            "001073": "Aree rurali (3)",
+            "001079": "Aree rurali (3)",
+            "001084": "Aree rurali (3)",
+            "001091": "Aree rurali (3)",
+            "001098": "Piccole città e sobborghi (2)",
+            "001107": "Aree rurali (3)",
+            "001108": "Aree rurali (3)",
+            "001121": "Aree rurali (3)",
+            "001133": "Aree rurali (3)",
+            "001134": "Aree rurali (3)",
+            "001165": "Aree rurali (3)",
+            "001187": "Aree rurali (3)",
+            "001199": "Aree rurali (3)",
+            "001206": "Aree rurali (3)",
+            "001207": "Aree rurali (3)",
+            "001212": "Aree rurali (3)",
+            "001216": "Aree rurali (3)",
+            "001224": "Aree rurali (3)",
+            "001238": "Aree rurali (3)",
+            "001267": "Aree rurali (3)",
+            "001287": "Piccole città e sobborghi (2)",
+            "001288": "Aree rurali (3)"
+          }
         }
       },
       "dati_verificati_coincidono": true,

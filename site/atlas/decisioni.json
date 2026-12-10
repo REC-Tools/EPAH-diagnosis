@@ -14,6 +14,19 @@
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
   "registro_sha256": "6ea3b57733321fafe8df9b86bce083159356f5d80f4b80daca14c745c4515930",
+  "convalide": [
+    {
+      "ente": "Unione Montana Valle Orco e Soana",
+      "data": "2026-12-09",
+      "oggetto": [
+        "set di indicatori della diagnosi: 16 indicatori dell'atlante e indicatori da fonti aperte approvati",
+        "protocollo dati e privacy della diagnosi",
+        "metodo dei segnali per scegliere i Comuni del questionario"
+      ],
+      "evidenza": "conferma scritta del 2026-12-10, conservata nella documentazione interna del progetto"
+    }
+  ],
+  "registro_convalide": "docs/v0_5_convalide_enti.json",
   "indicatori": [
     {
       "indicatore": "ape-ab",
