@@ -1,3 +1,5 @@
+> **Archivio storico (v0.1–v0.3):** testo originale di una fase di sviluppo precedente. Non usarlo come guida attuale; vedere [indice documentazione](../../index.md).
+
 # v0.2 - Anteprima APE nel report di Assistenza Tecnica EPAH
 
 La PR aggiunge il **primo capitolo PDF e la prima mappa extra** della v0.2, senza modificare il PDF, le nove mappe o i dati della v0.1. Si tratta di una **anteprima tecnica focalizzata sugli APE**, non del rapporto finale della v0.2.

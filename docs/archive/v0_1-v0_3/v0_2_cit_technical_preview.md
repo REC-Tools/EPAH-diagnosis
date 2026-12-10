@@ -1,3 +1,5 @@
+> **Archivio storico (v0.1–v0.3):** testo originale di una fase di sviluppo precedente. Non usarlo come guida attuale; vedere [indice documentazione](../../index.md).
+
 # CIT Piemonte — prima anteprima territoriale per la v0.2
 
 Questa PR chiude il passaggio fra i **due CSV aggregati ufficiali** e un prodotto di screening per i 27 Comuni: quattro mappe (cividis assoluta, diverging relativa), GeoJSON, CSV e un PDF tecnico da presentare nell'ambito dell'Assistenza Tecnica EPAH 2026.

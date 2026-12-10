@@ -1,3 +1,5 @@
+> **Archivio storico (v0.1–v0.3):** testo originale di una fase di sviluppo precedente. Non usarlo come guida attuale; vedere [indice documentazione](../../index.md).
+
 # EPAH Diagnosis v0.2.0 — roadmap di indicatori e metodi
 
 **Data di definizione:** 30/10/2026. **Ambito:** gli stessi 27 Comuni della Green Community Sinergie in Canavese. **Natura:** proposta tecnica, non validazione di nuovi dati e non modifica della v0.1 pilota.
@@ -64,5 +66,5 @@ La fonte *APE per classe e Comune*, rilasciata da Regione Piemonte (CC BY 4.0), 
 
 - **PR v0.2-A**: adapter APE Piemonte + validazione vintage/27 Comuni/denominatore, schema long e status dati.
 - **PR v0.2-B**: secondo indicatore (impianti/combustibili, se originale disponibile), aggancio catalogo/QA.
-- **PR v0.2-C**: nuovo report PDF EPAH-TA, mantenendo intatta la v0.1 (vedere [specifica PDF](report_pdf_epah_v0_2_spec.md)).
+- **PR v0.2-C**: nuovo report PDF EPAH-TA, mantenendo intatta la v0.1 (vedere [specifica PDF](../../report_pdf_epah_v0_2_spec.md)).
 - **PR v0.2-D**: build riproducibile e collaudo del bundle v0.2.

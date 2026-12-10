@@ -1,3 +1,5 @@
+> **Archivio storico (v0.1–v0.3):** testo originale di una fase di sviluppo precedente. Non usarlo come guida attuale; vedere [indice documentazione](../../index.md).
+
 # Nuovi indicatori CIT Piemonte: combustibile e vetustà dei generatori
 
 Due fonti regionali ufficiali sono catalogate come Open Data del Catasto Impianti Termici (CIT), ma lo **schema dei CSV effettivi non è ancora stato verificato**. Per questo la PR introduce un ETL configurabile, testato su fixture sintetiche, senza dati o percentuali municipali inventate.
