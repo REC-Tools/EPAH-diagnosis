@@ -1,9 +1,13 @@
-# Atlante: sezione "Indicatori integrativi approvati"
+# Atlante: pagina "Indicatori da fonti aperte"
 
 Per il manutentore e per chi legge l'atlante dei 27 Comuni. La pagina
-`atlas/integrativi.html` raccoglie gli indicatori delle nuove fonti
-(`epah fonti`) che il manutentore ha approvato **per l'atlante** nel
-[registro delle decisioni](v0_5_decisioni_indicatori.md).
+"Indicatori da fonti aperte" (`atlas/integrativi.html`, nome del file
+invariato) raccoglie gli indicatori delle nuove fonti (`epah fonti`) che il
+manutentore ha approvato **per l'atlante** nel
+[registro delle decisioni](v0_5_decisioni_indicatori.md). Questi indicatori
+sono letti insieme ai 16 dell'atlante nella pagina
+[Segnali per scegliere i Comuni del questionario](v0_5_segnali_questionario.md)
+(`atlas/segnali.html`), che legge i loro valori da `atlas/integrativi.json`.
 
 ## Che cosa contiene
 
@@ -37,12 +41,12 @@ Per il manutentore e per chi legge l'atlante dei 27 Comuni. La pagina
 
 1. Approvare (o cambiare) la decisione:
    `uv run --locked epah decisioni approva <indicatore> --da "Nome Cognome"`
-   (`--senza-atlante` per lasciarlo fuori dalla sezione).
+   (`--senza-atlante` per lasciarlo fuori dalla pagina).
 2. Rigenerare: `uv run --locked epah aggiorna`, oppure
    `uv run --locked epah dashboard comuni` seguito da
-   `uv run --locked epah sito prepara`. La sezione viene scritta insieme alla
+   `uv run --locked epah sito prepara`. La pagina viene scritta insieme alla
    Dashboard per Comune, che la collega; nel sito la barra BOZZA TECNICA
-   mostra il link "Indicatori integrativi" solo se la pagina esiste.
+   mostra il link "Indicatori da fonti aperte" solo se la pagina esiste.
 
 Per togliere un indicatore:
 `uv run --locked epah decisioni sospendi <indicatore> --da "Nome Cognome"`
@@ -52,8 +56,9 @@ pagina non viene scritta e quella vecchia viene tolta.
 ## Perché il nucleo a 16 non cambia
 
 Il nucleo dell'atlante (16 indicatori × 27 Comuni) è fissato dal contratto
-delle release e dai loro controlli. La sezione è una pagina a parte: non
-aggiunge slot, non modifica `atlas_data.json` né i manifest dell'atlante. Gli
-indicatori integrativi **non si sommano** agli altri, non formano punteggi né
-classifiche e non misurano una prevalenza di povertà energetica. Restano bozze
+delle release e dai loro controlli. Gli indicatori da fonti aperte stanno in
+una pagina a parte: non aggiungono slot, non modificano `atlas_data.json` né i
+manifest dell'atlante. Nella pagina Segnali sono letti accanto ai 16, ma
+**non si sommano** agli altri, non formano punteggi né classifiche e non
+misurano una prevalenza di povertà energetica. Restano bozze
 tecniche senza approvazione scientifica.

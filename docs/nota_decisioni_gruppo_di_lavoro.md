@@ -14,7 +14,8 @@ resta in fase di revisione.
 ## 0. Decisioni del manutentore del 3 dicembre 2026
 
 - **Ordine di uscita degli output:** prima CERS FERVORES, poi i partner, infine EPAH.
-- **Piattaforma del questionario:** Google Forms (probabile, da confermare).
+- **Piattaforma del questionario:** Google Forms (probabile, da confermare). Superata dalla
+  decisione del 10 dicembre 2026: EUSurvey (vedi punto 3).
 - **H05:** mostrare 25 Comuni su 27; per Levone e Locana il valore è "dato mancante",
   perché nei dati regionali aperti non c'è un APE residenziale valido.
 - **H28, frequenza del servizio bus:** da aggiungere come anteprima candidata.
@@ -59,9 +60,11 @@ visibili come "non acquisito".
   prima della raccolta: unità intervistata, periodo di richiamo, formulazione della
   domanda, campione, canale di reclutamento, copertura geografica, numero di
   eleggibili, contattati e rispondenti (documento metodologico v0.5).
-- **Strumento:** Google Forms (probabile, da confermare, decisione del 3 dicembre 2026). Il
-  controllo accetta l'intestazione di data e ora che Google aggiunge ("Informazioni cronologiche"
-  o "Timestamp"); la configurazione del modulo è in `docs/v0_5_questionario.md`.
+- **Strumento:** EUSurvey (dati nell'UE), decisione del 10 dicembre 2026 al posto di Google
+  Forms (indicato come probabile il 3 dicembre 2026). Oggi `epah questionario controlla`
+  riconosce ancora l'export di Google Forms (accetta l'intestazione di data e ora che Google
+  aggiunge, "Informazioni cronologiche" o "Timestamp"); il supporto all'export EUSurvey è in
+  preparazione. La configurazione del modulo è in `docs/v0_5_questionario.md`.
 - **Consenso e trattamento:** i documenti prevedono solo aggregati autorizzati nel
   progetto, nessun dato personale nel repository, e la cartella `riservato/` per
   il materiale personale. Le modalità di consenso informato non sono descritte
@@ -116,7 +119,8 @@ Confermato da più documenti, da riconfermare con il gruppo:
 3. Chiudere D1 e D2 con il detentore della griglia climatica (H03/H04).
 4. Nominare il revisore metodologico e fissare il primo protocollo del questionario.
 5. Scegliere giorni, fasce e destinazioni della fonte degli orari per H28.
-6. Confermare Google Forms come strumento del questionario.
+6. Strumento del questionario: deciso EUSurvey il 10 dicembre 2026; completare il supporto
+   all'export EUSurvey in `epah questionario controlla` (in preparazione).
 
 Per il dettaglio tecnico: [decisioni scientifiche aperte](v0_4_scientific_decisions.md),
 [metodologia v0.5](v0_5_methodology.md), [governance](governance.md) e

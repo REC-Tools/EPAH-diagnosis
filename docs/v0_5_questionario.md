@@ -1,9 +1,14 @@
 # Questionario famiglie: raccolta locale e conteggi aggregati
 
 Destinatari: l'esperto EPAH ed Enercade, che raccoglieranno risposte delle famiglie
-con un modulo online e le elaboreranno sul proprio computer. Il modulo (Google Forms,
-Microsoft Forms, KoboToolbox) si costruisce a parte: qui c'è lo schema, il controllo
-dei dati esportati e i conteggi aggregati. **Bozza tecnica, non pubblicare.**
+con un modulo online e le elaboreranno sul proprio computer. Il modulo si costruisce a
+parte: qui c'è lo schema, il controllo dei dati esportati e i conteggi aggregati.
+**Bozza tecnica, non pubblicare.**
+
+**Strumento del questionario:** EUSurvey (dati nell'UE), decisione del 10 dicembre 2026 al
+posto di Google Forms. Oggi `epah questionario controlla` riconosce ancora l'export di Google
+Forms; il supporto all'export EUSurvey è in preparazione. Le indicazioni su Google Forms qui
+sotto descrivono il comportamento attuale del controllo.
 
 > [!IMPORTANT]
 > I conteggi sono **descrittivi**: contano le risposte di un campione auto-selezionato.

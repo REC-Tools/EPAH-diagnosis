@@ -6,10 +6,12 @@ l'atlante dei 27 Comuni (`atlas/`), le schede comunali (`sheets/`), la revisione
 
 Sono **bozze tecniche senza approvazione scientifica**: la pubblicazione è una
 scelta del manutentore. Ogni pagina ha in alto una barra "BOZZA TECNICA" con i
-collegamenti Home · 27 Comuni · Singolo Comune, più "Indicatori integrativi"
-quando esiste la [sezione integrativa](v0_5_atlante_integrativi.md)
-`atlas/integrativi.html`, e "Decisioni" quando esiste la pagina
-`atlas/decisioni.html` ([decisioni sugli indicatori](v0_5_decisioni_indicatori.md#dal-sito-pagina-decisioni)).
+collegamenti Home · 27 Comuni · Singolo Comune, più "Indicatori da fonti aperte"
+quando esiste la [pagina degli indicatori da fonti aperte](v0_5_atlante_integrativi.md)
+`atlas/integrativi.html`, "Decisioni" quando esiste la pagina
+`atlas/decisioni.html` ([decisioni sugli indicatori](v0_5_decisioni_indicatori.md#dal-sito-pagina-decisioni))
+e "Segnali per il questionario" quando esiste la pagina `atlas/segnali.html`
+([segnali per scegliere i Comuni del questionario](v0_5_segnali_questionario.md)).
 
 ## Impostazione (una volta)
 1. Su GitHub: Settings → Pages → **Build and deployment → Source: GitHub Actions**.
@@ -27,7 +29,7 @@ git push
 ```
 `epah sito prepara` sostituisce la cartella `site/` con l'ultima run riuscita,
 ricrea `comuni.html` con le anteprime delle fonti online di `work/fonti/`
-e la sezione `atlas/integrativi.html` con gli indicatori approvati per l'atlante,
+e la pagina `atlas/integrativi.html` ("Indicatori da fonti aperte") con gli indicatori approvati per l'atlante,
 toglie i percorsi del PC (`C:\Users\...`) e si ferma se trova file della
 cartella `riservato/` o percorsi locali rimasti. Il push su `main` di file in
 `site/` avvia il workflow: dopo un paio di minuti il sito è su

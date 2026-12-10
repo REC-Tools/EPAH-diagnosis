@@ -28,8 +28,8 @@ l'ultima voce per indicatore; le voci precedenti restano come storia.
 ## Dal sito: pagina Decisioni
 
 La pagina `atlas/decisioni.html` ("Decisioni sugli indicatori", link
-"Decisioni" nella barra del sito, nella Dashboard per Comune e nella sezione
-integrativa) mostra per ogni comando `epah fonti` l'ultima decisione (data,
+"Decisioni" nella barra del sito, nella Dashboard per Comune e nella pagina
+"Indicatori da fonti aperte") mostra per ogni comando `epah fonti` l'ultima decisione (data,
 chi, scelta, voci ammesse, atlante, limiti aperti), l'ultima anteprima e se la
 tabella attuale coincide con l'impronta registrata (uguale / diversa / non
 registrata). Il sito è statico e **non scrive nel registro**: i pulsanti
@@ -46,16 +46,17 @@ lettura: il suo stato dipende dal contratto delle release. Codice:
   per Comune la scheda della voce dice "Approvato da manutentore il …", e se
   `voci_approvate` non è vuota compaiono solo quelle voci. Un indicatore
   "respinto" non compare; "sospeso" o senza decisione resta come anteprima.
-- `atlante: true` vuol dire che l'indicatore entra nella sezione "Indicatori
-  integrativi approvati" dell'atlante (`atlas/integrativi.html`), con mappa e
-  tabella dei 27 Comuni: vedi [sezione integrativa](v0_5_atlante_integrativi.md).
+- `atlante: true` vuol dire che l'indicatore entra nella pagina "Indicatori
+  da fonti aperte" dell'atlante (`atlas/integrativi.html`), con mappa e
+  tabella dei 27 Comuni, ed è letto insieme ai 16 nella pagina Segnali: vedi
+  [Indicatori da fonti aperte](v0_5_atlante_integrativi.md).
 
 ## Che cosa NON significa
 
 - Non è un'approvazione scientifica: `scientific_approval` resta `false` nei
   manifest e lo stato resta `technical_draft_do_not_publish`.
 - La barra **BOZZA TECNICA** del sito resta (si aggiunge solo il link alla
-  sezione integrativa).
+  pagina "Indicatori da fonti aperte").
 - Non entra nel nucleo dei 16 indicatori, non forma punteggi né classifiche e
   non va sommato agli altri indicatori.
 - I limiti elencati in `limiti_aperti` restano decisioni metodologiche aperte.
