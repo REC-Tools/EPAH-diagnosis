@@ -54,7 +54,7 @@ uv run --locked epah dashboard comuni
 
 Ogni run va in una cartella nuova con la data e le precedenti restano. `epah runs elenco` le mostra tutte.
 
-Per raccogliere in locale i dati di un questionario alle famiglie (modello, controllo, conteggi con soppressione delle celle piccole): `uv run --locked epah questionario modello` ([guida](docs/v0_5_questionario.md)).
+Per raccogliere in locale i dati di un questionario alle famiglie (modello, controllo, conteggi con soppressione delle celle piccole): `uv run --locked epah questionario modello` ([guida](docs/v0_5_questionario.md)). Strumento del questionario: **EUSurvey** (dati nell'UE), decisione del 10 dicembre 2026 al posto di Google Forms. Oggi `epah questionario controlla` riconosce ancora l'export di Google Forms; il supporto all'export EUSurvey è in preparazione.
 
 Per mettere online le dashboard (bozza tecnica) su GitHub Pages: `uv run --locked epah sito prepara`, poi commit e push della cartella `site/` ([istruzioni](docs/v0_5_github_pages.md)).
 
@@ -84,7 +84,11 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
 
-Le nuove fonti si approvano, respingono o sospendono con `epah decisioni elenco` / `mostra` / `approva` (decisione tecnica, la bozza resta bozza): [decisioni sugli indicatori](docs/v0_5_decisioni_indicatori.md). Quelli approvati per l'atlante compaiono nella [sezione integrativa](docs/v0_5_atlante_integrativi.md) `atlas/integrativi.html`.
+Le nuove fonti si approvano, respingono o sospendono con `epah decisioni elenco` / `mostra` / `approva` (decisione tecnica, la bozza resta bozza): [decisioni sugli indicatori](docs/v0_5_decisioni_indicatori.md). Quelli approvati per l'atlante compaiono nella pagina [Indicatori da fonti aperte](docs/v0_5_atlante_integrativi.md) `atlas/integrativi.html`.
+
+## 🧩 Segnali per scegliere i Comuni del questionario
+
+La pagina `atlas/segnali.html` usa insieme i 16 indicatori dell'atlante e gli indicatori da fonti aperte approvati. Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo e, per gli altri, dal registro [`docs/v0_5_versi_segnali.json`](docs/v0_5_versi_segnali.json); un Comune ha un segnale quando il suo valore è nel quarto meno favorevole. I segnali **non si sommano e non formano una graduatoria**: la scelta dei Comuni spetta all'Unione Montana. Le convalide che gli enti hanno autorizzato a citare stanno nel registro pubblico [`docs/v0_5_convalide_enti.json`](docs/v0_5_convalide_enti.json) e non cambiano lo stato di bozza tecnica. Dettagli: [metodo dei segnali](docs/v0_5_segnali_questionario.md).
 
 ## 🛟 Se qualcosa si blocca
 

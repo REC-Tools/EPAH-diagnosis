@@ -56,8 +56,8 @@ than B out of total dwellings with certificate*
 **Decisione del manutentore del 2026-12-07** (registro
 [`v0_5_decisioni_indicatori.json`](v0_5_decisioni_indicatori.json)): si usa
 solo la quota A4–A1, classe B esclusa. Il comando calcola ancora entrambe le
-colonne per trasparenza, ma la Dashboard e la sezione integrativa dell'atlante
-mostrano solo `APE_A`; la nota della voce lo dichiara. La voce **approssima**
+colonne per trasparenza, ma la Dashboard e la pagina "Indicatori da fonti aperte"
+dell'atlante mostrano solo `APE_A`; la nota della voce lo dichiara. La voce **approssima**
 l'indicatore, non lo sostituisce.
 
 ## Limiti
