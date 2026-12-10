@@ -34,10 +34,10 @@ LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)
 BANNER_ID = "epah-bozza"
 
 
-def _banner(prefix: str, integrativi: bool = False, decisioni: bool = False, segnali: bool = False) -> str:
-    extra = (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/integrativi.html">Indicatori da fonti aperte</a>'
-             if integrativi else "")
-    extra += (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/decisioni.html">Decisioni</a>'
+def _banner(prefix: str, decisioni: bool = False, segnali: bool = False) -> str:
+    # The open-source indicators are inside the atlas (v0.6): no separate link for
+    # atlas/integrativi.html, which stays only as a pointer for old links.
+    extra = (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/decisioni.html">Decisioni</a>'
               if decisioni else "")
     extra += (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/segnali.html">Segnali per il questionario</a>'
               if segnali else "")
@@ -56,8 +56,8 @@ def _add_banner(path: Path, site: Path) -> None:
     if BANNER_ID in text:
         return
     depth = len(path.relative_to(site).parts) - 1
-    banner = _banner("../" * depth, (site / "atlas" / "integrativi.html").is_file(),
-                     (site / "atlas" / "decisioni.html").is_file(), (site / "atlas" / "segnali.html").is_file())
+    banner = _banner("../" * depth, (site / "atlas" / "decisioni.html").is_file(),
+                     (site / "atlas" / "segnali.html").is_file())
     match = re.search(r"<body[^>]*>", text, re.IGNORECASE)
     text = text[:match.end()] + banner + text[match.end():] if match else banner + text
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -70,25 +70,24 @@ WELCOME_ID = "epah-benvenuto"
 _WELCOME_POINTS = (
     (("atlas/index.html", {
         "en": ("Atlas of the 27 municipalities",
-               "maps, indicators and charts for the whole territory, with source and period of each series."),
+               "maps, indicators and charts for the whole territory, including the approved open-data "
+               "indicators, with source and period of each series."),
         "it": ("Atlante dei 27 Comuni",
-               "mappe, indicatori e grafici per tutto il territorio, con fonte e periodo di ogni serie.")}),),
+               "mappe, indicatori e grafici per tutto il territorio, compresi gli indicatori da fonti aperte "
+               "approvati, con fonte e periodo di ogni serie.")}),),
     (("comuni.html", {
         "en": ("Dashboard by municipality", "the indicators of one municipality at a time."),
         "it": ("Dashboard per Comune", "gli indicatori di un Comune alla volta.")}),),
     (("atlas/segnali.html", {
         "en": ("Signals for choosing the survey municipalities",
-               "the 16 atlas indicators and the open-data indicators side by side, with no composite "
+               "all the approved atlas indicators side by side, with no composite "
                "score and no ranking. The choice of municipalities rests with the Unione Montana."),
         "it": ("Segnali per scegliere i Comuni del questionario",
-               "i 16 indicatori dell'atlante e gli indicatori da fonti aperte affiancati, senza punteggio "
+               "tutti gli indicatori approvati dell'atlante affiancati, senza punteggio "
                "composito né graduatoria. La scelta dei Comuni spetta all'Unione Montana.")}),),
-    (("atlas/integrativi.html", {
-        "en": ("Open-data indicators", "supplementary indicators from open sources"),
-        "it": ("Indicatori da fonti aperte", "indicatori aggiuntivi da fonti aperte")}),
-     ("atlas/decisioni.html", {
+    (("atlas/decisioni.html", {
          "en": ("Decisions", "status of the technical decisions on the indicators, not a scientific approval"),
-         "it": ("Decisioni", "stato delle decisioni tecniche sugli indicatori, non un'approvazione scientifica")})),
+         "it": ("Decisioni", "stato delle decisioni tecniche sugli indicatori, non un'approvazione scientifica")}),),
 )
 
 

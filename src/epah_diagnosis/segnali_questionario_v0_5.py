@@ -4,8 +4,9 @@ Reader: the working group (Unione Montana, CISS, CERS FERVORES) that must choose
 the Comuni where the household questionnaire starts (Task 4 of the workplan).
 The agreed method is a reading aid, not a score:
 
-- all indicators are used together: the 16 of the atlas and the items of the
-  approved open sources (`atlas/integrativi.json`), with no distinction;
+- all indicators of the atlas are used together, read from `atlas_data.json`
+  only: the v0.4 core and, since v0.6, the open-source indicators approved for
+  the atlas (`config/atlas_indicators.json`), with no distinction;
 - the reading direction (which side is less favourable) comes from the
   catalogue (`config/indicators.json`) and, for the others, from the
   maintainer's register `docs/v0_5_versi_segnali.json`;
@@ -42,7 +43,6 @@ CATALOG_PATH = Path(__file__).resolve().parents[2] / "config" / "indicators.json
 VERSI_PATH = Path(__file__).resolve().parents[2] / "docs" / "v0_5_versi_segnali.json"
 VERSI_LABEL = "docs/v0_5_versi_segnali.json"
 VERSI_SCHEMA = "0.5-versi-segnali-1"
-INTEGRATIVI_MANIFEST = "integrativi.json"
 DIRECTIONS = ("higher", "lower", "categoria")
 METHOD = ("Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo "
           "config/indicators.json e, per gli altri, dal registro docs/v0_5_versi_segnali.json. Un Comune ha un "
@@ -92,25 +92,32 @@ def _number(value) -> float | None:
     return float(value)
 
 
-def series(payload: dict, integrativi: dict | None) -> list[dict]:
-    """All indicators as {id, nome, unita, tipo, origine, valori: {code: value}}: atlas first, then open sources."""
+def series(payload: dict) -> list[dict]:
+    """All atlas indicators as {id, nome, unita, tipo, origine, valori: {code: value}}, in atlas order.
+
+    Categorical indicators (unit "categoria") keep their text values; the
+    others keep numbers only. Open-source indicators (v0.6) carry their
+    `epah fonti` command in "origine".
+    """
     out = []
     for ind in payload.get("indicators", []):
         iid = str(ind.get("id"))
-        values = {str(m.get("code")): v for m in payload.get("municipalities", [])
-                  if (v := _number(m.get("values", {}).get(iid))) is not None}
-        out.append({"id": iid, "nome": str(ind.get("name") or iid), "unita": ind.get("unit") or "",
-                    "tipo": "numeric", "origine": "atlante", "valori": values})
-    for block in (integrativi or {}).get("indicatori", []):
-        for iid, data in (block.get("valori_per_voce") or {}).items():
-            raw = data.get("valori") or {}
-            if data.get("tipo") == "numeric":
-                values = {str(c): v for c, x in raw.items() if (v := _number(x)) is not None}
-            else:
-                values = {str(c): str(x) for c, x in raw.items() if str(x).strip()}
-            out.append({"id": str(iid), "nome": str(data.get("etichetta") or iid), "unita": data.get("unita") or "",
-                        "tipo": "numeric" if data.get("tipo") == "numeric" else "categorical",
-                        "origine": f"fonte aperta: {block.get('indicatore', '')}", "valori": values})
+        categorical = ind.get("unit") == "categoria" and ind.get("origin") == "fonte_aperta"
+        values = {}
+        for m in payload.get("municipalities", []):
+            raw = m.get("values", {}).get(iid)
+            if categorical:
+                text = raw.get("value") if isinstance(raw, dict) else None
+                if isinstance(text, str) and text.strip():
+                    values[str(m.get("code"))] = text
+            elif (v := _number(raw)) is not None:
+                values[str(m.get("code"))] = v
+        command = str(ind.get("command") or "")
+        origin = (f"fonte aperta: {command.removeprefix('epah fonti ').strip()}"
+                  if ind.get("origin") == "fonte_aperta" else "atlante")
+        out.append({"id": iid, "nome": str(ind.get("name") or iid),
+                    "unita": "" if categorical else ind.get("unit") or "",
+                    "tipo": "categorical" if categorical else "numeric", "origine": origin, "valori": values})
     return out
 
 
@@ -125,13 +132,12 @@ def _direction(iid: str, catalog: dict[str, str], versi: dict) -> tuple[str, dic
     return "", {}, ""
 
 
-def compute(payload: dict, catalog: dict[str, str], versi: dict | None = None,
-            integrativi: dict | None = None) -> dict:
+def compute(payload: dict, catalog: dict[str, str], versi: dict | None = None) -> dict:
     """Return used/excluded indicators and, per Comune, the signal of each used indicator."""
     versi = versi or {}
     municipalities = sorted(payload.get("municipalities", []), key=lambda m: str(m.get("code", "")))
     used, excluded = [], []
-    for s in series(payload, integrativi):
+    for s in series(payload):
         direction, entry, where = _direction(s["id"], catalog, versi)
         base = {"id": s["id"], "nome": s["nome"], "origine": s["origine"]}
         if direction not in DIRECTIONS:
@@ -234,22 +240,14 @@ def _remove_previous(atlas_dir: Path) -> None:
             (atlas_dir / name).unlink(missing_ok=True)
 
 
-def _integrativi(atlas_dir: Path) -> dict | None:
-    try:
-        payload = json.loads((atlas_dir / INTEGRATIVI_MANIFEST).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
-    return payload if isinstance(payload, dict) and payload.get("status") == STATUS else None
-
-
 def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: str | None = None,
           validations_path: Path = convalide.REGISTER_PATH, versi_path: Path = VERSI_PATH) -> Path:
-    """Write `atlas/segnali.html` and `atlas/segnali.json` from `atlas_data.json` and `integrativi.json`."""
+    """Write `atlas/segnali.html` and `atlas/segnali.json` from `atlas_data.json` (the single source)."""
     payload = json.loads((atlas_dir / "atlas_data.json").read_text(encoding="utf-8"))
     if payload.get("status") != STATUS:
         raise ValueError(f"Lo snapshot deve avere status {STATUS}")
     versi = load_versi(versi_path)
-    result = compute(payload, directions(catalog_path), versi, _integrativi(atlas_dir))
+    result = compute(payload, directions(catalog_path), versi)
     links = {"Atlante dei 27 Comuni": "index.html"}
     if comuni_href:
         links["Dashboard per Comune"] = comuni_href

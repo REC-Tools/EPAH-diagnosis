@@ -99,6 +99,8 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
             key, location, names, _sha(registry),
             manifest.get("input_evidence", {}).get(key), towns)
 
+    from epah_diagnosis.atlas_registry_v0_6 import open_ids as registry_open_ids
+    open_ids = set(registry_open_ids())
     rows, summary = [], []
     for metric in metrics:
         mid = metric["id"]
@@ -107,7 +109,8 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
         present = sum(x is not None for x in found)
         # A numeric series may lack some municipalities (explicit gaps, never
         # zeros) when its declared count says so; categorical series stay 27/27.
-        partial_ok = (is_available and metric.get("unit") != "categoria"
+        # Open-source categorical series (config/atlas_indicators.json) may have gaps too.
+        partial_ok = (is_available and (metric.get("unit") != "categoria" or mid in open_ids)
                       and 0 < present < 27 and metric.get("count") == present)
         if (not partial_ok and (present != (27 if is_available else 0)
                                 or metric.get("count") != (27 if is_available else 0))

@@ -122,7 +122,9 @@ margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     html = _one(
         html,
         ":'n.d.');body.append(tr)}}",
-        ":'Non acquisito');body.append(tr);matches++}"
+        # A Comune without a value in an available series is "Dato mancante" (never zero);
+        # "Non acquisito" stays for a series that is not in the snapshot.
+        ":(item.available?'Dato mancante':'Non acquisito'));body.append(tr);matches++}"
         "if(matches===0){const tr=document.createElement('tr');"
         "const td=document.createElement('td');td.colSpan=4;"
         "td.textContent='Nessun Comune corrisponde alla ricerca. "

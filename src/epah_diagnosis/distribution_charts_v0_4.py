@@ -2,7 +2,9 @@
 
 Numeric dot plots show all 27 names in ISTAT-code order (never vulnerability
 order). The median is an unweighted contextual reference, not a risk cut-off.
-Categorical SNAI charts show category counts, without ordinal scoring.
+Categorical SNAI charts show category counts, without ordinal scoring; open-source
+categorical indicators (v0.6) show counts for their declared categories, with
+colours that name a category and never an order of merit.
 """
 from __future__ import annotations
 
@@ -19,6 +21,7 @@ from matplotlib.ticker import MaxNLocator
 
 from epah_diagnosis.release_artifacts import SNAI_COLORS
 from epah_diagnosis import brand_v0_5 as brand
+from epah_diagnosis.fonti_atlante_v0_6 import CATEGORY_COLORS
 
 SNAI_CLASSES = tuple("ABCDEF")
 STATUS = "technical_draft_do_not_publish"
@@ -28,10 +31,11 @@ def _ordered_observations(metric, values: dict, registry: dict) -> list[tuple[st
     """Validate 27 unique municipality values without changing any observation."""
     if metric.category not in {"numeric", "categorical"}:
         raise ValueError("Unknown indicator category")
-    # Numeric series may lack some municipalities (shown as "dato mancante",
-    # never as zero); categorical SNAI must stay complete.
+    # Numeric and open-source categorical series may lack some municipalities
+    # (shown as "dato mancante", never as zero); categorical SNAI must stay complete.
+    categories = tuple(getattr(metric, "categories", ()) or ())
     complete = len(values) == 27 and set(values) == set(registry)
-    partial = (metric.category == "numeric" and 0 < len(values) < 27
+    partial = ((metric.category == "numeric" or categories) and 0 < len(values) < 27
                and set(values) < set(registry))
     if len(registry) != 27 or len(set(registry.values())) != 27 or not (complete or partial):
         raise ValueError("The distribution requires all 27 registered municipalities")
@@ -52,8 +56,8 @@ def _ordered_observations(metric, values: dict, registry: dict) -> list[tuple[st
             # Explicitly forbid booleans and nonfinite values as source observations.
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
                 raise ValueError(f"Nonfinite or nonnumeric series: {code}")
-        elif not isinstance(value, str) or value not in SNAI_CLASSES:
-            raise ValueError(f"Invalid SNAI category: {code}")
+        elif not isinstance(value, str) or value not in (categories or SNAI_CLASSES):
+            raise ValueError(f"Invalid {'declared' if categories else 'SNAI'} category: {code}")
         result.append((code, registry[code], value))
     return result
 
@@ -65,10 +69,38 @@ def render_distribution(metric, values: dict, registry: dict,
         raise ValueError("Distribution output format must be PNG or SVG")
     observations = _ordered_observations(metric, values, registry)
     categorical = metric.category == "categorical"
+    categories = tuple(getattr(metric, "categories", ()) or ())
     fig_height = 5.8 if categorical else 12.0
     fig, ax = plt.subplots(figsize=(11.5, fig_height), facecolor="white")
     try:
-        if categorical:
+        if categorical and categories:
+            counts = Counter(value for _, _, value in observations if value is not None)
+            missing_count = sum(value is None for _, _, value in observations)
+            keys = list(categories) + (["Dato mancante"] if missing_count else [])
+            count_series = [counts.get(k, 0) for k in categories] + ([missing_count] if missing_count else [])
+            palette = [CATEGORY_COLORS[i] for i in range(len(categories))] + (
+                [brand.MISSING] if missing_count else [])
+            labels = [textwrap.fill(k, 18, break_long_words=False) for k in keys]
+            bars = ax.bar(labels, count_series, color=palette, width=.65,
+                          hatch=None)
+            if missing_count:
+                bars[-1].set_hatch("///")
+            ax.bar_label(bars, labels=[str(v) for v in count_series],
+                         padding=4, fontsize=10, color=brand.INK)
+            ax.set_ylim(0, max(count_series) + max(2, int(max(count_series) * .2)))
+            ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+            ax.set_ylabel("Numero di Comuni (totale 27)")
+            ax.set_xlabel("Categoria (non punteggio; colori = categorie, non priorità)")
+            ax.grid(axis="y", alpha=.18)
+            order = "declared_categories"
+            median = None
+            category_counts = {key: counts.get(key, 0) for key in categories}
+            fig.subplots_adjust(left=.12, right=.94, top=.82, bottom=.27)
+            description = (
+                "Conteggio dei 27 Comuni per categoria. Lo zero indica una categoria senza Comuni; "
+                "un dato mancante non vale zero e non è una categoria."
+            )
+        elif categorical:
             counts = Counter(value for _, _, value in observations)
             count_series = [counts.get(k, 0) for k in SNAI_CLASSES]
             bars = ax.bar(
@@ -162,7 +194,8 @@ def render_distribution(metric, values: dict, registry: dict,
         "median_unweighted_descriptive": median,
         "municipalities_with_value": sum(value is not None for _, _, value in observations),
         "missing_municipalities": [code for code, _, value in observations if value is None],
-        "snai_class_counts": category_counts,
+        "snai_class_counts": None if categories else category_counts,
+        **({"category_counts": category_counts} if categories else {}),
         "same_values_as_atlas": True,
         "scientific_approval": False,
         "publication_allowed": False,

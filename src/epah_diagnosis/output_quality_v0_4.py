@@ -157,6 +157,8 @@ def audit(pack: Path, *, atlas: Path | None = None) -> dict:
             or any(not re.fullmatch(r"[0-9]{6}", key) or not value for key, value in scope.items())
             or any(scope[r["municipality_code"]] != r["municipality"] for r in rows)):
         raise ValueError("Invalid or inconsistent municipality registry")
+    from epah_diagnosis.atlas_registry_v0_6 import open_ids as registry_open_ids
+    open_ids = set(registry_open_ids())
     for item in metrics:
         key = item["indicator_id"]
         subset = [r for r in rows if r["indicator_id"] == key]
@@ -164,11 +166,12 @@ def audit(pack: Path, *, atlas: Path | None = None) -> dict:
         missing = all(r["missing_reason"] == "not_acquired" and r["value"] == ""
                       for r in subset)
         observed = sum(r["missing_reason"] == "" and r["value"] != "" for r in subset)
-        # Explicit gaps inside an available numeric series ("no_source_record").
+        # Explicit gaps inside an available numeric series ("no_source_record");
+        # also inside open-source categorical ones (config/atlas_indicators.json), never SNAI.
         partial = (0 < observed < 27 and all(
             (r["missing_reason"] == "" and r["value"] != "")
             or (r["missing_reason"] == "no_source_record" and r["value"] == "") for r in subset)
-            and not any(r["unit"] == "categoria" for r in subset))
+            and (key in open_ids or not any(r["unit"] == "categoria" for r in subset)))
         if not (complete or missing or partial):
             raise ValueError(f"Partially available metric without explicit missingness: {key}")
         if (item.get("available") is not (complete or partial)

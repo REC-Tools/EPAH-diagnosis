@@ -9,6 +9,7 @@ from collections import Counter
 from html import escape
 import json
 
+from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 from epah_diagnosis.editorial_catalog_v0_4 import check_layout, snapshot
 from epah_diagnosis.brand_v0_5 import branded
 
@@ -32,6 +33,7 @@ def derive(payload: dict, rows: list[dict], atlas_sha256: str,
             or len(rows) != len(expected)
             or {(r["municipality_code"], r["indicator_id"]) for r in rows} != expected):
         raise ValueError("Evidence ledger observation coverage mismatch")
+    open_ids = set(atlas_registry.open_ids())
     indicators = []
     for metric in metrics:
         selected = [r for r in rows if r["indicator_id"] == metric["id"]]
@@ -54,6 +56,7 @@ def derive(payload: dict, rows: list[dict], atlas_sha256: str,
             if (missing not in ("", "not_acquired", "no_source_record")
                     or (missing == "not_acquired") != (not metric["available"])
                     or missing == "no_source_record" and metric.get("unit") == "categoria"
+                    and metric["id"] not in open_ids
                     or bool(row["value"] != "") == bool(missing)):
                 raise ValueError("Evidence ledger missingness contradicts observation")
             observations.append({

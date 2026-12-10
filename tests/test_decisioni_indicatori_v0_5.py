@@ -229,7 +229,8 @@ def test_dashboard_previews_apply_decisions(tmp_path):
 def test_dashboard_page_renders_approval_line():
     from epah_diagnosis import municipal_dashboard_v0_5 as page
     assert "if(it.approval)c.append(el('p','meta approval',it.approval))" in page._TEMPLATE
-    assert "non sono approvati" not in page._TEMPLATE and "nucleo dei 16 indicatori" in page._TEMPLATE
+    assert "non sono approvati" not in page._TEMPLATE and "nucleo dei 16" not in page._TEMPLATE
+    assert "non sono (ancora) indicatori dell'atlante" in page._TEMPLATE
 
 
 def test_cli_dispatch(capsys, tmp_path):

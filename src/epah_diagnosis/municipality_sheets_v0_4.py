@@ -1,4 +1,4 @@
-"""Two-page A4 municipal briefs generated from ONE checked v0.4 review snapshot.
+"""A4 municipal briefs (two pages; more when the atlas has over 16 indicators) from ONE checked v0.4 review snapshot.
 
 A brief is a technical navigation aid: it never ranks municipalities, assigns
 energy-poverty severity, imputes missing data or grants publication approval.
@@ -31,6 +31,7 @@ from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
 from epah_diagnosis.brand_v0_5 import branded
 from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
+from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 
 INK = brand_pdf.INK
 NAVY = brand_pdf.NAVY
@@ -113,6 +114,8 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
         observations = list(reader)
     if len(observations) != 27 * len(metrics) or any(None in row for row in observations):
         raise ValueError("Review CSV is incomplete or malformed")
+    # Open-source categorical series (config/atlas_indicators.json) may have explicit gaps; SNAI may not.
+    open_ids = set(atlas_registry.open_ids())
     by_code: dict[str, dict[str, dict]] = defaultdict(dict)
     for row in observations:
         code, mid = row["municipality_code"], row["indicator_id"]
@@ -128,7 +131,8 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
             raise ValueError(f"Review and atlas indicator metadata differ for {mid}")
         original = towns_by_code[code]["values"].get(mid)
         if (metric.get("available") is True and original is None
-                and row["missing_reason"] == "no_source_record" and metric.get("unit") != "categoria"):
+                and row["missing_reason"] == "no_source_record"
+                and (metric.get("unit") != "categoria" or mid in open_ids)):
             if row["value"] or row["reference_period"] or row["numerator"]:
                 raise ValueError(f"Missing observation falsely presented for {code}/{mid}")
         elif metric.get("available") is True:
@@ -161,6 +165,7 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
         observed = sum(1 for code in by_code if not by_code[code][metric["id"]]["missing_reason"])
         if (metric.get("count") != (observed if metric.get("available") else 0)
                 or metric.get("available") and metric.get("unit") == "categoria" and observed != 27
+                and metric["id"] not in open_ids
                 or metric.get("years") != sorted({by_code[code][metric["id"]]["reference_period"]
                                                    for code in by_code
                                                    if by_code[code][metric["id"]]["reference_period"]})):

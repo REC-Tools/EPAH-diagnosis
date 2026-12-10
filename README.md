@@ -58,7 +58,7 @@ Per raccogliere in locale i dati di un questionario alle famiglie (modello, cont
 
 Per mettere online le dashboard (bozza tecnica) su GitHub Pages: `uv run --locked epah sito prepara`, poi commit e push della cartella `site/` ([istruzioni](docs/v0_5_github_pages.md)).
 
-## 📊 Da dove arrivano i 16 indicatori dell'atlante
+## 📊 Da dove arrivano gli indicatori dell'atlante
 
 | Indicatori | Come ottenerli | Cartella in `work/dati-reali/` |
 | --- | --- | --- |
@@ -69,11 +69,11 @@ Per mettere online le dashboard (bozza tecnica) su GitHub Pages: `uv run --locke
 | **H50**, istruzione; **H46**, disoccupazione | Pacchetti di anteprima ISTAT ([H50](docs/v0_3_h50_education_candidate.md), [H46](docs/v0_3_h46_official_normalization_and_independent_audit.md)) | `h50/`, `h46/` |
 | **H03/H04**, gradi-giorno climatici | `epah fonti clima --maschera FILE --installa` ([guida](docs/v0_5_fonti_online.md), [metodo](docs/v0_3_h03_nwioi_netcdf_extraction.md)) | `h03/`, `h04/` |
 
-Gli indicatori mancanti restano visibili come "non acquisiti": un dato assente non vale mai zero.
+Dopo questi 16 del nucleo, l'atlante accoda gli indicatori da fonti aperte di [`config/atlas_indicators.json`](config/atlas_indicators.json) approvati per l'atlante, con anteprima coerente in `work/fonti/` ([dettagli](docs/v0_5_atlante_integrativi.md)). Gli indicatori mancanti restano visibili come "non acquisiti": un dato assente non vale mai zero.
 
 ## 🔎 Anteprime da fonti online
 
-Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune in una sezione separata, **fuori dall'atlante**.
+Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune in una sezione separata, **fuori dall'atlante** finché non sono approvati per l'atlante.
 
 | Comando | Cosa aggiunge |
 | --- | --- |
@@ -84,11 +84,11 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
 
-Le nuove fonti si approvano, respingono o sospendono con `epah decisioni elenco` / `mostra` / `approva` (decisione tecnica, la bozza resta bozza): [decisioni sugli indicatori](docs/v0_5_decisioni_indicatori.md). Quelli approvati per l'atlante compaiono nella pagina [Indicatori da fonti aperte](docs/v0_5_atlante_integrativi.md) `atlas/integrativi.html`.
+Le nuove fonti si approvano, respingono o sospendono con `epah decisioni elenco` / `mostra` / `approva` (decisione tecnica, la bozza resta bozza): [decisioni sugli indicatori](docs/v0_5_decisioni_indicatori.md). Quelli approvati per l'atlante entrano [nell'atlante](docs/v0_5_atlante_integrativi.md) con gli altri indicatori (mappe, schede, Dashboard per Comune).
 
 ## 🧩 Segnali per scegliere i Comuni del questionario
 
-La pagina `atlas/segnali.html` usa insieme i 16 indicatori dell'atlante e gli indicatori da fonti aperte approvati. Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo e, per gli altri, dal registro [`docs/v0_5_versi_segnali.json`](docs/v0_5_versi_segnali.json); un Comune ha un segnale quando il suo valore è nel quarto meno favorevole. I segnali **non si sommano e non formano una graduatoria**: la scelta dei Comuni spetta all'Unione Montana. Le convalide che gli enti hanno autorizzato a citare stanno nel registro pubblico [`docs/v0_5_convalide_enti.json`](docs/v0_5_convalide_enti.json) e non cambiano lo stato di bozza tecnica. Dettagli: [metodo dei segnali](docs/v0_5_segnali_questionario.md).
+La pagina `atlas/segnali.html` usa insieme tutti gli indicatori dell'atlante, compresi quelli da fonti aperte approvati. Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo e, per gli altri, dal registro [`docs/v0_5_versi_segnali.json`](docs/v0_5_versi_segnali.json); un Comune ha un segnale quando il suo valore è nel quarto meno favorevole. I segnali **non si sommano e non formano una graduatoria**: la scelta dei Comuni spetta all'Unione Montana. Le convalide che gli enti hanno autorizzato a citare stanno nel registro pubblico [`docs/v0_5_convalide_enti.json`](docs/v0_5_convalide_enti.json) e non cambiano lo stato di bozza tecnica. Dettagli: [metodo dei segnali](docs/v0_5_segnali_questionario.md).
 
 ## 🛟 Se qualcosa si blocca
 

@@ -101,10 +101,7 @@ def render(payload: dict, sheet_links: dict[str, str] | None = None,
     template = _TEMPLATE
     for token, colour in _PALETTE.items():  # before __DATA__: data is never rewritten
         template = template.replace(token, colour)
-    template = template.replace("__INTEGRATIVI__", (
-        f'<p class="meta noprint"><a href="{html.escape(integrativi_href, quote=True)}">Indicatori da fonti '
-        "aperte</a>: mappe e tabelle dei 27 Comuni per gli indicatori delle fonti aperte approvati dal "
-        "manutentore, letti insieme ai 16 dell'atlante nella pagina Segnali.</p>") if integrativi_href else "")
+    template = template.replace("__INTEGRATIVI__", "")  # the open-source indicators are in the atlas cards
     template = template.replace("__DECISIONI__", (
         f'<p class="meta noprint"><a href="{html.escape(decisioni_href, quote=True)}">Decisioni sugli '
         "indicatori</a>: stato delle decisioni tecniche del manutentore sui nuovi indicatori e link per "
@@ -122,6 +119,19 @@ def _sheet_links(sheets_dir: Path | None, out_path: Path, codes: list[str]) -> d
         if pdf.is_file():
             links[code] = Path(os.path.relpath(pdf, out_path.parent)).as_posix()
     return links
+
+
+def without_atlas_items(previews: dict | None, payload: dict) -> dict | None:
+    """Drop preview items already shown as atlas indicators (v0.6): one value, one place."""
+    if not previews:
+        return previews
+    ids = {item.get("id") for item in payload.get("indicators", [])}
+    by_code = {code: [item for item in items if item.get("id") not in ids]
+               for code, items in previews.get("by_code", {}).items()}
+    by_code = {code: items for code, items in by_code.items() if items}
+    labels = {item.get("source") for items in by_code.values() for item in items}
+    sources = [s for s in previews.get("sources", []) if s.get("label") in labels]
+    return {**previews, "by_code": by_code, "sources": sources} if by_code else None
 
 
 _SUCCESS = ("technical_review_incomplete", "technical_review_ready")
@@ -168,11 +178,13 @@ def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
           decisions_page: bool = True) -> Path:
     """Write the dashboard to a new file; never overwrite an existing path.
 
-    It also (re)writes the atlas section `atlas/integrativi.html` from the
-    approved `epah fonti` indicators (atlante_integrativi_v0_5), linked from
-    the dashboard when it exists, and the page `atlas/decisioni.html`
-    (pannello_decisioni_v0_5) with the state of the maintainer's decisions. ``run_dir`` is where the run's municipal
-    polygons are looked for (default: the folder above `hub/atlas`).
+    Since v0.6 the open-source indicators approved for the atlas are in
+    `atlas_data.json` and appear here as cards like all the others; the
+    `epah fonti` previews still shown below are only those not in the atlas.
+    It also (re)writes the pointer page `atlas/integrativi.html` (old links,
+    atlante_integrativi_v0_5) and the page `atlas/decisioni.html`
+    (pannello_decisioni_v0_5) with the state of the maintainer's decisions.
+    ``run_dir`` is accepted for compatibility.
     ``decisions_page=False`` skips `atlas/decisioni.html` (synthetic example,
     whose audited hub must keep exactly the files of its manifest).
     """
@@ -187,25 +199,18 @@ def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
                          [t["code"] for t in payload["municipalities"]])
     from .online_previews_v0_5 import load_previews
     from . import atlante_integrativi_v0_5 as integrativi
-    if run_dir is None and len(atlas_dir.parents) > 1:
-        run_dir = atlas_dir.parents[1]
-    found = integrativi.resolve_boundaries(run_dir)
     from . import pannello_decisioni_v0_5 as pannello
     comuni_href = Path(os.path.relpath(out_path.resolve(), atlas_dir.resolve())).as_posix()
-    section = integrativi.build(
-        atlas_dir, fonti_dir, boundaries=found[0] if found else None,
-        boundaries_label=found[1] if found else "", comuni_href=comuni_href,
-        decisioni_href=pannello.PAGE if decisions_page else None)
-    href = (Path(os.path.relpath(section.resolve(), out_path.resolve().parent)).as_posix()
-            if section else None)
+    integrativi.build(atlas_dir, fonti_dir, comuni_href=comuni_href,
+                      decisioni_href=pannello.PAGE if decisions_page else None)
     decisions_href = None
     if decisions_page:
-        written = pannello.build(atlas_dir, fonti_dir, comuni_href=comuni_href,
-                                 integrativi_href=section.name if section else None)
+        written = pannello.build(atlas_dir, fonti_dir, comuni_href=comuni_href)
         from . import segnali_questionario_v0_5 as segnali
         segnali.build(atlas_dir, comuni_href=comuni_href)
         decisions_href = Path(os.path.relpath(written.resolve(), out_path.resolve().parent)).as_posix()
-    page = render(payload, links, load_previews(fonti_dir), href, decisions_href)
+    previews = without_atlas_items(load_previews(fonti_dir), payload)
+    page = render(payload, links, previews, None, decisions_href)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
@@ -272,7 +277,7 @@ __DECISIONI__
 <div id="groups"></div>
 <section id="previews" hidden aria-labelledby="previews-title">
 <h2 id="previews-title">Anteprime da fonti online</h2>
-<p class="banner"><strong>Da revisionare.</strong> Valori preparati con <code>epah fonti</code> da fonti pubbliche, fuori dal nucleo dei 16 indicatori dell'atlante. Alcune voci sono approvate dal manutentore come indicatori tecnici (lo dice la scheda della voce); restano bozze tecniche, senza approvazione scientifica, da non sommare agli altri indicatori.</p>
+<p class="banner"><strong>Da revisionare.</strong> Valori preparati con <code>epah fonti</code> da fonti pubbliche che non sono (ancora) indicatori dell'atlante: gli indicatori da fonti aperte approvati per l'atlante compaiono sopra, con gli altri. Restano bozze tecniche, senza approvazione scientifica, da non sommare agli altri indicatori.</p>
 <div id="preview-cards" class="cards"></div>
 <p id="preview-sources" class="meta"></p></section>
 </section>

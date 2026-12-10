@@ -16,7 +16,7 @@ from pypdf import PdfReader
 
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
 from epah_diagnosis.municipality_sheets_v0_4 import ROWS_PER_INVENTORY_PAGE, _read, pages_per_sheet
-from epah_diagnosis.output_hub_v0_4 import _safe_input_files, _validate_inputs
+from epah_diagnosis.output_hub_v0_4 import _safe_input_files, _validate_inputs, brief_pages
 from epah_diagnosis.output_quality_v0_4 import _checked_path, _json, _manifest, _sha, audit
 
 
@@ -232,7 +232,8 @@ def audit_bundle(hub: Path) -> dict:
         if any(m["id"] not in " ".join(texts[1:]) for m in metrics):
             raise ValueError("Municipal PDF lacks an indicator slot")
         _sheet_pdf_matches(texts, town, per_code[town["code"]])
-    _pdf(hub / "sintesi.pdf", 2)
+    summary_pages = brief_pages(len(metrics))
+    _pdf(hub / "sintesi.pdf", summary_pages)
     charts = 0
     for metric in metrics:
         if metric["available"]:
@@ -250,7 +251,7 @@ def audit_bundle(hub: Path) -> dict:
         "pdf_csv_display_match": True,
         "municipal_pdf_csv_display_match": True,
         "municipal_sheets": 27, "pages_per_sheet": per_sheet, "combined_pages": book_pages,
-        "summary_pages": 2, "chart_files_checked": charts, **_links(hub),
+        "summary_pages": summary_pages, "chart_files_checked": charts, **_links(hub),
         "visual_review_completed": False,
         "human_checks_required": ["real_sources", "real_output_visual_review", "screen_reader",
                                   "print_legibility", "direct_file_offline_navigation"],
