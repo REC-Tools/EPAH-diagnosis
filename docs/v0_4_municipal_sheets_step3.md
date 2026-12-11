@@ -1,5 +1,10 @@
 # EPAH v0.4 — Step 3: schede comunali di due pagine
 
+> **Aggiornamento (dicembre 2026).** La scheda ora ha le pagine dei valori per temi, con minimo,
+> mediana e massimo tra i Comuni, e poi le pagine di fonti e limiti: tre pagine con 15-28
+> indicatori. La struttura descritta sotto è quella precedente; progetto attuale:
+> [schede leggibili](superpowers/specs/2026-12-11-schede-leggibili-identita-epah-design.md).
+
 **Decisione:** per i 27 Comuni realizziamo una **scheda A4 verticale di due pagine**, destinata a tecnici e amministratori. La prima pagina è una sintesi leggibile durante gli incontri; la seconda è il registro completo delle misure e delle relative fonti.
 
 ## Struttura delle due pagine

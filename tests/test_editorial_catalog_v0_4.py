@@ -163,11 +163,11 @@ def test_16_slot_html_pdf_sheets_and_portal_share_catalog(tmp_path, with_values)
     assert "Definizione:" in report_text
     sheets = tmp_path / "sheets"
     build_sheets(atlas, review, sheets)
-    assert len(PdfReader(str(sheets / "schede_27_comuni.pdf")).pages) == 54
+    assert len(PdfReader(str(sheets / "schede_27_comuni.pdf")).pages) == 81
     assert json.loads((sheets / "catalogo_editoriale.json").read_text(encoding="utf-8")) == atlas_cat
     if with_values:
         first = PdfReader(str(sheets / "pdf" / "001001.pdf"))
-        assert "Universo:" in (first.pages[0].extract_text() or "")
+        assert "Universo:" in (first.pages[-1].extract_text() or "")
     hub = tmp_path / "hub"
     build_hub(atlas, review, hub)
     portal = (hub / "index.html").read_text(encoding="utf-8")
@@ -257,9 +257,10 @@ def test_core_plus_two_open_indicators_flow_through_ledger_sheets_and_hub(tmp_pa
     assert "81 pagine" in (sheets / "index.html").read_text(encoding="utf-8")
     pages = [p.extract_text() or "" for p in PdfReader(str(sheets / "pdf" / "001001.pdf")).pages]
     assert len(pages) == 3 and "1/3" in pages[0] and "3/3" in pages[2]
-    assert "(segue)" in pages[2] and "(segue)" not in pages[1]
-    assert all(i in pages[2] for i in OPEN_EXTRA)
-    assert all(i in pages[1] for i in CATALOG) and not any(i in pages[1] for i in OPEN_EXTRA)
+    names = {m["id"]: m["name"] for m in definitions() + open_definitions(OPEN_EXTRA)}
+    flat = [" ".join(page.split()) for page in pages]
+    assert all(" ".join(names[i].split()) in flat[2] for i in [*CATALOG, *OPEN_EXTRA])
+    assert "Tra i Comuni" in flat[0] and "Tra i Comuni" in flat[1] and "Fonti e limiti" in flat[2]
     hub = tmp_path / "hub"
     build_hub(atlas, review, hub)
     assert "(81 pagine)" in (hub / "index.html").read_text(encoding="utf-8")

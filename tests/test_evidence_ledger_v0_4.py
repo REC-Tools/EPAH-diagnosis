@@ -46,13 +46,13 @@ def test_full_snapshot_links_same_ledger_in_all_formats(tmp_path):
     assert "evidence_ledger.html" in report_text
     for pdf in (portal / "sheets" / "pdf").glob("*.pdf"):
         pages = PdfReader(pdf).pages
-        assert len(pages) == 2
-        assert "evidence_ledger.html" in pages[1].extract_text()
+        assert len(pages) == 3
+        assert "evidence_ledger.html" in pages[2].extract_text()
         assert any(a.get_object()["/A"]["/URI"] == "../evidence_ledger.html"
-                   for a in pages[1]["/Annots"])
+                   for a in pages[2]["/Annots"])
     combined = PdfReader(portal / "sheets" / "schede_27_comuni.pdf")
-    assert len(combined.pages) == 54
-    assert combined.pages[1]["/Annots"][0].get_object()["/A"]["/URI"] == "evidence_ledger.html"
+    assert len(combined.pages) == 81
+    assert combined.pages[2]["/Annots"][0].get_object()["/A"]["/URI"] == "evidence_ledger.html"
     assert len(PdfReader(portal / "sintesi.pdf").pages) == 2
     for folder in (target, portal / "sheets", portal):
         receipt = load(folder / "manifest.json")

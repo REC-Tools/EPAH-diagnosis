@@ -51,7 +51,7 @@ def test_real_renderers_produce_consistent_complete_synthetic_bundle(synthetic_h
     assert result["chart_files_checked"] == 48
     assert result["local_references_checked"] >= 35
     assert result["external_source_links"] == []
-    assert result["combined_pages"] == 54 and result["summary_pages"] == 2
+    assert result["combined_pages"] == 81 and result["summary_pages"] == 2
     assert result["scientific_approval"] is result["publication_allowed"] is False
     assert result["visual_review_completed"] is False
     assert "real_sources" in result["human_checks_required"]
@@ -242,7 +242,7 @@ def test_rehashed_combined_pdf_cannot_reorder_municipalities(hub):
     path = hub / "sheets/schede_27_comuni.pdf"
     reader = PdfReader(path)
     writer = PdfWriter()
-    for index in [2, 3, 0, 1, *range(4, 54)]:
+    for index in [3, 4, 5, 0, 1, 2, *range(6, 81)]:
         writer.add_page(reader.pages[index])
     with path.open("wb") as stream:
         writer.write(stream)
@@ -305,12 +305,12 @@ def test_cli_cannot_write_qa_report_inside_input_snapshot(synthetic_hub):
 
 
 @pytest.mark.parametrize("page,field,wrong,index", [
-    (1, "value", "999.0", 0), (2, "value", "999.0", 0),
-    (2, "reference_period", "1900", 0), (2, "unit", "invented", 0),
-    (2, "source", "OTHER SOURCE", 0),
-    (2, "numerator", "10", 0), (2, "missing_reason", "not_acquired", 0),
-    (2, "value", "F", 8),  # A categorical value cannot borrow another slot.
-    (2, "missing_reason", "", 12),  # An absent slot cannot display a value.
+    ("values", "value", "999.0", 0),
+    ("values", "reference_period", "1900", 0), ("values", "unit", "invented", 0),
+    ("sources", "source", "OTHER SOURCE", 0),
+    ("values", "numerator", "10", 0), ("values", "missing_reason", "not_acquired", 0),
+    ("values", "value", "F", 8),  # A categorical value cannot borrow another slot.
+    ("values", "missing_reason", "", 12),  # An absent slot cannot display a value.
 ])
 def test_rehashed_municipal_pdfs_must_match_csv(hub, page, field, wrong, index):
     from copy import deepcopy
@@ -318,8 +318,9 @@ def test_rehashed_municipal_pdfs_must_match_csv(hub, page, field, wrong, index):
     from reportlab.lib.pagesizes import A4
     from pypdf.generic import NameObject, TextStringObject
     from epah_diagnosis.municipality_sheets_v0_4 import (
-        _read, _draw_page_one, _draw_page_two,
+        _read, _draw_values_page, _draw_sources_page, universes,
     )
+    from epah_diagnosis import sheet_text_v0_6 as sheet_text
     payload = json.loads((hub / "atlas/atlas_data.json").read_text(encoding="utf-8"))
     metrics, towns, per_code = _read(payload, hub / "review/observations.csv")
     town = towns[0]
@@ -332,8 +333,12 @@ def test_rehashed_municipal_pdfs_must_match_csv(hub, page, field, wrong, index):
         changed[index]["value"] = "0.0"
     sheet = hub / "sheets/pdf" / (town["code"] + ".pdf")
     pdf = canvas.Canvas(str(sheet), pagesize=A4)
-    _draw_page_one(pdf, town, metrics, changed if page == 1 else rows)
-    _draw_page_two(pdf, town, metrics, changed if page == 2 else rows, has_evidence=True)
+    summaries = sheet_text.comparisons(per_code)
+    for number, lines in enumerate(sheet_text.value_pages(changed if page == "values" else rows, summaries), 1):
+        _draw_values_page(pdf, town, lines, page=number, total=3)
+    sources = sheet_text.source_pages(changed if page == "sources" else rows, universes(metrics))
+    for index, entries in enumerate(sources):
+        _draw_sources_page(pdf, town, entries, page=3, total=3, first=index == 0, has_evidence=True)
     pdf.save()
     # Rewrite the matching volume as well: text identity and fresh hashes alone
     # must not certify a value/period/source which disagrees with the CSV.
@@ -358,6 +363,7 @@ def test_rehashed_municipal_pdfs_must_match_csv(hub, page, field, wrong, index):
 def test_sheet_csv_comparison_preserves_zero_and_fractional_counts(tmp_path, synthetic_hub):
     from epah_diagnosis.municipality_sheets_v0_4 import _read, _one_pdf
     from epah_diagnosis.output_bundle_quality_v0_4 import _sheet_pdf_matches
+    from epah_diagnosis import sheet_text_v0_6 as sheet_text
     payload = json.loads((synthetic_hub / "atlas/atlas_data.json").read_text(encoding="utf-8"))
     metrics, towns, per_code = _read(payload, synthetic_hub / "review/observations.csv")
     town = towns[0]
@@ -366,9 +372,10 @@ def test_sheet_csv_comparison_preserves_zero_and_fractional_counts(tmp_path, syn
     row = next(row for row in rows if row["indicator_id"] == "H46")
     row.update(numerator="0.0", denominator="7.5")
     pdf = tmp_path / "fractional-counts.pdf"
-    _one_pdf(pdf, town, metrics, rows)
+    summaries = sheet_text.comparisons(per_code)
+    _one_pdf(pdf, town, metrics, rows, summaries=summaries)
     texts = [page.extract_text() for page in PdfReader(pdf).pages]
-    _sheet_pdf_matches(texts, town, rows)
+    _sheet_pdf_matches(texts, town, rows, metrics=metrics, summaries=summaries)
     row["denominator"] = "8.5"
     with pytest.raises(ValueError, match="Municipal PDF.*CSV"):
-        _sheet_pdf_matches(texts, town, rows)
+        _sheet_pdf_matches(texts, town, rows, metrics=metrics, summaries=summaries)

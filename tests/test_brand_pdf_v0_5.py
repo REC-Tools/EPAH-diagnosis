@@ -54,7 +54,7 @@ def test_brand_line_is_in_every_page(bundle):
 def test_page_counts_and_fonts_unchanged(bundle):
     assert len(PdfReader(str(bundle / "hub" / "sintesi.pdf")).pages) == 2
     sheets = sorted((bundle / "hub" / "sheets" / "pdf").glob("*.pdf"))
-    assert len(sheets) == 27 and all(len(PdfReader(str(p)).pages) == 2 for p in sheets)
+    assert len(sheets) == 27 and all(len(PdfReader(str(p)).pages) == 3 for p in sheets)
     review = PdfReader(str(bundle / "review" / "review.pdf"))
     assert len(review.pages) == 17
     for page in review.pages:

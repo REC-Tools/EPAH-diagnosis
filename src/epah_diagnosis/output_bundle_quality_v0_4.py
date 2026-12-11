@@ -15,7 +15,8 @@ from xml.etree import ElementTree
 from pypdf import PdfReader
 
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
-from epah_diagnosis.municipality_sheets_v0_4 import ROWS_PER_INVENTORY_PAGE, _read, pages_per_sheet
+from epah_diagnosis import sheet_text_v0_6 as sheet_text
+from epah_diagnosis.municipality_sheets_v0_4 import WARNING, _read, pages_per_sheet, universes
 from epah_diagnosis.output_hub_v0_4 import _safe_input_files, _validate_inputs, brief_pages
 from epah_diagnosis.output_quality_v0_4 import _checked_path, _json, _manifest, _sha, audit
 
@@ -123,60 +124,30 @@ def _pdf(path: Path, count: int) -> list[str]:
         raise ValueError(f"Unreadable bundle PDF: {path.name}") from exc
 
 
-def _sheet_pdf_matches(texts: list[str], town: dict, records: list[dict]) -> None:
-    """Check extracted sheet text against CSV, independently of sheet formatting.
+def _sheet_pdf_matches(texts: list[str], town: dict, records: list[dict], *,
+                       metrics: list[dict], summaries: dict[str, dict]) -> None:
+    """Check extracted sheet text against the CSV observations.
 
     Hashes and equality with the combined book cannot detect the same wrong
-    observation rendered in both PDFs. Compare each indicator's own section,
-    including missingness and counts, rather than searching the whole page.
+    observation rendered in both PDFs. Each page body must be exactly the rows
+    derived from the CSV (same display rules, tested on their own), with
+    nothing added, dropped or reordered between its heading and its footer.
     """
     normalise = lambda text: " ".join(text.split())
     pages = [normalise(text) for text in texts]
-    identity = normalise(town["name"] + " (" + town["code"] + ") | Tutti gli indicatori previsti")
-    if identity not in pages[1] or normalise(town["name"]) not in pages[0]:
-        raise ValueError("Municipal PDF identifier differs from CSV")
-
-    def sections(text, rows, footer):
-        cursor = 0
-        for index, row in enumerate(rows):
-            heading = normalise(row["indicator_id"] + " | " + row["indicator_name"])
-            start = text.find(heading, cursor)
-            following = (normalise(rows[index + 1]["indicator_id"] + " | " +
-                                   rows[index + 1]["indicator_name"])
-                         if index + 1 < len(rows) else footer)
-            end = text.find(following, start + len(heading)) if start >= 0 else -1
-            if start < 0 or end < 0:
-                raise ValueError("Municipal PDF indicator section differs from CSV")
-            yield row, heading, text[start:end].strip()
-            cursor = end
-
-    def value(row):
-        if row["missing_reason"] == "not_acquired":
-            return "Non acquisito"
-        if row["missing_reason"] == "no_source_record":
-            return "Dato mancante"
-        return row["value"] + (" " + row["unit"] if row["unit"] else "")
-
     if len(pages) != pages_per_sheet(len(records)):
         raise ValueError("Municipal PDF page count differs from the indicator inventory")
-    for offset, page in enumerate(pages[1:]):
-        if identity not in page:
+    values = sheet_text.value_pages(records, summaries)
+    expected = [("mediana · massimo", [part for row in rows for part in row if part], WARNING)
+                for rows in values]
+    expected += [("senza pesi per popolazione.", [part for entry in entries for part in entry],
+                  "Definizioni complete:")
+                 for entries in sheet_text.source_pages(records, universes(metrics))]
+    for page, (before, body, after) in zip(pages, expected, strict=True):
+        if normalise(town["name"]) not in page or town["code"] not in page:
             raise ValueError("Municipal PDF identifier differs from CSV")
-        start = offset * ROWS_PER_INVENTORY_PAGE
-        chunk = records[start:start + ROWS_PER_INVENTORY_PAGE]
-        for row, heading, section in sections(page, chunk, "Universi, definizioni e limiti:"):
-            expected = heading + " " + value(row) + " | " + (row["reference_period"] or "Periodo non acquisito")
-            if row["numerator"]:
-                expected += " N / D: " + row["numerator"] + " / " + row["denominator"]
-            expected += " Fonte: " + row["source"]
-            if section != normalise(expected):
-                raise ValueError("Municipal PDF displayed observation differs from CSV")
-    previews = [row for row in records if not row["missing_reason"]][:6]
-    for row, _, section in sections(pages[0], previews, "Criteri di lettura"):
-        # Page one also contains an editorial universe between heading and value.
-        # The observation and period must end that indicator's own section.
-        if not section.endswith(" " + normalise(value(row) + " " + row["reference_period"])):
-            raise ValueError("Municipal PDF preview observation differs from CSV")
+        if normalise(" ".join([before, *body, after])) not in page:
+            raise ValueError("Municipal PDF displayed observation differs from CSV")
 
 
 def audit_bundle(hub: Path) -> dict:
@@ -223,15 +194,14 @@ def audit_bundle(hub: Path) -> dict:
             if (sheets / name).read_bytes() != (review / name).read_bytes():
                 raise ValueError("Municipal sheet ledger differs from review")
     combined = _pdf(sheets / "schede_27_comuni.pdf", book_pages)
+    summaries = sheet_text.comparisons(per_code)
     for index, town in enumerate(towns):
         texts = _pdf(sheets / "pdf" / (town["code"] + ".pdf"), per_sheet)
         if texts != combined[per_sheet * index:per_sheet * (index + 1)]:
             raise ValueError("Combined PDF differs from individual municipal sheets")
         if any(town["code"] not in text or "NON PUBBLICARE" not in text for text in texts):
             raise ValueError("Municipal PDF lacks identifier or draft notice")
-        if any(m["id"] not in " ".join(texts[1:]) for m in metrics):
-            raise ValueError("Municipal PDF lacks an indicator slot")
-        _sheet_pdf_matches(texts, town, per_code[town["code"]])
+        _sheet_pdf_matches(texts, town, per_code[town["code"]], metrics=metrics, summaries=summaries)
     summary_pages = brief_pages(len(metrics))
     _pdf(hub / "sintesi.pdf", summary_pages)
     charts = 0
