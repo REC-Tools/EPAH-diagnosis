@@ -329,7 +329,7 @@
   "nucleo": {
     "fonte": "atlas_data.json",
     "sola_lettura": true,
-    "nota": "Lo stato di questi indicatori è definito dal contratto delle release e non si cambia da qui",
+    "nota": "Lo stato di questi indicatori viene dalla run: nucleo v0.4 e indicatori da fonti aperte approvati, in ordine di config/atlas_indicators.json; non si cambia da qui",
     "indicatori": [
       {
         "id": "population_65_plus",
@@ -442,6 +442,62 @@
         "available": true,
         "count": 27,
         "evidence": "technical_v0_4_candidate_unreviewed"
+      },
+      {
+        "id": "APE_A",
+        "name": "APE residenziali validi in classe A4–A1 (migliori di B)",
+        "available": true,
+        "count": 25,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "CIT01",
+        "name": "Gruppi termici a gasolio o GPL",
+        "available": true,
+        "count": 26,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "CIT02",
+        "name": "Gruppi termici a combustibili solidi",
+        "available": true,
+        "count": 26,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "CIT03",
+        "name": "Gruppi termici con almeno 20 anni",
+        "available": true,
+        "count": 26,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "ondate_calore",
+        "name": "Giorni di ondata di calore all'anno (proiezione)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "ATA",
+        "name": "Comune ad alta tensione abitativa (CIPE 2003)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "ADA",
+        "name": "Classe di disagio abitativo (DGR 2019)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "degurba",
+        "name": "Grado di urbanizzazione (DEGURBA, Eurostat)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
       }
     ]
   }

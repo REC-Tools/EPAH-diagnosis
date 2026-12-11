@@ -368,6 +368,190 @@
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
       }
+    },
+    {
+      "id": "APE_A",
+      "name": "APE residenziali validi in classe A4–A1 (migliori di B)",
+      "unit": "% dei certificati APE validi",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti ape-ab), approvato per l'atlante dal manutentore il 2026-12-07 (scelta: solo A4–A1 (classe B esclusa)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Lettura \"higher than B\" = B esclusa. Descrive certificati APE, non abitazioni: un edificio può averne più d'uno e molte abitazioni non ne hanno. Filtro residenziale del produttore (flag S) non verificato; solo APE validi alla data della fotografia. Approssima l'indicatore aggiuntivo EPAH \"EPC bands of dwelling higher than B\" (Handbook 1, Facilities/Housing). Decisione aperta del gruppo di lavoro: \"higher than B\" esclude o include la classe B? Per questo sono mostrate entrambe le quote. Bozza tecnica, nessuna graduatoria.",
+      "source": "Regione Piemonte, APE (SICEE) tramite epah sources acquire ape · epah fonti ape-ab · anteprima ape-ab-20261207-150920",
+      "available": true,
+      "years": [
+        "2026-12-04"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti ape-ab)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "APE residenziali validi in classe A4–A1 (migliori di B) (% dei certificati APE validi); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti ape-ab'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "CIT01",
+      "name": "Gruppi termici a gasolio o GPL",
+      "unit": "% dei gruppi termici",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti impianti-termici), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Approssima l'indicatore EPAH 'famiglie con sole caldaie a gasolio, stufe a legna, caldaie a gas tradizionali' (Handbook EPAH 1) per la parte gasolio/GPL. Conta gruppi termici registrati nel CIT, non famiglie né abitazioni: una casa può averne più d'uno o nessuno registrato. Livello comunale. Denominatore: tutti i gruppi nelle dieci categorie della fonte, 'altro' compreso.",
+      "source": "Catasto Impianti Termici Regione Piemonte (dati.gov.it) · epah fonti impianti-termici · anteprima impianti-termici-20261207-154008",
+      "available": true,
+      "years": [
+        "2026"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti impianti-termici)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Gruppi termici a gasolio o GPL (% dei gruppi termici); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti impianti-termici'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "CIT02",
+      "name": "Gruppi termici a combustibili solidi",
+      "unit": "% dei gruppi termici",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti impianti-termici), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Approssima la parte 'stufe a legna' dello stesso indicatore EPAH: pellet, tronchetti, cippato, biomassa e carbone. Conta gruppi termici registrati nel CIT, non famiglie né abitazioni: una casa può averne più d'uno o nessuno registrato. Livello comunale. Non dice se il generatore è l'unico riscaldamento della casa.",
+      "source": "Catasto Impianti Termici Regione Piemonte (dati.gov.it) · epah fonti impianti-termici · anteprima impianti-termici-20261207-154008",
+      "available": true,
+      "years": [
+        "2026"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti impianti-termici)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Gruppi termici a combustibili solidi (% dei gruppi termici); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti impianti-termici'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "CIT03",
+      "name": "Gruppi termici con almeno 20 anni",
+      "unit": "% dei gruppi termici (valore minimo)",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti impianti-termici), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive l'età degli impianti (indicatore EPAH 'Ownership of heating and cooling systems'). Conta gruppi termici registrati nel CIT, non famiglie né abitazioni: una casa può averne più d'uno o nessuno registrato. Livello comunale. L'età non prova inefficienza. Le classi di installazione sono di 5-10 anni: il valore è il minimo certo, l'intervallo è nel dettaglio.",
+      "source": "Catasto Impianti Termici Regione Piemonte (dati.gov.it) · epah fonti impianti-termici · anteprima impianti-termici-20261207-154008",
+      "available": true,
+      "years": [
+        "2026"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti impianti-termici)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Gruppi termici con almeno 20 anni (% dei gruppi termici (valore minimo)); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti impianti-termici'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "ondate_calore",
+      "name": "Giorni di ondata di calore all'anno (proiezione)",
+      "unit": "giorni/anno (proiezione)",
+      "family": "Clima",
+      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare. Impronta dei dati non ancora registrata nel registro delle decisioni (epah decisioni approva sul PC).",
+      "source": "Copernicus C3S, Heat waves and cold spells in Europe (proiezioni EURO-CORDEX) · epah fonti ondate-calore-freddo · anteprima ondate-calore-freddo-20261207-152804",
+      "available": true,
+      "years": [
+        "2030 (media 30 anni)"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti ondate-calore-freddo)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Giorni di ondata di calore all'anno (proiezione) (giorni/anno (proiezione)); indicatore da fonte aperta, gruppo Clima.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti ondate-calore-freddo'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "ATA",
+      "name": "Comune ad alta tensione abitativa (CIPE 2003)",
+      "unit": "categoria",
+      "family": "Abitazione",
+      "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classificazione amministrativa regionale: descrive in parte l'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), perché nei Comuni ATA valgono regole specifiche su canone concordato e agevolazioni; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "available": true,
+      "years": [
+        "2003"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti tensione-abitativa)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Comune ad alta tensione abitativa (CIPE 2003) (categoria); indicatore da fonte aperta, gruppo Abitazione.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti tensione-abitativa'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Abitazione",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "ADA",
+      "name": "Classe di disagio abitativo (DGR 2019)",
+      "unit": "categoria",
+      "family": "Abitazione",
+      "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classe come scritta nella fonte regionale: descrive il contesto abitativo legato all'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), non lo misura; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "available": true,
+      "years": [
+        "2019"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti tensione-abitativa)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Classe di disagio abitativo (DGR 2019) (categoria); indicatore da fonte aperta, gruppo Abitazione.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti tensione-abitativa'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Abitazione",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "degurba",
+      "name": "Grado di urbanizzazione (DEGURBA, Eurostat)",
+      "unit": "categoria",
+      "family": "Territorio",
+      "description": "Indicatore da fonte aperta (epah fonti urbanizzazione), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrittore territoriale del Comune intero secondo Eurostat: non misura la povertà energetica. La dashboard EPAH divide alcuni indicatori per questa classe; un eventuale confronto userà il valore nazionale italiano della classe, mai come valore del Comune.",
+      "source": "Eurostat, unità amministrative locali (LAU) e grado di urbanizzazione (DEGURBA), LAU 2024 · epah fonti urbanizzazione · anteprima urbanizzazione-20261207-154014",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti urbanizzazione)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Grado di urbanizzazione (DEGURBA, Eurostat) (categoria); indicatore da fonte aperta, gruppo Territorio.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti urbanizzazione'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Territorio",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
     }
   ],
   "semantic_only": true,
