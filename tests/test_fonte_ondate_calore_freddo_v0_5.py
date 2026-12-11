@@ -155,3 +155,21 @@ def test_main_writes_preview(tmp_path, capsys):
 def test_command_is_registered():
     assert registry.sources()["ondate-calore-freddo"] == "fonte_ondate_calore_freddo_v0_5"
     assert any("ondate-calore-freddo" in line and "Copernicus" in line for line in registry.help_lines())
+
+
+def test_cold_file_without_values_is_declared_not_available(tmp_path, capsys):
+    heat = _netcdf(tmp_path / "HWD_EU_health_rcp45_mean_v1.0.nc", "HWD_EU_health")
+    cold = _netcdf(tmp_path / "CSD_national_rcp45_mean_v1.0.nc", "CSD_merged", offset=np.nan)
+    code = fonte.main(["--file", str(heat), "--file", str(cold), "--anno", "2040",
+                       "--confini", str(_boundaries(tmp_path)), "--out-dir", str(tmp_path / "x")])
+    printed = capsys.readouterr().out
+    assert code == 0
+    assert "Ondate di calore: 26/27 Comuni con valore" in printed
+    assert "Ondate di freddo: 0/27 Comuni con valore, NON DISPONIBILE" in printed
+    manifest = json.loads((tmp_path / "x" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["items_coverage"] == {"ondate_calore": "26/27", "ondate_freddo": "0/27"}
+    notes = {entry["id"]: entry["note"] for entry in manifest["preview"]["items"]}
+    assert notes["ondate_freddo"].startswith("NON DISPONIBILE: 0/27 Comuni con valore (mancante, non zero)")
+    assert notes["ondate_calore"].startswith("26/27 Comuni con valore")
+    with (tmp_path / "x" / fonte.TABLE).open(encoding="utf-8") as stream:
+        assert all(row["ondate_freddo_valore"] == "" for row in csv.DictReader(stream))
