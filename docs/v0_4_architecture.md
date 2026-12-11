@@ -126,9 +126,10 @@ Questa è una struttura operativa incrementale, non una riscrittura completa:
 3. Gli adattatori delle fonti hanno contratti diversi. Armonizzarli richiede
    ricevute e casi di errore per fonte; non un parser universale che indovini
    unità, categorie, denominatori o anni.
-4. Il gate dedicato `scripts/check_v0_4_release.py` e il workflow manuale
-   legano la release software a commit e ambito degli asset; non certificano
-   approvazione scientifica. Il gate storico v0.3 conserva il proprio contratto.
+4. Il gate della release v0.4.0 e il relativo workflow manuale legavano la
+   release software a commit e ambito degli asset, senza certificare
+   approvazione scientifica. Sono stati rimossi a dicembre 2026 a release
+   pubblicata; restano nella storia git e nella pagina Releases di GitHub.
 
 Per lavorare sul codice: [guida sviluppatore](v0_4_developer_guide.md).
 Per la consegna parziale e il file locale degli input:

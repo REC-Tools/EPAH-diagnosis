@@ -67,6 +67,10 @@ def stale_release_claims(contents: str) -> list[str]:
             for pattern in STALE_RELEASE_CLAIMS if pattern.search(contents)]
 
 
+# Frozen release notes may cite release gates removed after publication
+# (December 2026); their links are still checked, their script names are not.
+HISTORICAL_RELEASE_NOTES = frozenset((ROOT / "docs/releases").glob("v*.md"))
+
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 SCRIPT_REFERENCE = re.compile(r"(?<![\w/])scripts/(?:[a-z0-9_]+/)*[a-z0-9_]+\.py\b")
 
@@ -86,6 +90,8 @@ def problems_for_document(path: Path) -> list[str]:
         target = (path.parent / dest).resolve()
         if not target.is_relative_to(ROOT) or not target.exists():
             errors.append(f"{path.relative_to(ROOT)}: invalid local link {dest!r}")
+    if path in HISTORICAL_RELEASE_NOTES:
+        return errors
     for match in SCRIPT_REFERENCE.finditer(contents):
         dest = match.group(0)
         if not (ROOT / dest).is_file():

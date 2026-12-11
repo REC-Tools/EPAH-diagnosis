@@ -17,7 +17,7 @@ Per ogni candidato la catena è: acquisizione o export originale → normalizzaz
 | H03, H04 | extract_nwioi_hdd_2025_v0_3.py, prepare_hdd_eurostat_2025_v0_3.py, prepare_cdd_eurostat_2025_v0_3.py | [Estrazione NetCDF](v0_3_h03_nwioi_netcdf_extraction.md) |
 | H05, ADD-HOUSING-01 | prepare_v0_3_housing_candidates.py | [Contratti di acquisizione](v0_3_epah_harmonized_three_candidates.md) |
 
-Gate: check_v0_3_evidence.py (registro EPAH) e check_v0_3_release.py (release v0.3.0).
+Gate: check_v0_3_evidence.py (registro EPAH).
 
 ## CLI unificata (fase 1)
 
