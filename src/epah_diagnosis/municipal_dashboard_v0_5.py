@@ -318,6 +318,7 @@ function valuesTable(item){
   for(const m of [...data.municipalities].sort(byCode)){
     const v=m.values[item.id],tr=el('tr');
     tr.append(el('td',null,m.name),el('td',null,m.code),el('td','n',numeric(v)?fmt.format(v.value)+unitOf(item):present(v)?String(v.value):MISSING));
+    if(v&&v.flag)tr.lastChild.append(' (attenzione)');
     t.append(tr)}
   return t;
 }
@@ -370,6 +371,11 @@ function categoryContext(item,town){
   const keys=Object.keys(counts).sort();if(!keys.length)return null;
   return el('p','ctx','Distribuzione tra i Comuni: '+keys.map(k=>k+' = '+counts[k]).join(' · '));
 }
+function caution(box,v){
+  if(v.detail)box.append(el('p','meta','Calcolo: '+v.detail));
+  if(v.flag)box.append(el('p','ctx flag','Attenzione: '+(v.note||'valore da leggere con cautela.')));
+  else if(v.note)box.append(el('p','ctx','Nota: '+v.note));
+}
 function card(item,town){
   const c=el('article','card');c.append(el('h3',null,item.name));
   const v=town.values[item.id];
@@ -377,7 +383,7 @@ function card(item,town){
   else if(!present(v)){c.append(el('p','missing','Dato mancante per questo Comune'));c.append(el('p','meta','Il dato manca: non equivale a zero.'))}
   else{
     const shown=numeric(v)?fmt.format(v.value)+(item.unit&&item.unit!=='categoria'?' '+item.unit:''):String(v.value);
-    c.append(el('p','value',shown));c.append(el('p','meta','Periodo: '+(v.year||'n.d.')));
+    c.append(el('p','value',shown));c.append(el('p','meta','Periodo: '+(v.year||'n.d.')));caution(c,v);
   }
   if(item.available){const ctx=item.unit==='categoria'||(present(v)&&!numeric(v))?categoryContext(item,town):strip(item,town);if(ctx)c.append(ctx)}
   const d=el('details');d.append(el('summary',null,'Definizione, fonte e limiti'));
@@ -415,11 +421,11 @@ function drawPreviews(town){
 function csvCell(s){s=String(s??'');return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function downloadCsv(){
   const town=data.municipalities.find(t=>t.code===$('town').value);
-  const rows=[['codice_istat','comune','indicatore_id','indicatore','valore','unita','periodo','disponibilita','fonte','stato']];
+  const rows=[['codice_istat','comune','indicatore_id','indicatore','valore','unita','periodo','disponibilita','fonte','stato','dettaglio','nota','segnala']];
   for(const i of data.indicators){const v=town.values[i.id];
-    rows.push([town.code,town.name,i.id,i.name,present(v)?v.value:'',i.unit,present(v)?v.year:'',!i.available?'serie_non_acquisita':present(v)?'valore_presente':'non_acquisito_per_comune',i.source,data.status])}
+    rows.push([town.code,town.name,i.id,i.name,present(v)?v.value:'',i.unit,present(v)?v.year:'',!i.available?'serie_non_acquisita':present(v)?'valore_presente':'non_acquisito_per_comune',i.source,data.status,v?.detail??'',v?.note??'',v?.flag?'True':''])}
   if(data.previews)for(const it of (data.previews.by_code[town.code]||[]))
-    rows.push([town.code,town.name,it.id,it.label,it.value,'',it.year,'anteprima_fonte_online',it.source,data.status]);
+    rows.push([town.code,town.name,it.id,it.label,it.value,'',it.year,'anteprima_fonte_online',it.source,data.status,it.detail??'',it.note??'',it.flag?'True':'']);
   const blob=new Blob(['﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
   const a=el('a');a.href=URL.createObjectURL(blob);a.download='epah_'+town.code+'_bozza_tecnica.csv';document.body.append(a);a.click();a.remove();
 }

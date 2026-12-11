@@ -35,6 +35,7 @@ from epah_diagnosis.visual_atlas_v0_4 import STATUS, _render_atlas, append_open_
 CODES = [f"001{i:03d}" for i in range(1, 28)]
 CIT_MISSING = ("001005", "001020")
 DEG_MISSING = ("001007",)
+FLAGGED = "001003"
 LOCAL = re.compile(r"/home/|/Users/|[A-Za-z]:\\\\?Users")
 
 
@@ -48,7 +49,9 @@ def _numeric(fonti):
     for index, code in enumerate(CODES, 1):
         if code in CIT_MISSING:
             continue  # not covered: missing, never zero
-        values[code] = {"CIT01": out.item(f"{index / 40 * 100:.1f} %".replace(".", ","), f"{index} su 40", "2025"),
+        caution = ("Pochi gruppi termici: quota instabile.", True) if code == FLAGGED else ()
+        values[code] = {"CIT01": out.item(f"{index / 40 * 100:.1f} %".replace(".", ","), f"{index} su 40", "2025",
+                                          *caution),
                         "CIT02": out.item("5,0 %", "2 su 40", "2025")}
         extra[code] = {"comb_gruppi_totali": "40", "comb_gasolio": str(index), "comb_gpl": "0", "comb_solidi": "2"}
     out.write_preview(fonti / "impianti-termici-20261207-100000", prefix="impianti-termici",
@@ -130,7 +133,7 @@ def test_series_admit_only_approved_coherent_indicators_in_registry_order(tmp_pa
     assert "sospeso" in reasons["ondate_calore"]
     cit = values["CIT01"]
     assert set(cit) == set(CODES) - set(CIT_MISSING)  # missing stays absent, never zero
-    assert cit["001010"] == {"value": 25.0, "year": "2025"}
+    assert cit["001010"] == {"value": 25.0, "year": "2025", "detail": "10 su 40"}
     assert indicators[0]["unit"] == "% dei gruppi termici" and indicators[0]["count"] == 25
     # Public text: plain warning, no operator instruction; none when the fingerprint matches.
     assert PUBLIC_WARNING in indicators[0]["description"]
@@ -148,6 +151,22 @@ def test_series_admit_only_approved_coherent_indicators_in_registry_order(tmp_pa
     # No previews at all: every open-source indicator is listed as not acquired.
     none, _, _, all_missing = atlas_series(None, register, _names())
     assert none == [] and [m["id"] for m in all_missing] == atlas_registry.open_ids()
+
+
+def test_per_municipality_caution_note_and_counts_reach_atlas_and_dashboard(tmp_path, monkeypatch):
+    fonti, register = _setup(tmp_path)
+    atlas, _, hub = _chain(tmp_path, fonti, register, monkeypatch)
+    payload = json.loads((atlas / "atlas_data.json").read_text(encoding="utf-8"))
+    town = next(t for t in payload["municipalities"] if t["code"] == FLAGGED)
+    assert town["values"]["CIT01"] == {"value": 7.5, "year": "2025", "detail": "3 su 40",
+                                       "note": "Pochi gruppi termici: quota instabile.", "flag": True}
+    page = (atlas / "index.html").read_text(encoding="utf-8")
+    assert "Pochi gruppi termici: quota instabile." in page and "caution(tr.lastChild,v)" in page
+    assert audit_bundle(hub)["status"]
+    build_dashboard(atlas, tmp_path / "comuni.html", decisions_page=False)
+    dashboard = (tmp_path / "comuni.html").read_text(encoding="utf-8")
+    for expected in ("Pochi gruppi termici: quota instabile.", "3 su 40", "caution(c,v)", "'dettaglio','nota','segnala'"):
+        assert expected in dashboard
 
 
 def _chain(tmp_path, fonti, register, monkeypatch):

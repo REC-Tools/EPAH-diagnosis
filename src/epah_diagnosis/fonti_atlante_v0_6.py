@@ -195,7 +195,7 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
     """Open-source indicators to append to the atlas, in registry order.
 
     ``registry`` maps the 27 ISTAT codes of the atlas to their names. Returns
-    (indicators, values {id: {code: {"value", "year"}}}, evidence {id: receipt},
+    (indicators, values {id: {code: {"value", "year"[, "detail", "note", "flag"]}}}, evidence {id: receipt},
     not_acquired [{"id", "nome", "comando", "motivo"}]).
     """
     from . import decisioni_indicatori_v0_5 as decisioni
@@ -270,6 +270,12 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
                 continue  # missing: absent, never zero
             year = (row.get(f"{iid}_anno") or "").strip() or block_year or "n.d."
             series[code] = {"value": data["values"][code], "year": year}
+            # Per-Comune cautions of the preview travel with the value (only when present).
+            for key, column in (("detail", "dettaglio"), ("note", "nota")):
+                if text := (row.get(f"{iid}_{column}") or "").strip():
+                    series[code][key] = text
+            if row.get(f"{iid}_segnala") == "True":
+                series[code]["flag"] = True
         source = str(block.get("source") or name)
         warning = "" if check == "coincide" else UNVERIFIED_WARNING
         note = str(declared.get("note") or "").strip()
