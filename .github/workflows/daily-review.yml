@@ -24,9 +24,10 @@ jobs:
       - run: uv sync
 
       - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
         with:
           show_full_output: true
-          GH_TOKEN: ${{ github.token }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: >-
             --max-turns 40
