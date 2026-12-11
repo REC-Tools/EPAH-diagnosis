@@ -28,7 +28,9 @@ RULE = {"cell_min": CELL_MIN, "cell_label": SUPPRESSED, "municipality_min": MUNI
         "municipality_label": INSUFFICIENT,
         "secondary_suppression": f"se in una domanda di un Comune è soppressa una sola cella, "
                                  f"anche la cella visibile più piccola è sostituita da '{SECONDARY}' "
-                                 "(altrimenti si ricaverebbe per differenza dal totale)",
+                                 "(altrimenti si ricaverebbe per differenza dal totale); si nascondono altre "
+                                 "celle, fino a tutta la domanda, se le celle soppresse sommano meno di 5 o sono "
+                                 "ricavabili",
         "insufficient_municipalities": "nessun conteggio per domanda: solo n e stato in campione_per_comune.csv"}
 
 README = f"""CONTEGGI DESCRITTIVI DEL QUESTIONARIO - BOZZA TECNICA, NON PUBBLICARE
@@ -54,13 +56,42 @@ def _write_csv(path: Path, header: list[str], rows: list[list]) -> None:
         writer.writerows(rows)
 
 
+def _recoverable(counts: dict[str, int], shown: dict[str, str | int]) -> bool:
+    """True when the total, minus the visible cells, gives away something about the "<5" cells.
+
+    Without a "n.d." cell they must not add up to fewer than CELL_MIN (nor to their maximum):
+    hiding more only in the exact-value cases would itself reveal the value.
+    """
+    labels = list(shown.values())
+    primary, secondary = labels.count(SUPPRESSED), labels.count(SECONDARY)
+    if not primary:
+        return False
+    visible = [v for v in labels if isinstance(v, int)]
+    total = sum(counts.values())
+    hidden = total - sum(visible)
+    if not secondary and (hidden < CELL_MIN or hidden == primary * (CELL_MIN - 1)):
+        return True
+    ceiling = min(visible, default=total)  # a "n.d." cell was never larger than a visible one
+    low = max(0, hidden - (primary - 1) * (CELL_MIN - 1) - secondary * ceiling)
+    high = min(CELL_MIN - 1, hidden - secondary * CELL_MIN)
+    return low >= high
+
+
 def suppress(counts: dict[str, int]) -> dict[str, str | int]:
     """Apply primary (<5) and secondary suppression to one question's counts."""
     shown: dict[str, str | int] = {k: (v if v >= CELL_MIN else SUPPRESSED) for k, v in counts.items()}
     hidden = [k for k, v in shown.items() if v == SUPPRESSED]
     visible = [k for k, v in shown.items() if v != SUPPRESSED]
     if len(hidden) == 1 and visible:
-        shown[min(visible, key=lambda k: counts[k])] = SECONDARY
+        smallest = min(visible, key=lambda k: counts[k])
+        shown[smallest] = SECONDARY
+        visible.remove(smallest)
+    while visible and _recoverable(counts, shown):
+        smallest = min(visible, key=lambda k: counts[k])
+        shown[smallest] = SECONDARY
+        visible.remove(smallest)
+    if _recoverable(counts, shown):  # nothing left to hide: withhold the whole question
+        return dict.fromkeys(counts, SECONDARY)
     return shown
 
 
