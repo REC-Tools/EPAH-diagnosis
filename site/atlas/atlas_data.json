@@ -405,6 +405,233 @@
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
       }
+    },
+    {
+      "id": "APE_A",
+      "name": "APE residenziali validi in classe A4–A1 (migliori di B)",
+      "unit": "% dei certificati APE validi",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti ape-ab), approvato per l'atlante dal manutentore il 2026-12-07 (scelta: solo A4–A1 (classe B esclusa)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Lettura \"higher than B\" = B esclusa. Descrive certificati APE, non abitazioni: un edificio può averne più d'uno e molte abitazioni non ne hanno. Filtro residenziale del produttore (flag S) non verificato; solo APE validi alla data della fotografia. Approssima l'indicatore aggiuntivo EPAH \"EPC bands of dwelling higher than B\" (Handbook 1, Facilities/Housing). Decisione aperta del gruppo di lavoro: \"higher than B\" esclude o include la classe B? Per questo sono mostrate entrambe le quote. Bozza tecnica, nessuna graduatoria.",
+      "source": "Regione Piemonte, APE (SICEE) tramite epah sources acquire ape · epah fonti ape-ab · anteprima ape-ab-20261207-150920",
+      "available": true,
+      "count": 25,
+      "years": [
+        "2026-12-04"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti ape-ab",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti ape-ab)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "APE residenziali validi in classe A4–A1 (migliori di B) (% dei certificati APE validi); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti ape-ab'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "CIT01",
+      "name": "Gruppi termici a gasolio o GPL",
+      "unit": "% dei gruppi termici",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti impianti-termici), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Approssima l'indicatore EPAH 'famiglie con sole caldaie a gasolio, stufe a legna, caldaie a gas tradizionali' (Handbook EPAH 1) per la parte gasolio/GPL. Conta gruppi termici registrati nel CIT, non famiglie né abitazioni: una casa può averne più d'uno o nessuno registrato. Livello comunale. Denominatore: tutti i gruppi nelle dieci categorie della fonte, 'altro' compreso.",
+      "source": "Catasto Impianti Termici Regione Piemonte (dati.gov.it) · epah fonti impianti-termici · anteprima impianti-termici-20261207-154008",
+      "available": true,
+      "count": 26,
+      "years": [
+        "2026"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti impianti-termici",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti impianti-termici)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Gruppi termici a gasolio o GPL (% dei gruppi termici); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti impianti-termici'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "CIT02",
+      "name": "Gruppi termici a combustibili solidi",
+      "unit": "% dei gruppi termici",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti impianti-termici), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Approssima la parte 'stufe a legna' dello stesso indicatore EPAH: pellet, tronchetti, cippato, biomassa e carbone. Conta gruppi termici registrati nel CIT, non famiglie né abitazioni: una casa può averne più d'uno o nessuno registrato. Livello comunale. Non dice se il generatore è l'unico riscaldamento della casa.",
+      "source": "Catasto Impianti Termici Regione Piemonte (dati.gov.it) · epah fonti impianti-termici · anteprima impianti-termici-20261207-154008",
+      "available": true,
+      "count": 26,
+      "years": [
+        "2026"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti impianti-termici",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti impianti-termici)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Gruppi termici a combustibili solidi (% dei gruppi termici); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti impianti-termici'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "CIT03",
+      "name": "Gruppi termici con almeno 20 anni",
+      "unit": "% dei gruppi termici (valore minimo)",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti impianti-termici), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive l'età degli impianti (indicatore EPAH 'Ownership of heating and cooling systems'). Conta gruppi termici registrati nel CIT, non famiglie né abitazioni: una casa può averne più d'uno o nessuno registrato. Livello comunale. L'età non prova inefficienza. Le classi di installazione sono di 5-10 anni: il valore è il minimo certo, l'intervallo è nel dettaglio.",
+      "source": "Catasto Impianti Termici Regione Piemonte (dati.gov.it) · epah fonti impianti-termici · anteprima impianti-termici-20261207-154008",
+      "available": true,
+      "count": 26,
+      "years": [
+        "2026"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti impianti-termici",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti impianti-termici)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Gruppi termici con almeno 20 anni (% dei gruppi termici (valore minimo)); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti impianti-termici'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "ondate_calore",
+      "name": "Giorni di ondata di calore all'anno (proiezione)",
+      "unit": "giorni/anno (proiezione)",
+      "family": "Clima",
+      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare. Impronta dei dati non ancora registrata nel registro delle decisioni (epah decisioni approva sul PC).",
+      "source": "Copernicus C3S, Heat waves and cold spells in Europe (proiezioni EURO-CORDEX) · epah fonti ondate-calore-freddo · anteprima ondate-calore-freddo-20261207-152804",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2030 (media 30 anni)"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti ondate-calore-freddo",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti ondate-calore-freddo)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Giorni di ondata di calore all'anno (proiezione) (giorni/anno (proiezione)); indicatore da fonte aperta, gruppo Clima.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti ondate-calore-freddo'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "ATA",
+      "name": "Comune ad alta tensione abitativa (CIPE 2003)",
+      "unit": "categoria",
+      "family": "Abitazione",
+      "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classificazione amministrativa regionale: descrive in parte l'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), perché nei Comuni ATA valgono regole specifiche su canone concordato e agevolazioni; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2003"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti tensione-abitativa",
+      "categories": [
+        "No"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti tensione-abitativa)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Comune ad alta tensione abitativa (CIPE 2003) (categoria); indicatore da fonte aperta, gruppo Abitazione.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti tensione-abitativa'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Abitazione",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "ADA",
+      "name": "Classe di disagio abitativo (DGR 2019)",
+      "unit": "categoria",
+      "family": "Abitazione",
+      "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classe come scritta nella fonte regionale: descrive il contesto abitativo legato all'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), non lo misura; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2019"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti tensione-abitativa",
+      "categories": [
+        "BDA",
+        "MDA"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti tensione-abitativa)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Classe di disagio abitativo (DGR 2019) (categoria); indicatore da fonte aperta, gruppo Abitazione.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti tensione-abitativa'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Abitazione",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "degurba",
+      "name": "Grado di urbanizzazione (DEGURBA, Eurostat)",
+      "unit": "categoria",
+      "family": "Territorio",
+      "description": "Indicatore da fonte aperta (epah fonti urbanizzazione), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrittore territoriale del Comune intero secondo Eurostat: non misura la povertà energetica. La dashboard EPAH divide alcuni indicatori per questa classe; un eventuale confronto userà il valore nazionale italiano della classe, mai come valore del Comune.",
+      "source": "Eurostat, unità amministrative locali (LAU) e grado di urbanizzazione (DEGURBA), LAU 2024 · epah fonti urbanizzazione · anteprima urbanizzazione-20261207-154014",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2024"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti urbanizzazione",
+      "categories": [
+        "Piccole città e sobborghi (2)",
+        "Aree rurali (3)"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti urbanizzazione)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Grado di urbanizzazione (DEGURBA, Eurostat) (categoria); indicatore da fonte aperta, gruppo Territorio.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti urbanizzazione'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Territorio",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
     }
   ],
   "municipalities": [
@@ -473,6 +700,38 @@
           "numerator": "702",
           "denominator": "851",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 1.0,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 14.772727272727273,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 1.1363636363636365,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 38.56382978723404,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.536,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -541,6 +800,38 @@
           "numerator": "286",
           "denominator": "577",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 13.793103448275861,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 87.6923076923077,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 3.8461538461538463,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 28.830645161290324,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 13.909,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -609,6 +900,38 @@
           "numerator": "323",
           "denominator": "461",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 9.58904109589041,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 88.0,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 6.0,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 12.676056338028168,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.536,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -677,6 +1000,38 @@
           "numerator": "1786",
           "denominator": "6221",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 9.81516889738687,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 20.28094820017559,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 3.336259877085163,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 28.367944621938236,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 13.909,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "MDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Piccole città e sobborghi (2)",
+          "year": "2024"
         }
       }
     },
@@ -745,6 +1100,38 @@
           "numerator": "668",
           "denominator": "912",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 6.2015503875969,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 83.60655737704919,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 13.114754098360656,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 13.77551020408163,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 13.909,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -813,6 +1200,38 @@
           "numerator": "804",
           "denominator": "901",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 6.962025316455696,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 90.2654867256637,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 7.079646017699115,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 26.582278481012654,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 8.018,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -881,6 +1300,38 @@
           "numerator": "175",
           "denominator": "283",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 3.571428571428571,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 91.11111111111111,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 6.666666666666667,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 38.139534883720934,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 13.909,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -949,6 +1400,38 @@
           "numerator": "157",
           "denominator": "271",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 8.620689655172415,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 85.9375,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 10.9375,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 41.0,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 13.909,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1017,6 +1500,38 @@
           "numerator": "290",
           "denominator": "444",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 7.894736842105263,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 80.0,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 12.857142857142856,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 27.27272727272727,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 13.909,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1085,6 +1600,38 @@
           "numerator": "1984",
           "denominator": "6390",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 6.366366366366366,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 10.772626931567329,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 2.251655629139073,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 25.668330560177484,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.536,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "MDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Piccole città e sobborghi (2)",
+          "year": "2024"
         }
       }
     },
@@ -1153,6 +1700,38 @@
           "numerator": "991",
           "denominator": "2447",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 3.7894736842105265,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 9.880239520958083,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 4.04191616766467,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 31.763590391908973,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.795,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1221,6 +1800,38 @@
           "numerator": "790",
           "denominator": "932",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 16.417910447761194,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 80.58252427184466,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 11.650485436893204,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 44.747899159663866,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 14.389,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1289,6 +1900,38 @@
           "numerator": "289",
           "denominator": "318",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 4.761904761904762,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 66.66666666666666,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 33.33333333333333,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 100.0,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 14.389,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1350,6 +1993,34 @@
           "numerator": "223",
           "denominator": "453",
           "universe": "census_dwellings_2023"
+        },
+        "CIT01": {
+          "value": 7.333333333333333,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 3.3333333333333335,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 31.944444444444443,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.795,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1411,6 +2082,34 @@
           "numerator": "2397",
           "denominator": "3098",
           "universe": "census_dwellings_2023"
+        },
+        "CIT01": {
+          "value": 32.58426966292135,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 4.044943820224719,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 21.88679245283019,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 9.471,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1479,6 +2178,38 @@
           "numerator": "498",
           "denominator": "567",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 0.0,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 76.19047619047619,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 23.809523809523807,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 42.68292682926829,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 7.541,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1547,6 +2278,38 @@
           "numerator": "161",
           "denominator": "483",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 13.157894736842104,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 12.432432432432433,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 3.783783783783784,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 34.935064935064936,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.536,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1615,6 +2378,26 @@
           "numerator": "2012",
           "denominator": "3490",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 4.317789291882556,
+          "year": "2026-12-04"
+        },
+        "ondate_calore": {
+          "value": 12.536,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1683,6 +2466,38 @@
           "numerator": "295",
           "denominator": "628",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 13.750000000000002,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 51.85185185185185,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 2.4691358024691357,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 40.0,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.536,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1751,6 +2566,38 @@
           "numerator": "263",
           "denominator": "486",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 2.4096385542168677,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 84.21052631578947,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 14.035087719298245,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 44.84536082474227,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 10.681,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1819,6 +2666,38 @@
           "numerator": "599",
           "denominator": "644",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 1.3513513513513513,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 50.0,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 33.33333333333333,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 33.33333333333333,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 10.681,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1887,6 +2766,38 @@
           "numerator": "418",
           "denominator": "1527",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 6.58682634730539,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 15.781487101669194,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 2.4279210925644916,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 23.204419889502763,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.795,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -1955,6 +2866,38 @@
           "numerator": "1153",
           "denominator": "1323",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 1.2269938650306749,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 90.17857142857143,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 6.25,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 37.17948717948718,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.096,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -2023,6 +2966,38 @@
           "numerator": "119",
           "denominator": "282",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 8.88888888888889,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 39.473684210526315,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 6.578947368421052,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 29.92125984251969,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 12.536,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -2091,6 +3066,38 @@
           "numerator": "863",
           "denominator": "1320",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 3.1963470319634704,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 16.27906976744186,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 3.488372093023256,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 17.911877394636015,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 10.681,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
     },
@@ -2159,6 +3166,38 @@
           "numerator": "653",
           "denominator": "1949",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 12.723214285714285,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 15.563298490127758,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 2.5551684088269457,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 22.196598443355434,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 13.909,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Piccole città e sobborghi (2)",
+          "year": "2024"
         }
       }
     },
@@ -2227,8 +3266,48 @@
           "numerator": "929",
           "denominator": "998",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 0.9174311926605505,
+          "year": "2026-12-04"
+        },
+        "CIT01": {
+          "value": 86.48648648648648,
+          "year": "2026"
+        },
+        "CIT02": {
+          "value": 13.513513513513514,
+          "year": "2026"
+        },
+        "CIT03": {
+          "value": 40.44117647058824,
+          "year": "2026"
+        },
+        "ondate_calore": {
+          "value": 9.842,
+          "year": "2030 (media 30 anni)"
+        },
+        "ATA": {
+          "value": "No",
+          "year": "2003"
+        },
+        "ADA": {
+          "value": "BDA",
+          "year": "2019"
+        },
+        "degurba": {
+          "value": "Aree rurali (3)",
+          "year": "2024"
         }
       }
+    }
+  ],
+  "open_indicators_not_acquired": [
+    {
+      "id": "ondate_freddo",
+      "nome": "Giorni di ondata di freddo all'anno (proiezione)",
+      "comando": "epah fonti ondate-calore-freddo",
+      "motivo": "dato mancante per tutti i Comuni"
     }
   ],
   "editorial_catalog_version": "0.4-editorial-crosswalk-1",
@@ -2485,12 +3564,140 @@
           "001165",
           "001288"
         ]
+      },
+      "APE_A": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "CIT01": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "CIT02": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "CIT03": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "ondate_calore": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "ATA": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "ADA": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "degurba": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
       }
     }
   },
   "distribution_policy": {
     "numeric": "27 municipality names, ascending ISTAT code, independent of values",
-    "categorical": "SNAI classes A-F, raw municipality counts (sum=27)",
+    "categorical": "SNAI classes A-F, raw municipality counts (sum=27); open-source categorical indicators: counts per declared category plus missing (sum=27)",
     "median": "unweighted descriptive statistic, never a risk threshold",
     "chart_profiles": {
       "population_65_plus": {
@@ -3100,6 +4307,370 @@
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "APE_A": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 6.366366366366366,
+        "municipalities_with_value": 25,
+        "missing_municipalities": [
+          "001133",
+          "001134"
+        ],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "CIT01": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 59.25925925925925,
+        "municipalities_with_value": 26,
+        "missing_municipalities": [
+          "001199"
+        ],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "CIT02": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 6.125,
+        "municipalities_with_value": 26,
+        "missing_municipalities": [
+          "001199"
+        ],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "CIT03": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 31.85401741817671,
+        "municipalities_with_value": 26,
+        "missing_municipalities": [
+          "001199"
+        ],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "ondate_calore": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 12.536,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "ATA": {
+        "category": "categorical",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "declared_categories",
+        "names_displayed": 0,
+        "median_unweighted_descriptive": null,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "category_counts": {
+          "No": 27
+        },
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "ADA": {
+        "category": "categorical",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "declared_categories",
+        "names_displayed": 0,
+        "median_unweighted_descriptive": null,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "category_counts": {
+          "BDA": 25,
+          "MDA": 2
+        },
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "degurba": {
+        "category": "categorical",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "declared_categories",
+        "names_displayed": 0,
+        "median_unweighted_descriptive": null,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "category_counts": {
+          "Piccole città e sobborghi (2)": 3,
+          "Aree rurali (3)": 24
+        },
         "same_values_as_atlas": true,
         "scientific_approval": false,
         "publication_allowed": false,

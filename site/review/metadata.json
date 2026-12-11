@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 432,
+  "observations": 648,
   "municipalities": 27,
   "indicators": [
     {
@@ -129,6 +129,70 @@
       "municipalities": 27,
       "reference_periods": [
         "2023-12-31"
+      ]
+    },
+    {
+      "indicator_id": "APE_A",
+      "available": true,
+      "municipalities": 25,
+      "reference_periods": [
+        "2026-12-04"
+      ]
+    },
+    {
+      "indicator_id": "CIT01",
+      "available": true,
+      "municipalities": 26,
+      "reference_periods": [
+        "2026"
+      ]
+    },
+    {
+      "indicator_id": "CIT02",
+      "available": true,
+      "municipalities": 26,
+      "reference_periods": [
+        "2026"
+      ]
+    },
+    {
+      "indicator_id": "CIT03",
+      "available": true,
+      "municipalities": 26,
+      "reference_periods": [
+        "2026"
+      ]
+    },
+    {
+      "indicator_id": "ondate_calore",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2030 (media 30 anni)"
+      ]
+    },
+    {
+      "indicator_id": "ATA",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2003"
+      ]
+    },
+    {
+      "indicator_id": "ADA",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2019"
+      ]
+    },
+    {
+      "indicator_id": "degurba",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
       ]
     }
   ],

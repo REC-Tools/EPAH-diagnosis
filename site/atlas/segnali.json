@@ -226,12 +226,6 @@
       "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
     },
     {
-      "id": "ondate_freddo",
-      "nome": "Giorni di ondata di freddo all'anno (proiezione)",
-      "origine": "fonte aperta: ondate-calore-freddo",
-      "motivo": "solo 0 Comuni con un valore numerico"
-    },
-    {
       "id": "ADA",
       "nome": "Classe di disagio abitativo (DGR 2019)",
       "origine": "fonte aperta: tensione-abitativa",
