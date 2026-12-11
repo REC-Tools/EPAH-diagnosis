@@ -488,6 +488,14 @@ def main(argv=None) -> int:
     except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     print(f"v0.4 technical atlas (NOT for publication): {out / 'index.html'}")
+    from .fonti_atlante_v0_6 import fingerprint_reminder
+    manifest = json.loads((out / "atlas_manifest.json").read_text(encoding="utf-8"))
+    for line in fingerprint_reminder(
+            manifest.get("input_evidence", {}),
+            fonti_dir=str(args.fonti_dir) if args.fonti_dir and
+            args.fonti_dir.resolve() != (ROOT / "work" / "fonti").resolve() else None,
+            registro=str(args.decisions) if args.decisions else None):
+        print(line, file=sys.stderr)
     return 0
 
 
