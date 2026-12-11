@@ -1,6 +1,6 @@
 # Segnali per scegliere i Comuni del questionario
 
-Pagina `atlas/segnali.html` (con `atlas/segnali.json`), scritta insieme alla pagina
+Pagina `atlas/segnali.html` (con `atlas/segnali.json` e `atlas/segnali.csv`), scritta insieme alla pagina
 Decisioni quando si genera la Dashboard per Comune (`epah dashboard comuni`,
 `epah aggiorna`) e pubblicata con `epah sito prepara`.
 
@@ -26,6 +26,18 @@ questionario alle famiglie (Task 4 del piano di lavoro).
   I segnali **non si sommano, non si contano e non formano una graduatoria**.
 - Gli indicatori di contesto o senza verso sono elencati come non usati.
   Un valore mancante è scritto "dato mancante", mai zero.
+
+## Stampa e CSV
+
+- **Stampa** (dal browser, "Stampa"): A4 orizzontale. La tabella è divisa in blocchi di 7
+  indicatori, un blocco per foglio, con l'avviso di bozza tecnica ripetuto nell'intestazione.
+- **CSV** (`segnali.csv`, collegato dalla pagina): una riga per Comune e indicatore usato,
+  in ordine di codice ISTAT, senza totali né conteggi. Separatore `;`, virgola decimale,
+  UTF-8 con BOM per Excel su Windows. Valori non arrotondati; "dato mancante" dove non c'è il
+  valore, mai zero; i testi che inizierebbero una formula sono preceduti da un apostrofo.
+  La colonna `stato` ripete che si tratta di una bozza tecnica.
+- Il riquadro "Cosa non è coperto" elenca gli indicatori non usati, con il motivo, e i Comuni
+  senza valore per ciascun indicatore usato.
 
 La scelta dei Comuni spetta all'Unione Montana. Gli indicatori descrivono il
 territorio, non misurano la povertà energetica delle famiglie. Lo stato resta

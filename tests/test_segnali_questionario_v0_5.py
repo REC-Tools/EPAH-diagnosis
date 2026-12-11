@@ -1,6 +1,8 @@
 """Synthetic regressions for the page "Segnali per il questionario" (atlas/segnali.html)."""
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
 
@@ -162,3 +164,85 @@ def test_invalid_direction_register_is_refused(tmp_path):
 def test_repository_direction_register_is_valid():
     versi = segnali.load_versi()
     assert versi["deciso_da"] and versi["versi"]["APE_A"]["verso"] == "lower"
+
+
+def _read_csv(atlas):
+    raw = (atlas / segnali.CSV_FILE).read_bytes()
+    assert raw.startswith(b"\xef\xbb\xbf")  # BOM: Excel on Windows reads the accents
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";"))
+
+
+def test_csv_one_row_per_town_and_indicator_by_istat_code_without_totals(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    path = atlas / "atlas_data.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    for town in payload["municipalities"]:
+        town["values"]["anziani"]["year"] = "2025"
+        if town["code"] == "001001":
+            town["values"]["anziani"]["value"] = 10.125
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    page = segnali.build(atlas, catalog_path=_catalog(tmp_path))
+    rows = _read_csv(atlas)
+
+    assert list(rows[0]) == ["codice_istat", "comune", "indicatore_id", "indicatore", "valore", "unita",
+                             "periodo", "segnale", "criterio", "origine", "stato"]
+    assert [(r["codice_istat"], r["indicatore_id"]) for r in rows] == [
+        (f"00100{i}", iid) for i in range(1, 6) for iid in ("anziani", "tempo")]
+    assert rows[0]["valore"] == "10,125" and rows[0]["periodo"] == "2025" and rows[0]["segnale"] == "no"
+    assert rows[8]["segnale"] == "sì" and rows[8]["criterio"] == "soglia ≥ 40 %"
+    missing = next(r for r in rows if r["codice_istat"] == "001002" and r["indicatore_id"] == "tempo")
+    assert missing["valore"] == missing["segnale"] == missing["periodo"] == "dato mancante"
+    assert {r["stato"] for r in rows} == {"bozza tecnica · technical_draft_do_not_publish"}
+    text = page.read_text(encoding="utf-8")
+    assert f'href="{segnali.CSV_FILE}"' in text
+    assert json.loads((atlas / segnali.MANIFEST).read_text(encoding="utf-8"))["csv"] == segnali.CSV_FILE
+
+
+def test_csv_neutralises_spreadsheet_formulas_but_keeps_negative_numbers(tmp_path):
+    atlas = _atlas(tmp_path, {1: (-10.5, 5.0), 2: (20.0, 6.0), 3: (30.0, 15.0), 4: (40.0, 25.0)})
+    path = atlas / "atlas_data.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["indicators"][0]["name"] = '=HYPERLINK("x")'
+    payload["municipalities"][-1]["name"] = "@SUM(A1)"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    segnali.build(atlas, catalog_path=_catalog(tmp_path))
+    first = _read_csv(atlas)[0]
+    assert first["comune"] == "'@SUM(A1)" and first["indicatore"] == "'=HYPERLINK(\"x\")"
+    assert first["valore"] == "-10,5"
+
+
+def test_foreign_csv_is_not_overwritten(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    (atlas / segnali.CSV_FILE).write_text("mio", encoding="utf-8")
+    with pytest.raises(FileExistsError):
+        segnali.build(atlas, catalog_path=_catalog(tmp_path))
+    assert (atlas / segnali.CSV_FILE).read_text(encoding="utf-8") == "mio"
+    assert not (atlas / segnali.PAGE).exists()
+
+
+def test_page_states_missing_data_and_has_a4_print_layout(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    text = segnali.build(atlas, catalog_path=_catalog(tmp_path)).read_text(encoding="utf-8")
+    block = text[text.index('id="non-coperto"'):text.index("</section>", text.index('id="non-coperto"'))]
+    assert "Tempo: senza valore per Comune 2 (001002)" in block
+    assert "Anziani &lt;65+&gt;: senza valore" not in block
+    assert text.count("Altitudine: verso") == 1  # excluded indicators are listed once
+    assert "@page{size:A4 landscape" in text and "@media print" in text
+    printed = text[text.index('<div class="print-only">'):text.index('id="non-coperto"')]
+    assert "BOZZA TECNICA" in printed.split("</thead>")[0]  # repeated on every printed sheet
+    assert "non si sommano" in printed.split("</thead>")[0]
+    assert printed.index("001001") < printed.index("001005") and "dato mancante" in printed
+
+
+def test_print_tables_split_many_indicators(tmp_path):
+    atlas = _atlas(tmp_path, VALUES)
+    path = atlas / "atlas_data.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    for n in range(10):
+        payload["indicators"].append({"id": f"x{n}", "name": f"Extra {n}", "unit": "%"})
+        for i, town in enumerate(payload["municipalities"]):
+            town["values"][f"x{n}"] = {"value": float(i)}
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    versi = _versi(tmp_path, {f"x{n}": {"verso": "higher"} for n in range(10)})
+    text = segnali.build(atlas, catalog_path=_catalog(tmp_path), versi_path=versi).read_text(encoding="utf-8")
+    assert text.count('<table class="print-table">') == 2  # 12 indicators, 7 per sheet
