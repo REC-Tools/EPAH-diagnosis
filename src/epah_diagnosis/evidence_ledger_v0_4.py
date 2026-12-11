@@ -12,6 +12,7 @@ import json
 from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 from epah_diagnosis.editorial_catalog_v0_4 import check_layout, snapshot
 from epah_diagnosis.brand_v0_5 import branded
+from epah_diagnosis import brand_v0_5 as brand
 
 FILES = ("evidence_ledger.json", "evidence_ledger.html")
 STATUS = "technical_draft_do_not_publish"
@@ -120,11 +121,11 @@ def html(ledger: dict) -> str:
                                                for k, v in lines) + '</dl></section>')
     return ('<!doctype html><html lang="it"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Registro delle evidenze v0.4</title><style>'
+            f'<title>Registro delle evidenze {brand.VERSION_LABEL}</title><style>'
             'body{font:1rem/1.5 system-ui;max-width:70rem;margin:auto;padding:1.5rem;color:#17354a}'
             'section{border-top:1px solid #ccd;padding:1rem 0}dt{font-weight:bold}dd{margin:0 0 .6rem;overflow-wrap:anywhere}'
-            '</style><h1>Registro delle evidenze v0.4</h1>'
-            '<p><strong>BOZZA TECNICA - NON PUBBLICARE.</strong> Nessuna approvazione scientifica.</p>'
+            f'</style><h1>Registro delle evidenze {brand.VERSION_LABEL}</h1>'
+            f'<p><strong>{brand.DRAFT}.</strong> Nessuna approvazione scientifica.</p>'
             '<p>Non acquisito non significa zero, non disponibile alla fonte o non applicabile. '
             'I checksum dichiarati non certificano gli originali.</p>'
             '<p><a href="evidence_ledger.json">Registro completo JSON: ricevute e denominatori documentati per Comune</a></p>'

@@ -142,9 +142,9 @@ main{max-width:860px;margin:0 auto;padding:16px}h2{font-size:1.2rem;margin:24px 
 .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
 .go{font-size:1.1rem;font-weight:600;border-left:4px solid __AMBER__;padding-left:10px}
 </style></head><body>
-<header><h1>Indicatori da fonti aperte</h1><p>EPAH Technical Assistance · Sinergie in Canavese · uso interno tecnico</p></header>
+<header><h1>Indicatori da fonti aperte</h1><p>Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese</p></header>
 <main>
-<p class="banner"><strong>BOZZA TECNICA — NON PUBBLICARE.</strong> __NOTE__ Nessuna classifica, nessun punteggio, nessuna prevalenza di povertà energetica. Un dato mancante non vale zero.</p>
+<p class="banner"><strong>BOZZA TECNICA · dati non validati, non usare per decisioni.</strong> __NOTE__ Nessuna classifica, nessun punteggio, nessuna prevalenza di povertà energetica. Un dato mancante non vale zero.</p>
 <section class="panel"><p class="go"><a href="index.html">Apri l'atlante dei 27 Comuni</a>: gli indicatori da fonti aperte sono lì, dopo gli altri, nell'ordine del registro <code>config/atlas_indicators.json</code>.</p>
 __LISTS__
 <p class="meta">__BACK__</p></section>

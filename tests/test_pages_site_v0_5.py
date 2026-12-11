@@ -72,7 +72,7 @@ def test_home_welcome_is_bilingual_and_links_only_existing_pages(tmp_path):
     for text in ("Technical draft, not validated scientifically, do not use for decisions.",
                  "Bozza tecnica", "do not measure the energy poverty of households",
                  "non misurano la povertà energetica delle famiglie",
-                 "EPAH Technical Assistance, 27 municipalities of the Green Community Sinergie in Canavese",
+                 "EPAH Technical Assistance 26-IT-Unione-TA26, 27 municipalities of the Green Community Sinergie in Canavese",
                  "no composite score", "Unione Montana"):
         assert text in block
     assert "'" not in block.replace("&#x27;", "")  # apostrophes are escaped

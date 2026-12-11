@@ -425,9 +425,9 @@ nav ul{columns:2 260px;margin:6px 0;padding-left:20px}
 #copied{min-height:1.2em}
 @media print{.buttons,.copy{display:none}details{display:block}}
 </style></head><body>
-<header><h1>Decisioni sugli indicatori</h1><p>EPAH Technical Assistance · Sinergie in Canavese · pagina dell'atlante dei 27 Comuni · uso interno tecnico</p></header>
+<header><h1>Decisioni sugli indicatori</h1><p>Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese · atlante dei 27 Comuni</p></header>
 <main>
-<p class="banner"><strong>BOZZA TECNICA — NON PUBBLICARE.</strong> Decisioni tecniche del manutentore, non approvazione scientifica. Nessuna classifica, nessun punteggio, nessuna prevalenza di povertà energetica.</p>
+<p class="banner"><strong>BOZZA TECNICA · dati non validati, non usare per decisioni.</strong> Decisioni tecniche del manutentore, non approvazione scientifica. Nessuna classifica, nessun punteggio, nessuna prevalenza di povertà energetica.</p>
 <section class="panel"><h2 style="margin-top:0">Come si decide</h2>
 <p>Questa pagina non scrive nel registro (<code>__REGISTRY__</code>): il sito è statico. I pulsanti <strong>Approva</strong>, <strong>Sospendi</strong> e <strong>Respingi</strong> aprono su GitHub il modulo "Decisione su un indicatore" già compilato, da controllare e inviare. La decisione vale quando il manutentore la registra sul PC con <code>epah decisioni</code> (blocco "Oppure dal PC") e salva il registro nel repository.</p>
 <p class="meta">__STATE__</p>

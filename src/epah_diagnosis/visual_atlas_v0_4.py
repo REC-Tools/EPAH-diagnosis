@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
 import json
+from epah_diagnosis import brand_v0_5 as brand
 from epah_diagnosis.directory_publication import publish_directory
 from pathlib import Path
 import shutil
@@ -324,10 +325,12 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
         'La mediana è descrittiva, non una soglia di rischio. '
         'Per SNAI e per gli altri indicatori a categorie sono mostrati conteggi per '
         'categoria, non punteggi: i colori indicano categorie, non priorità.</p>')
-    html = html.replace("Atlante territoriale v0.3", "Atlante territoriale v0.4")
+    html = html.replace("Atlante territoriale v0.3", "Atlante territoriale " + brand.VERSION_LABEL)
     html = html.replace('Indicatori previsti<strong id="total">13</strong>',
                         f'Indicatori previsti<strong id="total">{len(payload["indicators"])}</strong>')
-    html = html.replace("EPAH v0.3 · Uso interno", "EPAH v0.4 · Uso interno")
+    html = html.replace("EPAH v0.3 · Uso interno FERVORES / Unione Montana",
+                        f"EPAH {brand.VERSION_LABEL} · {brand.PROJECT}")
+    html = html.replace("<strong>BOZZA TECNICA — NON PUBBLICARE.</strong>", f"<strong>{brand.DRAFT}.</strong>")
     if 'Indicatori previsti<strong id="total">13</strong>' in html:
         raise ValueError("Atlas HTML inventory was not updated")
     # Step 7 applies exclusively to the v0.4 rendered HTML. The v0.3
@@ -385,7 +388,7 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     (stage / "atlas_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     (stage / "README_REVIEW.txt").write_text(
-        "EPAH v0.4 ATLANTE TECNICO — NON PUBBLICARE\n"
+        f"EPAH {brand.VERSION_LABEL} ATLANTE TECNICO — {brand.DRAFT}\n{brand.PROJECT}\n"
         f"{len(payload['indicators'])} slot: 9 indicatori pilota, 4 candidati v0.3, "
         "3 slot nuovi H04/H05/ADD-HOUSING-01"
         + (f", {extra} indicatori da fonti aperte di config/atlas_indicators.json" if extra else "")
