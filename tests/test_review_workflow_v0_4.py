@@ -238,3 +238,20 @@ def test_outputs_run_tells_the_maintainer_which_fingerprint_to_register(tmp_path
     assert code == 0
     assert json.loads(shown.out)["scientific_approval"] is False  # stdout stays pure JSON
     assert "epah decisioni approva impianti-termici" in shown.err
+
+
+def test_atlas_command_prints_the_fingerprint_reminder_on_stderr(tmp_path, monkeypatch, capsys):
+    """The atlas stage runs as its own script: its reminder must not crash after the build."""
+    from epah_diagnosis import visual_atlas_v0_4 as atlas
+
+    evidence = {"CIT01": {"command": "epah fonti impianti-termici", "decision_fingerprint": "non_registrata",
+                          "decision": {"scelta": "", "voci_approvate": [], "ruolo": "manutentore"}}}
+
+    def fake_build(bundle, out_dir, **options):
+        out_dir.mkdir()
+        (out_dir / "atlas_manifest.json").write_text(json.dumps({"input_evidence": evidence}), encoding="utf-8")
+        return out_dir
+
+    monkeypatch.setattr(atlas, "build", fake_build)
+    assert atlas.main(["--out-dir", str(tmp_path / "atlas")]) == 0
+    assert "epah decisioni approva impianti-termici" in capsys.readouterr().err

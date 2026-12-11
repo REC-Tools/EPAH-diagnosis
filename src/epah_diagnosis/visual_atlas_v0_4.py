@@ -21,6 +21,7 @@ import json
 from epah_diagnosis.directory_publication import publish_directory
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 
 from epah_diagnosis import visual_atlas_v0_3 as v3
