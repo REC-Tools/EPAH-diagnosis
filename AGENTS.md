@@ -5,12 +5,50 @@ Software stable version is v0.5.0 (source only); territorial outputs remain unap
 
 ## Mission
 Improve the **quality, usability, testability and reproducibility** of the
-v0.4 technical outputs (HTML atlas, PDF, municipal sheets, CSV, charts, maps).
+technical outputs (HTML atlas, per-Comune dashboard, PDF and CSV municipal
+sheets, charts, maps, GitHub Pages site). Current goal: a clean **v0.6** with
+readable sheets, all approved indicators in one atlas and a tidy site to show
+EPAH. Field analyses (household questionnaire) start from January 2027.
 Work in small, reviewable increments. Every proposal must help an identifiable
 reader and be testable without real local raw data.
 
+## Quick orientation (read this before exploring)
+- Code: `src/epah_diagnosis/` (CLI entry point `epah`, see `workflow_cli.py`).
+  Commands and scripts: `README.md`, `scripts/README.md`, `docs/index.md`.
+- Indicators: approved list and reading directions in
+  `docs/v0_5_decisioni_indicatori.md`; atlas entries in
+  `config/atlas_indicators.json`; how to add one in
+  `docs/v0_6_aggiungere_indicatore.md`.
+- CI map: `docs/ci_workflows.md`. Pages: `docs/v0_5_github_pages.md`.
+- Real data never lives in the repo: it stays in `work/` on the maintainer's
+  computer (excluded from Git). Use synthetic examples
+  (`epah examples synthetic`) for tests and evidence.
+
+## How work is organised
+- The backlog lives in **GitHub issues** on this repository, grouped by the
+  milestone of the next version (currently v0.6) and by labels (`T2-indicatori`,
+  `T3-dashboard`, `T4-campo`, `dati`, `sito`, `in-attesa`). Pick work from the
+  milestone; issues labelled `in-attesa` wait for an external decision.
+- One small draft PR at a time, linked to its issue with `closes #N`.
+  The maintainer reviews and merges; agents never merge.
+- The daily review proposes new ideas as issues for the maintainer to accept
+  or close, not as code, and lists the open milestone issues in order.
+- Decision chain on outputs: CERS FERVORES first, then the partners, then
+  EPAH. Climate Alliance (EPAH contractor) does not approve this repository.
+
+## Public repository: what may and may not go here
+- Only information that is public and agreed with the bodies involved
+  (CERS FERVORES, Unione Montana, Comuni, CISS, Enercade).
+- Never: KPI status, the data/GDPR protocol, internal technical-assistance
+  documents, reviewer material or anything about individual households.
+  Those live on the project's SharePoint, not in issues, PRs or files here.
+- Decisions already recorded and citable in public: on 2026-12-09 the
+  Unione Montana approved the indicators, the data protocol and the method
+  for choosing the Comuni for the household questionnaire (confirmed in
+  writing). The hotspot page waits for the Unione Montana's criteria.
+
 ## Fixed scientific and security constraints
-- - All territorial artifacts remain technical drafts without scientific
+- All territorial artifacts remain technical drafts without scientific
   approval. CI passing is not scientific or institutional approval.
   Maintainer decision (2026-12-03): the drafts may be published on GitHub
   Pages only through `epah sito prepara` → `site/`, which keeps a visible
@@ -47,13 +85,13 @@ Do not proceed to code changes in that area.
 
 Allowed default paths (when safe): `src/epah_diagnosis/` output-rendering
 modules, `scripts/` output commands and checks, `tests/` synthetic
-regressions, and `docs/v0_4_*` documentation. Check every diff before PR.
+regressions, and `docs/v0_4_*`, `docs/v0_5_*`, `docs/v0_6_*` documentation. Check every diff before PR.
 Avoid simultaneous branches on the same file and avoid duplicate PRs.
 
 ## Work contract
-1. Read the current default branch, open PRs, recent CI and
-   `docs/v0_4_output_decisions.md`; choose the highest-priority **approved
-   or safe non-scientific** output issue.
+1. Read the current default branch, open PRs, recent CI, the open issues of
+   the current milestone and `docs/v0_4_output_decisions.md`; choose the
+   highest-priority **approved or safe non-scientific** issue.
 2. State the reader, problem, success criterion and changed paths.
 3. Implement a narrow improvement without changing validated values.
 4. Run available tests; when execution isn't available, say so explicitly
