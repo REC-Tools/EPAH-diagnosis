@@ -1,0 +1,49 @@
+name: Revisione giornaliera del codice
+
+on:
+  schedule:
+    # GitHub usa l'ora UTC: 06:30 UTC = 08:30 in Italia con l'ora legale
+    - cron: "30 6 * * 1-5"
+  workflow_dispatch: {}   # per avviarlo a mano dalla scheda Actions
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50   # serve per leggere i commit recenti
+
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Glob,Grep,Bash(git log:*),Bash(git diff:*),Bash(uv run pytest:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*)"
+          prompt: |
+            Sei il revisore della repo ${{ github.repository }} (pipeline Python per la diagnosi
+            della povertà energetica, progetto EPAH). Leggi AGENTS.md e CONTRIBUTING.md e rispettali.
+
+            1. Guarda i commit delle ultime 24 ore (git log --since="24 hours ago") e dai la
+               priorità a quelle aree, poi al resto del codice.
+            2. Esegui `uv run pytest -q` e annota i test che falliscono.
+            3. Leggi le issue aperte e i report `daily-review` degli ultimi 7 giorni
+               (gh issue list --label daily-review --state all --limit 7) e NON ripetere
+               consigli già dati.
+            4. Scegli i 10 consigli più utili, ordinati per gravità: bug, sicurezza,
+               test mancanti, gestione errori, qualità dei dati, performance, manutenibilità.
+               Per ognuno indica: titolo, tipo (PR o Issue), file:riga, perché è un problema,
+               la correzione concreta (con una bozza di patch se è breve) e quanto ne sei sicuro.
+               Basati solo su ciò che hai letto o eseguito, senza inventare.
+            5. Crea UNA issue con
+               gh issue create --label daily-review --title "Revisione del <data di oggi>" --body "<report>"
+               Scrivi in italiano. Non modificare file e non aprire PR.
