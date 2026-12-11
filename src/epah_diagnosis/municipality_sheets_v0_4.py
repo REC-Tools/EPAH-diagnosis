@@ -1,4 +1,4 @@
-"""A4 municipal briefs (two pages; more when the atlas has over 16 indicators) from ONE checked v0.4 review snapshot.
+"""A4 municipal briefs (values by theme, then sources) from ONE checked v0.4 review snapshot.
 
 A brief is a technical navigation aid: it never ranks municipalities, assigns
 energy-poverty severity, imputes missing data or grants publication approval.
@@ -6,7 +6,7 @@ The same verified observations that feed HTML/CSV/PDF feed all 27 sheets.
 """
 from __future__ import annotations
 
-from collections import Counter, defaultdict
+from collections import defaultdict
 import csv
 from decimal import Decimal, InvalidOperation
 from html import escape as html_escape
@@ -32,6 +32,8 @@ from epah_diagnosis.evidence_ledger_v0_4 import FILES
 from epah_diagnosis.brand_v0_5 import branded
 from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
+from epah_diagnosis import sheet_text_v0_6 as sheet_text
+from epah_diagnosis.sheet_text_v0_6 import pages_per_sheet
 
 INK = brand_pdf.INK
 NAVY = brand_pdf.NAVY
@@ -41,19 +43,6 @@ RULE = brand_pdf.LINE
 SURFACE = brand_pdf.PALE
 WARNING = "BOZZA TECNICA - NON PUBBLICARE"
 WIDTH, HEIGHT = A4
-# A4 capacity of one inventory page (two columns of eight rows). This is a
-# layout limit, not the number of atlas indicators: the list comes from
-# config/atlas_indicators.json and continues on extra pages in the same style.
-ROWS_PER_INVENTORY_PAGE = 16
-
-
-def pages_per_sheet(indicators: int) -> int:
-    """Page one plus as many inventory pages as needed (2 for 1..16 indicators)."""
-    if indicators < 1:
-        raise ValueError("Una scheda comunale richiede almeno un indicatore")
-    return 1 + -(-indicators // ROWS_PER_INVENTORY_PAGE)
-
-
 def _para(c: canvas.Canvas, text: str, x: float, y: float, width: float,
           *, size: float = 9, leading: float = 12,
           bold: bool = False, color: colors.Color = INK) -> float:
@@ -175,145 +164,93 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
     }
 
 
-def _shown_value(row: dict) -> str:
-    if row["missing_reason"] == "not_acquired":
-        return "Non acquisito"
-    if row["missing_reason"]:
-        return "Dato mancante"
-    return row["value"] + (" " + row["unit"] if row["unit"] else "")
-
-
-def _draw_page_one(c: canvas.Canvas, town: dict, metrics: list[dict],
-                   records: list[dict], *, synthetic_fixture: bool = False) -> None:
-    name, code = town["name"], town["code"]
-    top = _frame(c, name, code, 1, synthetic_fixture=synthetic_fixture,
-                 total=pages_per_sheet(len(records)))
-    top = _para(c, name, 42, top, WIDTH - 84, size=19.5, leading=24, bold=True, color=NAVY) - 5
-    top = _para(c, f"Comune ISTAT {code}  |  Profilo descrittivo del territorio",
-                42, top, WIDTH - 84, size=10.2, color=MUTED) - 20
-    available = [r for r in records if not r["missing_reason"]]
-    pending = len(records) - len(available)
-    for idx, (number, label) in enumerate((
-        (len(records), "Indicatori previsti"),
-        (len(available), "Anteprime presenti"),
-        (pending, "Serie non acquisite"),
-    )):
-        x = 42 + idx * 174
-        c.setFillColor(SURFACE)
-        c.setStrokeColor(RULE)
-        c.roundRect(x, top - 68, 162, 68, 8, fill=1, stroke=1)
-        c.setFillColor(NAVY)
-        c.setFont("Helvetica-Bold", 22)
-        c.drawString(x + 13, top - 34, str(number))
-        c.setFillColor(MUTED)
-        c.setFont("Helvetica", 8.6)
-        c.drawString(x + 13, top - 53, label)
-    top -= 91
-    top = _para(c, "Osservazioni disponibili", 42, top, WIDTH - 84,
-                size=12, leading=16, bold=True, color=NAVY) - 8
-    top = _para(c, "Prime sei serie per ordine di catalogo, non una graduatoria.",
-                42, top, WIDTH - 84, size=8.7, leading=11, color=MUTED) - 7
-    if not available:
-        top = _para(c, "Nessun valore comunale acquisito nello snapshot tecnico.",
-                    42, top, WIDTH - 84, size=10, leading=14) - 20
-    else:
-        for row in available[:6]:
-            start = top
-            left = row["indicator_id"] + "  |  " + row["indicator_name"]
-            bottom_left = _para(c, left, 49, start - 3, 326,
-                                size=9.4, leading=12.5, bold=True)
-            information = next((m.get("editorial") for m in metrics
-                                if m["id"] == row["indicator_id"]), None)
-            if information:
-                bottom_left = _para(
-                    c, "Universo: " + information["short_population_reference"],
-                    49, bottom_left - 1, 326, size=7.4, leading=9.2, color=MUTED)
-            bottom_right = _para(c, _shown_value(row), 391, start - 3, 160,
-                                 size=10.3, leading=13, bold=True)
-            bottom_right = _para(c, row["reference_period"], 391, bottom_right - 3,
-                                 160, size=8.5, leading=10, color=MUTED)
-            if min(bottom_left, bottom_right) < start - 41:
-                raise ValueError(f"Label too long for page-one preview: {row['indicator_id']}")
-            c.setStrokeColor(RULE)
-            c.line(42, start - 46, WIDTH - 42, start - 46)
-            top -= 49
-    if top < 201:
-        raise ValueError("Page-one observations exceed available A4 space")
-    top -= 13
-    top = _para(c, "Criteri di lettura", 42, top, WIDTH - 84,
-                size=12, leading=16, bold=True, color=NAVY) - 6
-    for note in (
-        "Fonti, periodi e universi statistici possono differire tra gli indicatori.",
-        "Non acquisito non significa zero; nessun dato mancante viene stimato.",
-        "Il profilo non misura famiglie in povertà energetica e non determina priorita di intervento.",
-    ):
-        top = _para(c, "• " + note, 42, top, WIDTH - 84,
-                    size=9.0, leading=12.5) - 5
-    if top < 80:
-        raise ValueError("Page-one scientific notes exceed A4")
+def _footnotes(c: canvas.Canvas) -> None:
     brand_pdf.draw_warning_box(c, WARNING, 42, 62, WIDTH - 84, size=9, height=18)
-    c.showPage()
 
 
-def _draw_page_two(c: canvas.Canvas, town: dict, metrics: list[dict],
-                   records: list[dict], *, has_evidence: bool = False, synthetic_fixture: bool = False,
-                   page: int = 2, total: int = 2) -> None:
-    """Draw one inventory page; page 2 and any continuation pages share this style."""
+def _draw_values_page(c: canvas.Canvas, town: dict, rows: list[tuple], *, page: int, total: int,
+                      synthetic_fixture: bool = False) -> None:
     name, code = town["name"], town["code"]
     top = _frame(c, name, code, page, synthetic_fixture=synthetic_fixture, total=total)
-    title = "Indicatori, fonti e periodi" + ("" if page == 2 else " (segue)")
-    top = _para(c, title, 42, top, WIDTH - 84,
-                size=17.2, leading=22, bold=True, color=NAVY) - 4
-    top = _para(c, f"{name} ({code})  |  Tutti gli indicatori previsti",
-                42, top, WIDTH - 84, size=9.5, leading=12, color=MUTED) - 16
-    per_column = (len(records) + 1) // 2
-    columns = 2
-    width = (WIDTH - 98) / columns
-    row_height = min(79, (top - 103) / per_column)
-    if row_height < 65:
-        raise ValueError("A4 layout cannot accommodate the indicator inventory")
-    for i, row in enumerate(records):
-        col, pos = divmod(i, per_column)
-        x = 42 + col * (width + 14)
-        y = top - pos * row_height
-        bottom = _para(c, row["indicator_id"] + "  |  " + row["indicator_name"],
-                       x + 2, y - 3, width - 11, size=8.6, leading=10.7, bold=True) - 3
-        period = row["reference_period"] or "Periodo non acquisito"
-        bottom = _para(c, _shown_value(row) + "  |  " + period, x + 2,
-                       bottom, width - 11, size=8.2, leading=10.5) - 2
-        if row["numerator"]:
-            bottom = _para(c, "N / D: " + row["numerator"] + " / " + row["denominator"],
-                           x + 2, bottom, width - 11, size=7.3, leading=9.4, color=MUTED) - 1
-        bottom = _para(c, "Fonte: " + row["source"], x + 2, bottom,
-                       width - 11, size=7.6, leading=9.4, color=MUTED)
-        if bottom < y - row_height + 4:
-            raise ValueError(f"Indicator exceeds two-page A4 layout: {row['indicator_id']}")
+    top = _para(c, name, 42, top, WIDTH - 84, size=19.5, leading=24, bold=True, color=NAVY) - 3
+    top = _para(c, f"Comune ISTAT {code}  |  Il valore del Comune accanto agli altri Comuni dell'area. "
+                "Non è una graduatoria.", 42, top, WIDTH - 84, size=9, color=MUTED) - 12
+    _para(c, "Indicatore", 42, top, 240, size=7.8, leading=10, bold=True, color=MUTED)
+    _para(c, "Comune", 298, top, 100, size=7.8, leading=10, bold=True, color=MUTED)
+    top = _para(c, "Tra i Comuni: minimo · mediana · massimo", 402, top, WIDTH - 444,
+                size=7.8, leading=9.4, bold=True, color=MUTED) - 4
+    for theme, label, detail, value, comparison in rows:
+        if theme:
+            top = _para(c, theme, 42, top - 3, WIDTH - 84, size=11, leading=14, bold=True, color=NAVY) - 3
+        start = top
+        left = _para(c, label, 42, start - 3, 248, size=8.8, leading=10.6, bold=True)
+        left = _para(c, detail, 42, left - 1, 248, size=7.2, leading=8.8, color=MUTED)
+        middle = _para(c, value, 298, start - 3, 98, size=10.2, leading=12.4, bold=True)
+        right = _para(c, comparison, 402, start - 3, WIDTH - 444, size=8.2, leading=10.4)
+        top = min(left, middle, right, start - 31) - 3
         c.setStrokeColor(RULE)
-        c.line(x, y - row_height + 2, x + width - 7, y - row_height + 2)
-    c.setFillColor(MUTED)
-    c.setFont("Helvetica", 8)
-    c.drawString(42, 86, "Universi, definizioni e limiti: catalogo_editoriale.json allegato.")
-    c.drawString(42, 74, "N / D = numeratore / denominatore, solo se documentati nello snapshot.")
-    if has_evidence:
-        c.drawString(42, 97, "Provenienza, stato e assenze: evidence_ledger.html / .json allegati.")
-        c.linkURL("../evidence_ledger.html", (42, 94, WIDTH - 42, 104), relative=0)
-    brand_pdf.draw_warning_box(c, WARNING, 42, 57, WIDTH - 84, size=9, height=13)
+        c.line(42, top, WIDTH - 42, top)
+    if top < 84:
+        raise ValueError("A4 layout cannot accommodate the indicator values")
+    _footnotes(c)
     c.showPage()
 
 
-def _one_pdf(path: Path, town: dict, metrics: list[dict],
-             records: list[dict], *, has_evidence: bool = False, synthetic_fixture: bool = False) -> None:
+def _draw_sources_page(c: canvas.Canvas, town: dict, entries: list[tuple], *, page: int, total: int,
+                       first: bool, has_evidence: bool = False, synthetic_fixture: bool = False) -> None:
+    name, code = town["name"], town["code"]
+    top = _frame(c, name, code, page, synthetic_fixture=synthetic_fixture, total=total)
+    top = _para(c, "Fonti e limiti" + ("" if first else " (segue)"), 42, top, WIDTH - 84,
+                size=17.2, leading=22, bold=True, color=NAVY) - 2
+    top = _para(c, f"{name} ({code})", 42, top, WIDTH - 84, size=9.5, leading=12, color=MUTED) - 10
+    for note in (
+        "Fonti, anni e universi cambiano da un indicatore all'altro: leggere ogni riga per sé.",
+        "Dato mancante non significa zero; nessun valore mancante viene stimato.",
+        "Il profilo non misura famiglie in povertà energetica e non determina priorità di intervento.",
+        "La mediana è il valore centrale tra i Comuni, senza pesi per popolazione.",
+    ):
+        top = _para(c, "• " + note, 42, top, WIDTH - 84, size=8.4, leading=10.8) - 1
+    top -= 10
+    per_column = (len(entries) + 1) // 2
+    width = (WIDTH - 98) / 2
+    row_height = min(60, (top - 108) / per_column)
+    for i, (label, text) in enumerate(entries):
+        column, position = divmod(i, per_column)
+        x = 42 + column * (width + 14)
+        y = top - position * row_height
+        bottom = _para(c, label, x, y, width - 6, size=7.8, leading=9.4, bold=True)
+        bottom = _para(c, text, x, bottom - 1, width - 6, size=7, leading=8.4, color=MUTED)
+        if bottom < y - row_height:
+            raise ValueError(f"A4 layout cannot accommodate the source of: {label}")
+    c.setFillColor(MUTED)
+    c.setFont("Helvetica", 8)
+    c.drawString(42, 90, "Definizioni complete: catalogo_editoriale.json allegato.")
+    if has_evidence:
+        c.drawString(42, 100, "Provenienza e stato di ogni dato: evidence_ledger.html allegato.")
+        c.linkURL("../evidence_ledger.html", (42, 97, WIDTH - 42, 107), relative=0)
+    _footnotes(c)
+    c.showPage()
+
+
+def _one_pdf(path: Path, town: dict, metrics: list[dict], records: list[dict], *,
+             summaries: dict[str, dict], has_evidence: bool = False,
+             synthetic_fixture: bool = False) -> None:
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
     c.setTitle(f"EPAH v0.4 - Profilo {town['name']} (non pubblicabile)")
     total = pages_per_sheet(len(records))
-    _draw_page_one(c, town, metrics, records, synthetic_fixture=synthetic_fixture)
-    for index, start in enumerate(range(0, len(records), ROWS_PER_INVENTORY_PAGE)):
-        _draw_page_two(c, town, metrics, records[start:start + ROWS_PER_INVENTORY_PAGE],
-                       has_evidence=has_evidence, synthetic_fixture=synthetic_fixture,
-                       page=2 + index, total=total)
+    values = sheet_text.value_pages(records, summaries)
+    for number, rows in enumerate(values, 1):
+        _draw_values_page(c, town, rows, page=number, total=total, synthetic_fixture=synthetic_fixture)
+    for index, entries in enumerate(sheet_text.source_pages(records, universes(metrics))):
+        _draw_sources_page(c, town, entries, page=len(values) + 1 + index, total=total, first=index == 0,
+                           has_evidence=has_evidence, synthetic_fixture=synthetic_fixture)
     c.save()
     if len(PdfReader(str(path)).pages) != total:
         raise ValueError(f"Municipal PDF must contain exactly {total} pages")
+
+
+def universes(metrics: list[dict]) -> dict[str, str]:
+    return {m["id"]: (m.get("editorial") or {}).get("short_population_reference", "") for m in metrics}
 
 
 @branded
@@ -366,10 +303,12 @@ def render_verified(atlas_payload: dict, review_csv: Path, out_dir: Path,
     pdf_dir.mkdir()
     per_sheet = pages_per_sheet(len(metrics))
     book_pages = 27 * per_sheet
+    summaries = sheet_text.comparisons(per_code)
     combined = PdfWriter()
     for town in towns:
         sheet = pdf_dir / (town["code"] + ".pdf")
-        _one_pdf(sheet, town, metrics, per_code[town["code"]], has_evidence=evidence_dir is not None,
+        _one_pdf(sheet, town, metrics, per_code[town["code"]], summaries=summaries,
+                 has_evidence=evidence_dir is not None,
                  synthetic_fixture=atlas_payload.get("synthetic_fixture") is True)
         combined.append(str(sheet))
         if evidence_dir is not None:
@@ -390,7 +329,7 @@ def render_verified(atlas_payload: dict, review_csv: Path, out_dir: Path,
                synthetic_fixture=atlas_payload.get("synthetic_fixture") is True,
                pages=per_sheet), encoding="utf-8")
     metadata = {
-        "schema_version": "0.4-two-page-sheets",
+        "schema_version": "0.6-readable-sheets",
         "status": STATUS, "scientific_approval": False, "publication_allowed": False,
         "municipalities": 27, "indicator_slots": len(metrics),
         "pages_per_municipality": per_sheet, "combined_book_pages": book_pages,
@@ -399,7 +338,7 @@ def render_verified(atlas_payload: dict, review_csv: Path, out_dir: Path,
         "municipality_codes": [t["code"] for t in towns],
         "limitations": [
             "Technical descriptions, not measured household energy-poverty prevalence.",
-            "Only the first six available metrics are previewed on page one, in catalog order.",
+            "Rounded for reading; the comparison is minimum, unweighted median and maximum among municipalities.",
             "No rank, score, missing value imputation, or source approval.",
             "Visual layout must be reviewed on original territorial inputs before sharing.",
         ],

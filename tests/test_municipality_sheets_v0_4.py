@@ -28,9 +28,11 @@ def test_27_two_page_a4_profiles_and_54_page_book(tmp_path):
         text_page_one = pdf.pages[0].extract_text() or ""
         text_page_two = pdf.pages[1].extract_text() or ""
         assert "BOZZA TECNICA" in text_page_one
-        assert "Non acquisito" in text_page_two
-        assert "Synthetic unemployment" in text_page_two
+        assert "Non acquisito" in text_page_one
+        assert "Synthetic unemployment" in text_page_one
+        assert "Tra i Comuni" in text_page_one
         assert "Synthetic source" in text_page_two
+        assert "H46" not in text_page_one + text_page_two  # internal codes stay out
         assert path.stem in text_page_one and path.stem in text_page_two
     combined = PdfReader(str(sheets / "schede_27_comuni.pdf"))
     assert len(combined.pages) == 54

@@ -219,9 +219,12 @@ def test_open_indicators_flow_through_atlas_sheets_portal_dashboard_and_signals(
     assert report["indicator_slots"] == 18 and report["summary_pages"] == brief_pages(18) == 2
     assert audit(review, atlas=atlas)["status"] == "technical_output_consistency_passed"
     pages = [p.extract_text() or "" for p in PdfReader(str(hub / "sheets" / "pdf" / "001010.pdf")).pages]
-    assert len(pages) == 3 and all(i in pages[2] for i in EXPECTED_OPEN)
-    sheet = " ".join(pages)
-    assert "Dato mancante" not in pages[2].split("CIT01")[1].split("degurba")[0]
+    flat = [" ".join(page.split()) for page in pages]
+    open_names = [m["name"] for m in payload["indicators"] if m["id"] in EXPECTED_OPEN]
+    assert len(pages) == 3 and all(name in flat[2] for name in open_names)
+    sheet = " ".join(flat)
+    assert not any(code in sheet for code in EXPECTED_OPEN)  # internal codes stay out
+    assert "Dato mancante" not in sheet.split(open_names[0])[1].split("Tra i Comuni")[0][:60]
     portal = (hub / "index.html").read_text(encoding="utf-8")
     assert "CIT01 · Gruppi termici a gasolio o GPL" in portal and "Tre pagine A4 per Comune" in portal
     assert "16 indicatori" not in portal and "2 pagine)" in portal
