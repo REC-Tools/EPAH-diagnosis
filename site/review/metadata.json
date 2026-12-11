@@ -105,15 +105,19 @@
     },
     {
       "indicator_id": "H03",
-      "available": false,
-      "municipalities": 0,
-      "reference_periods": []
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2025"
+      ]
     },
     {
       "indicator_id": "H04",
-      "available": false,
-      "municipalities": 0,
-      "reference_periods": []
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2025"
+      ]
     },
     {
       "indicator_id": "H05",

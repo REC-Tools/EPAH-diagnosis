@@ -288,8 +288,10 @@
       "family": "Clima",
       "description": "Griglia ARPA 2025, Eurostat 15/18; approssimazione Tmin/Tmax; NON GG normativi.",
       "source": "ARPA NWIOI 2025 · anteprima tecnica",
-      "available": false,
-      "years": [],
+      "available": true,
+      "years": [
+        "2025"
+      ],
       "editorial": {
         "role": "descrittore_climatico_candidato",
         "population_reference": "Cella di temperatura NWIOI associata tecnicamente al Comune",
@@ -309,8 +311,10 @@
       "family": "Clima",
       "description": "Stima Eurostat 24/21 su Tmin/Tmax ARPA; non misura discomfort, consumi o ondate di calore.",
       "source": "ARPA NWIOI 2025 · anteprima tecnica",
-      "available": false,
-      "years": [],
+      "available": true,
+      "years": [
+        "2025"
+      ],
       "editorial": {
         "role": "descrittore_climatico_candidato",
         "population_reference": "Cella di temperatura NWIOI associata tecnicamente al Comune",
@@ -466,7 +470,7 @@
       "name": "Giorni di ondata di calore all'anno (proiezione)",
       "unit": "giorni/anno (proiezione)",
       "family": "Clima",
-      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare. Impronta dei dati non ancora registrata nel registro delle decisioni (epah decisioni approva sul PC).",
+      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
       "source": "Copernicus C3S, Heat waves and cold spells in Europe (proiezioni EURO-CORDEX) · epah fonti ondate-calore-freddo · anteprima ondate-calore-freddo-20261207-152804",
       "available": true,
       "years": [

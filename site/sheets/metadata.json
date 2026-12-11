@@ -7,8 +7,8 @@
   "indicator_slots": 24,
   "pages_per_municipality": 3,
   "combined_book_pages": 81,
-  "reference_atlas_data_sha256": "76c1a70e378333eae9ca5141924535cc8a153dd2c65a4352a9456e79acf77d79",
-  "reference_observations_csv_sha256": "b161e9ca2de2d4849d8b2fef1128c14aa28b73c28fd38fc4094a2ad03d7f93ad",
+  "reference_atlas_data_sha256": "66695f14df5662a1e0aef6f4cbff1154460c93e2904ac771a51ee53053fa58a8",
+  "reference_observations_csv_sha256": "b81328a6028fd49cd45f79f632fd6a70975d782e0bb8059b5f405e2c34201a62",
   "municipality_codes": [
     "001007",
     "001029",

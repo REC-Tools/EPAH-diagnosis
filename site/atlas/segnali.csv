@@ -1,0 +1,406 @@
+﻿codice_istat;comune;indicatore_id;indicatore;valore;unita;periodo;segnale;criterio;origine;stato
+001007;Alpette;population_65_plus;Residenti con 65 anni e più;37,02;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,06;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;old_building_stock;Edifici residenziali precedenti al 1981;84,79;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;dea_accessibility;Tempo stradale verso DEA I/II;42;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;upper_secondary_accessibility;Tempo stradale verso scuola superiore;27;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;rail_accessibility;Tempo stradale verso ferrovia;27;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;H50;Adulti 25–64 senza licenza media;1,57;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;H46;Disoccupati sulle forze di lavoro 15+;7,89;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;H05;APE residenziali validi in classe F/G;78;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);1;% dei certificati APE validi;2026-12-04;sì;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;CIT01;Gruppi termici a gasolio o GPL;14,772727272727273;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;CIT02;Gruppi termici a combustibili solidi;1,1363636363636365;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;CIT03;Gruppi termici con almeno 20 anni;38,56382978723404;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;population_65_plus;Residenti con 65 anni e più;26,75;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;income_vulnerability;Contribuenti con reddito fino a 15.000 €;30,21;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;old_building_stock;Edifici residenziali precedenti al 1981;87,28;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;dea_accessibility;Tempo stradale verso DEA I/II;32;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;upper_secondary_accessibility;Tempo stradale verso scuola superiore;17;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;rail_accessibility;Tempo stradale verso ferrovia;17;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;H50;Adulti 25–64 senza licenza media;3,92;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;H46;Disoccupati sulle forze di lavoro 15+;6,03;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;H05;APE residenziali validi in classe F/G;68,97;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);13,793103448275861;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;CIT01;Gruppi termici a gasolio o GPL;87,6923076923077;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;CIT02;Gruppi termici a combustibili solidi;3,8461538461538463;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;CIT03;Gruppi termici con almeno 20 anni;28,830645161290324;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;population_65_plus;Residenti con 65 anni e più;33,46;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;income_vulnerability;Contribuenti con reddito fino a 15.000 €;24,04;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;old_building_stock;Edifici residenziali precedenti al 1981;91,21;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;dea_accessibility;Tempo stradale verso DEA I/II;35;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;upper_secondary_accessibility;Tempo stradale verso scuola superiore;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;rail_accessibility;Tempo stradale verso ferrovia;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;H50;Adulti 25–64 senza licenza media;2,27;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;H46;Disoccupati sulle forze di lavoro 15+;5,92;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;H05;APE residenziali validi in classe F/G;73,97;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);9,58904109589041;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;CIT01;Gruppi termici a gasolio o GPL;88;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;CIT02;Gruppi termici a combustibili solidi;6;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;CIT03;Gruppi termici con almeno 20 anni;12,676056338028168;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;population_65_plus;Residenti con 65 anni e più;26,22;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;income_vulnerability;Contribuenti con reddito fino a 15.000 €;27,46;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;old_building_stock;Edifici residenziali precedenti al 1981;87,48;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;dea_accessibility;Tempo stradale verso DEA I/II;24;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;upper_secondary_accessibility;Tempo stradale verso scuola superiore;9;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;rail_accessibility;Tempo stradale verso ferrovia;9;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;H50;Adulti 25–64 senza licenza media;3,63;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;H46;Disoccupati sulle forze di lavoro 15+;8,03;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;H05;APE residenziali validi in classe F/G;48,5;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);9,81516889738687;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;CIT01;Gruppi termici a gasolio o GPL;20,28094820017559;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;CIT02;Gruppi termici a combustibili solidi;3,336259877085163;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;CIT03;Gruppi termici con almeno 20 anni;28,367944621938236;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;population_65_plus;Residenti con 65 anni e più;33,81;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;income_vulnerability;Contribuenti con reddito fino a 15.000 €;33,75;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;old_building_stock;Edifici residenziali precedenti al 1981;95,88;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;dea_accessibility;Tempo stradale verso DEA I/II;35;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;upper_secondary_accessibility;Tempo stradale verso scuola superiore;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;rail_accessibility;Tempo stradale verso ferrovia;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;H50;Adulti 25–64 senza licenza media;3,77;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;H46;Disoccupati sulle forze di lavoro 15+;6,76;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;H05;APE residenziali validi in classe F/G;67,44;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);6,2015503875969;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;CIT01;Gruppi termici a gasolio o GPL;83,60655737704919;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;CIT02;Gruppi termici a combustibili solidi;13,114754098360656;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;CIT03;Gruppi termici con almeno 20 anni;13,77551020408163;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;population_65_plus;Residenti con 65 anni e più;33,09;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;income_vulnerability;Contribuenti con reddito fino a 15.000 €;29,32;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;old_building_stock;Edifici residenziali precedenti al 1981;77,04;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;dea_accessibility;Tempo stradale verso DEA I/II;71;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;upper_secondary_accessibility;Tempo stradale verso scuola superiore;56;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;rail_accessibility;Tempo stradale verso ferrovia;56;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;H50;Adulti 25–64 senza licenza media;0;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;H46;Disoccupati sulle forze di lavoro 15+;3,16;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;H05;APE residenziali validi in classe F/G;43,04;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);6,962025316455696;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;CIT01;Gruppi termici a gasolio o GPL;90,2654867256637;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;CIT02;Gruppi termici a combustibili solidi;7,079646017699115;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;CIT03;Gruppi termici con almeno 20 anni;26,582278481012654;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;ondate_calore;Giorni di ondata di calore all'anno (proiezione);8,018;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;population_65_plus;Residenti con 65 anni e più;25,33;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;income_vulnerability;Contribuenti con reddito fino a 15.000 €;35,26;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;old_building_stock;Edifici residenziali precedenti al 1981;82,19;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;dea_accessibility;Tempo stradale verso DEA I/II;37;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;upper_secondary_accessibility;Tempo stradale verso scuola superiore;21;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;rail_accessibility;Tempo stradale verso ferrovia;21;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;H50;Adulti 25–64 senza licenza media;6,9;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;H46;Disoccupati sulle forze di lavoro 15+;10,56;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;H05;APE residenziali validi in classe F/G;76,79;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);3,571428571428571;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;CIT01;Gruppi termici a gasolio o GPL;91,11111111111111;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;CIT02;Gruppi termici a combustibili solidi;6,666666666666667;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;CIT03;Gruppi termici con almeno 20 anni;38,139534883720934;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;population_65_plus;Residenti con 65 anni e più;29,33;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;income_vulnerability;Contribuenti con reddito fino a 15.000 €;29,76;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;old_building_stock;Edifici residenziali precedenti al 1981;84,29;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;dea_accessibility;Tempo stradale verso DEA I/II;33;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;upper_secondary_accessibility;Tempo stradale verso scuola superiore;18;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;rail_accessibility;Tempo stradale verso ferrovia;18;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;H50;Adulti 25–64 senza licenza media;1,75;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;H46;Disoccupati sulle forze di lavoro 15+;5,1;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;H05;APE residenziali validi in classe F/G;74,14;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);8,620689655172415;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;CIT01;Gruppi termici a gasolio o GPL;85,9375;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;CIT02;Gruppi termici a combustibili solidi;10,9375;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;CIT03;Gruppi termici con almeno 20 anni;41;% dei gruppi termici (valore minimo);2026;sì;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;population_65_plus;Residenti con 65 anni e più;26,27;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,63;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;old_building_stock;Edifici residenziali precedenti al 1981;90,99;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;dea_accessibility;Tempo stradale verso DEA I/II;33;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;upper_secondary_accessibility;Tempo stradale verso scuola superiore;17;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;rail_accessibility;Tempo stradale verso ferrovia;17;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;H50;Adulti 25–64 senza licenza media;4,12;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;H46;Disoccupati sulle forze di lavoro 15+;8,54;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;H05;APE residenziali validi in classe F/G;73,68;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);7,894736842105263;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;CIT01;Gruppi termici a gasolio o GPL;80;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;CIT02;Gruppi termici a combustibili solidi;12,857142857142856;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;CIT03;Gruppi termici con almeno 20 anni;27,27272727272727;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;population_65_plus;Residenti con 65 anni e più;27,51;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,82;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;old_building_stock;Edifici residenziali precedenti al 1981;87,03;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;dea_accessibility;Tempo stradale verso DEA I/II;30;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;upper_secondary_accessibility;Tempo stradale verso scuola superiore;15;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;rail_accessibility;Tempo stradale verso ferrovia;15;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;H50;Adulti 25–64 senza licenza media;5,15;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;H46;Disoccupati sulle forze di lavoro 15+;7,55;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;H05;APE residenziali validi in classe F/G;50,63;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);6,366366366366366;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;CIT01;Gruppi termici a gasolio o GPL;10,772626931567329;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;CIT02;Gruppi termici a combustibili solidi;2,251655629139073;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;CIT03;Gruppi termici con almeno 20 anni;25,668330560177484;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;population_65_plus;Residenti con 65 anni e più;30,08;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,98;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;old_building_stock;Edifici residenziali precedenti al 1981;92,08;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;dea_accessibility;Tempo stradale verso DEA I/II;27;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;upper_secondary_accessibility;Tempo stradale verso scuola superiore;21;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;rail_accessibility;Tempo stradale verso ferrovia;21;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;H50;Adulti 25–64 senza licenza media;4,89;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;H46;Disoccupati sulle forze di lavoro 15+;8,79;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;H05;APE residenziali validi in classe F/G;66,95;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);3,7894736842105265;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;CIT01;Gruppi termici a gasolio o GPL;9,880239520958083;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;CIT02;Gruppi termici a combustibili solidi;4,04191616766467;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;CIT03;Gruppi termici con almeno 20 anni;31,763590391908973;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,795;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;population_65_plus;Residenti con 65 anni e più;32,35;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;income_vulnerability;Contribuenti con reddito fino a 15.000 €;36,41;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;old_building_stock;Edifici residenziali precedenti al 1981;93,98;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;dea_accessibility;Tempo stradale verso DEA I/II;47;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;upper_secondary_accessibility;Tempo stradale verso scuola superiore;32;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;rail_accessibility;Tempo stradale verso ferrovia;32;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;H50;Adulti 25–64 senza licenza media;3,42;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;H46;Disoccupati sulle forze di lavoro 15+;3,78;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;H05;APE residenziali validi in classe F/G;55,22;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);16,417910447761194;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;CIT01;Gruppi termici a gasolio o GPL;80,58252427184466;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;CIT02;Gruppi termici a combustibili solidi;11,650485436893204;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;CIT03;Gruppi termici con almeno 20 anni;44,747899159663866;% dei gruppi termici (valore minimo);2026;sì;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;ondate_calore;Giorni di ondata di calore all'anno (proiezione);14,389;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;population_65_plus;Residenti con 65 anni e più;43,18;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;income_vulnerability;Contribuenti con reddito fino a 15.000 €;18,75;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;old_building_stock;Edifici residenziali precedenti al 1981;99,23;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;dea_accessibility;Tempo stradale verso DEA I/II;50;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;upper_secondary_accessibility;Tempo stradale verso scuola superiore;35;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;rail_accessibility;Tempo stradale verso ferrovia;35;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;H50;Adulti 25–64 senza licenza media;11,11;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;H46;Disoccupati sulle forze di lavoro 15+;12,99;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;H05;APE residenziali validi in classe F/G;85,71;%;2026-12-04;sì;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);4,761904761904762;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;CIT01;Gruppi termici a gasolio o GPL;66,66666666666666;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;CIT02;Gruppi termici a combustibili solidi;33,33333333333333;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;CIT03;Gruppi termici con almeno 20 anni;100;% dei gruppi termici (valore minimo);2026;sì;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;ondate_calore;Giorni di ondata di calore all'anno (proiezione);14,389;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;population_65_plus;Residenti con 65 anni e più;30,04;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,17;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;old_building_stock;Edifici residenziali precedenti al 1981;96,28;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;dea_accessibility;Tempo stradale verso DEA I/II;18;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;upper_secondary_accessibility;Tempo stradale verso scuola superiore;18;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;rail_accessibility;Tempo stradale verso ferrovia;18;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;H50;Adulti 25–64 senza licenza media;6,75;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;H46;Disoccupati sulle forze di lavoro 15+;6,05;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;H05;APE residenziali validi in classe F/G;dato mancante;%;dato mancante;dato mancante;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);dato mancante;% dei certificati APE validi;dato mancante;dato mancante;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;CIT01;Gruppi termici a gasolio o GPL;7,333333333333333;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;CIT02;Gruppi termici a combustibili solidi;3,3333333333333335;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;CIT03;Gruppi termici con almeno 20 anni;31,944444444444443;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,795;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;population_65_plus;Residenti con 65 anni e più;37,58;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,56;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;old_building_stock;Edifici residenziali precedenti al 1981;82,59;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;dea_accessibility;Tempo stradale verso DEA I/II;44;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;upper_secondary_accessibility;Tempo stradale verso scuola superiore;29;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;rail_accessibility;Tempo stradale verso ferrovia;29;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;H50;Adulti 25–64 senza licenza media;2,55;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;H46;Disoccupati sulle forze di lavoro 15+;5,12;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;H05;APE residenziali validi in classe F/G;dato mancante;%;dato mancante;dato mancante;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);dato mancante;% dei certificati APE validi;dato mancante;dato mancante;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;CIT01;Gruppi termici a gasolio o GPL;32,58426966292135;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;CIT02;Gruppi termici a combustibili solidi;4,044943820224719;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;CIT03;Gruppi termici con almeno 20 anni;21,88679245283019;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;ondate_calore;Giorni di ondata di calore all'anno (proiezione);9,471;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;population_65_plus;Residenti con 65 anni e più;42,27;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;income_vulnerability;Contribuenti con reddito fino a 15.000 €;36,26;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;old_building_stock;Edifici residenziali precedenti al 1981;96,34;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;dea_accessibility;Tempo stradale verso DEA I/II;60;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;upper_secondary_accessibility;Tempo stradale verso scuola superiore;45;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;rail_accessibility;Tempo stradale verso ferrovia;45;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;H50;Adulti 25–64 senza licenza media;4,08;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;H46;Disoccupati sulle forze di lavoro 15+;3,26;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;H05;APE residenziali validi in classe F/G;80,6;%;2026-12-04;sì;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);0;% dei certificati APE validi;2026-12-04;sì;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;CIT01;Gruppi termici a gasolio o GPL;76,19047619047619;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;CIT02;Gruppi termici a combustibili solidi;23,809523809523807;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;CIT03;Gruppi termici con almeno 20 anni;42,68292682926829;% dei gruppi termici (valore minimo);2026;sì;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;ondate_calore;Giorni di ondata di calore all'anno (proiezione);7,541;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;population_65_plus;Residenti con 65 anni e più;26,61;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,67;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;old_building_stock;Edifici residenziali precedenti al 1981;99,45;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;dea_accessibility;Tempo stradale verso DEA I/II;23;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;upper_secondary_accessibility;Tempo stradale verso scuola superiore;13;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;rail_accessibility;Tempo stradale verso ferrovia;13;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;H50;Adulti 25–64 senza licenza media;1,28;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;H46;Disoccupati sulle forze di lavoro 15+;5,13;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;H05;APE residenziali validi in classe F/G;57,89;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);13,157894736842104;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;CIT01;Gruppi termici a gasolio o GPL;12,432432432432433;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;CIT02;Gruppi termici a combustibili solidi;3,783783783783784;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;CIT03;Gruppi termici con almeno 20 anni;34,935064935064936;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;population_65_plus;Residenti con 65 anni e più;30,66;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;24,98;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;old_building_stock;Edifici residenziali precedenti al 1981;92,09;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;dea_accessibility;Tempo stradale verso DEA I/II;35;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;upper_secondary_accessibility;Tempo stradale verso scuola superiore;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;rail_accessibility;Tempo stradale verso ferrovia;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;H50;Adulti 25–64 senza licenza media;4,5;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;H46;Disoccupati sulle forze di lavoro 15+;7,04;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;H05;APE residenziali validi in classe F/G;67,53;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);4,317789291882556;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;CIT01;Gruppi termici a gasolio o GPL;dato mancante;% dei gruppi termici;dato mancante;dato mancante;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;CIT02;Gruppi termici a combustibili solidi;dato mancante;% dei gruppi termici;dato mancante;dato mancante;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;CIT03;Gruppi termici con almeno 20 anni;dato mancante;% dei gruppi termici (valore minimo);dato mancante;dato mancante;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;population_65_plus;Residenti con 65 anni e più;31,63;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,94;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;old_building_stock;Edifici residenziali precedenti al 1981;84,55;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;dea_accessibility;Tempo stradale verso DEA I/II;29;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;upper_secondary_accessibility;Tempo stradale verso scuola superiore;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;rail_accessibility;Tempo stradale verso ferrovia;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;H50;Adulti 25–64 senza licenza media;1,44;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;H46;Disoccupati sulle forze di lavoro 15+;4,57;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;H05;APE residenziali validi in classe F/G;61,25;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);13,750000000000002;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;CIT01;Gruppi termici a gasolio o GPL;51,85185185185185;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;CIT02;Gruppi termici a combustibili solidi;2,4691358024691357;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;CIT03;Gruppi termici con almeno 20 anni;40;% dei gruppi termici (valore minimo);2026;sì;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;population_65_plus;Residenti con 65 anni e più;32,21;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,96;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;old_building_stock;Edifici residenziali precedenti al 1981;82,14;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;dea_accessibility;Tempo stradale verso DEA I/II;29;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;upper_secondary_accessibility;Tempo stradale verso scuola superiore;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;rail_accessibility;Tempo stradale verso ferrovia;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;H50;Adulti 25–64 senza licenza media;6,3;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;H46;Disoccupati sulle forze di lavoro 15+;5,89;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;H05;APE residenziali validi in classe F/G;87,95;%;2026-12-04;sì;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);2,4096385542168677;% dei certificati APE validi;2026-12-04;sì;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;CIT01;Gruppi termici a gasolio o GPL;84,21052631578947;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;CIT02;Gruppi termici a combustibili solidi;14,035087719298245;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;CIT03;Gruppi termici con almeno 20 anni;44,84536082474227;% dei gruppi termici (valore minimo);2026;sì;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;ondate_calore;Giorni di ondata di calore all'anno (proiezione);10,681;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;population_65_plus;Residenti con 65 anni e più;53,49;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;41,46;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;old_building_stock;Edifici residenziali precedenti al 1981;96,31;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;dea_accessibility;Tempo stradale verso DEA I/II;48;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;upper_secondary_accessibility;Tempo stradale verso scuola superiore;33;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;rail_accessibility;Tempo stradale verso ferrovia;33;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;H50;Adulti 25–64 senza licenza media;0;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;H46;Disoccupati sulle forze di lavoro 15+;9,67;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;H05;APE residenziali validi in classe F/G;91,89;%;2026-12-04;sì;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);1,3513513513513513;% dei certificati APE validi;2026-12-04;sì;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;CIT01;Gruppi termici a gasolio o GPL;50;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;CIT02;Gruppi termici a combustibili solidi;33,33333333333333;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;CIT03;Gruppi termici con almeno 20 anni;33,33333333333333;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;ondate_calore;Giorni di ondata di calore all'anno (proiezione);10,681;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;population_65_plus;Residenti con 65 anni e più;28,21;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,47;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;old_building_stock;Edifici residenziali precedenti al 1981;80,95;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;dea_accessibility;Tempo stradale verso DEA I/II;22;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;upper_secondary_accessibility;Tempo stradale verso scuola superiore;16;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;rail_accessibility;Tempo stradale verso ferrovia;16;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;H50;Adulti 25–64 senza licenza media;3,35;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;H46;Disoccupati sulle forze di lavoro 15+;6,54;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;H05;APE residenziali validi in classe F/G;61,38;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);6,58682634730539;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;CIT01;Gruppi termici a gasolio o GPL;15,781487101669194;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;CIT02;Gruppi termici a combustibili solidi;2,4279210925644916;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;CIT03;Gruppi termici con almeno 20 anni;23,204419889502763;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,795;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;population_65_plus;Residenti con 65 anni e più;28,98;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;43,56;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;old_building_stock;Edifici residenziali precedenti al 1981;99,63;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;dea_accessibility;Tempo stradale verso DEA I/II;55;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;upper_secondary_accessibility;Tempo stradale verso scuola superiore;40;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;rail_accessibility;Tempo stradale verso ferrovia;40;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;H50;Adulti 25–64 senza licenza media;8;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;H46;Disoccupati sulle forze di lavoro 15+;10,83;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;H05;APE residenziali validi in classe F/G;83,44;%;2026-12-04;sì;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);1,2269938650306749;% dei certificati APE validi;2026-12-04;sì;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;CIT01;Gruppi termici a gasolio o GPL;90,17857142857143;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;CIT02;Gruppi termici a combustibili solidi;6,25;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;CIT03;Gruppi termici con almeno 20 anni;37,17948717948718;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,096;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;population_65_plus;Residenti con 65 anni e più;22,84;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;income_vulnerability;Contribuenti con reddito fino a 15.000 €;30,22;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;old_building_stock;Edifici residenziali precedenti al 1981;76,73;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;dea_accessibility;Tempo stradale verso DEA I/II;33;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;upper_secondary_accessibility;Tempo stradale verso scuola superiore;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;rail_accessibility;Tempo stradale verso ferrovia;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;H50;Adulti 25–64 senza licenza media;2,02;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;H46;Disoccupati sulle forze di lavoro 15+;6,21;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;H05;APE residenziali validi in classe F/G;64,44;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);8,88888888888889;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;CIT01;Gruppi termici a gasolio o GPL;39,473684210526315;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;CIT02;Gruppi termici a combustibili solidi;6,578947368421052;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;CIT03;Gruppi termici con almeno 20 anni;29,92125984251969;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;population_65_plus;Residenti con 65 anni e più;30,12;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,77;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;old_building_stock;Edifici residenziali precedenti al 1981;77,71;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;dea_accessibility;Tempo stradale verso DEA I/II;37;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;upper_secondary_accessibility;Tempo stradale verso scuola superiore;22;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;rail_accessibility;Tempo stradale verso ferrovia;22;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;H50;Adulti 25–64 senza licenza media;4,29;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;H46;Disoccupati sulle forze di lavoro 15+;6,5;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;H05;APE residenziali validi in classe F/G;80,82;%;2026-12-04;sì;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);3,1963470319634704;% dei certificati APE validi;2026-12-04;sì;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;CIT01;Gruppi termici a gasolio o GPL;16,27906976744186;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;CIT02;Gruppi termici a combustibili solidi;3,488372093023256;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;CIT03;Gruppi termici con almeno 20 anni;17,911877394636015;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;ondate_calore;Giorni di ondata di calore all'anno (proiezione);10,681;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;population_65_plus;Residenti con 65 anni e più;27,44;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,49;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;old_building_stock;Edifici residenziali precedenti al 1981;92,02;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;dea_accessibility;Tempo stradale verso DEA I/II;25;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;upper_secondary_accessibility;Tempo stradale verso scuola superiore;13;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;rail_accessibility;Tempo stradale verso ferrovia;13;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;H50;Adulti 25–64 senza licenza media;4,71;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;H46;Disoccupati sulle forze di lavoro 15+;6,46;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;H05;APE residenziali validi in classe F/G;50,22;%;2026-12-04;no;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);12,723214285714285;% dei certificati APE validi;2026-12-04;no;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;CIT01;Gruppi termici a gasolio o GPL;15,563298490127758;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;CIT02;Gruppi termici a combustibili solidi;2,5551684088269457;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;CIT03;Gruppi termici con almeno 20 anni;22,196598443355434;% dei gruppi termici (valore minimo);2026;no;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;population_65_plus;Residenti con 65 anni e più;28,41;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;income_vulnerability;Contribuenti con reddito fino a 15.000 €;37,93;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;old_building_stock;Edifici residenziali precedenti al 1981;90,25;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;dea_accessibility;Tempo stradale verso DEA I/II;59;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;upper_secondary_accessibility;Tempo stradale verso scuola superiore;44;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;rail_accessibility;Tempo stradale verso ferrovia;44;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;H50;Adulti 25–64 senza licenza media;0;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;H46;Disoccupati sulle forze di lavoro 15+;4,72;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;H05;APE residenziali validi in classe F/G;93,58;%;2026-12-04;sì;soglia ≥ 80,6 %;atlante;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);0,9174311926605505;% dei certificati APE validi;2026-12-04;sì;soglia ≤ 3,2 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;CIT01;Gruppi termici a gasolio o GPL;86,48648648648648;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;CIT02;Gruppi termici a combustibili solidi;13,513513513513514;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;CIT03;Gruppi termici con almeno 20 anni;40,44117647058824;% dei gruppi termici (valore minimo);2026;sì;soglia ≥ 39,64 % dei gruppi termici (valore minimo);fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;ondate_calore;Giorni di ondata di calore all'anno (proiezione);9,842;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish

@@ -418,16 +418,16 @@
       {
         "id": "H03",
         "name": "HDD climatici stimati 2025",
-        "available": false,
-        "count": 0,
-        "evidence": "not_available"
+        "available": true,
+        "count": 27,
+        "evidence": "technical_v0_3_candidate"
       },
       {
         "id": "H04",
         "name": "CDD climatici annui stimati 2025",
-        "available": false,
-        "count": 0,
-        "evidence": "not_available"
+        "available": true,
+        "count": 27,
+        "evidence": "technical_v0_4_candidate_unreviewed"
       },
       {
         "id": "H05",

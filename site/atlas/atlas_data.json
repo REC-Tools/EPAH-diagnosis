@@ -317,10 +317,12 @@
       "family": "Clima",
       "description": "Griglia ARPA 2025, Eurostat 15/18; approssimazione Tmin/Tmax; NON GG normativi.",
       "source": "ARPA NWIOI 2025 · anteprima tecnica",
-      "available": false,
-      "count": 0,
-      "years": [],
-      "evidence": "not_available",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2025"
+      ],
+      "evidence": "technical_v0_3_candidate",
       "editorial": {
         "role": "descrittore_climatico_candidato",
         "population_reference": "Cella di temperatura NWIOI associata tecnicamente al Comune",
@@ -340,10 +342,12 @@
       "family": "Clima",
       "description": "Stima Eurostat 24/21 su Tmin/Tmax ARPA; non misura discomfort, consumi o ondate di calore.",
       "source": "ARPA NWIOI 2025 · anteprima tecnica",
-      "available": false,
-      "count": 0,
-      "years": [],
-      "evidence": "not_available",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2025"
+      ],
+      "evidence": "technical_v0_4_candidate_unreviewed",
       "editorial": {
         "role": "descrittore_climatico_candidato",
         "population_reference": "Cella di temperatura NWIOI associata tecnicamente al Comune",
@@ -519,7 +523,7 @@
       "name": "Giorni di ondata di calore all'anno (proiezione)",
       "unit": "giorni/anno (proiezione)",
       "family": "Clima",
-      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare. Impronta dei dati non ancora registrata nel registro delle decisioni (epah decisioni approva sul PC).",
+      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
       "source": "Copernicus C3S, Heat waves and cold spells in Europe (proiezioni EURO-CORDEX) · epah fonti ondate-calore-freddo · anteprima ondate-calore-freddo-20261207-152804",
       "available": true,
       "count": 27,
@@ -687,6 +691,14 @@
           "value": 7.89,
           "year": "2024"
         },
+        "H03": {
+          "value": 2303.36,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 91.03,
+          "year": "2025"
+        },
         "H05": {
           "value": 78.0,
           "year": "2026-12-04",
@@ -703,35 +715,45 @@
         },
         "APE_A": {
           "value": 1.0,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "1 su 100 APE validi"
         },
         "CIT01": {
           "value": 14.772727272727273,
-          "year": "2026"
+          "year": "2026",
+          "detail": "13 su 88 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 1.1363636363636365,
-          "year": "2026"
+          "year": "2026",
+          "detail": "1 su 88 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 38.56382978723404,
-          "year": "2026"
+          "year": "2026",
+          "detail": "145 su 376 gruppi con classe di installazione; tra 38,6 % e 50,0 % contando i 43 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.536,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 0,7 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"ALPETTE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 247"
         }
       }
     },
@@ -787,6 +809,14 @@
           "value": 6.03,
           "year": "2024"
         },
+        "H03": {
+          "value": 3263.6,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 68.97,
           "year": "2026-12-04",
@@ -803,35 +833,45 @@
         },
         "APE_A": {
           "value": 13.793103448275861,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "12 su 87 APE validi"
         },
         "CIT01": {
           "value": 87.6923076923077,
-          "year": "2026"
+          "year": "2026",
+          "detail": "114 su 130 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 3.8461538461538463,
-          "year": "2026"
+          "year": "2026",
+          "detail": "5 su 130 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 28.830645161290324,
-          "year": "2026"
+          "year": "2026",
+          "detail": "143 su 496 gruppi con classe di installazione; tra 28,8 % e 55,0 % contando i 130 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 13.909,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 2,2 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"BORGIALLO TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 588"
         }
       }
     },
@@ -887,6 +927,14 @@
           "value": 5.92,
           "year": "2024"
         },
+        "H03": {
+          "value": 2303.36,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 91.03,
+          "year": "2025"
+        },
         "H05": {
           "value": 73.97,
           "year": "2026-12-04",
@@ -903,35 +951,45 @@
         },
         "APE_A": {
           "value": 9.58904109589041,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "7 su 73 APE validi"
         },
         "CIT01": {
           "value": 88.0,
-          "year": "2026"
+          "year": "2026",
+          "detail": "44 su 50 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 6.0,
-          "year": "2026"
+          "year": "2026",
+          "detail": "3 su 50 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 12.676056338028168,
-          "year": "2026"
+          "year": "2026",
+          "detail": "18 su 142 gruppi con classe di installazione; tra 12,7 % e 19,0 % contando i 9 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.536,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 1,4 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"CANISCHIO TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 269"
         }
       }
     },
@@ -987,6 +1045,14 @@
           "value": 8.03,
           "year": "2024"
         },
+        "H03": {
+          "value": 3263.6,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 48.5,
           "year": "2026-12-04",
@@ -1003,35 +1069,47 @@
         },
         "APE_A": {
           "value": 9.81516889738687,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "154 su 1569 APE validi",
+          "note": "2 certificati in quarantena (dati non validi) esclusi dal conteggio.",
+          "flag": true
         },
         "CIT01": {
           "value": 20.28094820017559,
-          "year": "2026"
+          "year": "2026",
+          "detail": "462 su 2278 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 3.336259877085163,
-          "year": "2026"
+          "year": "2026",
+          "detail": "76 su 2278 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 28.367944621938236,
-          "year": "2026"
+          "year": "2026",
+          "detail": "2131 su 7512 gruppi con classe di installazione; tra 28,4 % e 49,2 % contando i 1565 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 13.909,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 celle con centro nel Comune; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "MDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"CASTELLAMONTE TO MDA 24\""
         },
         "degurba": {
           "value": "Piccole città e sobborghi (2)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 9.789"
         }
       }
     },
@@ -1087,6 +1165,14 @@
           "value": 6.76,
           "year": "2024"
         },
+        "H03": {
+          "value": 3263.6,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 67.44,
           "year": "2026-12-04",
@@ -1103,35 +1189,47 @@
         },
         "APE_A": {
           "value": 6.2015503875969,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "8 su 129 APE validi",
+          "note": "1 certificati in quarantena (dati non validi) esclusi dal conteggio.",
+          "flag": true
         },
         "CIT01": {
           "value": 83.60655737704919,
-          "year": "2026"
+          "year": "2026",
+          "detail": "51 su 61 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 13.114754098360656,
-          "year": "2026"
+          "year": "2026",
+          "detail": "8 su 61 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 13.77551020408163,
-          "year": "2026"
+          "year": "2026",
+          "detail": "27 su 196 gruppi con classe di installazione; tra 13,8 % e 38,3 % contando i 48 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 13.909,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 1,5 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"CASTELNUOVO NIGRA TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 398"
         }
       }
     },
@@ -1187,6 +1285,14 @@
           "value": 3.16,
           "year": "2024"
         },
+        "H03": {
+          "value": 4521.9,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 43.04,
           "year": "2026-12-04",
@@ -1203,35 +1309,45 @@
         },
         "APE_A": {
           "value": 6.962025316455696,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "11 su 158 APE validi"
         },
         "CIT01": {
           "value": 90.2654867256637,
-          "year": "2026"
+          "year": "2026",
+          "detail": "102 su 113 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 7.079646017699115,
-          "year": "2026"
+          "year": "2026",
+          "detail": "8 su 113 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 26.582278481012654,
-          "year": "2026"
+          "year": "2026",
+          "detail": "126 su 474 gruppi con classe di installazione; tra 26,6 % e 57,8 % contando i 148 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 8.018,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 0,1 km dal confine"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"CERESOLE REALE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 153"
         }
       }
     },
@@ -1287,6 +1403,14 @@
           "value": 10.56,
           "year": "2024"
         },
+        "H03": {
+          "value": 3263.6,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 76.79,
           "year": "2026-12-04",
@@ -1303,35 +1427,45 @@
         },
         "APE_A": {
           "value": 3.571428571428571,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "2 su 56 APE validi"
         },
         "CIT01": {
           "value": 91.11111111111111,
-          "year": "2026"
+          "year": "2026",
+          "detail": "41 su 45 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 6.666666666666667,
-          "year": "2026"
+          "year": "2026",
+          "detail": "3 su 45 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 38.139534883720934,
-          "year": "2026"
+          "year": "2026",
+          "detail": "82 su 215 gruppi con classe di installazione; tra 38,1 % e 67,9 % contando i 64 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 13.909,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 3,2 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"CHIESANUOVA TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 226"
         }
       }
     },
@@ -1387,6 +1521,14 @@
           "value": 5.1,
           "year": "2024"
         },
+        "H03": {
+          "value": 3263.6,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 74.14,
           "year": "2026-12-04",
@@ -1403,35 +1545,45 @@
         },
         "APE_A": {
           "value": 8.620689655172415,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "5 su 58 APE validi"
         },
         "CIT01": {
           "value": 85.9375,
-          "year": "2026"
+          "year": "2026",
+          "detail": "55 su 64 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 10.9375,
-          "year": "2026"
+          "year": "2026",
+          "detail": "7 su 64 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 41.0,
-          "year": "2026"
+          "year": "2026",
+          "detail": "123 su 300 gruppi con classe di installazione; tra 41,0 % e 58,0 % contando i 51 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 13.909,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 1,5 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"CINTANO TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 246"
         }
       }
     },
@@ -1487,6 +1639,14 @@
           "value": 8.54,
           "year": "2024"
         },
+        "H03": {
+          "value": 3263.6,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 73.68,
           "year": "2026-12-04",
@@ -1503,35 +1663,47 @@
         },
         "APE_A": {
           "value": 7.894736842105263,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "6 su 76 APE validi",
+          "note": "1 certificati in quarantena (dati non validi) esclusi dal conteggio.",
+          "flag": true
         },
         "CIT01": {
           "value": 80.0,
-          "year": "2026"
+          "year": "2026",
+          "detail": "56 su 70 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 12.857142857142856,
-          "year": "2026"
+          "year": "2026",
+          "detail": "9 su 70 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 27.27272727272727,
-          "year": "2026"
+          "year": "2026",
+          "detail": "66 su 242 gruppi con classe di installazione; tra 27,3 % e 49,6 % contando i 54 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 13.909,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 2,1 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"COLLERETTO CASTELNUOVO TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 337"
         }
       }
     },
@@ -1587,6 +1759,14 @@
           "value": 7.55,
           "year": "2024"
         },
+        "H03": {
+          "value": 3263.6,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 50.63,
           "year": "2026-12-04",
@@ -1603,35 +1783,45 @@
         },
         "APE_A": {
           "value": 6.366366366366366,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "106 su 1665 APE validi"
         },
         "CIT01": {
           "value": 10.772626931567329,
-          "year": "2026"
+          "year": "2026",
+          "detail": "244 su 2265 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 2.251655629139073,
-          "year": "2026"
+          "year": "2026",
+          "detail": "51 su 2265 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 25.668330560177484,
-          "year": "2026"
+          "year": "2026",
+          "detail": "2314 su 9015 gruppi con classe di installazione; tra 25,7 % e 46,4 % contando i 1872 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.536,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 celle con centro nel Comune; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "MDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"CUORGNE' TO MDA 24\""
         },
         "degurba": {
           "value": "Piccole città e sobborghi (2)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 9.566"
         }
       }
     },
@@ -1687,6 +1877,14 @@
           "value": 8.79,
           "year": "2024"
         },
+        "H03": {
+          "value": 2276.63,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 107.39,
+          "year": "2025"
+        },
         "H05": {
           "value": 66.95,
           "year": "2026-12-04",
@@ -1703,35 +1901,45 @@
         },
         "APE_A": {
           "value": 3.7894736842105265,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "18 su 475 APE validi"
         },
         "CIT01": {
           "value": 9.880239520958083,
-          "year": "2026"
+          "year": "2026",
+          "detail": "66 su 668 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 4.04191616766467,
-          "year": "2026"
+          "year": "2026",
+          "detail": "27 su 668 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 31.763590391908973,
-          "year": "2026"
+          "year": "2026",
+          "detail": "1005 su 3164 gruppi con classe di installazione; tra 31,8 % e 54,5 % contando i 718 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.795,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 2,7 km dal confine; celle condivise con 2 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"FORNO CANAVESE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 3.167"
         }
       }
     },
@@ -1787,6 +1995,14 @@
           "value": 3.78,
           "year": "2024"
         },
+        "H03": {
+          "value": 2303.36,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 91.03,
+          "year": "2025"
+        },
         "H05": {
           "value": 55.22,
           "year": "2026-12-04",
@@ -1803,35 +2019,45 @@
         },
         "APE_A": {
           "value": 16.417910447761194,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "22 su 134 APE validi"
         },
         "CIT01": {
           "value": 80.58252427184466,
-          "year": "2026"
+          "year": "2026",
+          "detail": "83 su 103 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 11.650485436893204,
-          "year": "2026"
+          "year": "2026",
+          "detail": "12 su 103 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 44.747899159663866,
-          "year": "2026"
+          "year": "2026",
+          "detail": "213 su 476 gruppi con classe di installazione; tra 44,7 % e 64,3 % contando i 93 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 14.389,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 1,6 km dal confine; celle condivise con 2 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"FRASSINETTO TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 270"
         }
       }
     },
@@ -1887,6 +2113,14 @@
           "value": 12.99,
           "year": "2024"
         },
+        "H03": {
+          "value": 2303.36,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 91.03,
+          "year": "2025"
+        },
         "H05": {
           "value": 85.71,
           "year": "2026-12-04",
@@ -1903,35 +2137,49 @@
         },
         "APE_A": {
           "value": 4.761904761904762,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "1 su 21 APE validi"
         },
         "CIT01": {
           "value": 66.66666666666666,
-          "year": "2026"
+          "year": "2026",
+          "detail": "2 su 3 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro",
+          "note": "Meno di 20 gruppi: quota molto instabile.",
+          "flag": true
         },
         "CIT02": {
           "value": 33.33333333333333,
-          "year": "2026"
+          "year": "2026",
+          "detail": "1 su 3 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro",
+          "note": "Meno di 20 gruppi: quota molto instabile.",
+          "flag": true
         },
         "CIT03": {
           "value": 100.0,
-          "year": "2026"
+          "year": "2026",
+          "detail": "10 su 10 gruppi con classe di installazione; tra 100,0 % e 100,0 % contando i 0 della classe a cavallo della soglia",
+          "note": "Meno di 20 gruppi.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 14.389,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 0,5 km dal confine; celle condivise con 2 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"INGRIA TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 46"
         }
       }
     },
@@ -1987,6 +2235,14 @@
           "value": 6.05,
           "year": "2024"
         },
+        "H03": {
+          "value": 2276.63,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 107.39,
+          "year": "2025"
+        },
         "ADD-HOUSING-01": {
           "value": 49.23,
           "year": "2023-12-31",
@@ -1996,31 +2252,40 @@
         },
         "CIT01": {
           "value": 7.333333333333333,
-          "year": "2026"
+          "year": "2026",
+          "detail": "11 su 150 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 3.3333333333333335,
-          "year": "2026"
+          "year": "2026",
+          "detail": "5 su 150 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 31.944444444444443,
-          "year": "2026"
+          "year": "2026",
+          "detail": "184 su 576 gruppi con classe di installazione; tra 31,9 % e 43,2 % contando i 65 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.795,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 0,9 km dal confine; celle condivise con 2 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"LEVONE TO BDA 21\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 454"
         }
       }
     },
@@ -2076,6 +2341,14 @@
           "value": 5.12,
           "year": "2024"
         },
+        "H03": {
+          "value": 3513.42,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "ADD-HOUSING-01": {
           "value": 77.37,
           "year": "2023-12-31",
@@ -2085,31 +2358,40 @@
         },
         "CIT01": {
           "value": 32.58426966292135,
-          "year": "2026"
+          "year": "2026",
+          "detail": "145 su 445 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 4.044943820224719,
-          "year": "2026"
+          "year": "2026",
+          "detail": "18 su 445 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 21.88679245283019,
-          "year": "2026"
+          "year": "2026",
+          "detail": "232 su 1060 gruppi con classe di installazione; tra 21,9 % e 40,2 % contando i 194 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 9.471,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 3 celle con centro nel Comune; celle condivise con 3 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"LOCANA TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 1.310"
         }
       }
     },
@@ -2165,6 +2447,14 @@
           "value": 3.26,
           "year": "2024"
         },
+        "H03": {
+          "value": 2918.04,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 6.86,
+          "year": "2025"
+        },
         "H05": {
           "value": 80.6,
           "year": "2026-12-04",
@@ -2181,35 +2471,45 @@
         },
         "APE_A": {
           "value": 0.0,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "0 su 67 APE validi"
         },
         "CIT01": {
           "value": 76.19047619047619,
-          "year": "2026"
+          "year": "2026",
+          "detail": "16 su 21 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 23.809523809523807,
-          "year": "2026"
+          "year": "2026",
+          "detail": "5 su 21 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 42.68292682926829,
-          "year": "2026"
+          "year": "2026",
+          "detail": "35 su 82 gruppi con classe di installazione; tra 42,7 % e 51,2 % contando i 7 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 7.541,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 celle con centro nel Comune"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"NOASCA TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 106"
         }
       }
     },
@@ -2265,6 +2565,14 @@
           "value": 5.13,
           "year": "2024"
         },
+        "H03": {
+          "value": 2025.96,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 196.05,
+          "year": "2025"
+        },
         "H05": {
           "value": 57.89,
           "year": "2026-12-04",
@@ -2281,35 +2589,45 @@
         },
         "APE_A": {
           "value": 13.157894736842104,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "15 su 114 APE validi"
         },
         "CIT01": {
           "value": 12.432432432432433,
-          "year": "2026"
+          "year": "2026",
+          "detail": "23 su 185 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 3.783783783783784,
-          "year": "2026"
+          "year": "2026",
+          "detail": "7 su 185 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 34.935064935064936,
-          "year": "2026"
+          "year": "2026",
+          "detail": "269 su 770 gruppi con classe di installazione; tra 34,9 % e 46,4 % contando i 88 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.536,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 4,4 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"PERTUSIO TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 734"
         }
       }
     },
@@ -2365,6 +2683,14 @@
           "value": 7.04,
           "year": "2024"
         },
+        "H03": {
+          "value": 2303.36,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 91.03,
+          "year": "2025"
+        },
         "H05": {
           "value": 67.53,
           "year": "2026-12-04",
@@ -2381,23 +2707,30 @@
         },
         "APE_A": {
           "value": 4.317789291882556,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "25 su 579 APE validi",
+          "note": "3 certificati in quarantena (dati non validi) esclusi dal conteggio.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.536,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 1,0 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"PONT CANAVESE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 3.005"
         }
       }
     },
@@ -2453,6 +2786,14 @@
           "value": 4.57,
           "year": "2024"
         },
+        "H03": {
+          "value": 2276.63,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 107.39,
+          "year": "2025"
+        },
         "H05": {
           "value": 61.25,
           "year": "2026-12-04",
@@ -2469,35 +2810,45 @@
         },
         "APE_A": {
           "value": 13.750000000000002,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "11 su 80 APE validi"
         },
         "CIT01": {
           "value": 51.85185185185185,
-          "year": "2026"
+          "year": "2026",
+          "detail": "84 su 162 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 2.4691358024691357,
-          "year": "2026"
+          "year": "2026",
+          "detail": "4 su 162 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 40.0,
-          "year": "2026"
+          "year": "2026",
+          "detail": "214 su 535 gruppi con classe di installazione; tra 40,0 % e 59,1 % contando i 102 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.536,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 2,9 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"PRASCORSANO TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 697"
         }
       }
     },
@@ -2553,6 +2904,14 @@
           "value": 5.89,
           "year": "2024"
         },
+        "H03": {
+          "value": 2276.63,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 107.39,
+          "year": "2025"
+        },
         "H05": {
           "value": 87.95,
           "year": "2026-12-04",
@@ -2569,35 +2928,45 @@
         },
         "APE_A": {
           "value": 2.4096385542168677,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "2 su 83 APE validi"
         },
         "CIT01": {
           "value": 84.21052631578947,
-          "year": "2026"
+          "year": "2026",
+          "detail": "48 su 57 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 14.035087719298245,
-          "year": "2026"
+          "year": "2026",
+          "detail": "8 su 57 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 44.84536082474227,
-          "year": "2026"
+          "year": "2026",
+          "detail": "87 su 194 gruppi con classe di installazione; tra 44,8 % e 67,0 % contando i 43 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 10.681,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 3,8 km dal confine; celle condivise con 3 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"PRATIGLIONE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 459"
         }
       }
     },
@@ -2653,6 +3022,14 @@
           "value": 9.67,
           "year": "2024"
         },
+        "H03": {
+          "value": 3513.42,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 91.89,
           "year": "2026-12-04",
@@ -2669,35 +3046,49 @@
         },
         "APE_A": {
           "value": 1.3513513513513513,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "1 su 74 APE validi"
         },
         "CIT01": {
           "value": 50.0,
-          "year": "2026"
+          "year": "2026",
+          "detail": "3 su 6 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro",
+          "note": "Meno di 20 gruppi: quota molto instabile.",
+          "flag": true
         },
         "CIT02": {
           "value": 33.33333333333333,
-          "year": "2026"
+          "year": "2026",
+          "detail": "2 su 6 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro",
+          "note": "Meno di 20 gruppi: quota molto instabile.",
+          "flag": true
         },
         "CIT03": {
           "value": 33.33333333333333,
-          "year": "2026"
+          "year": "2026",
+          "detail": "2 su 6 gruppi con classe di installazione; tra 33,3 % e 33,3 % contando i 0 della classe a cavallo della soglia",
+          "note": "Meno di 20 gruppi.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 10.681,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 1,3 km dal confine; celle condivise con 3 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"RIBORDONE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 52"
         }
       }
     },
@@ -2753,6 +3144,14 @@
           "value": 6.54,
           "year": "2024"
         },
+        "H03": {
+          "value": 2025.96,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 196.05,
+          "year": "2025"
+        },
         "H05": {
           "value": 61.38,
           "year": "2026-12-04",
@@ -2769,35 +3168,47 @@
         },
         "APE_A": {
           "value": 6.58682634730539,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "22 su 334 APE validi",
+          "note": "4 certificati in quarantena (dati non validi) esclusi dal conteggio.",
+          "flag": true
         },
         "CIT01": {
           "value": 15.781487101669194,
-          "year": "2026"
+          "year": "2026",
+          "detail": "104 su 659 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 2.4279210925644916,
-          "year": "2026"
+          "year": "2026",
+          "detail": "16 su 659 gruppi con combustibile indicato; 1 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 23.204419889502763,
-          "year": "2026"
+          "year": "2026",
+          "detail": "588 su 2534 gruppi con classe di installazione; tra 23,2 % e 47,7 % contando i 621 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.795,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 2,3 km dal confine; celle condivise con 2 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"RIVARA TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 2.497"
         }
       }
     },
@@ -2853,6 +3264,14 @@
           "value": 10.83,
           "year": "2024"
         },
+        "H03": {
+          "value": 3639.21,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 83.44,
           "year": "2026-12-04",
@@ -2869,35 +3288,45 @@
         },
         "APE_A": {
           "value": 1.2269938650306749,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "2 su 163 APE validi"
         },
         "CIT01": {
           "value": 90.17857142857143,
-          "year": "2026"
+          "year": "2026",
+          "detail": "101 su 112 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 6.25,
-          "year": "2026"
+          "year": "2026",
+          "detail": "7 su 112 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 37.17948717948718,
-          "year": "2026"
+          "year": "2026",
+          "detail": "116 su 312 gruppi con classe di installazione; tra 37,2 % e 48,4 % contando i 35 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.096,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 2 celle con centro nel Comune; celle condivise con 2 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"RONCO CANAVESE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 310"
         }
       }
     },
@@ -2953,6 +3382,14 @@
           "value": 6.21,
           "year": "2024"
         },
+        "H03": {
+          "value": 2303.36,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 91.03,
+          "year": "2025"
+        },
         "H05": {
           "value": 64.44,
           "year": "2026-12-04",
@@ -2969,35 +3406,45 @@
         },
         "APE_A": {
           "value": 8.88888888888889,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "4 su 45 APE validi"
         },
         "CIT01": {
           "value": 39.473684210526315,
-          "year": "2026"
+          "year": "2026",
+          "detail": "30 su 76 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 6.578947368421052,
-          "year": "2026"
+          "year": "2026",
+          "detail": "5 su 76 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 29.92125984251969,
-          "year": "2026"
+          "year": "2026",
+          "detail": "76 su 254 gruppi con classe di installazione; tra 29,9 % e 45,7 % contando i 40 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 12.536,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 0,3 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"SAN COLOMBANO BELMONTE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 360"
         }
       }
     },
@@ -3053,6 +3500,14 @@
           "value": 6.5,
           "year": "2024"
         },
+        "H03": {
+          "value": 2303.36,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 91.03,
+          "year": "2025"
+        },
         "H05": {
           "value": 80.82,
           "year": "2026-12-04",
@@ -3069,35 +3524,45 @@
         },
         "APE_A": {
           "value": 3.1963470319634704,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "7 su 219 APE validi"
         },
         "CIT01": {
           "value": 16.27906976744186,
-          "year": "2026"
+          "year": "2026",
+          "detail": "42 su 258 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 3.488372093023256,
-          "year": "2026"
+          "year": "2026",
+          "detail": "9 su 258 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 17.911877394636015,
-          "year": "2026"
+          "year": "2026",
+          "detail": "187 su 1044 gruppi con classe di installazione; tra 17,9 % e 46,2 % contando i 295 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 10.681,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 0,5 km dal confine; celle condivise con 3 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"SPARONE TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 925"
         }
       }
     },
@@ -3153,6 +3618,14 @@
           "value": 6.46,
           "year": "2024"
         },
+        "H03": {
+          "value": 2025.96,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 196.05,
+          "year": "2025"
+        },
         "H05": {
           "value": 50.22,
           "year": "2026-12-04",
@@ -3169,35 +3642,45 @@
         },
         "APE_A": {
           "value": 12.723214285714285,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "57 su 448 APE validi"
         },
         "CIT01": {
           "value": 15.563298490127758,
-          "year": "2026"
+          "year": "2026",
+          "detail": "134 su 861 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 2.5551684088269457,
-          "year": "2026"
+          "year": "2026",
+          "detail": "22 su 861 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 22.196598443355434,
-          "year": "2026"
+          "year": "2026",
+          "detail": "770 su 3469 gruppi con classe di installazione; tra 22,2 % e 39,9 % contando i 615 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 13.909,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 2,4 km dal confine; celle condivise con 6 altri Comuni"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"VALPERGA TO BDA 24\""
         },
         "degurba": {
           "value": "Piccole città e sobborghi (2)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 2.960"
         }
       }
     },
@@ -3253,6 +3736,14 @@
           "value": 4.72,
           "year": "2024"
         },
+        "H03": {
+          "value": 4626.48,
+          "year": "2025"
+        },
+        "H04": {
+          "value": 0.0,
+          "year": "2025"
+        },
         "H05": {
           "value": 93.58,
           "year": "2026-12-04",
@@ -3269,35 +3760,45 @@
         },
         "APE_A": {
           "value": 0.9174311926605505,
-          "year": "2026-12-04"
+          "year": "2026-12-04",
+          "detail": "1 su 109 APE validi"
         },
         "CIT01": {
           "value": 86.48648648648648,
-          "year": "2026"
+          "year": "2026",
+          "detail": "32 su 37 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT02": {
           "value": 13.513513513513514,
-          "year": "2026"
+          "year": "2026",
+          "detail": "5 su 37 gruppi con combustibile indicato; 0 in olio/policombustibile/termica/altro"
         },
         "CIT03": {
           "value": 40.44117647058824,
-          "year": "2026"
+          "year": "2026",
+          "detail": "55 su 136 gruppi con classe di installazione; tra 40,4 % e 57,4 % contando i 23 della classe a cavallo della soglia",
+          "note": "Classe di installazione a cavallo dei 20 anni: valore minimo.",
+          "flag": true
         },
         "ondate_calore": {
           "value": 9.842,
-          "year": "2030 (media 30 anni)"
+          "year": "2030 (media 30 anni)",
+          "detail": "Media trentennale centrata sul 2030; scenario RCP4.5; definizione europea legata alla salute (EuroHEAT); media d'insieme; 1 cella più vicina, a 1,9 km dal confine"
         },
         "ATA": {
           "value": "No",
-          "year": "2003"
+          "year": "2003",
+          "detail": "Non presente nell'elenco regionale ATA (Delibera CIPE n. 87 del 13/11/2003)"
         },
         "ADA": {
           "value": "BDA",
-          "year": "2019"
+          "year": "2019",
+          "detail": "DGR n. 21-8447 del 22/02/2019; riga della fonte: \"VALPRATO SOANA TO BDA 24\""
         },
         "degurba": {
           "value": "Aree rurali (3)",
-          "year": "2024"
+          "year": "2024",
+          "detail": "LAU 2024; popolazione nella fonte 96"
         }
       }
     }
@@ -3518,6 +4019,38 @@
         ]
       },
       "H46": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "H03": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "H04": {
         "png": [
           "001134",
           "001073",
@@ -4215,6 +4748,92 @@
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
         "median_unweighted_descriptive": 6.46,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "H03": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 2303.36,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "H04": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 91.03,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

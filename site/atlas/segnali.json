@@ -7,6 +7,7 @@
   "no_composite_score": true,
   "no_signal_count": true,
   "page": "segnali.html",
+  "csv": "segnali.csv",
   "nota": "Strumento di lettura per scegliere i Comuni da cui partire con il questionario. I segnali non si sommano, non si contano e non formano una graduatoria: la scelta dei Comuni spetta all'Unione Montana. Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.",
   "metodo": "Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo config/indicators.json e, per gli altri, dal registro docs/v0_5_versi_segnali.json. Un Comune ha un segnale se il suo valore è nel quarto meno favorevole dei Comuni con un valore: pari o superiore al terzo quartile quando il lato sfavorevole è quello alto, pari o inferiore al primo quartile quando è quello basso (metodo 'inclusive'); per gli indicatori a categorie, se il Comune è in una categoria indicata nel registro. Con valori uguali il segnale può riguardare più di un quarto dei Comuni.",
   "catalogo": "config/indicators.json (interpretation_direction)",
