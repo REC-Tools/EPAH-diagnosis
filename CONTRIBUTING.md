@@ -26,7 +26,6 @@ revisione e CI; l'unione deve essere deliberata, senza aggirare le protezioni.
 ```powershell
 uv run --locked pytest -q
 uv run --locked python scripts/check_documentation.py
-uv run --locked python scripts/check_v0_5_release.py
 ```
 
 Su Windows seguire la configurazione Bash della guida. Segnalare separatamente

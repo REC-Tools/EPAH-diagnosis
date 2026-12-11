@@ -40,14 +40,11 @@ Per i flussi completi vedere la [guida operativa](../docs/operational_guide.md) 
 | `build_v0_2_dashboard.py` | `epah dashboard v0.2` | Dashboard HTML offline |
 | `build_v0_2_review_package.py`, `check_v0_2_review_package.py` | `epah review-pack v0.2`, `epah audit v0.2` | Pacchetto di revisione e audit |
 
-## 3. Gate di release (solo lettura)
+## 3. Gate di release
 
-| Script | Ruolo |
-| --- | --- |
-| `check_v0_5_release.py` | Contratto corrente v0.5.0: soli sorgenti, versione coerente e perimetro selezionato |
-| `check_v0_4_release.py` | Contratto storico v0.4.0, provato sulla propria versione |
-| `check_v0_3_release.py` | Contratto della release software v0.3.0 |
-| `check_v0_2_stable_release.py`, `check_v0_2_source_release.py` | Gate storici di v0.2.0 e v0.2.0-rc1 |
+I gate delle release v0.2.0–v0.5.0 (`check_v0_*_release.py`) e i relativi
+workflow sono stati rimossi a dicembre 2026, a release già pubblicate. Restano
+nella storia git; la prossima release userà un workflow unico parametrico.
 
 ## 4. Pilota v0.1 e base canonica 27 × 9
 

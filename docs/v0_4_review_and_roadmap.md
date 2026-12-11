@@ -125,7 +125,6 @@ From the repository with the configured Python 3.11 environment:
 uv run --locked pytest -q
 uv run --locked epah data validate
 uv run --locked python scripts/check_v0_3_evidence.py
-uv run --locked python scripts/check_v0_3_release.py
 uv run --locked python scripts/check_documentation.py
 uv run --locked python scripts/audit_repository_hygiene.py --check --json-out /tmp/epah-hygiene-review.json
 ```
