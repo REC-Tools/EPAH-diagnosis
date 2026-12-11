@@ -9,8 +9,9 @@ questionario alle famiglie (Task 4 del piano di lavoro).
 
 ## Metodo
 
-- Si usano **tutti gli indicatori insieme**: i 16 dell'atlante e quelli delle fonti aperte
-  approvate (letti da `atlas/integrativi.json`), senza distinzione.
+- Si usano **tutti gli indicatori dell'atlante insieme**, letti solo da `atlas_data.json`: il
+  nucleo v0.4 e gli indicatori da fonti aperte approvati per l'atlante (dal piano v0.6 sono
+  nell'atlante), senza distinzione.
 - Il **verso** di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo
   `config/indicators.json`, che vale per primo, e per gli altri dal registro
   `docs/v0_5_versi_segnali.json` (deciso dal manutentore il 10 dicembre 2026):
@@ -34,8 +35,9 @@ territorio, non misurano la povertà energetica delle famiglie. Lo stato resta
 
 - Cambiare un verso è una decisione di metodo: si modifica il registro con una PR e la
   data della decisione.
-- Gli indicatori delle fonti aperte entrano solo dopo `epah aggiorna`, che riscrive
-  `atlas/integrativi.json` con i valori per Comune.
+- Gli indicatori delle fonti aperte entrano solo dopo una nuova run (`epah aggiorna` o
+  `epah outputs run`), che li mette nell'atlante quando decisione e anteprima sono coerenti
+  ([dettagli](v0_5_atlante_integrativi.md)).
 - Serie numericamente identiche nell'atlante (scuola superiore e ferrovia) mostrano
   lo stesso segnale in due colonne: la pagina lo dichiara.
 

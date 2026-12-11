@@ -4,9 +4,11 @@
 
 Dal 10 dicembre 2026 l'atlante non ha più un nucleo fisso di 16 posti: l'elenco unico degli
 indicatori è `config/atlas_indicators.json`. Contiene, in ordine di visualizzazione, i 16
-indicatori del nucleo v0.4 e gli indicatori da fonti aperte approvati per l'atlante. Il codice
-dell'atlante, delle schede e dei controlli passa a leggere questo elenco in più PR (piano v0.6);
-fino ad allora il registro è la fonte di verità e un test ne controlla la coerenza.
+indicatori del nucleo v0.4 e gli indicatori da fonti aperte approvati per l'atlante. Atlante,
+schede, registro delle evidenze, portale, Dashboard per Comune e pagina Segnali leggono questo
+elenco: la run (`epah outputs run`, `epah aggiorna`) accoda dopo il nucleo gli indicatori da fonti
+aperte con decisione e anteprima coerenti in `work/fonti/`; gli altri sono elencati come non
+acquisiti nel manifest dell'atlante ([dettagli](v0_5_atlante_integrativi.md)).
 
 ## Passi
 
@@ -23,9 +25,12 @@ fino ad allora il registro è la fonte di verità e un test ne controlla la coer
    `id` (uguale a quello della colonna della fonte), `nome`, `unita`, `gruppo`, `tipo`
    (`numeric` o `categorical`), `origine: "fonte_aperta"`, `comando: "epah fonti NOME"`,
    `verso` uguale al registro dei versi.
-5. **Controlli.** `uv run --locked pytest -q` (il test `tests/test_atlas_registry_v0_6.py`
+5. **Valori.** Se la fonte scrive colonne numeriche (numeratore/denominatore) o una colonna di
+   classe, aggiungere la voce a `NUMERIC` o `CATEGORICAL` in `src/epah_diagnosis/fonti_atlante_v0_6.py`;
+   altrimenti si legge il valore mostrato (`<id>_valore`).
+6. **Controlli.** `uv run --locked pytest -q` (il test `tests/test_atlas_registry_v0_6.py`
    controlla ordine, comandi, tipi e versi) e `uv run --locked python scripts/check_documentation.py`.
-6. **PR in bozza** con la decisione citata; il merge lo fa il manutentore.
+7. **PR in bozza** con la decisione citata; il merge lo fa il manutentore.
 
 ## Cosa non si fa
 

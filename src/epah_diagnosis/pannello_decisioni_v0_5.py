@@ -13,8 +13,9 @@ fingerprint recorded with the decision, and offers two ways to decide:
 - the exact `epah decisioni` command to copy and run on the PC, which is the
   only way the register changes.
 
-The 16-slot core of the atlas is shown read-only from `atlas_data.json`: its
-status comes from the release contract and does not change here. Decisions
+All the indicators of the atlas (the v0.4 core and, since v0.6, the
+open-source indicators approved for it) are shown read-only from
+`atlas_data.json`: their status does not change here. Decisions
 are technical: no scientific approval, no ranking, no score, no prevalence.
 """
 from __future__ import annotations
@@ -45,7 +46,8 @@ STATUS = "technical_draft_do_not_publish"
 SCHEMA_VERSION = "0.5-pannello-decisioni-1"
 PAGE = "decisioni.html"
 MANIFEST = "decisioni.json"
-CORE_NOTE = "Lo stato di questi indicatori è definito dal contratto delle release e non si cambia da qui"
+CORE_NOTE = ("Lo stato di questi indicatori viene dalla run: nucleo v0.4 e indicatori da fonti aperte "
+             "approvati, in ordine di config/atlas_indicators.json; non si cambia da qui")
 
 # Field ids and dropdown options of the issue form, used when the YAML file is
 # not next to the package (installed wheel). The YAML file wins when present.
@@ -189,7 +191,7 @@ def collect(fonti_dir: Path | None, decisions_path: Path) -> tuple[list[dict], b
 
 
 def core(atlas_dir: Path) -> dict | None:
-    """Read-only view of the 16-slot core from the run's `atlas_data.json` (None if absent)."""
+    """Read-only view of all the atlas indicators from the run's `atlas_data.json` (None if absent)."""
     try:
         payload = json.loads((atlas_dir / "atlas_data.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -272,7 +274,7 @@ def _card(record: dict, form: dict, fonti_given: bool) -> str:
 
 def _core_section(found: dict | None) -> str:
     head = ('<section class="panel" aria-labelledby="nucleo"><h2 id="nucleo" style="margin-top:0">'
-            "Nucleo dell'atlante (16 indicatori)</h2>"
+            "Indicatori dell'atlante</h2>"
             f'<p class="lock"><strong>Sola lettura.</strong> {_e(CORE_NOTE)}.</p>')
     if found is None:
         return head + '<p class="meta">Dati dell\'atlante (atlas_data.json) non disponibili per questa run.</p></section>'
@@ -286,7 +288,8 @@ def _core_section(found: dict | None) -> str:
                     f"<td><code>{_e(item['evidence'])}</code></td></tr>")
     synthetic = ('<p class="meta"><strong>ESEMPIO SINTETICO:</strong> indicatori e conteggi fittizi.</p>'
                  if found["synthetic"] else "")
-    return (head + synthetic + '<div class="scroll"><table class="vals"><caption>Indicatori del nucleo nell\'ordine '
+    return (head + synthetic + '<div class="scroll"><table class="vals"><caption>'
+            f'{len(found["indicators"])} indicatori nell\'ordine '
             "dell'atlante (non di valore)</caption><thead><tr><th scope=\"col\">Id</th><th scope=\"col\">Nome</th>"
             '<th scope="col">Disponibile</th><th scope="col">Comuni con valore</th><th scope="col">Evidenza</th>'
             "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div></section>")
@@ -336,7 +339,7 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
     records, present = collect(fonti_dir, decisions_path)
     form = issue_form(form_path)
     found = core(atlas_dir)
-    links = {"Atlante dei 27 Comuni (16 indicatori)": "index.html"}
+    links = {"Atlante dei 27 Comuni (tutti gli indicatori approvati)": "index.html"}
     if integrativi_href:
         links["Indicatori da fonti aperte"] = integrativi_href
     if comuni_href:

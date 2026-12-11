@@ -24,6 +24,7 @@ from epah_diagnosis.cartography import (
 from epah_diagnosis.municipality_locator_v0_4 import interior_label_point
 from epah_diagnosis.release_artifacts import SNAI_COLORS
 from epah_diagnosis import brand_v0_5 as brand
+from epah_diagnosis.fonti_atlante_v0_6 import CATEGORY_COLORS
 
 MAX_LABELS = 5
 
@@ -119,6 +120,15 @@ def render_thematic_map(geography: dict, metric, values: dict,
         raise ValueError("No mapped observations")
     categorical = metric.category == "categorical"
     present = [entry["value"] for entry in values.values()]
+    # Open-source categorical indicators (v0.6) declare their own categories;
+    # colours name a category, never an order of merit. SNAI keeps its palette.
+    categories = tuple(getattr(metric, "categories", ()) or ())
+    if categorical and categories:
+        if len(categories) > len(CATEGORY_COLORS) or set(present) - set(categories):
+            raise ValueError(f"{metric.id}: categories not declared or too many for a legend")
+        category_colors = {label: CATEGORY_COLORS[i] for i, label in enumerate(categories)}
+    else:
+        category_colors = SNAI_COLORS
     transform = Transformer.from_crs("EPSG:4326", RENDER_CRS, always_xy=True)
     fig, ax = plt.subplots(figsize=(9.4, 7.3), facecolor="#FFFFFF")
     try:
@@ -133,7 +143,7 @@ def render_thematic_map(geography: dict, metric, values: dict,
             code = feature["properties"]["municipality_code"]
             observation = values.get(code)
             if observation:
-                color = (SNAI_COLORS[observation["value"]] if categorical
+                color = (category_colors[observation["value"]] if categorical
                          else palette(scale(observation["value"])))
             else:
                 color = brand.MISSING
@@ -152,10 +162,15 @@ def render_thematic_map(geography: dict, metric, values: dict,
         missing_patch = Patch(facecolor=brand.MISSING, hatch="///", edgecolor="#FFFFFF",
                               label=f"Dato mancante ({missing})")
         if categorical:
-            legend = [Patch(facecolor=SNAI_COLORS[key], label="SNAI " + key)
-                      for key in sorted(set(present))] + ([missing_patch] if missing else [])
+            if categories:
+                legend = [Patch(facecolor=category_colors[key], label=key)
+                          for key in categories if key in set(present)]
+            else:
+                legend = [Patch(facecolor=SNAI_COLORS[key], label="SNAI " + key)
+                          for key in sorted(set(present))]
+            legend += [missing_patch] if missing else []
             ax.legend(handles=legend, loc="upper left", bbox_to_anchor=(0, -.01),
-                      ncol=min(6, len(legend)), frameon=False, fontsize=9)
+                      ncol=min(6 if not categories else 2, len(legend)), frameon=False, fontsize=9)
         else:
             bar = fig.colorbar(
                 plt.cm.ScalarMappable(norm=scale, cmap=palette),
@@ -170,7 +185,8 @@ def render_thematic_map(geography: dict, metric, values: dict,
         shown = _draw_sparse_labels(fig, ax, labels)
         fig.text(
             .07, .075,
-            f"{metric.source}  |  Copertura: {len(values)}/27  |  valori assoluti",
+            f"{metric.source}  |  Copertura: {len(values)}/27  |  "
+            + ("colori = categorie, non priorità" if categorical and categories else "valori assoluti"),
             fontsize=9, color=brand.MUTED,
         )
         fig.text(

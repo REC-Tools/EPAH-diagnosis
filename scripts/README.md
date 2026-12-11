@@ -25,10 +25,10 @@ Per i flussi completi vedere la [guida operativa](../docs/operational_guide.md) 
 
 | Script | Ruolo |
 | --- | --- |
-| `build_v0_4_visual_atlas.py` | Estensione tecnica a 16 slot, senza promozioni canoniche |
+| `build_v0_4_visual_atlas.py` | Atlante tecnico: nucleo di 16 indicatori + indicatori da fonti aperte approvati (`--fonti-dir`), senza promozioni canoniche |
 | `build_v0_4_review_pack.py` | Fascicolo HTML/CSV/PDF coerente dallo stesso atlante |
-| `build_v0_4_output_hub.py` | **Step 2**: portale offline + sintesi PDF 2 pagine + atlante, fascicolo e schede |
-| `build_v0_4_municipal_sheets.py` | **Step 3**: 27 schede comunali A4 di 2 pagine e volume unico da 54 pagine |
+| `build_v0_4_output_hub.py` | **Step 2**: portale offline + sintesi PDF (2 pagine fino a 20 indicatori, poi +1 ogni 20) + atlante, fascicolo e schede |
+| `build_v0_4_municipal_sheets.py` | **Step 3**: 27 schede comunali A4 di 2 pagine (3 o più oltre i 16 indicatori) e volume unico (54 pagine con 16) |
 
 ## 2. Prodotti v0.2 (richiamati anche dalla CLI `epah`)
 

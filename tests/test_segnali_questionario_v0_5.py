@@ -103,21 +103,25 @@ def _versi(tmp_path, versi):
     return path
 
 
-def _integrativi(atlas):
-    (atlas / "integrativi.json").write_text(json.dumps({
-        "status": "technical_draft_do_not_publish",
-        "indicatori": [{"indicatore": "fonte-prova", "valori_per_voce": {
-            "CLASSE_A": {"etichetta": "APE classe A", "tipo": "numeric", "unita": "%",
-                         "valori": {"001001": 1.0, "001002": 2.0, "001003": 3.0, "001004": 4.0, "001005": 5.0}},
-            "ATA": {"etichetta": "Elenco ATA", "tipo": "categorical", "unita": "",
-                    "valori": {"001001": "Sì", "001003": "No"}},
-            "CTX": {"etichetta": "Contesto", "tipo": "numeric", "unita": "", "valori": {"001001": 1.0}},
-        }}]}), encoding="utf-8")
+def _open_source_in_atlas(atlas):
+    """The same open-source items the page read from integrativi.json in v0.5, now inside atlas_data.json."""
+    path = atlas / "atlas_data.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    values = {"CLASSE_A": {"001001": 1.0, "001002": 2.0, "001003": 3.0, "001004": 4.0, "001005": 5.0},
+              "ATA": {"001001": "Sì", "001003": "No"}, "CTX": {"001001": 1.0}}
+    for iid, name, unit in (("CLASSE_A", "APE classe A", "%"), ("ATA", "Elenco ATA", "categoria"),
+                            ("CTX", "Contesto", "valore")):
+        payload["indicators"].append({"id": iid, "name": name, "unit": unit, "origin": "fonte_aperta",
+                                      "command": "epah fonti fonte-prova"})
+        for town in payload["municipalities"]:
+            if town["code"] in values[iid]:
+                town["values"][iid] = {"value": values[iid][town["code"]], "year": "2025"}
+    path.write_text(json.dumps(payload), encoding="utf-8")
 
 
 def test_open_source_items_join_with_lower_and_category_directions(tmp_path):
     atlas = _atlas(tmp_path, VALUES)
-    _integrativi(atlas)
+    _open_source_in_atlas(atlas)
     versi = _versi(tmp_path, {"CLASSE_A": {"verso": "lower"}, "nuovo": {"verso": "higher"},
                               "ATA": {"verso": "categoria", "categorie": ["Sì"]}, "CTX": {"verso": "contesto"}})
     page = segnali.build(atlas, catalog_path=_catalog(tmp_path), versi_path=versi)
@@ -136,6 +140,14 @@ def test_open_source_items_join_with_lower_and_category_directions(tmp_path):
     assert manifest["versi_decisi_da"] == "Prova"
     text = page.read_text(encoding="utf-8")
     assert "soglia ≤ 2" in text and "segnale se: Sì" in text and "integrativ" not in text.lower()
+    assert used["CLASSE_A"]["origine"] == used["ATA"]["origine"] == "fonte aperta: fonte-prova"
+    # A stale integrativi.json of v0.5 is no longer read: atlas_data.json is the single source.
+    (atlas / "integrativi.json").write_text(json.dumps({"status": "technical_draft_do_not_publish", "indicatori": [
+        {"indicatore": "x", "valori_per_voce": {"ALTRO": {"tipo": "numeric", "valori": {"001001": 9.0}}}}]}))
+    segnali.build(atlas, catalog_path=_catalog(tmp_path), versi_path=versi)
+    again = json.loads((atlas / segnali.MANIFEST).read_text(encoding="utf-8"))
+    assert again["usati"] == manifest["usati"] and again["comuni"] == manifest["comuni"]
+    assert "ALTRO" not in json.dumps(again)
 
 
 def test_invalid_direction_register_is_refused(tmp_path):

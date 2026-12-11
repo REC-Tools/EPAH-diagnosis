@@ -63,9 +63,9 @@ def test_home_welcome_is_bilingual_and_links_only_existing_pages(tmp_path):
     assert "'" not in block.replace("&#x27;", "")  # apostrophes are escaped
     links = set(re.findall(r'href="([^"]+)"', block))
     assert links == {p for p in ("atlas/index.html", "comuni.html", "atlas/segnali.html",
-                                 "atlas/integrativi.html", "atlas/decisioni.html") if (out / p).is_file()}
+                                 "atlas/decisioni.html") if (out / p).is_file()}
     assert {"atlas/index.html", "comuni.html"} <= links
-    assert "atlas/integrativi.html" not in links  # not built without approved open-data indicators
+    assert "atlas/integrativi.html" not in links  # open-data indicators are inside the atlas (v0.6)
     assert str(tmp_path) not in home and not site.LOCAL_PATH.search(home)
     assert "http" not in block and "<script" not in block and "<img" not in block
     # Idempotent: a second preparation keeps one bar and one block.
@@ -82,9 +82,10 @@ def test_home_welcome_without_main_follows_bar_and_skips_missing_pages(tmp_path)
     block = site._welcome(pages)
     assert re.findall(r'href="([^"]+)"', block) == ["atlas/decisioni.html"] * 2
     assert "Signals" not in block and "Atlas of the 27" not in block and "Open-data" not in block
+    # The open-source indicators are in the atlas (v0.6): the old page is never a welcome point.
     (pages / "atlas" / "integrativi.html").write_text("<html></html>")
     block = site._welcome(pages)
-    assert re.findall(r'href="([^"]+)"', block) == ["atlas/integrativi.html", "atlas/decisioni.html"] * 2
+    assert re.findall(r'href="([^"]+)"', block) == ["atlas/decisioni.html"] * 2
     assert block.count("<li") == 2  # one point per language
 
     out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)

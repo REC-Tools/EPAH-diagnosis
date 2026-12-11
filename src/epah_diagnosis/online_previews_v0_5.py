@@ -1,9 +1,9 @@
 """Collect per-Comune preview values from `epah fonti` folders for the dashboard.
 
-Previews are shown apart from the 16 atlas slots: they come from public online
-sources prepared with `epah fonti`, are still under review and never enter the
-16-slot atlas core, a score or a ranking (approved ones may appear in the separate
-atlas section built by atlante_integrativi_v0_5). Only complete, nonpublishable runs are used.
+Previews are shown apart from the atlas indicators: they come from public online
+sources prepared with `epah fonti`, are still under review and never enter a
+score or a ranking (the ones approved for the atlas enter the atlas itself through
+fonti_atlante_v0_6 and are then left out here). Only complete, nonpublishable runs are used.
 """
 from __future__ import annotations
 

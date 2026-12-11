@@ -1,7 +1,7 @@
 """Package an unchanged verified v0.4 atlas and review pack for offline readers.
 
-The atlas is the primary interface; the portal also links to a short two-page
-orientation PDF, full technical PDF, browsable observations and CSV/metadata.
+The atlas is the primary interface; the portal also links to a short orientation
+PDF (two pages, one more page per 20 further indicators), full technical PDF, browsable observations and CSV/metadata.
 Nothing here estimates energy poverty, validates source science or publishes data.
 """
 from __future__ import annotations
@@ -188,20 +188,31 @@ def _draw_paragraph(c: canvas.Canvas, text: str, x: float, top: float,
     return top - height
 
 
+BRIEF_ROWS_PER_COLUMN = 10
+BRIEF_ROWS_PER_PAGE = 2 * BRIEF_ROWS_PER_COLUMN
+
+
+def brief_pages(indicators: int) -> int:
+    """Pages of sintesi.pdf: one introduction page plus inventory pages of 20 indicators each."""
+    return 1 + max(1, math.ceil(indicators / BRIEF_ROWS_PER_PAGE))
+
+
 def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) -> None:
-    """Two-page A4 decision-navigation brief, with no municipal value or ranking."""
+    """A4 decision-navigation brief (two pages up to 20 indicators), with no municipal value or ranking."""
     width, height = A4
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
     c.setTitle("EPAH v0.4 - Sintesi tecnica per amministratori (non pubblicabile)")
     available = [m for m in metrics if m["available"]]
     pending = [m for m in metrics if not m["available"]]
+    total_pages = brief_pages(len(metrics))
+
     def frame(page: int):
         c.setStrokeColor(COLOR_RULE)
         c.line(43, 43, width - 43, 43)
         c.setFillColor(COLOR_MUTED)
         c.setFont("Helvetica", 8.5)
         c.drawString(43, 29, "EPAH Diagnosis  |  Uso interno, revisione tecnica")
-        c.drawRightString(width - 43, 29, f"{page} / 2")
+        c.drawRightString(width - 43, 29, f"{page} / {total_pages}")
         brand_pdf.draw_header(c, width, height)
 
     frame(1)
@@ -240,42 +251,45 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
                                size=10, height=20)
     c.showPage()
 
-    frame(2)
-    top = height - 92
-    top = _draw_paragraph(c, "Inventario delle evidenze", 43, top, width - 86,
-                          size=18, leading=23, bold=True, color=COLOR_NAVY) - 10
-    top = _draw_paragraph(c,
-        "Disponibile significa visualizzato nell'atlante tecnico, non validato per la pubblicazione.",
-        43, top, width - 86, size=9.5, color=COLOR_MUTED) - 18
-    rows_per_column = math.ceil(len(metrics) / 2)
-    if rows_per_column > 10:
-        raise ValueError("Too many indicators for a two-page brief")
-    col_width = (width - 101) / 2
-    row_height = min(61, (top - 112) / rows_per_column)
-    for i, metric in enumerate(metrics):
-        col, row = divmod(i, rows_per_column)
-        x = 43 + col * (col_width + 15)
-        y = top - row * row_height
-        if not isinstance(metric.get("id"), str) or not isinstance(metric.get("name"), str):
-            raise ValueError("Malformed atlas indicator label")
-        title = metric["id"] + " - " + metric["name"]
-        bottom = _draw_paragraph(c, title, x, y, col_width - 6,
-                                 size=8.4, leading=10.8, bold=True) - 4
-        period = ", ".join(metric.get("years", [])) if metric["available"] else ""
-        status = ("Anteprima tecnica  |  " + period if metric["available"]
-                  else "Non acquisito")
-        bottom = _draw_paragraph(c, status, x, bottom, col_width - 6,
-                                 size=8, leading=10, color=COLOR_MUTED)
-        if bottom < y - row_height + 3:
-            raise ValueError("Indicator title does not fit the two-page brief")
-        c.setStrokeColor(COLOR_RULE)
-        c.line(x, y - row_height + 2, x + col_width - 8, y - row_height + 2)
-    c.setFont("Helvetica-Bold", 9.2)
-    c.setFillColor(COLOR_INK)
-    c.drawString(43, 76, "Consultare i manifest e gli originali prima di qualsiasi uso istituzionale.")
-    brand_pdf.draw_warning_box(c, "BOZZA TECNICA - NON PUBBLICARE", 43, 48, width - 86,
-                               size=9.5, height=20)
-    c.showPage()
+    chunks = [metrics[i:i + BRIEF_ROWS_PER_PAGE]
+              for i in range(0, len(metrics), BRIEF_ROWS_PER_PAGE)] or [[]]
+    for number, chunk in enumerate(chunks, 2):
+        frame(number)
+        top = height - 92
+        heading = "Inventario delle evidenze" + (" (segue)" if number > 2 else "")
+        top = _draw_paragraph(c, heading, 43, top, width - 86,
+                              size=18, leading=23, bold=True, color=COLOR_NAVY) - 10
+        top = _draw_paragraph(c,
+            "Disponibile significa visualizzato nell'atlante tecnico, non validato per la pubblicazione.",
+            43, top, width - 86, size=9.5, color=COLOR_MUTED) - 18
+        # Same layout as the historical two-page brief: up to 10 rows per column.
+        rows_per_column = max(1, math.ceil(len(chunk) / 2))
+        col_width = (width - 101) / 2
+        row_height = min(61, (top - 112) / rows_per_column)
+        for i, metric in enumerate(chunk):
+            col, row = divmod(i, rows_per_column)
+            x = 43 + col * (col_width + 15)
+            y = top - row * row_height
+            if not isinstance(metric.get("id"), str) or not isinstance(metric.get("name"), str):
+                raise ValueError("Malformed atlas indicator label")
+            title = metric["id"] + " - " + metric["name"]
+            bottom = _draw_paragraph(c, title, x, y, col_width - 6,
+                                     size=8.4, leading=10.8, bold=True) - 4
+            period = ", ".join(metric.get("years", [])) if metric["available"] else ""
+            status = ("Anteprima tecnica  |  " + period if metric["available"]
+                      else "Non acquisito")
+            bottom = _draw_paragraph(c, status, x, bottom, col_width - 6,
+                                     size=8, leading=10, color=COLOR_MUTED)
+            if bottom < y - row_height + 3:
+                raise ValueError("Indicator title does not fit the brief inventory page")
+            c.setStrokeColor(COLOR_RULE)
+            c.line(x, y - row_height + 2, x + col_width - 8, y - row_height + 2)
+        c.setFont("Helvetica-Bold", 9.2)
+        c.setFillColor(COLOR_INK)
+        c.drawString(43, 76, "Consultare i manifest e gli originali prima di qualsiasi uso istituzionale.")
+        brand_pdf.draw_warning_box(c, "BOZZA TECNICA - NON PUBBLICARE", 43, 48, width - 86,
+                                   size=9.5, height=20)
+        c.showPage()
     c.save()
 
 
@@ -344,12 +358,12 @@ misure certificate della povertà energetica delle famiglie. Dati mancanti non e
 <p>Mappe, indicatori e grafici per esplorare il territorio. Verificare sempre fonte, anno, universo e limiti.</p>
 <p><a href="atlas/index.html">Apri l'atlante HTML</a></p></article>
 <article><h2>2 · Rapporto e sintesi</h2>
-<p>Per amministratori: breve guida di due pagine e fascicolo tecnico con tutte le serie e i Comuni.</p>
-<ul><li><a href="sintesi.pdf">Leggi la sintesi PDF (2 pagine)</a></li>
+<p>Per amministratori: breve guida di orientamento e fascicolo tecnico con tutte le serie e i Comuni.</p>
+<ul><li><a href="sintesi.pdf">Leggi la sintesi PDF (__BRIEF_PAGES__ pagine)</a></li>
 <li><a href="review/review.pdf">Apri il rapporto tecnico PDF</a></li>
 <li><a href="review/review.html">Consulta le tabelle HTML</a></li></ul></article>
 <article><h2>3 · Schede dei 27 Comuni</h2>
-<p>Due pagine A4 per Comune: profilo descrittivo e tutte le fonti e i periodi, senza graduatorie.</p>
+<p>__SHEET_PAGES__ pagine A4 per Comune: profilo descrittivo e tutti gli indicatori con fonti e periodi, senza graduatorie.</p>
 <ul><li><a href="sheets/index.html">Apri le 27 schede comunali</a></li>
 <li><a href="sheets/schede_27_comuni.pdf">Scarica il fascicolo unico (__BOOK_PAGES__ pagine)</a></li></ul></article>
 <article><h2>4 · Dati, provenienza e audit</h2>
@@ -366,6 +380,9 @@ una revisione scientifica e istituzionale separata.</p></footer></main></body></
         "__AVAILABLE__", str(available)).replace(
         "__PENDING__", str(pending)).replace(
         "__BOOK_PAGES__", str(27 * pages_per_sheet(len(metrics)))).replace(
+        "__BRIEF_PAGES__", str(brief_pages(len(metrics)))).replace(
+        "__SHEET_PAGES__", {2: "Due", 3: "Tre", 4: "Quattro"}.get(
+            pages_per_sheet(len(metrics)), str(pages_per_sheet(len(metrics))))).replace(
         "__EDITORIAL_LINK__",
         '<li><a href="review/catalogo_editoriale.json">Catalogo editoriale degli indicatori</a></li>'
         if has_catalog else "").replace(
@@ -416,8 +433,9 @@ def build(atlas_dir: Path, review_dir: Path, out_dir: Path) -> Path:
         (stage / "README_REVIEW.txt").write_text(
             "EPAH v0.4 | OUTPUT INTEGRATI | BOZZA TECNICA - NON PUBBLICARE\n"
             "Aprire index.html; atlante in atlas/, rapporto e dati in review/.\n"
-            "Le 27 schede A4 (2 pagine per Comune) sono in sheets/.\n"
-            "sintesi.pdf e un documento orientativo di due pagine, senza misure comunali.\n"
+            f"Le 27 schede A4 ({pages_per_sheet(len(payload['indicators']))} pagine per Comune) sono in sheets/.\n"
+            f"sintesi.pdf e un documento orientativo di {brief_pages(len(payload['indicators']))} pagine, "
+            "senza misure comunali.\n"
             "La CI verifica il software e l'integrita dei file, non approva le fonti territoriali.\n",
             encoding="utf-8",
         )

@@ -142,7 +142,8 @@ async function main() {
           const observation = town.values[metric.id];
           const value = observation ? (typeof observation.value === 'number'
             ? new Intl.NumberFormat('it-IT', {maximumFractionDigits:2}).format(observation.value)
-            : observation.value) + ' ' + metric.unit : 'Non acquisito';
+            : observation.value) + ' ' + metric.unit
+            : (metric.available ? 'Dato mancante' : 'Non acquisito');
           assert(JSON.stringify(cells[index]) === JSON.stringify(
             [town.name, town.code, observation ? observation.year : '—', value]),
             'Browser table differs from snapshot for ' + metric.id + '/' + town.code);

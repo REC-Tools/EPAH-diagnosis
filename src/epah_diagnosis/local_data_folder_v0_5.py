@@ -213,6 +213,9 @@ def resolve_inputs(folder: Path = DEFAULT_DIR, *, root: Path = ROOT) -> tuple[Re
         path = target / slot.folder
         values[slot.field] = (next(p for p in path.iterdir() if p.suffix.lower() == ".zip")
                               if slot.kind == "zip" else path)
+    # Previews of `epah fonti`: the approved open-source indicators enter the atlas (v0.6).
+    if (root / "work" / "fonti").is_dir():
+        values["fonti_dir"] = root / "work" / "fonti"
     configuration = {"data_folder": report["folder"], "inventory_schema": SCHEMA_VERSION,
                      "inventory_fingerprint": report["fingerprint"],
                      "relative_paths_base": "data_folder_layout"}

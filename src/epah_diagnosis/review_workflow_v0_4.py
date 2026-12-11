@@ -7,7 +7,7 @@ Plans are informational: execution always builds its own allowlisted plan.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 import hashlib
 import json
 import os
@@ -36,6 +36,9 @@ class ReviewInputs:
     h04_dir: Path | None = None
     h05_dir: Path | None = None
     housing_dir: Path | None = None
+    # Previews of `epah fonti` (usually work/fonti): the open-source indicators of
+    # config/atlas_indicators.json approved for the atlas follow the core (v0.6).
+    fonti_dir: Path | None = None
 
 
 def _path(path: Path, root: Path) -> Path:
@@ -102,9 +105,11 @@ def make_plan(inputs: ReviewInputs, out_dir: Path, *, root: Path = ROOT,
                   for arg in ("--" + name.replace("_", "-"), values[name])]
     counts = [arg for name in CANDIDATES[:3] if name in values
               for arg in ("--" + name.replace("_", "-"), values[name])]
+    fonti = ["--fonti-dir", values["fonti_dir"]] if "fonti_dir" in values else []
     steps = [
         ("atlas", "build_v0_4_visual_atlas.py", ["--bundle", values["bundle"], *common,
-         "--release-config", values["release_config"], *candidates, "--out-dir", str(target / "atlas")]),
+         "--release-config", values["release_config"], *candidates, *fonti,
+         "--out-dir", str(target / "atlas")]),
         ("review", "build_v0_4_review_pack.py", ["--atlas-dir", str(target / "atlas"),
          *common, *counts, "--out-dir", str(target / "review")]),
         ("hub", "build_v0_4_output_hub.py", ["--atlas-dir", str(target / "atlas"),
@@ -247,6 +252,11 @@ def main(argv=None) -> int:
                         help="Explicitly permit a technical snapshot with absent candidates")
     for name in CANDIDATES:
         parser.add_argument("--" + name.replace("_", "-"), type=Path)
+    parser.add_argument("--fonti-dir", type=Path,
+                        help="Anteprime 'epah fonti' per gli indicatori da fonti aperte approvati "
+                             "(con --data-dir predefinita work/fonti, se esiste)")
+    parser.add_argument("--senza-fonti", action="store_true",
+                        help="Atlante senza gli indicatori da fonti aperte (elencati come non acquisiti)")
     args = parser.parse_args(argv)
     try:
         configuration = None
@@ -257,6 +267,8 @@ def main(argv=None) -> int:
             if any(getattr(args, name) is not None for name in ("registry", "release_config", *CANDIDATES)):
                 raise ValueError("Do not mix --data-dir with individual input options")
             inputs, configuration = resolve_inputs(args.data_dir)
+            if args.fonti_dir is not None:
+                inputs = replace(inputs, fonti_dir=args.fonti_dir)
             if args.out_dir is None:
                 args.out_dir = default_run_dir()
             if _path(args.out_dir, ROOT).is_relative_to(Path(configuration["data_folder"])):
@@ -265,11 +277,17 @@ def main(argv=None) -> int:
             if any(getattr(args, name) is not None for name in ("registry", "release_config", *CANDIDATES)):
                 raise ValueError("Do not mix --inputs-file with individual input options")
             inputs, configuration = load_inputs_file(_path(args.inputs_file, ROOT))
+            if args.fonti_dir is not None:
+                inputs = replace(inputs, fonti_dir=args.fonti_dir)
         else:
             values = {field.name: getattr(args, field.name) for field in fields(ReviewInputs)}
             values["registry"] = values["registry"] or ROOT / "data/municipalities.csv"
             values["release_config"] = values["release_config"] or ROOT / "config/release_v0_1.json"
             inputs = ReviewInputs(**values)
+        if args.senza_fonti:
+            if args.fonti_dir is not None:
+                raise ValueError("Use either --fonti-dir or --senza-fonti, not both")
+            inputs = replace(inputs, fonti_dir=None)
         operation = make_plan if args.action == "plan" else run
         result = operation(inputs, args.out_dir, allow_incomplete=args.allow_incomplete,
                            **({"input_configuration": configuration} if configuration is not None else {}))

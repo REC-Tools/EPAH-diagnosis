@@ -8,7 +8,9 @@ Steps: data inventory -> (optional) online sources -> outputs run ->
 Dashboard per Comune -> site/ for GitHub Pages. Online sources are opt-in
 (`--con-fonti`) because they need the network and take minutes; a failing
 online preview is reported and skipped, it never blocks the run. Nothing is
-committed or pushed: publishing stays a human `git push`.
+committed or pushed: publishing stays a human `git push`. The outputs run reads
+`work/fonti/`: the open-source indicators approved for the atlas enter the atlas
+after the v0.4 core (v0.6, `fonti_atlante_v0_6`).
 
 The climate source (H03/H04) needs the ARPA regional mask, which has no
 verified download URL: it runs only when `--maschera FILE` is given and is

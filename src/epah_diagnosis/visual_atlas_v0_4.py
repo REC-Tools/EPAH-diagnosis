@@ -3,11 +3,18 @@
 The verified v0.3 atlas is regenerated from its original inputs into a private
 temporary directory. Three v0.4 slots are appended. Missing previews remain
 explicitly unavailable; no synthetic municipal values are created.
+
+Since v0.6 ("atlante unico", decision of 2026-12-10) the open-source
+indicators of `config/atlas_indicators.json` follow the core, in registry
+order, when the maintainer approved them for the atlas and their preview in
+`work/fonti/` is the one examined (`fonti_atlante_v0_6`). Those without such a
+preview do not enter and are listed as not acquired in the manifest.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
 import json
@@ -44,6 +51,20 @@ NEW = (
               "ISTAT Censimento 2023 · fonte da verificare"),
 )
 HOUSING = {"H05": "h05_ape_fg", "ADD-HOUSING-01": "dwellings_not_occupied_by_residents"}
+
+
+@dataclass(frozen=True)
+class OpenMetric(v3.Metric):
+    """An open-source indicator of config/atlas_indicators.json (declared categories if categorical)."""
+    categories: tuple = ()
+
+
+def open_metrics(indicators: list[dict]) -> tuple[OpenMetric, ...]:
+    """Rendering metrics for the open-source indicators of an atlas payload."""
+    return tuple(OpenMetric(
+        m["id"], m["name"], m["unit"], "year", "value",
+        "categorical" if m.get("categories") else "numeric", m["family"], m["description"],
+        m["source"], tuple(m.get("categories") or ())) for m in indicators if m.get("origin") == "fonte_aperta")
 
 
 def _decimal(raw: str, *, integer: bool = False) -> Decimal:
@@ -186,6 +207,32 @@ def load_housing(path: Path, kind: str, registry: dict[str, str],
     return values, info["receipt"]
 
 
+def append_open_indicators(payload: dict, manifest: dict, registry: dict[str, str],
+                           fonti_dir: Path | None, decisions_path: Path | None = None
+                           ) -> tuple[tuple[OpenMetric, ...], dict]:
+    """After the core: append the approved open-source indicators to ``payload`` (in place).
+
+    Values come from `fonti_atlante_v0_6.atlas_series` (same discovery, same
+    fingerprint check, same `item_values` as the former integrativi page). A
+    Comune without a value stays absent, never zero. Indicators of the registry
+    that cannot enter are recorded in payload and manifest under
+    ``open_indicators_not_acquired``. Returns the rendering metrics and the
+    input evidence of the appended indicators.
+    """
+    from .fonti_atlante_v0_6 import atlas_series
+    from .online_previews_v0_5 import DECISIONS_PATH
+    opened, values, evidence, not_acquired = atlas_series(
+        fonti_dir, decisions_path or DECISIONS_PATH, registry)
+    for item in payload["municipalities"]:
+        for identifier, by_code in values.items():
+            if item["code"] in by_code:  # missing stays absent, never zero
+                item["values"][identifier] = by_code[item["code"]]
+    payload["indicators"].extend(opened)
+    payload["open_indicators_not_acquired"] = not_acquired
+    manifest["open_indicators_not_acquired"] = not_acquired
+    return open_metrics(opened), evidence
+
+
 def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Path,
                   geometry: dict, *, metrics: tuple, evidence: dict) -> None:
     """Render an assembled snapshot; source validation remains in build()."""
@@ -217,7 +264,8 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
                   if metric.id in town["values"]}
         if not series:
             continue
-        if len(series) != 27 and (metric.category != "numeric" or len(series) > 27):
+        partial_ok = metric.category == "numeric" or bool(getattr(metric, "categories", ()))
+        if len(series) != 27 and (not partial_ok or len(series) > 27):
             raise ValueError(f"Map {metric.id}: expected 27 municipal values")
         label_visibility[metric.id] = {}
         for suffix in ("png", "svg"):
@@ -237,7 +285,8 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     payload["map_label_policy"]["rendered_label_codes"] = label_visibility
     payload["distribution_policy"] = {
         "numeric": "27 municipality names, ascending ISTAT code, independent of values",
-        "categorical": "SNAI classes A-F, raw municipality counts (sum=27)",
+        "categorical": "SNAI classes A-F, raw municipality counts (sum=27); open-source categorical "
+                       "indicators: counts per declared category plus missing (sum=27)",
         "median": "unweighted descriptive statistic, never a risk threshold",
         "chart_profiles": distribution_policy,
         "no_composite_score": True,
@@ -272,7 +321,8 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
         '<p class="note">Nei grafici numerici di confronto compaiono '
         'tutti i 27 nomi ordinati per codice ISTAT, non per valore o priorità. '
         'La mediana è descrittiva, non una soglia di rischio. '
-        'Per SNAI sono mostrati conteggi per categoria, non punteggi.</p>')
+        'Per SNAI e per gli altri indicatori a categorie sono mostrati conteggi per '
+        'categoria, non punteggi: i colori indicano categorie, non priorità.</p>')
     html = html.replace("Atlante territoriale v0.3", "Atlante territoriale v0.4")
     html = html.replace('Indicatori previsti<strong id="total">13</strong>',
                         f'Indicatori previsti<strong id="total">{len(payload["indicators"])}</strong>')
@@ -338,13 +388,20 @@ def build(bundle: Path, out_dir: Path, *, registry_path: Path = v3.REGISTRY,
           release_config: Path = v3.RELEASE_CONFIG, h47_zip: Path | None = None,
           h50_dir: Path | None = None, h46_dir: Path | None = None,
           h03_dir: Path | None = None, h04_dir: Path | None = None,
-          h05_dir: Path | None = None, housing_dir: Path | None = None) -> Path:
+          h05_dir: Path | None = None, housing_dir: Path | None = None,
+          fonti_dir: Path | None = None, decisions_path: Path | None = None) -> Path:
+    """Build the atlas; ``fonti_dir`` (usually work/fonti) adds the approved open-source indicators.
+
+    ``decisions_path`` is the maintainer's register (default
+    docs/v0_5_decisioni_indicatori.json). Without ``fonti_dir`` every
+    open-source indicator of the registry is listed as not acquired.
+    """
     if out_dir.exists():
         raise FileExistsError("Choose a fresh v0.4 atlas output directory")
     if h04_dir is not None and h03_dir is None:
         raise ValueError("H04 requires the H03 review directory from the same source")
     sources = (bundle, registry_path, release_config, h47_zip, h50_dir, h46_dir,
-               h03_dir, h04_dir, h05_dir, housing_dir)
+               h03_dir, h04_dir, h05_dir, housing_dir, fonti_dir)
     if any(out_dir.resolve().is_relative_to(p.resolve()) for p in sources if p is not None):
         raise ValueError("Output directory must not be nested in the source folders")
     registry = v3.read_registry(registry_path)
@@ -388,11 +445,14 @@ def build(bundle: Path, out_dir: Path, *, registry_path: Path = v3.REGISTRY,
             })
         if len(payload["indicators"]) != len(v3.METRICS) + len(NEW):
             raise ValueError("Unexpected atlas inventory")
+        extra_metrics, open_evidence = append_open_indicators(
+            payload, manifest, registry, fonti_dir, decisions_path)
+        evidence.update(open_evidence)
         stage = work / "atlas"
         shutil.copytree(old, stage)
         geometry = json.loads((bundle / "municipality_profile.geojson").read_text(encoding="utf-8"))
         _render_atlas(stage, payload, manifest, registry_path, geometry,
-                      metrics=(*v3.METRICS, *NEW), evidence=evidence)
+                      metrics=(*v3.METRICS, *NEW, *extra_metrics), evidence=evidence)
         if out_dir.exists():
             raise FileExistsError("Output created concurrently")
         publish_directory(stage, out_dir)
@@ -412,13 +472,19 @@ def main(argv=None) -> int:
     parser.add_argument("--h04-dir", type=Path)
     parser.add_argument("--h05-dir", type=Path)
     parser.add_argument("--housing-dir", type=Path)
+    parser.add_argument("--fonti-dir", type=Path,
+                        help="Anteprime 'epah fonti' (di solito work/fonti): aggiunge gli indicatori da "
+                             "fonti aperte approvati per l'atlante")
+    parser.add_argument("--decisions", type=Path,
+                        help="Registro delle decisioni (predefinito docs/v0_5_decisioni_indicatori.json)")
     args = parser.parse_args(argv)
     try:
         out = build(args.bundle, args.out_dir, registry_path=args.registry,
                     release_config=args.release_config, h47_zip=args.h47_zip,
                     h50_dir=args.h50_dir, h46_dir=args.h46_dir,
                     h03_dir=args.h03_dir, h04_dir=args.h04_dir,
-                    h05_dir=args.h05_dir, housing_dir=args.housing_dir)
+                    h05_dir=args.h05_dir, housing_dir=args.housing_dir,
+                    fonti_dir=args.fonti_dir, decisions_path=args.decisions)
     except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     print(f"v0.4 technical atlas (NOT for publication): {out / 'index.html'}")

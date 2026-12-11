@@ -205,3 +205,18 @@ def test_run_contract_rejects_ids_outside_the_registry(tmp_path, ids):
     with pytest.raises(ValueError, match="config/atlas_indicators.json"):
         run(inputs, target, root=root, runner=successful_runner(target, ids=ids()))
     assert json.loads((target / "run.json").read_text())["status"] == "failed"
+
+
+def test_fonti_dir_reaches_only_the_atlas_step_and_is_not_a_missing_candidate(tmp_path):
+    root, inputs, target = setup(tmp_path)
+    plain = make_plan(inputs, target, root=root)
+    assert all("--fonti-dir" not in step["command"] for step in plain["steps"])
+    fonti = tmp_path / "fonti"
+    fonti.mkdir()
+    plan = make_plan(replace(inputs, fonti_dir=fonti), target, root=root)
+    atlas = plan["steps"][0]["command"]
+    assert atlas[atlas.index("--fonti-dir") + 1] == str(fonti.resolve())
+    assert all("--fonti-dir" not in step["command"] for step in plan["steps"][1:])
+    assert plan["missing_candidate_arguments"] == [] and plan["inputs"]["fonti_dir"] == str(fonti.resolve())
+    with pytest.raises(ValueError, match="fonti_dir"):
+        make_plan(replace(inputs, fonti_dir=tmp_path / "assente"), target, root=root)
