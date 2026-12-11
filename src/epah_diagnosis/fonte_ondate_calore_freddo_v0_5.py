@@ -293,7 +293,15 @@ def build(out_dir: Path, files: list[Path], *, year: int | None = None, boundari
                 values[code][item_id] = out.item(
                     note=f"Nessun file di ondate di {kind} fornito con --file: dato mancante, non zero.", flag=True)
     years = sorted({str(f["year"]) for f in by_kind.values()})
+    # coverage is per item: the heat values must not make cold waves look covered
+    counts = {item_id: summary.get(kind, {}).get("comuni_with_value", 0)
+              for kind, item_id in ITEM_OF_KIND.items()}
+    total = len(municipalities)
+    items = [{**entry, "note": (f"{counts[entry['id']]}/{total} Comuni con valore. " if counts[entry["id"]] else
+                                f"NON DISPONIBILE: 0/{total} Comuni con valore (mancante, non zero). ")
+              + entry["note"]} for entry in ITEMS]
     manifest = {
+        "items_coverage": {item_id: f"{count}/{total}" for item_id, count in counts.items()},
         "source_dataset": DATASET_URL, "source_documentation": DOCUMENTATION_URL, "doi": DOI,
         "license_reported": "CC-BY (pagina del dataset CDS)", "origin": "file_locale",
         "input_files_sha256": originals, "fields": summary,
@@ -307,7 +315,7 @@ def build(out_dir: Path, files: list[Path], *, year: int | None = None, boundari
                   "in futuro: conservare i file originali scaricati.",
     }
     return out.write_preview(out_dir, prefix=PREFIX, table=TABLE, source=SOURCE, year=", ".join(years),
-                             items=ITEMS, values=values, municipalities=municipalities,
+                             items=items, values=values, municipalities=municipalities,
                              extra_columns={c: row for c, row in extra.items() if row}, manifest=manifest,
                              now=now)
 
@@ -331,8 +339,16 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(2, f"BLOCKED: {type(exc).__name__}: {exc}\n")
     print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / TABLE}")
-    for kind, field in manifest["fields"].items():
-        print(f"Ondate di {kind}: {field['scenario']}, {field['definition']}, anno centrale "
-              f"{field['central_year']}, {field['comuni_with_value']} Comuni con valore")
-    print(f"Copertura {manifest['coverage']}. Proiezioni climatiche, non osservazioni.")
+    for kind, item_id in ITEM_OF_KIND.items():
+        coverage = manifest["items_coverage"][item_id]
+        line = f"Ondate di {kind}: {coverage} Comuni con valore"
+        if coverage.startswith("0/"):
+            line += ", NON DISPONIBILE (dato mancante, non zero)"
+        field = manifest["fields"].get(kind)
+        if field:
+            line += (f"; {field['scenario']}, {field['definition']}, anno centrale {field['central_year']}")
+        else:
+            line += "; nessun file fornito"
+        print(line)
+    print("Proiezioni climatiche, non osservazioni.")
     return 0

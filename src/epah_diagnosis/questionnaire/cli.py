@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from ..local_data_folder_v0_5 import DEFAULT_DIR, RESERVED, _check_location, _resolve
@@ -12,6 +13,12 @@ from .check import check_file, format_report
 from .template import write_template
 
 SUBFOLDER = "questionario"
+
+
+def _say(text: str) -> None:
+    """Print without failing on Windows code pages (a column name may hold any character)."""
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    print(text.encode(encoding, "replace").decode(encoding))
 
 
 def reserved_folder(data_dir: Path, *, root: Path = ROOT) -> Path:
@@ -56,10 +63,10 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
         if args.action == "controlla":
             result = check_file(path)
             if args.json:
-                print(json.dumps({k: v for k, v in result.items() if k != "records"},
-                                 ensure_ascii=False, indent=2))
+                _say(json.dumps({k: v for k, v in result.items() if k != "records"},
+                                ensure_ascii=False, indent=2))
             else:
-                print(format_report(result, path.name))
+                _say(format_report(result, path.name))
             return 0 if result["status"] == "OK" else 2
         done = aggregate(path, _resolve(args.dir, root))
     except (ValueError, OSError) as exc:
