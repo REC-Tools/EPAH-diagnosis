@@ -140,8 +140,19 @@ def prefill_url(name: str, decision: str, entry: dict | None, form: dict) -> str
     return f"{REPO_URL}/issues/new?" + urlencode(params, quote_via=quote, safe="")
 
 
-def command(action: str, name: str) -> str:
-    return f'uv run --locked epah decisioni {action} {name} --da "Nome Cognome"'
+def command(action: str, name: str, entry: dict | None = None) -> str:
+    """Prepare a PowerShell command without widening the registered approval."""
+    text = f'uv run --locked epah decisioni {action} {name} --da "Nome Cognome"'
+    if action == "approva" and entry is not None:
+        if entry.get("scelta"):
+            # Literal PowerShell string, including typographic quote characters.
+            choice = re.sub("(['\u2018\u2019\u201a\u201b])", r"\1\1", entry["scelta"])
+            text += f" --scelta '{choice}'"
+        if entry.get("voci_approvate"):
+            text += " --voci " + " ".join(entry["voci_approvate"])
+        if not entry["atlante"]:
+            text += " --senza-atlante"
+    return text
 
 
 # --- data -----------------------------------------------------------------------------------------------
@@ -254,7 +265,7 @@ def _card(record: dict, form: dict, fonti_given: bool) -> str:
         f'target="_blank" rel="noopener noreferrer">{_e(label)}</a>'
         for action, decision, label in ACTIONS)
     commands = [(f"{name}-mostra", f"uv run --locked epah decisioni mostra {name}", "Prima guardare i dati")]
-    commands += [(f"{name}-{action}", command(action, name), label) for action, _, label in ACTIONS]
+    commands += [(f"{name}-{action}", command(action, name, entry), label) for action, _, label in ACTIONS]
     pc = "".join(
         f'<div class="cmd"><span class="cmdlabel">{_e(label)}</span><code id="cmd-{_e(cid)}">{_e(text)}</code>'
         f'<button type="button" class="copy" data-target="cmd-{_e(cid)}">Copia</button></div>'
@@ -362,7 +373,7 @@ def build(atlas_dir: Path, fonti_dir: Path | None, *, decisions_path: Path | Non
             "impronta": r["fingerprint"],
             "modulo_github": {action: prefill_url(r["name"], decision, entry, form)
                               for action, decision, _ in ACTIONS},
-            "comandi": {action: command(action, r["name"]) for action, _, _ in ACTIONS},
+            "comandi": {action: command(action, r["name"], entry) for action, _, _ in ACTIONS},
         })
     manifest = {
         "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
