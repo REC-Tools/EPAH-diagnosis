@@ -85,10 +85,21 @@ def grid_of(ds: xr.Dataset) -> Grid:
     return Grid(lat_name, lon_name, lat, normalized_lon)
 
 
-def _same_grid(a: Grid, b: Grid) -> None:
+# ARPA writes temperature coordinates with three decimals (6.563) while mask and
+# orography keep the 0.125-degree cell centres (6.5625). Only that rounding is
+# accepted, and only between temperatures and mask.
+MASK_ROUNDING_TOLERANCE = 0.000501
+
+
+def _grid_difference(a: Grid, b: Grid) -> float:
+    return float(max(np.max(np.abs(np.subtract(a.latitudes, b.latitudes))),
+                     np.max(np.abs(np.subtract(a.longitudes, b.longitudes)))))
+
+
+def _same_grid(a: Grid, b: Grid, tolerance: float = 1e-8) -> None:
     for kind, first, second in [('latitude', a.latitudes, b.latitudes),
                                 ('longitude', a.longitudes, b.longitudes)]:
-        if len(first) != len(second) or not np.allclose(first, second, atol=1e-8, rtol=0):
+        if len(first) != len(second) or not np.allclose(first, second, atol=tolerance, rtol=0):
             raise ValueError(f'Temperature and mask {kind} grids are not aligned')
 
 
@@ -109,7 +120,12 @@ def _variable(ds: xr.Dataset, explicit: str | None, dimensions: set[str], kind: 
     return name
 
 
-def _temperature_units(ds: xr.Dataset, var: str) -> tuple[str, float]:
+def _temperature_units(ds: xr.Dataset, var: str, grib_code: int) -> tuple[str, float]:
+    attrs = ds[var].attrs
+    # No ``units`` attribute in the ARPA originals: WMO GRIB1 parameter table 2
+    # defines code 15 (maximum) and 16 (minimum temperature) in kelvin.
+    if 'units' not in attrs and attrs.get('table') == 2 and attrs.get('code') == grib_code:
+        return f'K (GRIB1 table 2, code {grib_code}; no units attribute)', -273.15
     raw = str(ds[var].attrs.get('units', '')).strip().casefold().replace(' ', '')
     celsius = {'c', 'degc', 'degree_celsius', 'degrees_celsius', 'degreecelsius',
                'degreescelsius', 'celsius', '°c', 'degrees_c', 'degree_c'}
@@ -142,6 +158,9 @@ def _year_indices(ds: xr.Dataset, time_axis: str, year: int) -> tuple[list[int],
 
 
 def _mask(ds: xr.Dataset, grid: Grid, variable: str | None) -> tuple[str, np.ndarray]:
+    # The ARPA mask is distributed with a single, meaningless time step.
+    if 'time' in ds.dims and ds.sizes['time'] == 1:
+        ds = ds.isel(time=0, drop=True)
     name = _variable(ds, variable, {grid.lat_name, grid.lon_name}, 'mask')
     a = np.asarray(ds[name].transpose(grid.lat_name, grid.lon_name).values, dtype=float)
     if not np.all(np.isfinite(a)) or not np.all(np.isin(a, [0, 1])):
@@ -281,12 +300,13 @@ def extract(tmin_path: Path, tmax_path: Path, mask_path: Path, boundaries_path: 
          xr.open_dataset(mask_path, decode_times=True, mask_and_scale=False) as mk:
         tn_grid, tx_grid, mask_grid = grid_of(tn), grid_of(tx), grid_of(mk)
         _same_grid(tn_grid, tx_grid)
-        _same_grid(tn_grid, mask_grid)
+        _same_grid(tn_grid, mask_grid, MASK_ROUNDING_TOLERANCE)
+        grid_difference = _grid_difference(tn_grid, mask_grid)
         tn_time, tx_time = _axis(tn, 'time'), _axis(tx, 'time')
         tn_var = _variable(tn, tmin_variable, {tn_time, tn_grid.lat_name, tn_grid.lon_name}, 'tmin')
         tx_var = _variable(tx, tmax_variable, {tx_time, tx_grid.lat_name, tx_grid.lon_name}, 'tmax')
-        tn_unit, tn_shift = _temperature_units(tn, tn_var)
-        tx_unit, tx_shift = _temperature_units(tx, tx_var)
+        tn_unit, tn_shift = _temperature_units(tn, tn_var, 16)
+        tx_unit, tx_shift = _temperature_units(tx, tx_var, 15)
         mask_var, mask = _mask(mk, mask_grid, mask_variable)
         tn_indices, tn_dates = _year_indices(tn, tn_time, year)
         tx_indices, tx_dates = _year_indices(tx, tx_time, year)
@@ -324,6 +344,7 @@ def extract(tmin_path: Path, tmax_path: Path, mask_path: Path, boundaries_path: 
             'temperature_units_tmin': tn_unit, 'temperature_units_tmax': tx_unit,
             'tmin_variable': tn_var, 'tmax_variable': tx_var,
             'mask_variable': mask_var,
+            'grid_coordinate_max_difference_degrees': grid_difference,
             'source_netcdf_temporal_grid_and_temperature_checks_passed': True,
             'technical_geospatial_cell_selection_completed': True,
             'masked_cells_only': True,

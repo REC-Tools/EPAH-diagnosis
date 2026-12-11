@@ -125,6 +125,18 @@ un'unità non riconosciuta fermano il comando: nessun valore è inventato. Una
 cella da 0,125 gradi per Comune, senza correzione di quota: non sono i gradi-giorno
 normativi DPR 412 e l'attribuzione resta da validare. Bozza tecnica.
 
+### Come vengono letti gli originali ARPA
+
+| Particolarità del file | Trattamento | Evidenza |
+|---|---|---|
+| La maschera ha un asse `time` di un solo passo | L'asse viene tolto; con più passi il file è rifiutato | Lettura del file |
+| Le coordinate delle temperature hanno tre decimali (6,563), maschera e orografia 6,5625 | Scarto accettato fino a 0,0005° tra temperature e maschera; tra Tmin e Tmax resta esatto | Metodologia ARPA 2010, tabella 1: passo 0,125°, dominio 6,5–9,5 E, 44–46,5 N |
+| Tmin e Tmax non hanno l'attributo `units` | Kelvin solo se il file dichiara tabella GRIB 2 e codice 16 (Tmin) o 15 (Tmax) | [Tabella 2 GRIB1](https://www.nco.ncep.noaa.gov/pmb/docs/on388/table2.html): parametri 15 e 16 in K |
+
+`extraction_qa.json` registra l'unità applicata e lo scarto di griglia. Il
+risultato resta una bozza tecnica: la quota della cella non rappresenta quella
+del Comune.
+
 ## Abitazioni non occupate da residenti (slot ADD-HOUSING-01)
 
 ```powershell
