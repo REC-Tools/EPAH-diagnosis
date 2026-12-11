@@ -25,8 +25,9 @@ I messaggi di errore citati qui vengono dal codice (`src/epah_diagnosis/`).
 - Windows con PowerShell.
 - **Git per Windows**, per `git pull` e per il push del sito.
 - **uv**, il gestore di Python e dei pacchetti usato dal progetto.
-- Connessione internet solo per i comandi `epah fonti ...` e per scaricare gli
-  artefatti di GitHub. Il resto funziona offline.
+- Connessione internet per installare uv e le dipendenze, per `git pull` e `git push`,
+  per i comandi `epah fonti ...` (anche tramite `epah aggiorna --con-fonti`) e per
+  scaricare gli artefatti di GitHub. La costruzione degli output funziona offline.
 
 ### 0.1 Installare uv
 
@@ -151,7 +152,9 @@ Questi comandi scaricano fonti pubbliche e preparano anteprime da revisionare.
 Ogni comando crea una cartella **nuova** dentro `work\fonti\`, con la data e l'ora
 nel nome, quindi si può rilanciare senza perdere le prove precedenti.
 
-Dettagli e cautele di ogni fonte: [fonti pubbliche online](v0_5_fonti_online.md).
+`uv run --locked epah fonti` (senza nome) elenca tutte le fonti disponibili;
+`uv run --locked epah fonti NOME --help` ne mostra le opzioni.
+Dettagli e cautele: [fonti pubbliche online](v0_5_fonti_online.md).
 
 | Comando | Cosa produce | Dove va |
 | --- | --- | --- |
@@ -160,6 +163,9 @@ Dettagli e cautele di ogni fonte: [fonti pubbliche online](v0_5_fonti_online.md)
 | `epah fonti ape-fg --installa` | H05: APE residenziali in classe F/G | `work\fonti\ape-fg-<data-ora>\h05\`, e con `--installa` copia in `work\dati-reali\h05\` |
 | `epah fonti abitazioni --installa` | Abitazioni non occupate da residenti (ISTAT 2023) | `work\fonti\abitazioni-<data-ora>\abitazioni\`, e con `--installa` copia in `work\dati-reali\abitazioni\` |
 | `epah fonti fermate` | Fermate autobus per Comune (registro regionale TPL) | `work\fonti\fermate-<data-ora>\fermate_per_comune.csv` |
+| `epah fonti fermate-1km` | Residenti entro 1 km da una fermata (sezioni ISTAT 2021) | `work\fonti\distanza-fermate-<data-ora>\` |
+| `epah fonti frequenza-bus` | Corse autobus in un giorno feriale (GTFS, candidata) | `work\fonti\frequenza-bus-<data-ora>\` |
+| `epah fonti clima --maschera FILE --installa` | H03/H04: gradi-giorno ARPA NWIOI | `work\fonti\clima-<data-ora>\`, e con `--installa` copia in `work\dati-reali\h03\` e `h04\` |
 
 Ogni cartella contiene anche originali, codebook, manifest con SHA-256 e
 `riepilogo.json` quando la fonte lo prevede. La dashboard usa le anteprime più
@@ -175,7 +181,8 @@ uv run --locked epah fonti istat-famiglie
   `--structure-file struttura.xml --data-file dati.csv`. Servono **entrambi**.
 - Le celle vuote possono diventare zero solo se le classi sommano al totale
   del Comune; le ricostruzioni sono elencate in `zeri_ricostruiti`.
-- Anteprima per la revisione: non entra nell'atlante a 16 indicatori.
+- Anteprima per la revisione: da sola non aggiunge un indicatore all'atlante
+  (vedi il punto 5.1).
 
 Messaggi `BLOCKED` tipici:
 
@@ -259,7 +266,8 @@ uv run --locked epah fonti fermate
 ```
 
 - Conta le fermate autobus per Comune dal registro regionale. È solo un primo passo
-  (H27): **non misura frequenza** del servizio (H28, non ancora fatto).
+  (H27): **non misura la frequenza** del servizio (per quella c'è la candidata H28,
+  `epah fonti frequenza-bus`).
 - Il comando scarica le pagine una dopo l'altra. Se non riesce a completare la
   lettura, si ferma e non scrive un risultato parziale.
 
@@ -271,6 +279,45 @@ Messaggi `BLOCKED` tipici:
 | `Paginazione non conclusa dopo N pagine: dati incompleti` | Non usare la cartella. Riprovare; se persiste, avvisare il manutentore. |
 | `Campo del codice ISTAT del Comune non identificabile` | La struttura della fonte è cambiata. Segnalare. |
 | `Il WFS non ha restituito fermate` | Fonte vuota o non raggiungibile. Riprovare. |
+
+### 4.6 Fermate entro 1 km, frequenza bus e clima
+
+```powershell
+uv run --locked epah fonti fermate-1km
+uv run --locked epah fonti frequenza-bus
+uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --installa
+```
+
+- `fermate-1km` riusa l'ultima cartella `fermate-*` completa: lanciare prima
+  `epah fonti fermate`.
+- `frequenza-bus` usa i confini del bundle pilota (punto 2.1) o quelli indicati
+  con `--confini`.
+- `clima` richiede la maschera regionale ARPA NWIOI, da scaricare a mano (vedi
+  [fonti online](v0_5_fonti_online.md)). Con `--installa` copia in `h03\` e `h04\`
+  solo se **entrambe** le cartelle sono vuote.
+
+| Messaggio (contiene) | Cosa fare |
+| --- | --- |
+| `Nessuna run 'fermate-*' completa in work/fonti` | Lanciare prima `epah fonti fermate`. |
+| `Confini dei 27 Comuni non trovati` | Copiare il bundle pilota in `pilota\` oppure usare `--confini`. |
+| `Manca la maschera regionale NWIOI 0/1` | Aggiungere `--maschera FILE`. |
+| `non è vuota: svuotarla a mano` | `h03\` o `h04\` contengono già un pacchetto: spostarlo in una cartella di copia. |
+
+### 4.7 Le altre fonti (quelle del registro delle decisioni)
+
+| Comando | Cosa produce | Nota |
+| --- | --- | --- |
+| `epah fonti ape-ab` | APE residenziali nelle classi migliori | Riusa l'ultima fotografia APE in `work\fonti\`; `--scarica` ne prende una nuova |
+| `epah fonti impianti-termici` | Gruppi termici dal catasto CIT Piemonte | Online |
+| `epah fonti ondate-calore-freddo --file FILE` | Giorni di ondata di calore e di freddo (proiezioni Copernicus C3S) | Il file va scaricato prima |
+| `epah fonti tensione-abitativa` | Classificazioni regionali del disagio abitativo | Online |
+| `epah fonti urbanizzazione` | Grado di urbanizzazione (Eurostat) | Online |
+| `epah fonti consumi-elettrici` | Consumo elettrico domestico, provincia di Torino e Italia | Contesto, non per Comune |
+| `epah fonti decessi-stagionali` | Decessi estate/inverno, somma dei 27 Comuni | Non per Comune |
+| `epah fonti patto-sindaci` | Patto dei Sindaci | Raccolta a mano, in tre passi: `modello`, `controlla FILE`, poi `epah fonti patto-sindaci FILE` |
+
+Le cartelle di anteprima sono in `work\fonti\`. `epah aggiorna --con-fonti` **non**
+scarica queste otto fonti: vanno lanciate a mano.
 
 ---
 
@@ -301,13 +348,58 @@ Messaggi `BLOCKED` tipici:
 | `Run output must be outside the data folder` | Non usare una destinazione dentro `work\dati-reali\`. Lasciare il valore predefinito. |
 | `Choose a new run directory; preserve previous evidence` | La cartella indicata esiste già. Lasciare il valore predefinito, oppure scegliere un nome nuovo. |
 | `Incomplete inputs; recover missing candidates or explicitly use --allow-incomplete` | Mancano dei candidati. Aggiungere `--allow-incomplete`, oppure completare le fonti. |
-| `Stage <nome> failed; inspect this run's logs` (`BLOCKED: Stage atlas failed` nei messaggi storici) | Aprire `work\runs\<run>\logs\<nome>.log` e leggere l'ultima riga di errore. |
+| `Stage <nome> failed; inspect this run's logs` (`<nome>`: `atlas`, `review`, `hub`, `audit_pack`, `audit_hub`) | Aprire `work\runs\<run>\logs\<nome>.log` e leggere l'ultima riga di errore. |
 | `Missing or unsuccessful independent audit: <file>` | Un controllo indipendente non ha prodotto il file. Non ignorarlo: leggere i log e segnalare. |
-| `Atlas does not satisfy the 27 x 16 technical snapshot contract` | L'atlante non ha 27 Comuni per 16 indicatori. Segnalare. |
+| `L'atlante non rispetta il contratto ...` | I Comuni non sono 27, lo stato non è di bozza oppure gli indicatori non corrispondono al registro `config/atlas_indicators.json`. Non modificare i file a mano: segnalare con il messaggio completo. |
 | `Missing reviewed script: ...; use a source checkout` | Non si sta usando un vero checkout del repository. Tornare alla cartella clonata e rilanciare. |
 
 Se la run finisce con `failed`, non ripetere il comando nella stessa cartella: il
 programma non la sovrascrive. Lanciare di nuovo senza `--out-dir`.
+
+### 5.1 Quali indicatori contiene l'atlante
+
+L'atlante non ha un numero fisso di indicatori. L'elenco è nel registro
+[`config/atlas_indicators.json`](../config/atlas_indicators.json): il nucleo v0.4 e
+gli indicatori da fonti aperte approvati per l'atlante. Il registro non va modificato
+da chi prepara gli output: la procedura è in
+[aggiungere un indicatore](v0_6_aggiungere_indicatore.md).
+
+Per vedere un indicatore da fonte aperta servono:
+
+1. una decisione `approvato`, con atlante "sì", nel registro delle decisioni;
+2. un'anteprima completa della fonte in `work\fonti\` (punto 4);
+3. output rigenerati dopo questi due passi, con `epah aggiorna` (oppure i punti 5 e 6).
+
+Secondo la versione del software, questi indicatori compaiono nella pagina
+"Indicatori da fonti aperte" collegata all'atlante oppure direttamente nell'atlante.
+Un indicatore senza anteprima non viene inventato: resta fuori.
+
+### 5.2 Registro delle decisioni
+
+```powershell
+uv run --locked epah decisioni elenco
+uv run --locked epah decisioni mostra urbanizzazione
+```
+
+- `elenco` mostra per ogni indicatore l'ultima decisione, se va nell'atlante e
+  l'ultima anteprima sul PC. `mostra` apre il dettaglio di uno. Non modificano nulla.
+- La decisione è del manutentore, che la registra con
+  `epah decisioni approva IND --da "Nome Cognome"` (oppure `respingi` o `sospendi`).
+  Il comando chiede conferma, scrive in `docs/v0_5_decisioni_indicatori.json` e
+  stampa i comandi Git da eseguire.
+- Se l'anteprima è cambiata rispetto a quella esaminata all'approvazione,
+  l'indicatore viene segnalato o resta fuori: avvisare il manutentore.
+- "Approvato" è una scelta tecnica, non un'approvazione scientifica.
+
+Messaggi `BLOCKED` tipici:
+
+| Messaggio (contiene) | Cosa fare |
+| --- | --- |
+| `indicatore sconosciuto` | Usare uno dei nomi elencati nel messaggio. |
+| `nessuna anteprima completa di` | Lanciare prima `epah fonti NOME` e controllarla con `epah decisioni mostra NOME`. |
+| `voci non presenti nell'anteprima` | Correggere `--voci` con quelle elencate nel messaggio. |
+
+Riferimento: [decisioni sugli indicatori](v0_5_decisioni_indicatori.md).
 
 ---
 
@@ -320,6 +412,10 @@ uv run --locked epah dashboard comuni
 - **Cosa fa:** crea `comuni.html` nell'ultima run riuscita (o in quella indicata con
   `--run-dir work\runs\AAAAMMGG-HHMMSS`).
 - **Dove va:** dentro la cartella della run, per esempio `work\runs\<run>\comuni.html`.
+  Se esiste già, il comando crea `comuni-2.html`, `comuni-3.html` e così via.
+- Scrive anche, in `work\runs\<run>\hub\atlas\`, le pagine **Segnali**
+  (`segnali.html`) e **Decisioni** (`decisioni.html`) e, quando prevista, la pagina
+  `integrativi.html` sugli indicatori da fonti aperte.
 - Aprirlo con un doppio clic nel browser. La pagina porta la scritta
   "BOZZA TECNICA - NON PUBBLICARE".
 - Le anteprime online (`work\fonti\`) compaiono in una sezione separata, fuori
@@ -331,7 +427,16 @@ Messaggi `BLOCKED` tipici:
 | --- | --- |
 | `BLOCKED: Nessuna run riuscita in ...` | Lanciare prima `epah outputs run` (punto 5). |
 | `La run ... non contiene hub/atlas/atlas_data.json` | La run non è completa. Usare un'altra run o rilanciare. |
-| `Destinazione già esistente, scegliere un nuovo file` | Il file `comuni.html` c'è già nella run. Usare `--out` con un nome nuovo, oppure lasciare il percorso predefinito. |
+| `Destinazione già esistente, scegliere un nuovo file` | Il file indicato con `--out` c'è già. Usare un nome nuovo, oppure togliere `--out`. |
+
+### 6.1 La pagina Segnali
+
+Serve al gruppo di lavoro che sceglie i Comuni da cui partire con il questionario.
+Per ogni indicatore con un verso di lettura dichiarato segna i Comuni nel quarto meno
+favorevole (o nelle categorie indicate). I segnali **non si sommano, non si contano e
+non formano una graduatoria**; un dato mancante resta "dato mancante". La scelta dei
+Comuni spetta all'Unione Montana. Metodo e limiti:
+[segnali per il questionario](v0_5_segnali_questionario.md).
 
 ---
 
@@ -345,8 +450,12 @@ con il manutentore.** Il push su `main` avvia la pubblicazione.
 ### 7.1 Preparare la cartella `site\`
 
 ```powershell
+uv run --locked epah sito prepara --solo-controllo
 uv run --locked epah sito prepara
 ```
+
+- `--solo-controllo` esegue gli stessi controlli e dice cosa verrebbe pubblicato,
+  senza toccare `site\`.
 
 - **Cosa fa:** sostituisce la cartella `site\` con l'ultima run riuscita, ricrea
   `comuni.html` e toglie i percorsi del PC (per esempio `C:\Users\...`).
@@ -357,8 +466,10 @@ Messaggi `BLOCKED` tipici:
 
 | Messaggio (inizio) | Cosa fare |
 | --- | --- |
-| `File della cartella riservata nel sito: ...` | **Fermarsi.** Non pubblicare. Togliere il file dal sito e avvisare il manutentore. |
+| `File della cartella riservata nel sito: ...` | **Fermarsi.** Non pubblicare e avvisare il manutentore: materiale riservato è finito negli output della run. |
 | `Percorso locale rimasto in ...; sito non preparato` | Non pubblicare. Segnalare il file. |
+| `Percorso locale nel file ... (per esempio nei metadati del PDF)` | Rigenerare il file senza il percorso del PC; se non si sa come, segnalare. |
+| `Copia di riserva di una preparazione interrotta: ...` | Seguire il messaggio: se `site\` è a posto cancellare la copia a mano, altrimenti rinominarla in `site`. |
 | `La run ... non contiene hub/index.html` | La run non è completa. Usarne un'altra. |
 | `... esiste ma non è un sito EPAH; scegliere un'altra cartella` | Usare `--out-dir` con un nome diverso, oppure chiedere al manutentore. |
 | `Nessuna run riuscita in ...` | Lanciare prima `epah outputs run`. |
@@ -404,10 +515,33 @@ uv run --locked epah runs pulisci
 ## 9. La cartella `riservato\`
 
 - `work\dati-reali\riservato\` serve per questionari, contatti e altro materiale personale.
-- I comandi non la leggono, non la elencano per nome e non la includono nella catena
-  degli output. L'inventario conta solo quanti file ci sono.
+- La catena degli output non la legge e non la include. L'inventario conta solo quanti
+  file ci sono, senza elencarli. La leggono soltanto i comandi `epah questionario`
+  (punto 9.1).
 - **Mai** copiare questo materiale nel repository, nel sito, in una PR o in una
   chat. Il sito si ferma se la trova, ma la regola resta la nostra.
+
+### 9.1 Questionario famiglie
+
+Lo strumento scelto per il questionario è **EUSurvey**. Attenzione:
+`epah questionario controlla` oggi riconosce solo l'export di **Google Forms**; il
+supporto all'export EUSurvey non c'è ancora. Prima di elaborare un export EUSurvey,
+controllare lo stato in [questionario famiglie](v0_5_questionario.md) e chiedere al
+manutentore. Non adattare a mano i dati fuori da `riservato\`.
+
+```powershell
+uv run --locked epah questionario modello
+uv run --locked epah questionario controlla work\dati-reali\riservato\questionario\export.csv
+uv run --locked epah questionario aggrega work\dati-reali\riservato\questionario\export.csv
+```
+
+- `modello` scrive il CSV vuoto e il codebook in `riservato\questionario\`.
+- `controlla` non modifica nulla; se risponde `BLOCKED`, correggere l'esportazione.
+- `aggrega` scrive solo conteggi, con le celle piccole soppresse, in
+  `work\dati-reali\questionario-aggregato\`. Sono conteggi descrittivi, non stime di
+  povertà energetica, e restano bozze da non pubblicare.
+- Il messaggio `Il file va tenuto in ...` indica che il CSV è fuori da `riservato\`:
+  spostarlo (non copiarlo) lì.
 
 ---
 
@@ -424,6 +558,7 @@ uv run --locked epah fonti gas
 uv run --locked epah fonti ape-fg --installa
 uv run --locked epah fonti abitazioni --installa
 uv run --locked epah fonti fermate
+uv run --locked epah decisioni elenco
 uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
 uv run --locked epah dashboard comuni
 uv run --locked epah sito prepara
@@ -434,7 +569,7 @@ uv run --locked epah runs elenco
 uv run --locked epah runs pulisci --prova
 ```
 
-Le fonti del punto 4 sono opzionali. Ognuna va lanciata una volta alla volta e
+Le fonti del punto 4 sono opzionali (qui sopra solo le prime cinque). Ognuna va lanciata una volta alla volta e
 controllata prima della successiva.
 
 ### Scorciatoia: `epah aggiorna`
