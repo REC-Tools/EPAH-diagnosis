@@ -7,7 +7,8 @@ maintainer approved for the atlas (`docs/v0_5_decisioni_indicatori.json`,
 decision "approvato" with atlante "sì") and whose newest complete preview in
 `work/fonti/` is the one examined at approval (SHA-256 fingerprint
 `dati_verificati`; when no fingerprint is registered yet the indicator enters
-with that warning in its description).
+with a plain-language warning in its description, and the atlas build tells the
+maintainer on the console which command records it: `fingerprint_reminder`).
 
 An indicator of the registry without such a preview does NOT enter the atlas:
 it is listed with the reason as "non acquisito" in the atlas manifest. Values
@@ -28,6 +29,9 @@ STATUS = "technical_draft_do_not_publish"
 COMMAND_PREFIX = "epah fonti "
 EVIDENCE = "technical_open_source_approved_unreviewed"
 CATEGORY_UNIT = "categoria"
+# Public text (municipal technicians, EPAH reviewers): no operator instructions here.
+UNVERIFIED_WARNING = (" Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi "
+                      "esaminati al momento dell'approvazione.")
 
 # Machine-readable columns written by the `fonte_*_v0_5.py` commands (extra_columns):
 # numerator column(s), denominator column (None = the value itself) and unit.
@@ -115,6 +119,47 @@ def fingerprint(entry: dict, preview) -> str:
     return "coincide" if checked.get("tabella_sha256") == preview.sha256 else "diversa"
 
 
+def _quoted(text: str) -> str:
+    """Literal PowerShell string: single quotes, quote characters doubled."""
+    return "'" + re.sub("(['\u2018\u2019\u201a\u201b])", r"\1\1", text) + "'"
+
+
+def fingerprint_reminder(evidence: dict, *, fonti_dir: str | None = None,
+                         registro: str | None = None) -> list[str]:
+    """Console lines for the maintainer: commands that record the missing fingerprints.
+
+    ``evidence`` is `input_evidence` of the atlas manifest. `epah decisioni approva`
+    appends a new decision, so the commands repeat the registered choice, items
+    and role: leaving them out would silently widen or change the approval.
+    Empty list when nothing is missing. ``fonti_dir`` and ``registro`` only when
+    they differ from the defaults.
+    """
+    waiting: dict[str, tuple[dict, list[str]]] = {}
+    for iid, receipt in evidence.items():
+        if receipt.get("decision_fingerprint") == "non_registrata":
+            waiting.setdefault(command_name({"comando": receipt["command"]}),
+                               (receipt["decision"], []))[1].append(iid)
+    if not waiting:
+        return []
+    paths = "".join(f" {flag} {_quoted(value)}" for flag, value in
+                    (("--fonti-dir", fonti_dir), ("--registro", registro)) if value)
+    lines = ["ATTENZIONE (manutentore): impronta dei dati non registrata. Per ogni fonte, controllare "
+             "l'anteprima,",
+             "poi registrarla (sostituire Nome Cognome) e rigenerare l'atlante. In PowerShell:"]
+    for name, (decision, ids) in waiting.items():
+        command = f"uv run --locked epah decisioni approva {name} --da 'Nome Cognome'"
+        if decision.get("ruolo") not in (None, "", "manutentore"):
+            command += f" --ruolo {_quoted(decision['ruolo'])}"
+        if decision.get("scelta"):
+            command += f" --scelta {_quoted(decision['scelta'])}"
+        if decision.get("voci_approvate"):
+            command += " --voci " + " ".join(decision["voci_approvate"])
+        lines += [f"  {name} (indicatori: {', '.join(ids)})",
+                  f"    uv run --locked epah decisioni mostra {name}{paths}",
+                  f"    {command}{paths}"]
+    return lines
+
+
 def collect(fonti_dir: Path | None, decisions_path: Path) -> tuple[list[dict], list[dict]]:
     """Approved-for-atlas decisions with their newest complete preview, and those without one."""
     from . import decisioni_indicatori_v0_5 as decisioni
@@ -150,7 +195,7 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
     """Open-source indicators to append to the atlas, in registry order.
 
     ``registry`` maps the 27 ISTAT codes of the atlas to their names. Returns
-    (indicators, values {id: {code: {"value", "year"}}}, evidence {id: receipt},
+    (indicators, values {id: {code: {"value", "year"[, "detail", "note", "flag"]}}}, evidence {id: receipt},
     not_acquired [{"id", "nome", "comando", "motivo"}]).
     """
     from . import decisioni_indicatori_v0_5 as decisioni
@@ -225,10 +270,14 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
                 continue  # missing: absent, never zero
             year = (row.get(f"{iid}_anno") or "").strip() or block_year or "n.d."
             series[code] = {"value": data["values"][code], "year": year}
+            # Per-Comune cautions of the preview travel with the value (only when present).
+            for key, column in (("detail", "dettaglio"), ("note", "nota")):
+                if text := (row.get(f"{iid}_{column}") or "").strip():
+                    series[code][key] = text
+            if row.get(f"{iid}_segnala") == "True":
+                series[code]["flag"] = True
         source = str(block.get("source") or name)
-        warning = ("" if check == "coincide" else
-                   " Impronta dei dati non ancora registrata nel registro delle decisioni "
-                   "(epah decisioni approva sul PC).")
+        warning = "" if check == "coincide" else UNVERIFIED_WARNING
         note = str(declared.get("note") or "").strip()
         unit = (CATEGORY_UNIT if item["tipo"] == "categorical"
                 else item["unita"] or data["unit"] or "valore")

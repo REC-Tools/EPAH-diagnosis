@@ -1,11 +1,13 @@
 """Synthetic orchestration regressions; no territorial approval is exercised."""
 from dataclasses import replace
+from functools import partial
 import json
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
+from epah_diagnosis import review_workflow_v0_4 as workflow
 from epah_diagnosis.atlas_registry_v0_6 import core_ids, open_ids
 from epah_diagnosis.review_workflow_v0_4 import CANDIDATES, ReviewInputs, make_plan, run
 
@@ -39,7 +41,7 @@ def write(path, data):
     path.write_text(json.dumps(data), encoding="utf-8")
 
 
-def successful_runner(target, *, incomplete=False, bad_audit=False, ids=None):
+def successful_runner(target, *, incomplete=False, bad_audit=False, ids=None, evidence=None):
     # Registry IDs (config/atlas_indicators.json): the contract now checks them.
     ids = list(core_ids()) if ids is None else ids
     def runner(command, **kwargs):
@@ -50,6 +52,7 @@ def successful_runner(target, *, incomplete=False, bad_audit=False, ids=None):
                 "municipalities": 27, "indicator_slots": len(ids), "publication_allowed": False,
                 "indicators_available": ids[:-1] if incomplete else ids,
                 "indicators_pending": ids[-1:] if incomplete else [],
+                **({"input_evidence": evidence} if evidence else {}),
             })
         elif script == "build_v0_4_review_pack.py":
             write(target / "review/manifest.json", {"synthetic_fixture": True})
@@ -220,3 +223,18 @@ def test_fonti_dir_reaches_only_the_atlas_step_and_is_not_a_missing_candidate(tm
     assert plan["missing_candidate_arguments"] == [] and plan["inputs"]["fonti_dir"] == str(fonti.resolve())
     with pytest.raises(ValueError, match="fonti_dir"):
         make_plan(replace(inputs, fonti_dir=tmp_path / "assente"), target, root=root)
+
+
+def test_outputs_run_tells_the_maintainer_which_fingerprint_to_register(tmp_path, monkeypatch, capsys):
+    root, inputs, target = setup(tmp_path)
+    evidence = {"CIT01": {"command": "epah fonti impianti-termici", "decision_fingerprint": "non_registrata",
+                          "decision": {"scelta": "", "voci_approvate": [], "ruolo": "manutentore"}}}
+    monkeypatch.setattr(workflow.subprocess, "run", successful_runner(target, evidence=evidence))
+    monkeypatch.setattr(workflow, "make_plan", partial(make_plan, root=root))
+    monkeypatch.setattr(workflow, "run", partial(run, root=root))
+    monkeypatch.setattr(workflow, "load_inputs_file", lambda path: (inputs, {"kind": "synthetic"}))
+    code = workflow.main(["run", "--inputs-file", "x.json", "--out-dir", str(target), "--allow-incomplete"])
+    shown = capsys.readouterr()
+    assert code == 0
+    assert json.loads(shown.out)["scientific_approval"] is False  # stdout stays pure JSON
+    assert "epah decisioni approva impianti-termici" in shown.err

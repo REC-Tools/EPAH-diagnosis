@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shlex
 
 from pypdf import PdfReader
 import pytest
@@ -23,7 +24,7 @@ from epah_diagnosis import fonti_output_v0_5 as out
 from epah_diagnosis import online_previews_v0_5 as online
 from epah_diagnosis import synthetic_example_v0_4 as example
 from epah_diagnosis.editorial_catalog_v0_4 import CATALOG
-from epah_diagnosis.fonti_atlante_v0_6 import atlas_series
+from epah_diagnosis.fonti_atlante_v0_6 import atlas_series, fingerprint_reminder
 from epah_diagnosis.municipal_dashboard_v0_5 import build as build_dashboard
 from epah_diagnosis.output_bundle_quality_v0_4 import audit_bundle
 from epah_diagnosis.output_hub_v0_4 import build as build_hub, brief_pages
@@ -34,6 +35,7 @@ from epah_diagnosis.visual_atlas_v0_4 import STATUS, _render_atlas, append_open_
 CODES = [f"001{i:03d}" for i in range(1, 28)]
 CIT_MISSING = ("001005", "001020")
 DEG_MISSING = ("001007",)
+FLAGGED = "001003"
 LOCAL = re.compile(r"/home/|/Users/|[A-Za-z]:\\\\?Users")
 
 
@@ -47,7 +49,9 @@ def _numeric(fonti):
     for index, code in enumerate(CODES, 1):
         if code in CIT_MISSING:
             continue  # not covered: missing, never zero
-        values[code] = {"CIT01": out.item(f"{index / 40 * 100:.1f} %".replace(".", ","), f"{index} su 40", "2025"),
+        caution = ("Pochi gruppi termici: quota instabile.", True) if code == FLAGGED else ()
+        values[code] = {"CIT01": out.item(f"{index / 40 * 100:.1f} %".replace(".", ","), f"{index} su 40", "2025",
+                                          *caution),
                         "CIT02": out.item("5,0 %", "2 su 40", "2025")}
         extra[code] = {"comb_gruppi_totali": "40", "comb_gasolio": str(index), "comb_gpl": "0", "comb_solidi": "2"}
     out.write_preview(fonti / "impianti-termici-20261207-100000", prefix="impianti-termici",
@@ -113,6 +117,8 @@ def _setup(tmp_path):
 
 
 EXPECTED_OPEN = ["CIT01", "degurba"]
+PUBLIC_WARNING = ("Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi "
+                  "esaminati al momento dell'approvazione.")
 
 
 def test_series_admit_only_approved_coherent_indicators_in_registry_order(tmp_path):
@@ -127,9 +133,14 @@ def test_series_admit_only_approved_coherent_indicators_in_registry_order(tmp_pa
     assert "sospeso" in reasons["ondate_calore"]
     cit = values["CIT01"]
     assert set(cit) == set(CODES) - set(CIT_MISSING)  # missing stays absent, never zero
-    assert cit["001010"] == {"value": 25.0, "year": "2025"}
+    assert cit["001010"] == {"value": 25.0, "year": "2025", "detail": "10 su 40"}
     assert indicators[0]["unit"] == "% dei gruppi termici" and indicators[0]["count"] == 25
-    assert "Impronta dei dati non ancora registrata" in indicators[0]["description"]
+    # Public text: plain warning, no operator instruction; none when the fingerprint matches.
+    assert PUBLIC_WARNING in indicators[0]["description"]
+    for item in indicators:
+        assert "epah decisioni" not in item["description"] and "Impronta" not in item["description"]
+    assert PUBLIC_WARNING not in indicators[1]["description"]
+    assert evidence["CIT01"]["decision_fingerprint"] == "non_registrata"
     deg = indicators[1]
     assert deg["unit"] == "categoria" and deg["categories"] == ["Piccole città e sobborghi (2)", "Aree rurali (3)"]
     assert set(values["degurba"]) == set(CODES) - set(DEG_MISSING)
@@ -140,6 +151,22 @@ def test_series_admit_only_approved_coherent_indicators_in_registry_order(tmp_pa
     # No previews at all: every open-source indicator is listed as not acquired.
     none, _, _, all_missing = atlas_series(None, register, _names())
     assert none == [] and [m["id"] for m in all_missing] == atlas_registry.open_ids()
+
+
+def test_per_municipality_caution_note_and_counts_reach_atlas_and_dashboard(tmp_path, monkeypatch):
+    fonti, register = _setup(tmp_path)
+    atlas, _, hub = _chain(tmp_path, fonti, register, monkeypatch)
+    payload = json.loads((atlas / "atlas_data.json").read_text(encoding="utf-8"))
+    town = next(t for t in payload["municipalities"] if t["code"] == FLAGGED)
+    assert town["values"]["CIT01"] == {"value": 7.5, "year": "2025", "detail": "3 su 40",
+                                       "note": "Pochi gruppi termici: quota instabile.", "flag": True}
+    page = (atlas / "index.html").read_text(encoding="utf-8")
+    assert "Pochi gruppi termici: quota instabile." in page and "caution(tr.lastChild,v)" in page
+    assert audit_bundle(hub)["status"]
+    build_dashboard(atlas, tmp_path / "comuni.html", decisions_page=False)
+    dashboard = (tmp_path / "comuni.html").read_text(encoding="utf-8")
+    for expected in ("Pochi gruppi termici: quota instabile.", "3 su 40", "caution(c,v)", "'dettaglio','nota','segnala'"):
+        assert expected in dashboard
 
 
 def _chain(tmp_path, fonti, register, monkeypatch):
@@ -234,6 +261,45 @@ def test_without_previews_the_atlas_keeps_the_core_and_lists_open_indicators(tmp
     assert [m["id"] for m in payload["open_indicators_not_acquired"]] == atlas_registry.open_ids()
     assert audit_bundle(hub)["indicator_slots"] == 16
     assert len(PdfReader(str(hub / "sintesi.pdf")).pages) == 2
+
+
+def _receipt(command, fingerprint="non_registrata", **decision):
+    return {"command": command, "decision_fingerprint": fingerprint,
+            "decision": {"scelta": "", "voci_approvate": [], "ruolo": "manutentore", **decision}}
+
+
+def test_reminder_gives_the_maintainer_one_powershell_command_per_unverified_source():
+    ape = _receipt("epah fonti ape-ab", scelta="solo l'A4–A1 (classe B esclusa)",
+                   voci_approvate=["APE_A"], ruolo="referente tecnico")
+    cit = _receipt("epah fonti impianti-termici")
+    lines = fingerprint_reminder({"APE_A": ape, "CIT01": cit, "CIT02": cit,
+                                  "degurba": _receipt("epah fonti urbanizzazione", "coincide"),
+                                  "H05": {"evidence_level": "other"}})
+    text = "\n".join(lines)
+    commands = [line.strip() for line in lines if "decisioni approva" in line]
+    # Re-approving must not widen the approval: choice, items and role are repeated.
+    assert commands == [
+        "uv run --locked epah decisioni approva ape-ab --da 'Nome Cognome' --ruolo 'referente tecnico' "
+        "--scelta 'solo l''A4–A1 (classe B esclusa)' --voci APE_A",
+        "uv run --locked epah decisioni approva impianti-termici --da 'Nome Cognome'",
+    ]
+    assert "uv run --locked epah decisioni mostra ape-ab" in text
+    assert "CIT01, CIT02" in text and "urbanizzazione" not in text
+    assert fingerprint_reminder({"degurba": _receipt("epah fonti urbanizzazione", "coincide")}) == []
+    custom = fingerprint_reminder({"CIT01": cit}, fonti_dir="C:\\dati EPAH\\fonti", registro="r.json")
+    assert any(line.endswith("--fonti-dir 'C:\\dati EPAH\\fonti' --registro 'r.json'") for line in custom)
+
+
+def test_reminder_command_is_accepted_by_epah_decisioni_and_keeps_the_approval(tmp_path):
+    fonti, register = _setup(tmp_path)
+    _, _, evidence, _ = atlas_series(fonti, register, _names())
+    command = next(line for line in fingerprint_reminder(evidence) if "decisioni approva" in line)
+    argv = shlex.split(command)[5:]  # after "uv run --locked epah decisioni"
+    assert dec.main([*argv, "--si", "--registro", str(register), "--fonti-dir", str(fonti)]) == 0
+    assert dec.latest(dec.load(register))["impianti-termici"]["voci_approvate"] == ["CIT01"]
+    indicators, _, evidence, _ = atlas_series(fonti, register, _names())
+    assert [i["id"] for i in indicators] == EXPECTED_OPEN
+    assert PUBLIC_WARNING not in indicators[0]["description"] and fingerprint_reminder(evidence) == []
 
 
 @pytest.mark.parametrize("count, pages", [(1, 2), (16, 2), (20, 2), (21, 3), (40, 3), (41, 4)])

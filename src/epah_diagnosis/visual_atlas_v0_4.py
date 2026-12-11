@@ -332,6 +332,17 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     # Step 7 applies exclusively to the v0.4 rendered HTML. The v0.3
     # template, source observations, and integrity checks are unchanged.
     html = enhance_atlas_html(html)
+    # Per-Comune detail and caution of open-source values, under the value (plain text).
+    row_end, draw = "body.append(tr);matches++}", "function draw("
+    if html.count(row_end) != 1 or html.count(draw) != 1:
+        raise ValueError("Atlas template lacks the table row anchor")
+    html = html.replace(row_end, "caution(tr.lastChild,v);" + row_end)
+    html = html.replace(draw, "function caution(cell,v){if(!v||!(v.detail||v.note||v.flag))return;"
+                        "const add=t=>{const n=document.createElement('small');n.style.display='block';"
+                        "n.textContent=t;cell.append(n)};"
+                        "if(v.detail)add('Calcolo: '+v.detail);"
+                        "if(v.flag)add('Attenzione: '+(v.note||'valore da leggere con cautela.'));"
+                        "else if(v.note)add('Nota: '+v.note)}\n" + draw)
     if payload.get("synthetic_fixture") is True:
         html = html.replace('<section class="intro">', '<section class="intro">'
                             '<p class="note" id="synthetic-notice">'
@@ -488,6 +499,14 @@ def main(argv=None) -> int:
     except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     print(f"v0.4 technical atlas (NOT for publication): {out / 'index.html'}")
+    from .fonti_atlante_v0_6 import fingerprint_reminder
+    manifest = json.loads((out / "atlas_manifest.json").read_text(encoding="utf-8"))
+    for line in fingerprint_reminder(
+            manifest.get("input_evidence", {}),
+            fonti_dir=str(args.fonti_dir) if args.fonti_dir and
+            args.fonti_dir.resolve() != (ROOT / "work" / "fonti").resolve() else None,
+            registro=str(args.decisions) if args.decisions else None):
+        print(line, file=sys.stderr)
     return 0
 
 

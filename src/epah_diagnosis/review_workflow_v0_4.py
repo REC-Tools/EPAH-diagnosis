@@ -294,7 +294,19 @@ def main(argv=None) -> int:
     except (ValueError, OSError, RuntimeError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.action == "run":
+        _remind_fingerprints(Path(result["plan"]["destination"]), result["plan"]["inputs"].get("fonti_dir"))
     return 0
+
+
+def _remind_fingerprints(target: Path, fonti_dir: str | None) -> None:
+    """The atlas step writes to a log: repeat for the maintainer what is still to register."""
+    from epah_diagnosis.fonti_atlante_v0_6 import fingerprint_reminder
+    if fonti_dir and Path(fonti_dir) == (ROOT / "work" / "fonti").resolve():
+        fonti_dir = None
+    evidence = _json(target / "atlas/atlas_manifest.json").get("input_evidence", {})
+    for line in fingerprint_reminder(evidence, fonti_dir=fonti_dir):
+        print(line, file=sys.stderr)  # stdout stays the JSON receipt
 
 
 if __name__ == "__main__":
