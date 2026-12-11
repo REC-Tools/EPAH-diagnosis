@@ -21,10 +21,16 @@ The agreed method is a reading aid, not a score:
 Indicators with a contextual or undefined direction are listed as not used.
 A missing value is written "dato mancante", never zero. Outputs stay
 `technical_draft_do_not_publish`: no ranking, no composite score, no prevalence.
+
+A CSV (`atlas/segnali.csv`, one row per Comune and used indicator, by ISTAT
+code) carries the same readings to a spreadsheet, and the page has an A4
+landscape print layout with the draft notice on every sheet of the table.
 """
 from __future__ import annotations
 
+import csv
 import html
+import io
 import json
 import os
 from pathlib import Path
@@ -38,6 +44,13 @@ STATUS = "technical_draft_do_not_publish"
 SCHEMA_VERSION = "0.5-segnali-questionario-1"
 PAGE = "segnali.html"
 MANIFEST = "segnali.json"
+CSV_FILE = "segnali.csv"
+CSV_HEADER = ("codice_istat", "comune", "indicatore_id", "indicatore", "valore", "unita", "periodo", "segnale",
+              "criterio", "origine", "stato")
+CSV_STATUS = f"bozza tecnica · {STATUS}"
+PRINT_COLUMNS = 7  # indicators per table on an A4 landscape sheet
+PRINT_NOTICE = ("BOZZA TECNICA · dati non validati scientificamente · i segnali non si sommano e non formano "
+                "una graduatoria · non misurano la povertà energetica delle famiglie")
 MISSING = "dato mancante"
 CATALOG_PATH = Path(__file__).resolve().parents[2] / "config" / "indicators.json"
 VERSI_PATH = Path(__file__).resolve().parents[2] / "docs" / "v0_5_versi_segnali.json"
@@ -197,6 +210,79 @@ def _threshold(ind: dict) -> str:
     return f"soglia {sign} {_fmt(ind['soglia'])} {ind['unita']}".strip()
 
 
+def _safe_cell(text: object) -> str:
+    """Text for a spreadsheet cell: never read as a formula (OWASP "CSV injection")."""
+    text = str(text)
+    return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r", "\n")) else text
+
+
+def _csv_value(value) -> str:
+    """Full value with the Italian decimal comma; numbers stay numbers, negative ones included."""
+    if not isinstance(value, float):
+        return _safe_cell(value)
+    return str(int(value)) if value.is_integer() else repr(value).replace(".", ",")
+
+
+def csv_text(result: dict, payload: dict) -> str:
+    """One row per Comune (by ISTAT code) and used indicator (atlas order). No totals or counts."""
+    years = {(str(m.get("code", "")), str(iid)): raw.get("year")
+             for m in payload.get("municipalities", [])
+             for iid, raw in m.get("values", {}).items() if isinstance(raw, dict)}
+    out = io.StringIO()
+    writer = csv.writer(out, delimiter=";", lineterminator="\n")
+    writer.writerow(CSV_HEADER)
+    for row in result["comuni"]:
+        for ind in result["usati"]:
+            cell = row["celle"][ind["id"]]
+            if cell["valore"] is None:
+                value = period = signal = MISSING
+            else:
+                value = _csv_value(cell["valore"])
+                period = _safe_cell(years.get((row["codice"], ind["id"])) or "non indicato")
+                signal = "sì" if cell["segnale"] else "no"
+            writer.writerow([_safe_cell(row["codice"]), _safe_cell(row["comune"]), _safe_cell(ind["id"]),
+                             _safe_cell(ind["nome"]), value, _safe_cell(ind["unita"]), period, signal,
+                             _safe_cell(_threshold(ind)), _safe_cell(ind["origine"]), CSV_STATUS])
+    return out.getvalue()
+
+
+def _print_tables(result: dict) -> str:
+    """The same table split in blocks of columns that fit a sheet; the notice repeats with each header."""
+    used, tables = result["usati"], []
+    for start in range(0, len(used), PRINT_COLUMNS):
+        block = used[start:start + PRINT_COLUMNS]
+        head = "".join(f'<th scope="col">{_e(i["nome"])}<br><span class="meta">{_e(_threshold(i))}</span></th>'
+                       for i in block)
+        body = []
+        for row in result["comuni"]:
+            tds = []
+            for ind in block:
+                cell = row["celle"][ind["id"]]
+                if cell["valore"] is None:
+                    tds.append(f'<td class="missing">{MISSING}</td>')
+                elif cell["segnale"]:
+                    tds.append(f'<td class="sig">● segnale {_e(_fmt(cell["valore"]))}</td>')
+                else:
+                    tds.append(f'<td>{_e(_fmt(cell["valore"]))}</td>')
+            body.append(f'<tr><th scope="row">{_e(row["comune"])} <span class="meta">{_e(row["codice"])}</span></th>'
+                        + "".join(tds) + "</tr>")
+        tables.append(f'<table class="print-table"><colgroup><col class="town">{"<col>" * len(block)}</colgroup><thead><tr><th class="notice" colspan="{len(block) + 1}">'
+                      f'{_e(PRINT_NOTICE)}</th></tr><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
+                      f'<tbody>{"".join(body)}</tbody></table>')
+    return f'<div class="print-only">{"".join(tables)}</div>' if tables else ""
+
+
+def _missing_block(result: dict) -> str:
+    """Used indicators for which some Comuni have no value, naming them by ISTAT code order."""
+    items = []
+    for ind in result["usati"]:
+        towns = [f'{r["comune"]} ({r["codice"]})' for r in result["comuni"]
+                 if r["celle"][ind["id"]]["valore"] is None]
+        if towns:
+            items.append(f'<li>{_e(ind["nome"])}: senza valore per {_e(", ".join(towns))}</li>')
+    return "".join(items) or "<li>nessuno</li>"
+
+
 @branded
 def render_page(result: dict, *, identical: list, links: dict[str, str], validations: list[dict] | None = None) -> str:
     used = result["usati"]
@@ -220,12 +306,15 @@ def render_page(result: dict, *, identical: list, links: dict[str, str], validat
     same = "".join(f"<li>{_e(' e '.join(pair))}</li>" for pair in identical if isinstance(pair, list))
     same_block = (f"<p class=\"meta\">Serie numericamente identiche nell'atlante (lo stesso segnale compare in "
                   f"entrambe le colonne):</p><ul>{same}</ul>" if same else "")
-    table = (f'<div class="wrap"><table><thead><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
-             f'<tbody>{"".join(body)}</tbody></table></div>' if used else
+    table = (f'<p class="screen-only"><a href="{CSV_FILE}" download>Scarica la tabella in CSV</a> '
+             f'<span class="meta">(per Excel: una riga per Comune e indicatore, ordine per codice ISTAT, '
+             f'senza totali)</span></p><div class="wrap"><table><thead><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
+             f'<tbody>{"".join(body)}</tbody></table></div>{_print_tables(result)}' if used else
              '<p class="banner">Nessun indicatore ha un verso definito: nessun segnale.</p>')
     back = " · ".join(f'<a href="{_e(href)}">{_e(text)}</a>' for text, href in links.items())
     return (_TEMPLATE.replace("__NOTE__", _e(NOTE)).replace("__METHOD__", _e(METHOD))
             .replace("__TABLE__", table).replace("__EXCLUDED__", excluded or "<li>nessuno</li>")
+            .replace("__MISSING__", _missing_block(result))
             .replace("__SAME__", same_block).replace("__BACK__", back)
             .replace("__CONVALIDE__", convalide.html_block(validations or [])))
 
@@ -236,13 +325,14 @@ def _remove_previous(atlas_dir: Path) -> None:
     except (OSError, ValueError):
         return
     if isinstance(old, dict) and old.get("schema_version") == SCHEMA_VERSION:
-        for name in (PAGE, MANIFEST):
+        # A manifest written before the CSV existed does not own a segnali.csv.
+        for name in (PAGE, MANIFEST) + ((CSV_FILE,) if old.get("csv") == CSV_FILE else ()):
             (atlas_dir / name).unlink(missing_ok=True)
 
 
 def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: str | None = None,
           validations_path: Path = convalide.REGISTER_PATH, versi_path: Path = VERSI_PATH) -> Path:
-    """Write `atlas/segnali.html` and `atlas/segnali.json` from `atlas_data.json` (the single source)."""
+    """Write `atlas/segnali.html`, `.csv` and `.json` from `atlas_data.json` (the single source)."""
     payload = json.loads((atlas_dir / "atlas_data.json").read_text(encoding="utf-8"))
     if payload.get("status") != STATUS:
         raise ValueError(f"Lo snapshot deve avere status {STATUS}")
@@ -257,7 +347,7 @@ def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: st
     manifest = {
         "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
         "scientific_approval": False, "no_ranking": True, "no_composite_score": True,
-        "no_signal_count": True, "page": PAGE, "nota": NOTE, "metodo": METHOD,
+        "no_signal_count": True, "page": PAGE, "csv": CSV_FILE, "nota": NOTE, "metodo": METHOD,
         "catalogo": "config/indicators.json (interpretation_direction)", "registro_versi": VERSI_LABEL,
         "versi_decisi_da": versi.get("deciso_da", ""), "versi_data": versi.get("data", ""),
         "ordine_tabelle": "codice ISTAT",
@@ -269,11 +359,13 @@ def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: st
         (stage / PAGE).write_text(page, encoding="utf-8", newline="\n")
         (stage / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                                       encoding="utf-8", newline="\n")
+        (stage / CSV_FILE).write_text(csv_text(result, payload), encoding="utf-8-sig", newline="\n")
         _remove_previous(atlas_dir)
-        for name in (PAGE, MANIFEST):
+        for name in (PAGE, MANIFEST, CSV_FILE):
             if (atlas_dir / name).exists():
                 raise FileExistsError(f"{atlas_dir.name}/{name} esiste e non è stato scritto da questa pagina")
         os.replace(stage / MANIFEST, atlas_dir / MANIFEST)
+        os.replace(stage / CSV_FILE, atlas_dir / CSV_FILE)
         os.replace(stage / PAGE, atlas_dir / PAGE)
     return atlas_dir / PAGE
 
@@ -293,6 +385,18 @@ main{max-width:1200px;margin:0 auto;padding:16px}h2{font-size:1.25rem;margin:28p
 table{width:100%;font-size:.9rem}th,td{padding:6px 8px;text-align:left;vertical-align:top}
 td.sig{background:var(--pale);font-weight:600}td.missing{color:var(--muted);font-style:italic}
 footer{max-width:1200px;margin:0 auto;padding:16px;font-size:.9rem}
+.print-only{display:none}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+body{font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{padding:0 0 4px}header h1{font-size:15pt}main{max-width:none;padding:0}h2{font-size:12pt;margin:10px 0 4px;break-after:avoid}
+.banner{margin:6px 0;padding:6px 10px}.wrap,.screen-only,footer{display:none}.print-only{display:block}
+.print-table{width:100%;table-layout:fixed;font-size:7.5pt;line-height:1.25;break-before:page}
+.print-table th,.print-table td{padding:1.5px 4px;border:1px solid #999;overflow-wrap:break-word}
+.print-table col.town{width:23%}.print-table .meta{font-size:7pt}.print-table th.notice{text-align:left;font-size:8pt}
+thead{display:table-header-group}tr,li{break-inside:avoid}
+#epah-bozza{position:static!important}#epah-bozza a{display:none}
+}
 </style></head><body>
 <header><h1>Segnali per scegliere i Comuni del questionario</h1>
 <p>Bozza tecnica · technical_draft_do_not_publish</p></header>
@@ -302,7 +406,9 @@ __CONVALIDE__
 <h2>Metodo</h2><p>__METHOD__</p>
 <h2>27 Comuni per codice ISTAT</h2>
 __TABLE__
-<h2>Indicatori non usati</h2><ul>__EXCLUDED__</ul>
+<section id="non-coperto"><h2>Cosa non è coperto</h2>
+<h3>Indicatori non usati</h3><ul>__EXCLUDED__</ul>
+<h3>Indicatori usati con dati mancanti</h3><ul>__MISSING__</ul></section>
 __SAME__
 </main>
 <footer>__BACK__</footer>

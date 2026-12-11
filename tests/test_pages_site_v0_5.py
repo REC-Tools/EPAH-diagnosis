@@ -6,7 +6,7 @@ import re
 import pytest
 
 from epah_diagnosis import pages_site_v0_5 as site
-from test_municipal_dashboard_v0_5 import _run
+from test_municipal_dashboard_v0_5 import _run, _snapshot
 
 
 def _hub(tmp_path):
@@ -35,6 +35,21 @@ def test_prepare_copies_hub_adds_dashboard_banner_and_strips_paths(tmp_path):
     # A second run replaces the previous site without asking.
     site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
     assert (out / "index.html").read_text().count(site.BANNER_ID) == 1
+
+
+def test_prepare_publishes_the_signals_csv_linked_from_the_page(tmp_path):
+    run = _hub(tmp_path)
+    snapshot = _snapshot(6)  # APE_A has a reading direction in the register, so the table exists
+    snapshot["indicators"][0]["id"] = "APE_A"
+    for town in snapshot["municipalities"]:
+        town["values"] = {"APE_A": v for v in town["values"].values()}
+    (run / "hub" / "atlas" / "atlas_data.json").write_text(json.dumps(snapshot), encoding="utf-8")
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    page = (out / "atlas" / "segnali.html").read_text(encoding="utf-8")
+    assert 'href="segnali.csv"' in page and site.BANNER_ID in page
+    raw = (out / "atlas" / "segnali.csv").read_bytes()
+    assert raw.startswith(b"\xef\xbb\xbfcodice_istat;")  # BOM kept by the path rewriting
+    assert str(tmp_path) not in raw.decode("utf-8-sig")
 
 
 def _welcome_block(home: str) -> str:
