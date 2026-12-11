@@ -56,17 +56,23 @@ def read_export(path: Path) -> tuple[str, str, list[str], list[list[str]]]:
         raise ValueError("Serve un file .csv (in Excel: Salva con nome, CSV UTF-8)")
     if path.stat().st_size > MAX_BYTES:
         raise ValueError("File troppo grande per un questionario locale (oltre 20 MB)")
-    raw = path.read_bytes()
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        raise ValueError("Impossibile leggere il file: chiuderlo in Excel (o in altri programmi) "
+                         "e ripetere") from None
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         raise ValueError("Il file non è in UTF-8: riesportarlo come 'CSV UTF-8'") from None
     delimiter = _delimiter(text)
     try:
-        table = [r for r in csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
-                 if any(cell.strip() for cell in r)]
+        table = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter))
     except csv.Error:
         raise ValueError("Il file non è un CSV leggibile") from None
+    # blank rows inside the data are kept so that row numbers match the spreadsheet
+    filled = [i for i, r in enumerate(table) if any(cell.strip() for cell in r)]
+    table = table[filled[0]:filled[-1] + 1] if filled else []
     if not table:
         raise ValueError("Il file è vuoto")
     return (hashlib.sha256(raw).hexdigest(), delimiter,
@@ -82,19 +88,22 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
     blocked: list[str] = []
     issues: dict[tuple[str, str], list[int]] = defaultdict(list)
 
+    # a header that looks personal is probably a data row (missing header): never echo it
+    shown = {h: f"n. {i} (nome nascosto: manca l'intestazione?)" if looks_personal(h) else h
+             for i, h in enumerate(header, start=1)}
     seen_headers = set()
     for name in header:
         if name in seen_headers:
-            issues[("colonna ripetuta", name)] = []
+            issues[("colonna ripetuta", shown[name])] = []
         seen_headers.add(name)
     forbidden = [h for h in header
                  if h not in questions and h not in TIMESTAMP_HEADERS and forbidden_header(h)]
     for name in forbidden:
-        blocked.append(f"colonna '{name}' sembra un dato personale (nome, recapito, indirizzo, "
+        blocked.append(f"colonna '{shown[name]}' sembra un dato personale (nome, recapito, indirizzo, "
                        "codice fiscale): eliminarla dall'esportazione e dal modulo")
     for name in header:
         if name not in questions and name not in forbidden and name not in TIMESTAMP_HEADERS:
-            issues[("colonna non prevista dallo schema (eliminarla)", name)] = []
+            issues[("colonna non prevista dallo schema (eliminarla)", shown[name])] = []
     for name in columns(schema):
         if name not in header:
             issues[("colonna obbligatoria mancante", name)] = []
@@ -107,6 +116,8 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
     record_rows: list[int] = []
     first_row: dict[str, int] = {}
     for number, cells in enumerate(rows, start=2):  # line 1 is the header
+        if not any(cell.strip() for cell in cells):
+            continue
         if len(cells) != len(header):
             issues[("numero di celle diverso dall'intestazione", "-")].append(number)
             continue
@@ -126,7 +137,9 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
                 elif q["required"]:
                     issues[("valore mancante", qid)].append(number)
             elif q["type"] == "id":
-                if not re.fullmatch(q["pattern"], value) or re.fullmatch(r"\d{9,}", value):
+                phone_like = (re.fullmatch(r"[\d_-]+", value)
+                              and sum(ch.isdigit() for ch in value) >= 9)
+                if not re.fullmatch(q["pattern"], value) or phone_like:
                     issues[("identificativo non ammesso (solo codice casuale, mai un recapito)", qid)].append(number)
             elif q["type"] == "municipality":
                 if value not in municipalities:
@@ -137,7 +150,7 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
                         else "valore non ammesso (vedi codebook)")
                 issues[(text, qid)].append(number)
     for name, numbers in pii_hits.items():
-        blocked.append(f"colonna '{name}': righe {_rows(numbers)} contengono qualcosa che somiglia a "
+        blocked.append(f"colonna '{shown[name]}': righe {_rows(numbers)} contengono qualcosa che somiglia a "
                        "e-mail, telefono o codice fiscale")
     if "response_id" in index:
         by_id: dict[str, list[int]] = defaultdict(list)
@@ -167,7 +180,7 @@ def check_file(path: Path, *, schema: dict | None = None,
         return {"status": "BLOCKED", "blocked": [], "errors": [str(exc)], "records": [],
                 "sha256": None, "n_rows": 0, "schema_version": schema["schema_version"]}
     result = check_rows(header, rows, schema, municipalities)
-    result.update(sha256=digest, n_rows=len(rows), schema_version=schema["schema_version"],
+    result.update(sha256=digest, n_rows=sum(any(c.strip() for c in r) for r in rows), schema_version=schema["schema_version"],
                   status="OK" if not (result["blocked"] or result["errors"]) else "BLOCKED")
     return result
 
