@@ -42,7 +42,7 @@ def _banner(prefix: str, decisioni: bool = False, segnali: bool = False) -> str:
     extra += (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/segnali.html">Segnali per il questionario</a>'
               if segnali else "")
     return (
-        f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#FFBE5C;color:#152737;border-bottom:2px solid #1D3557;'
+        f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#F9AD32;color:#242438;border-bottom:2px solid #083B4C;'
         'font:14px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:16px;flex-wrap:wrap">'
         "<strong>BOZZA TECNICA · dati non validati scientificamente, non usare per decisioni</strong>"
         f'<a style="color:#0D47A1;font-weight:600" href="{prefix}index.html">Home</a>'
@@ -108,23 +108,23 @@ def _welcome(site: Path) -> str:
     def column(lang: str, title: str, lead: str, draft: str, scope: str) -> str:
         return (
             f'<div lang="{lang}" style="flex:1 1 300px;min-width:0">'
-            f'<h2 style="font-size:1.15rem;margin:0 0 6px;color:#1D3557">{esc(title)}</h2>'
+            f'<h2 style="font-size:1.15rem;margin:0 0 6px;color:#083B4C">{esc(title)}</h2>'
             f'<p style="margin:0 0 8px">{esc(lead)}</p>'
-            f'<p style="margin:0 0 8px;background:#FFF6E5;border-left:6px solid #FFBE5C;padding:6px 10px">'
+            f'<p style="margin:0 0 8px;background:#FFF6E5;border-left:6px solid #F9AD32;padding:6px 10px">'
             f'<strong>{esc(draft)}</strong> {esc(scope)}</p>'
             f'<ul style="margin:0;padding-left:20px">{"".join(items[lang])}</ul></div>')
 
     return (
         f'<section id="{WELCOME_ID}" aria-label="About this site / Informazioni sul sito" '
-        'style="background:#fff;border:1px solid #D1D9F1;border-left:6px solid #1D3557;border-radius:10px;'
+        'style="background:#fff;border:1px solid #D1D9F1;border-left:6px solid #083B4C;border-radius:10px;'
         'padding:16px 18px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:12px 28px;'
         'overflow-wrap:anywhere;line-height:1.5">'
         + column("en", "About this site",
-                 "EPAH Technical Assistance, 27 municipalities of the Green Community Sinergie in Canavese.",
+                 "EPAH Technical Assistance 26-IT-Unione-TA26, 27 municipalities of the Green Community Sinergie in Canavese.",
                  "Technical draft, not validated scientifically, do not use for decisions.",
                  "The indicators describe the territory; they do not measure the energy poverty of households.")
         + column("it", "Cosa trovate in questo sito",
-                 "Assistenza tecnica EPAH, 27 Comuni della Green Community Sinergie in Canavese.",
+                 "Assistenza tecnica EPAH 26-IT-Unione-TA26, 27 Comuni della Green Community Sinergie in Canavese.",
                  "Bozza tecnica, dati non validati scientificamente, non usare per decisioni.",
                  "Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.")
         + "</section>")

@@ -10,7 +10,8 @@ def test_brand_css_goes_inside_the_last_style_block_once():
 
 
 def test_brand_css_is_offline_and_csp_safe():
-    assert "url(" not in brand.CSS and "@import" not in brand.CSS and "http" not in brand.CSS
+    assert brand.CSS.count("url(") == brand.CSS.count("url(data:image/png;base64,") == 1  # img-src data:
+    assert "@import" not in brand.CSS and "http" not in brand.CSS
 
 
 def test_rendered_pages_carry_the_brand(tmp_path):
@@ -18,3 +19,19 @@ def test_rendered_pages_carry_the_brand(tmp_path):
     assert cli.main(["examples", "synthetic", "--out-dir", str(tmp_path / "prova")]) == 0
     pages = list((tmp_path / "prova").rglob("*.html"))
     assert pages and all(brand.MARKER in p.read_text(encoding="utf-8") for p in pages)
+
+
+def test_published_outputs_name_the_project_version_and_draft_status(tmp_path):
+    from pypdf import PdfReader
+    from epah_diagnosis import __version__, workflow_cli as cli
+    out = tmp_path / "prova"
+    assert cli.main(["examples", "synthetic", "--out-dir", str(out)]) == 0
+    assert brand.VERSION_LABEL == "v" + __version__ and brand.LOGO.is_file()
+    pages = [p.read_text(encoding="utf-8") for p in (out / "hub").rglob("*.html")]
+    for text in pages:
+        assert "NON PUBBLICARE" not in text and "Uso interno" not in text and "uso interno" not in text
+    for path in (out / "hub" / "sintesi.pdf", out / "hub" / "sheets" / "pdf" / "001001.pdf",
+                 out / "review" / "review.pdf"):
+        text = " ".join(page.extract_text() for page in PdfReader(str(path)).pages)
+        assert "26-IT-Unione-TA26" in text and "v0.4" not in text and "NON PUBBLICARE" not in text
+        assert PdfReader(str(path)).pages[0].images  # EPAH logos in the header

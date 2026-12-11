@@ -26,7 +26,7 @@ def test_pdf_html_csv_share_same_27_by_2_observations(tmp_path):
     assert build(atlas, registry, out) == out
     assert (out / "review.pdf").read_bytes().startswith(b"%PDF")
     html = (out / "review.html").read_text(encoding="utf-8")
-    assert "Fascicolo territoriale v0.4" in html
+    assert "Fascicolo territoriale v0.5.0" in html
     assert "non acquisito" in html
     with (out / "observations.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))

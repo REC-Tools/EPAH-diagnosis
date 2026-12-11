@@ -254,10 +254,10 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 @media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}.card,.panel{border-color:#999}details{display:none}.dot{fill-opacity:.75}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (forced-colors:active){.own{fill:Highlight}.dot{fill:GrayText;fill-opacity:1}.med{stroke:CanvasText}.track{stroke:GrayText}}
 </style></head><body>
-<header><h1 id="page-title">__TITLE__</h1><p>EPAH Technical Assistance · Sinergie in Canavese · uso interno tecnico</p></header>
+<header><h1 id="page-title">__TITLE__</h1><p>Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese</p></header>
 <main>
 <p id="synthetic" class="banner" hidden><strong>ESEMPIO SINTETICO:</strong> Comuni e valori fittizi, nessuna fonte territoriale verificata.</p>
-<p class="banner"><strong>BOZZA TECNICA — NON PUBBLICARE.</strong> Indicatori territoriali descrittivi: non misurano la povertà energetica delle famiglie, non formano un punteggio e non stabiliscono priorità. Un dato mancante non vale zero.</p>
+<p class="banner"><strong>BOZZA TECNICA · dati non validati, non usare per decisioni.</strong> Indicatori territoriali descrittivi: non misurano la povertà energetica delle famiglie, non formano un punteggio e non stabiliscono priorità. Un dato mancante non vale zero.</p>
 __INTEGRATIVI__
 __DECISIONI__
 <section class="panel controls" aria-label="Scelta del Comune">

@@ -22,24 +22,26 @@ PALE = colors.HexColor(brand.PALE)
 LINE = colors.HexColor(brand.LINE)
 
 BRAND_LINE = "CERS FERVORES · Comunità Energetica Rinnovabile e Solidale"
-BAND_HEIGHT = 26
+BAND_HEIGHT = 32
 RULE_HEIGHT = 3
 
 
 def draw_header(c, width: float, height: float, margin: float = 43) -> float:
-    """Navy band, sky-blue rule and small-caps brand line. Returns the band's bottom y."""
+    """EPAH logos, project line and template stripes. Returns the header's bottom y."""
     c.saveState()
+    logo_height = 22
+    c.drawImage(str(brand.LOGO), margin - 2, height - BAND_HEIGHT + 2,
+                width=logo_height * 504 / 108, height=logo_height, mask=None)
     c.setFillColor(NAVY)
-    c.rect(0, height - BAND_HEIGHT, width, BAND_HEIGHT, fill=1, stroke=0)
-    c.setFillColor(SKY)
-    c.rect(0, height - BAND_HEIGHT - RULE_HEIGHT, width, RULE_HEIGHT, fill=1, stroke=0)
-    c.setFont("Helvetica-Bold", 8)
-    c.setFillColor(colors.white)
-    text = c.beginText(margin, height - 17)
-    text.setFont("Helvetica-Bold", 8)
-    text.setCharSpace(1.1)
-    text.textOut(BRAND_LINE.upper())
-    c.drawText(text)
+    c.setFont("Helvetica-Bold", 7)
+    c.drawRightString(width - margin, height - 17, BRAND_LINE.upper())
+    c.setFillColor(MUTED)
+    c.setFont("Helvetica", 7)
+    c.drawRightString(width - margin, height - 27, brand.PROJECT)
+    stripe = width / len(brand.STRIPES)
+    for index, color in enumerate(brand.STRIPES):
+        c.setFillColor(colors.HexColor(color))
+        c.rect(index * stripe, height - BAND_HEIGHT - RULE_HEIGHT, stripe, RULE_HEIGHT, fill=1, stroke=0)
     c.restoreState()
     return height - BAND_HEIGHT - RULE_HEIGHT
 

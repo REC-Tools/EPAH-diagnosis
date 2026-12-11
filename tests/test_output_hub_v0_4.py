@@ -33,7 +33,8 @@ def test_hub_packs_offline_links_and_two_page_pdf(tmp_path):
     assert build(atlas, review, output) == output
     index = (output / "index.html").read_text(encoding="utf-8")
     assert "Atlante interattivo" in index
-    assert "BOZZA TECNICA - NON PUBBLICARE" in index
+    assert "BOZZA TECNICA · dati non validati, non usare per decisioni" in index
+    assert "NON PUBBLICARE" not in index and "26-IT-Unione-TA26" in index
     assert "1</strong>Serie disponibili" in index
     assert "1</strong>Serie non acquisite" in index
     hrefs = re.findall(r'href="([^"]+)"', index)

@@ -12,14 +12,26 @@ and values untouched.
 
 from __future__ import annotations
 
+from base64 import b64encode
 from functools import wraps
+from pathlib import Path
 
-NAVY = "#1D3557"      # fervores.it header
+from epah_diagnosis import __version__
+
+VERSION_LABEL = "v" + __version__
+PROJECT = "Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese"
+DRAFT = "BOZZA TECNICA · dati non validati, non usare per decisioni"
+# EU Energy Poverty Advisory Hub + Technical Assistance lockup (see assets/NOTICE.md).
+LOGO = Path(__file__).parent / "assets" / "epah_technical_assistance.png"
+_LOGO_URI = "data:image/png;base64," + b64encode(LOGO.read_bytes()).decode("ascii")
+STRIPES = ("#F9AD32", "#F96476", "#9FC34E", "#6183CE")  # EPAH TA template accents
+
+NAVY = "#083B4C"      # EPAH TA template dark teal
 BLUE = "#0D47A1"      # fervores.it links / EPAH deep blue family
-SKY = "#42A5F5"       # FERVORES wordmark (decorative only: low contrast as text)
-INK = "#152737"       # body text
+SKY = "#6183CE"       # EPAH TA template blue (decorative rules)
+INK = "#242438"       # EPAH TA template ink
 MUTED = "#4A5B70"
-AMBER = "#FFBE5C"     # EPAH highlight
+AMBER = "#F9AD32"     # EPAH TA template amber
 AMBER_BG = "#FFF6E5"
 PALE = "#F2F6FF"      # EPAH panel tint
 LINE = "#D1D9F1"      # EPAH divider
@@ -46,8 +58,8 @@ body{{font-family:{TEXT_FONT};color:{INK};background:{PALE}}}
 h1,h2,h3{{font-family:{HEADING_FONT};color:inherit;letter-spacing:.01em}}
 header{{background:{NAVY};color:#fff;border-bottom:4px solid {SKY}}}
 header h1,header h2,header p,header a{{color:#fff}}
-header::before{{content:"CERS FERVORES \\00B7  Comunit\\E0  Energetica Rinnovabile e Solidale";display:block;
-font:700 11px/1.6 {HEADING_FONT};letter-spacing:.18em;text-transform:uppercase;color:{SKY};margin-bottom:4px}}
+header::before{{content:"CERS FERVORES \\00B7  26-IT-Unione-TA26 \\00B7  EPAH";display:block;
+font:700 11px/1.6 {HEADING_FONT};letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:4px}}
 main a,footer a,section a{{color:{BLUE}}}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{{outline:3px solid {AMBER};outline-offset:2px}}
 .panel,.card,article,.stat,.statgrid>div{{border-color:{LINE};border-radius:10px}}
@@ -58,6 +70,9 @@ table{{border-collapse:collapse}}
 th{{background:{PALE};color:{INK};border-bottom:2px solid {LINE}}}
 td{{border-bottom:1px solid {LINE}}}
 footer{{color:{MUTED}}}
+header::after{{content:"";display:block;width:252px;max-width:100%;height:54px;margin-top:10px;
+border-radius:6px;background:#fff url({_LOGO_URI}) center/contain no-repeat;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{{header{{background:#fff;color:{INK};border-bottom:2px solid {NAVY}}}
 header h1,header h2,header p,header a{{color:{INK}}}body{{background:#fff}}}}
 """

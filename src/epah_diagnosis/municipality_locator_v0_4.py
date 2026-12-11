@@ -165,7 +165,7 @@ def render(features: list[dict], out: Path) -> list[dict]:
         fig.text(0.047, 0.877, "Tavola di orientamento · confini comunali · codici ISTAT",
                  fontsize=10, color="#4f6979")
         fig.text(0.047, 0.047,
-                 "EPAH Diagnosis · Carta di riferimento, non misura di povertà energetica · BOZZA TECNICA — NON PUBBLICARE",
+                 "EPAH Diagnosis · Carta di riferimento, non misura di povertà energetica · BOZZA TECNICA · dati non validati",
                  fontsize=8.4, color="#526c7c")
         out.mkdir()
         for ext in ("png", "svg", "pdf"):

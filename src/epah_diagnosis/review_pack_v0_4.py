@@ -27,10 +27,11 @@ from epah_diagnosis.atlas_observations_v0_4 import build as export_observations,
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES, verify_artifacts
 from epah_diagnosis.brand_v0_5 import branded
+from epah_diagnosis import brand_v0_5 as brand
 from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 
 STATUS = "technical_draft_do_not_publish"
-NOTICE = "BOZZA TECNICA - NON PUBBLICARE. Nessuna misura di povertà energetica familiare."
+NOTICE = brand.DRAFT + ". Nessuna misura di povertà energetica familiare."
 
 
 def _verified_atlas_files(atlas: Path) -> dict:
@@ -85,7 +86,7 @@ def _html(rows: list[dict[str, str]], metrics: list[dict], *, synthetic_fixture:
     safe = safe.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     return """<!doctype html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EPAH v0.4 | Fascicolo tecnico</title><style>
+<title>EPAH __VERSION__ | Fascicolo tecnico</title><style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#183448;background:#f2f6f7}
 body{margin:0}header{background:#17364b;color:white;padding:28px max(20px,calc((100vw - 1150px)/2))}
 main{max-width:1150px;margin:18px auto;padding:0 20px 50px}
@@ -100,8 +101,8 @@ th{position:sticky;top:0;background:#eaf1f4}td:last-child{text-align:right}
 @media(max-width:700px){.controls{grid-template-columns:1fr}.wrapper{overflow:auto}table{min-width:680px}}
 @media print{header{background:white;color:#183448}.controls{display:none}.wrapper{max-height:none;overflow:visible}}
 </style></head><body>
-<header><h1>Fascicolo territoriale v0.4</h1><p>27 Comuni | confronto descrittivo | revisione tecnica</p></header>
-<main><article><p class="notice"><strong>BOZZA TECNICA - NON PUBBLICARE.</strong>
+<header><h1>Fascicolo territoriale __VERSION__</h1><p>27 Comuni | confronto descrittivo | revisione tecnica</p></header>
+<main><article><p class="notice"><strong>__DRAFT__.</strong>
  Non misura la povertà energetica domestica, non determina priorità sociali e non autorizza la diffusione.
  Fonti, universi e anni possono essere eterogenei.</p><p class="note">I dati sono riportati senza
  ranghi o punteggi. Conteggi assenti non significano zero. Per mappe e grafici usare l'atlante
@@ -136,15 +137,17 @@ function redraw(){const m=data.indicators.find(x=>x.indicator_id===metric.value)
  const td=document.createElement("td");td.textContent=v;tr.append(td)}
  target.append(tr);count++}document.getElementById("count").textContent=count+" / 27 Comuni"}
 metric.addEventListener("change",redraw);query.addEventListener("input",redraw);redraw();
-</script></body></html>""".replace("__DATA__", safe).replace(
-        "Fascicolo territoriale v0.4",
-        "ESEMPIO SINTETICO - Comuni e valori fittizi" if synthetic_fixture else "Fascicolo territoriale v0.4")
+</script></body></html>""".replace("__VERSION__", brand.VERSION_LABEL).replace("__DRAFT__", brand.DRAFT).replace(
+        "__DATA__", safe).replace(
+        "Fascicolo territoriale " + brand.VERSION_LABEL,
+        "ESEMPIO SINTETICO - Comuni e valori fittizi" if synthetic_fixture
+        else "Fascicolo territoriale " + brand.VERSION_LABEL)
 
 
 def _pdf(path: Path, rows: list[dict[str, str]], metrics: list[dict], *, synthetic_fixture: bool = False) -> None:
     document = SimpleDocTemplate(str(path), pagesize=landscape(A4),
                                  leftMargin=32, rightMargin=32, topMargin=46, bottomMargin=34,
-                                 title="EPAH v0.4 - Fascicolo tecnico non pubblicabile")
+                                 title=f"EPAH {brand.VERSION_LABEL} - Fascicolo tecnico (bozza)")
     styles = getSampleStyleSheet()
     for name in ("Title", "Heading2", "Heading3"):
         styles[name].textColor = brand_pdf.NAVY
@@ -170,7 +173,7 @@ def _pdf(path: Path, rows: list[dict[str, str]], metrics: list[dict], *, synthet
         return box
     story = [
         Paragraph("ESEMPIO SINTETICO - Comuni e valori fittizi" if synthetic_fixture
-                  else "Fascicolo territoriale v0.4", styles["Title"]),
+                  else "Fascicolo territoriale " + brand.VERSION_LABEL, styles["Title"]),
         Spacer(1, 10),
         warning_box(NOTICE),
         Spacer(1, 8),
@@ -233,7 +236,7 @@ def _pdf(path: Path, rows: list[dict[str, str]], metrics: list[dict], *, synthet
         canvas.saveState()
         canvas.setFillColor(brand_pdf.MUTED)
         canvas.setFont("Helvetica", 8)
-        canvas.drawString(32, 18, "EPAH Diagnosis | Uso interno | Dati tecnici, non pubblicabili")
+        canvas.drawString(32, 18, "EPAH Diagnosis | Dati tecnici non validati")
         canvas.drawRightString(landscape(A4)[0] - 32, 18, str(doc.page))
         canvas.restoreState()
     document.build(story, onFirstPage=footer, onLaterPages=footer)
@@ -295,7 +298,7 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
         (stage / "review.html").write_text(_html(rows, metrics, synthetic_fixture=synthetic), encoding="utf-8")
         _pdf(stage / "review.pdf", rows, metrics, synthetic_fixture=synthetic)
         (stage / "README_REVIEW.txt").write_text(
-            "EPAH v0.4 TECHNICAL REPORT - NOT FOR PUBLICATION\n"
+            f"EPAH {brand.VERSION_LABEL} TECHNICAL REPORT - DRAFT, NOT VALIDATED\n"
             "review.html, observations.csv and review.pdf are generated from the same validated observations.\n"
             "For the territorial maps open the original atlas index.html. Review sources and geometry first.\n"
             "Missing data is never zero; no poverty prevalence, rankings or scientific approval.\n",

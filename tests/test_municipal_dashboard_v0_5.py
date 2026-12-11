@@ -41,7 +41,7 @@ def test_render_embeds_values_without_changing_them_or_adding_scores():
         t["values"] for t in _snapshot()["municipalities"]]
     assert data["status"] == "technical_draft_do_not_publish"
     assert data["municipalities"][-1]["values"] == {}
-    assert "NON PUBBLICARE" in page and "non vale zero" in page
+    assert "BOZZA TECNICA" in page and "non vale zero" in page
     assert not re.search(r"\b(rank|score|punteggio_composito)\b\s*[:=]", page)
     assert "http://" not in page.replace("http://www.w3.org/2000/svg", "")
     assert "https://" not in page
@@ -164,7 +164,7 @@ def test_cli_reports_bad_paths_without_traceback(tmp_path, capsys):
 def test_real_atlas_without_scientific_approval_key_is_accepted():
     payload = _snapshot()
     del payload["scientific_approval"]
-    assert "NON PUBBLICARE" in dashboard.render(payload)
+    assert "BOZZA TECNICA" in dashboard.render(payload)
     payload["scientific_approval"] = True
     with pytest.raises(ValueError):
         dashboard.render(payload)
@@ -271,4 +271,4 @@ def test_preview_missing_value_is_text_not_zero_and_warnings_use_amber_flag():
     page = dashboard.render(_snapshot())
     assert "el('p','missing',MISSING)" in page
     assert "'ctx flag'" in page
-    assert ".ctx.flag{border-left:4px solid #FFBE5C" in page
+    assert ".ctx.flag{border-left:4px solid #F9AD32" in page

@@ -199,7 +199,7 @@ def audit_bundle(hub: Path) -> dict:
         texts = _pdf(sheets / "pdf" / (town["code"] + ".pdf"), per_sheet)
         if texts != combined[per_sheet * index:per_sheet * (index + 1)]:
             raise ValueError("Combined PDF differs from individual municipal sheets")
-        if any(town["code"] not in text or "NON PUBBLICARE" not in text for text in texts):
+        if any(town["code"] not in text or "BOZZA TECNICA" not in text for text in texts):
             raise ValueError("Municipal PDF lacks identifier or draft notice")
         _sheet_pdf_matches(texts, town, per_code[town["code"]], metrics=metrics, summaries=summaries)
     summary_pages = brief_pages(len(metrics))

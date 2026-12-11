@@ -177,7 +177,7 @@ def render_distribution(metric, values: dict, registry: dict,
         fig.text(.08 if categorical else .10, .035, description,
                  fontsize=8.3, color=brand.MUTED)
         fig.text(.08 if categorical else .10, .016,
-                 f"{metric.source}  |  BOZZA TECNICA · NON PUBBLICARE",
+                 f"{metric.source}  |  BOZZA TECNICA · dati non validati",
                  fontsize=8, color=brand.MUTED)
         output.parent.mkdir(parents=True, exist_ok=True)
         # Keep SVG text machine-readable for accessibility and inspection.

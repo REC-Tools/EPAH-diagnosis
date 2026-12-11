@@ -30,6 +30,7 @@ from epah_diagnosis.review_pack_v0_4 import STATUS, _sha
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
 from epah_diagnosis.brand_v0_5 import branded
+from epah_diagnosis import brand_v0_5 as brand
 from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 from epah_diagnosis import sheet_text_v0_6 as sheet_text
@@ -41,7 +42,7 @@ MUTED = brand_pdf.MUTED
 ACCENT = brand_pdf.SKY
 RULE = brand_pdf.LINE
 SURFACE = brand_pdf.PALE
-WARNING = "BOZZA TECNICA - NON PUBBLICARE"
+WARNING = brand.DRAFT
 WIDTH, HEIGHT = A4
 def _para(c: canvas.Canvas, text: str, x: float, y: float, width: float,
           *, size: float = 9, leading: float = 12,
@@ -63,11 +64,11 @@ def _frame(c: canvas.Canvas, name: str, code: str, page: int, *, synthetic_fixtu
     c.setFillColor(MUTED)
     c.drawString(42, HEIGHT - 47, "ESEMPIO SINTETICO - VALORI FITTIZI" if synthetic_fixture
                  else "EPAH DIAGNOSIS  |  SINERGIE IN CANAVESE")
-    c.drawRightString(WIDTH - 42, HEIGHT - 47, "PROFILO COMUNALE  v0.4")
+    c.drawRightString(WIDTH - 42, HEIGHT - 47, "PROFILO COMUNALE  " + brand.VERSION_LABEL)
     c.setStrokeColor(RULE)
     c.line(42, 55, WIDTH - 42, 55)
     c.setFont("Helvetica", 8.2)
-    c.drawString(42, 42, "Uso tecnico interno  |  Analisi descrittiva non approvata")
+    c.drawString(42, 42, "Analisi descrittiva non approvata")
     c.drawRightString(WIDTH - 42, 42, f"ISTAT {code}  |  {page}/{total}")
     return HEIGHT - 78
 
@@ -236,7 +237,7 @@ def _one_pdf(path: Path, town: dict, metrics: list[dict], records: list[dict], *
              summaries: dict[str, dict], has_evidence: bool = False,
              synthetic_fixture: bool = False) -> None:
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
-    c.setTitle(f"EPAH v0.4 - Profilo {town['name']} (non pubblicabile)")
+    c.setTitle(f"EPAH {brand.VERSION_LABEL} - Profilo {town['name']} (bozza tecnica)")
     total = pages_per_sheet(len(records))
     values = sheet_text.value_pages(records, summaries)
     for number, rows in enumerate(values, 1):
@@ -263,7 +264,7 @@ def _index(towns: list[dict], *, has_catalog: bool = False, synthetic_fixture: b
     )
     return """<!doctype html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EPAH v0.4 | Schede dei 27 Comuni</title>
+<title>EPAH __VERSION__ | Schede dei 27 Comuni</title>
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17354a;background:#f4f7f8}
 body{margin:0}header{background:#17354a;color:white;padding:28px 5%}
@@ -275,14 +276,15 @@ a:focus-visible{outline:3px solid #bc7035;outline-offset:4px}
 small{display:block;color:#526879;margin-top:4px}
 .warning{border-left:4px solid #bd854b;background:#fff8eb;padding:14px}
 </style></head><body><header><h1>Le 27 schede comunali</h1>
-<p>Profili A4 di __PAGES_WORD__ pagine · Revisione tecnica v0.4</p></header>
-<main><p class="warning"><strong>BOZZA TECNICA - NON PUBBLICARE.</strong>
+<p>Profili A4 di __PAGES_WORD__ pagine · Revisione tecnica __VERSION__</p></header>
+<main><p class="warning"><strong>__DRAFT__.</strong>
 Questi profili non misurano direttamente la povertà energetica delle famiglie.
 Gli indicatori mancanti non equivalgono a zero.</p>
 <p><a href="schede_27_comuni.pdf">Scarica il fascicolo unico: __BOOK_PAGES__ pagine</a></p>
 <p>Per fonte, metodo e provenienza consultare anche il rapporto tecnico, i CSV
 e i manifest del pacchetto integrato.</p>__CATALOG__<ul>__LIST__</ul></main></body></html>""".replace(
     "__LIST__", links).replace(
+    "__VERSION__", brand.VERSION_LABEL).replace("__DRAFT__", brand.DRAFT).replace(
     "__PAGES_WORD__", "due" if pages == 2 else str(pages)).replace(
     "__BOOK_PAGES__", str(27 * pages)).replace(
     "__CATALOG__", '<p><a href="catalogo_editoriale.json">Catalogo editoriale: universi e limiti</a></p>'

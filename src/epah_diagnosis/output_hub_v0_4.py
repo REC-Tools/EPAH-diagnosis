@@ -30,6 +30,7 @@ from epah_diagnosis.evidence_ledger_v0_4 import FILES, derive, html as ledger_ht
 from epah_diagnosis.municipality_sheets_v0_4 import pages_per_sheet, render_verified
 from epah_diagnosis.brand_v0_5 import branded
 from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
+from epah_diagnosis import brand_v0_5 as brand
 
 COLOR_INK = brand_pdf.INK
 COLOR_NAVY = brand_pdf.NAVY
@@ -201,7 +202,7 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
     """A4 decision-navigation brief (two pages up to 20 indicators), with no municipal value or ranking."""
     width, height = A4
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
-    c.setTitle("EPAH v0.4 - Sintesi tecnica per amministratori (non pubblicabile)")
+    c.setTitle(f"EPAH {brand.VERSION_LABEL} - Sintesi tecnica per amministratori (bozza tecnica)")
     available = [m for m in metrics if m["available"]]
     pending = [m for m in metrics if not m["available"]]
     total_pages = brief_pages(len(metrics))
@@ -211,14 +212,14 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
         c.line(43, 43, width - 43, 43)
         c.setFillColor(COLOR_MUTED)
         c.setFont("Helvetica", 8.5)
-        c.drawString(43, 29, "EPAH Diagnosis  |  Uso interno, revisione tecnica")
+        c.drawString(43, 29, "EPAH Diagnosis  |  Revisione tecnica")
         c.drawRightString(width - 43, 29, f"{page} / {total_pages}")
         brand_pdf.draw_header(c, width, height)
 
     frame(1)
     top = height - 90
-    top = _draw_paragraph(c, "ESEMPIO SINTETICO | Atlante v0.4" if synthetic_fixture
-                          else "EPAH Diagnosis | Atlante territoriale v0.4", 43, top,
+    top = _draw_paragraph(c, "ESEMPIO SINTETICO | Atlante " + brand.VERSION_LABEL if synthetic_fixture
+                          else "EPAH Diagnosis | Atlante territoriale " + brand.VERSION_LABEL, 43, top,
                           width - 86, size=20, leading=25, bold=True, color=COLOR_NAVY) - 13
     top = _draw_paragraph(c, "Sintesi di orientamento per tecnici e amministratori locali",
                           43, top, width - 86, size=12, leading=17, color=COLOR_MUTED) - 24
@@ -247,7 +248,7 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
         top = _draw_paragraph(c, body, 43, top, width - 86, size=9.8, leading=14) - 18
     if top < 68:
         raise ValueError("Brief introduction is too dense for one A4 page")
-    brand_pdf.draw_warning_box(c, "BOZZA TECNICA - NON PUBBLICARE", 43, 48, width - 86,
+    brand_pdf.draw_warning_box(c, brand.DRAFT, 43, 48, width - 86,
                                size=10, height=20)
     c.showPage()
 
@@ -287,7 +288,7 @@ def _brief(path: Path, metrics: list[dict], *, synthetic_fixture: bool = False) 
         c.setFont("Helvetica-Bold", 9.2)
         c.setFillColor(COLOR_INK)
         c.drawString(43, 76, "Consultare i manifest e gli originali prima di qualsiasi uso istituzionale.")
-        brand_pdf.draw_warning_box(c, "BOZZA TECNICA - NON PUBBLICARE", 43, 48, width - 86,
+        brand_pdf.draw_warning_box(c, brand.DRAFT, 43, 48, width - 86,
                                    size=9.5, height=20)
         c.showPage()
     c.save()
@@ -319,7 +320,7 @@ def _portal(metrics: list[dict], *, has_catalog: bool = False,
     inventory += '</article>'
     return """<!doctype html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EPAH Diagnosis | Output integrati v0.4</title>
+<title>EPAH Diagnosis | Output integrati __VERSION__</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17354a;background:#f3f7f8}
 *{box-sizing:border-box}body{margin:0;line-height:1.55}
@@ -345,9 +346,9 @@ footer{color:#546978;padding:20px 0;font-size:.88rem}
 </style></head><body>
 <a class="skip" href="#contenuti">Vai ai contenuti</a>
 <header><h1>EPAH Diagnosis · Sinergie in Canavese</h1>
-<p>Atlante e documentazione tecnica v0.4 · 27 Comuni · Uso interno</p></header>
+<p>Atlante e documentazione tecnica __VERSION__ · 27 Comuni · __PROJECT__</p></header>
 <main id="contenuti">
-<p class="note"><strong>BOZZA TECNICA - NON PUBBLICARE.</strong> Indicatori territoriali descrittivi, non
+<p class="note"><strong>__DRAFT__.</strong> Indicatori territoriali descrittivi, non
 misure certificate della povertà energetica delle famiglie. Dati mancanti non equivalgono a zero.</p>
 <div class="summary" aria-label="Stato degli indicatori">
 <div><strong>27</strong>Comuni</div>
@@ -379,6 +380,8 @@ La sintesi non aggiunge valori, punteggi o approvazioni. Per la pubblicazione è
 una revisione scientifica e istituzionale separata.</p></footer></main></body></html>""".replace(
         "__AVAILABLE__", str(available)).replace(
         "__PENDING__", str(pending)).replace(
+        "__VERSION__", brand.VERSION_LABEL).replace("__PROJECT__", brand.PROJECT).replace(
+        "__DRAFT__", brand.DRAFT).replace(
         "__BOOK_PAGES__", str(27 * pages_per_sheet(len(metrics)))).replace(
         "__BRIEF_PAGES__", str(brief_pages(len(metrics)))).replace(
         "__SHEET_PAGES__", {2: "Due", 3: "Tre", 4: "Quattro"}.get(
@@ -431,7 +434,7 @@ def build(atlas_dir: Path, review_dir: Path, out_dir: Path) -> Path:
         _brief(stage / "sintesi.pdf", payload["indicators"],
                synthetic_fixture=payload.get("synthetic_fixture") is True)
         (stage / "README_REVIEW.txt").write_text(
-            "EPAH v0.4 | OUTPUT INTEGRATI | BOZZA TECNICA - NON PUBBLICARE\n"
+            f"EPAH {brand.VERSION_LABEL} | OUTPUT INTEGRATI | {brand.DRAFT}\n{brand.PROJECT}\n"
             "Aprire index.html; atlante in atlas/, rapporto e dati in review/.\n"
             f"Le 27 schede A4 ({pages_per_sheet(len(payload['indicators']))} pagine per Comune) sono in sheets/.\n"
             f"sintesi.pdf e un documento orientativo di {brief_pages(len(payload['indicators']))} pagine, "

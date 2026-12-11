@@ -228,7 +228,7 @@ def audit(pack: Path, *, atlas: Path | None = None) -> dict:
         text = "\n".join(page.extract_text() or "" for page in pdf.pages)
     except Exception as exc:
         raise ValueError("Unreadable review PDF") from exc
-    if "NON PUBBLICARE" not in text:
+    if "BOZZA TECNICA" not in text:
         raise ValueError("PDF missing nonpublication disclaimer")
     if any(key not in text for key in ids):
         raise ValueError("PDF missing one or more indicator identifiers")

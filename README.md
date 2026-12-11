@@ -1,6 +1,10 @@
 # EPAH Diagnosis · Sinergie in Canavese
 
-![versione](https://img.shields.io/badge/software-v0.5.0-17324d) ![perimetro](https://img.shields.io/badge/perimetro-27%20Comuni-0b6e8a) ![stato](https://img.shields.io/badge/output-bozza%20tecnica%2C%20non%20pubblicare-a66a2c)
+<img src="src/epah_diagnosis/assets/epah_technical_assistance.png" alt="EU Energy Poverty Advisory Hub · Technical Assistance" width="260">
+
+Assistenza tecnica EPAH **26-IT-Unione-TA26** per CERS FERVORES. I loghi non sono coperti dalla licenza MIT: vedi [la nota](src/epah_diagnosis/assets/NOTICE.md).
+
+![versione](https://img.shields.io/badge/software-v0.5.0-17324d) ![perimetro](https://img.shields.io/badge/perimetro-27%20Comuni-0b6e8a) ![stato](https://img.shields.io/badge/output-bozza%20tecnica%2C%20non%20validata-a66a2c)
 
 Strumento offline per la **diagnosi territoriale della vulnerabilità alla povertà energetica** nei 27 Comuni della Green Community Sinergie in Canavese, nell'ambito dell'assistenza tecnica EPAH. Con pochi comandi produce:
 

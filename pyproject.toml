@@ -29,6 +29,7 @@ dev = ["pytest>=8,<10"]
 where = ["src"]
 
 [tool.setuptools.package-data]
+"epah_diagnosis" = ["assets/*.png", "assets/NOTICE.md"]
 "epah_diagnosis.questionnaire" = ["schema_v0_1.json"]
 
 [tool.pytest.ini_options]
