@@ -90,6 +90,9 @@ Regole di soppressione:
 - cella con meno di 5 risposte (zero compreso): `<5`;
 - se in una domanda di un Comune è soppressa **una sola** cella, anche la cella visibile più
   piccola diventa `n.d.`, altrimenti si ricaverebbe per differenza dal totale;
+- se le celle `<5` insieme sommano meno di 5 (la somma si ricava dal totale), o una di esse resta
+  ricavabile (per esempio due celle soppresse con somma 8 valgono per forza 4 ciascuna), diventano
+  `n.d.` altre celle, fino all'intera domanda;
 - Comune con meno di 10 risposte: `campione insufficiente` e nessun conteggio per domanda;
 - le celle vuote delle domande facoltative sono contate come `non_risposto`.
 

@@ -159,7 +159,9 @@ def test_file_outside_riservato_is_refused(export, data, tmp_path, capsys):
 
 
 def test_suppression_rules():
-    assert agg.suppress({"a": 12, "b": 3, "c": 0}) == {"a": 12, "b": "<5", "c": "<5"}
+    assert agg.suppress({"a": 12, "b": 3, "c": 2}) == {"a": 12, "b": "<5", "c": "<5"}
+    # b + c = 3 would be read off the total: a small group must not be revealed
+    assert agg.suppress({"a": 12, "b": 3, "c": 0}) == {"a": "n.d.", "b": "<5", "c": "<5"}
     one = agg.suppress({"yes": 9, "no": 3})
     assert one == {"yes": "n.d.", "no": "<5"}  # 9 would reveal 3 via the total
     assert agg.suppress({"a": 6, "b": 6}) == {"a": 6, "b": 6}
