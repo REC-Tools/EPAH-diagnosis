@@ -200,6 +200,22 @@ def test_cli_prints_git_commands_one_per_line(tmp_path, monkeypatch, capsys):
     assert {"git add site", 'git commit -m "sito: aggiorna"', "git push"} <= set(lines)
 
 
+def test_cli_other_out_dir_does_not_suggest_publishing_site(tmp_path, monkeypatch, capsys):
+    # Regressione: con --out-dir diverso da site/ il comando suggeriva comunque
+    # "git add site", che pubblicherebbe la vecchia site/ e non la cartella appena preparata.
+    import epah_diagnosis.review_workflow_v0_4 as review
+    run = _hub(tmp_path)
+    monkeypatch.setattr(review, "ROOT", tmp_path)
+    other = tmp_path / "work" / "prova-sito"
+    assert site.main(["prepara", "--run-dir", str(run), "--senza-anteprime",
+                      "--out-dir", str(other)]) == 0
+    printed = capsys.readouterr().out
+    assert f"Sito pronto in {other}" in printed
+    assert "git add" not in printed and "git push" not in printed
+    assert "non è site/" in printed
+    assert not (tmp_path / "site").exists()
+
+
 def test_preview_checks_without_touching_site(tmp_path):
     run = _hub(tmp_path)
     out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
