@@ -310,6 +310,12 @@ def main(argv: list[str] | None = None) -> int:
         _print_summary(site, args.out_dir)
         return 0
     print(f"Sito pronto in {site} (run {atlas.parents[1].name}).")
+    if Path(args.out_dir).resolve() != (ROOT / "site").resolve():
+        # GitHub Pages publishes only site/: "git add site" here would push the
+        # old site/, not the folder just prepared.
+        print("Questa cartella non è site/: GitHub Pages non la pubblica. "
+              "Per pubblicare, rilanciare senza --out-dir.")
+        return 0
     # One command per line: Windows PowerShell 5.1 does not accept `&&`.
     print("Per pubblicarlo, un comando alla volta:")
     print("  git add site")
