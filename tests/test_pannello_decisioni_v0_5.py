@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shlex
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -148,13 +149,39 @@ def test_pc_commands_and_copy_button(tmp_path):
     assert "Oppure dal PC" in card
     codes = [html.unescape(c) for c in re.findall(r"<code id=\"cmd-[^\"]+\">([^<]+)</code>", card)]
     assert codes == ["uv run --locked epah decisioni mostra ape-ab",
-                     'uv run --locked epah decisioni approva ape-ab --da "Nome Cognome"',
+                     'uv run --locked epah decisioni approva ape-ab --da "Nome Cognome"'
+                     " --scelta 'solo A4–A1 (classe B esclusa)' --voci APE_A",
                      'uv run --locked epah decisioni sospendi ape-ab --da "Nome Cognome"',
                      'uv run --locked epah decisioni respingi ape-ab --da "Nome Cognome"']
     assert card.count('class="copy"') == 4
     # The command is accepted by the real parser of `epah decisioni`.
     args = dec._parser().parse_args(["approva", "ape-ab", "--da", "Nome Cognome"])
     assert args.indicatore == "ape-ab" and args.da == "Nome Cognome"
+
+
+@pytest.mark.parametrize("atlas_allowed", [True, False])
+def test_copied_approval_preserves_latest_ape_restrictions(tmp_path, atlas_allowed):
+    fonti, registry, atlas = _setup(tmp_path)
+    payload = json.loads(registry.read_text(encoding="utf-8"))
+    # An older unrestricted approval must not override the latest restricted one.
+    payload["decisioni"].insert(0, _entry("ape-ab", "approvato"))
+    expected = next(e for e in payload["decisioni"][1:] if e["indicatore"] == "ape-ab")
+    expected["atlante"] = atlas_allowed
+    registry.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    before = registry.read_bytes()
+    card = _cards(pan.build(atlas, fonti, decisions_path=registry).read_text(encoding="utf-8"))["ape-ab"]
+    copied = html.unescape(re.search(r'<code id="cmd-ape-ab-approva">([^<]+)</code>', card).group(1))
+    tokens = shlex.split(copied)
+    assert tokens[:5] == ["uv", "run", "--locked", "epah", "decisioni"]
+    args = dec._parser().parse_args(tokens[5:])
+    assert args.azione == "approva" and args.indicatore == "ape-ab"
+    assert args.voci == ["APE_A"] == expected["voci_approvate"]
+    assert args.scelta == expected["scelta"]
+    assert args.senza_atlante is (not atlas_allowed)
+    manifest = json.loads((atlas / "decisioni.json").read_text(encoding="utf-8"))
+    ape = next(i for i in manifest["indicatori"] if i["indicatore"] == "ape-ab")
+    assert ape["comandi"]["approva"] == copied
+    assert registry.read_bytes() == before
 
 
 def test_core_section_is_read_only(tmp_path):
