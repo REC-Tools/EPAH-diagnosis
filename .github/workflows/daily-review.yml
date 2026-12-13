@@ -1,10 +1,19 @@
 name: Revisione giornaliera del codice
 
+# Budget settimanale massimo: 5 x 1,50 USD (leggera, lun-ven) + 1 x 6,00 USD (lunga, sabato)
+# = 13,50 USD, sotto i 15 USD. Il tetto per esecuzione è imposto da --max-budget-usd.
 on:
   schedule:
     # GitHub usa l'ora UTC: 06:30 UTC = 08:30 in Italia con l'ora legale
-    - cron: "30 6 * * 1-5"
-  workflow_dispatch: {}   # per avviarlo a mano dalla scheda Actions
+    - cron: "30 6 * * 1-5"   # revisione leggera
+    - cron: "30 6 * * 6"     # revisione lunga del weekend
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Tipo di revisione"
+        type: choice
+        options: [leggera, lunga]
+        default: leggera
 
 permissions:
   contents: read
@@ -15,6 +24,8 @@ jobs:
   review:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      MODO: ${{ (github.event.schedule == '30 6 * * 6' || inputs.modo == 'lunga') && 'lunga' || 'leggera' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,30 +34,63 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
 
-      - uses: anthropics/claude-code-action@v1
+      - name: Revisione leggera
+        if: env.MODO == 'leggera'
+        uses: anthropics/claude-code-action@v1
         env:
           GH_TOKEN: ${{ github.token }}
         with:
-          show_full_output: true
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 12
+            --max-budget-usd 1.5
+            --allowedTools "Read,Glob,Grep,Bash(git log:*),Bash(git diff:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*)"
+          prompt: |
+            Sei il revisore della repo ${{ github.repository }} (pipeline Python per la diagnosi
+            della povertà energetica, progetto EPAH). Leggi AGENTS.md e rispettalo.
+            Revisione LEGGERA: non eseguire i test, leggi solo ciò che serve.
+
+            1. Guarda i commit delle ultime 24 ore (git log --since="24 hours ago") e le loro diff.
+            2. Leggi le issue con etichetta daily-review degli ultimi 7 giorni
+               (gh issue list --label daily-review --state all --limit 7) e NON ripetere
+               consigli già dati.
+            3. Se trovi problemi reali nelle modifiche recenti (bug, test mancanti, errori di
+               gestione, incoerenze con AGENTS.md), proponi al massimo 3 modifiche, ognuna con
+               file:riga, perché è un problema, bozza di patch breve e quanto sei sicuro.
+               Basati solo su ciò che hai letto, senza inventare.
+            4. Se non c'è nulla di utile, NON creare nessuna issue.
+               Altrimenti crea UNA issue con
+               gh issue create --label daily-review --title "Revisione del <data di oggi>" --body "<report>"
+            Scrivi in italiano. Non modificare file e non aprire PR.
+
+      - name: Revisione lunga
+        if: env.MODO == 'lunga'
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: >-
+            --model claude-sonnet-5-5
             --max-turns 40
+            --max-budget-usd 6
             --allowedTools "Read,Glob,Grep,Bash(git log:*),Bash(git diff:*),Bash(uv run pytest:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*)"
           prompt: |
             Sei il revisore della repo ${{ github.repository }} (pipeline Python per la diagnosi
             della povertà energetica, progetto EPAH). Leggi AGENTS.md e CONTRIBUTING.md e rispettali.
+            Revisione LUNGA settimanale.
 
-            1. Guarda i commit delle ultime 24 ore (git log --since="24 hours ago") e dai la
-               priorità a quelle aree, poi al resto del codice.
+            1. Guarda i commit degli ultimi 7 giorni (git log --since="7 days ago"), poi il resto del codice.
             2. Esegui `uv run pytest -q` e annota i test che falliscono.
-            3. Leggi le issue aperte e i report `daily-review` degli ultimi 7 giorni
-               (gh issue list --label daily-review --state all --limit 7) e NON ripetere
-               consigli già dati.
-            4. Scegli i 10 consigli più utili, ordinati per gravità: bug, sicurezza,
-               test mancanti, gestione errori, qualità dei dati, performance, manutenibilità.
-               Per ognuno indica: titolo, tipo (PR o Issue), file:riga, perché è un problema,
-               la correzione concreta (con una bozza di patch se è breve) e quanto ne sei sicuro.
-               Basati solo su ciò che hai letto o eseguito, senza inventare.
-            5. Crea UNA issue con
-               gh issue create --label daily-review --title "Revisione del <data di oggi>" --body "<report>"
-               Scrivi in italiano. Non modificare file e non aprire PR.
+            3. Leggi le issue aperte e i report daily-review degli ultimi 14 giorni
+               e NON ripetere consigli già dati.
+            4. Scegli i 10 consigli più utili, ordinati per gravità: bug, sicurezza, test mancanti,
+               gestione errori, qualità dei dati, performance, manutenibilità. Per ognuno: titolo,
+               tipo (PR o Issue), file:riga, perché è un problema, correzione concreta (bozza di
+               patch se breve) e quanto ne sei sicuro. Basati solo su ciò che hai letto o eseguito.
+            5. Proponi solo modifiche consentite da AGENTS.md; non toccare data/, config protetti,
+               docs/releases/, outputs/ né i workflow. Nessun punteggio o classifica dei comuni.
+            6. Crea UNA issue con
+               gh issue create --label daily-review --title "Revisione settimanale del <data di oggi>" --body "<report>"
+            Scrivi in italiano. Non modificare file e non aprire PR.
