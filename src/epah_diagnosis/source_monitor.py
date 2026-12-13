@@ -5,11 +5,15 @@ import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, asdict
+from datetime import date
 from pathlib import Path
 from typing import Any
 
 
 DEFAULT_TIMEOUT = 25
+# A source the CI cannot reach (e.g. a site that blocks foreign servers) is
+# checked by hand; the last manual check must be newer than this.
+MANUAL_CHECK_MAX_AGE_DAYS = 365
 
 
 @dataclass
@@ -17,7 +21,7 @@ class CheckResult:
     source_id: str
     source_name: str
     status: str
-    current_reachable: bool
+    current_reachable: bool | None
     current_http_status: int | None
     next_version_found: bool
     next_version_year: int | None
@@ -87,7 +91,40 @@ def _discover_landing_year(source: dict[str, Any]) -> int | None:
     return max(years) if years else None
 
 
-def check_source(source: dict[str, Any]) -> CheckResult:
+def _check_manual_source(source: dict[str, Any], today: date) -> CheckResult:
+    """Sources marked `"checks": ["manual"]` are verified by a person, not probed."""
+    last = source.get("last_manual_check")
+    status = "manual"
+    try:
+        age = (today - date.fromisoformat(str(last))).days if last else None
+    except ValueError:
+        age = None
+    if age is None:
+        status = "error"
+        message = "verifica manuale richiesta: manca last_manual_check (data AAAA-MM-GG) o non è valida"
+    elif age > MANUAL_CHECK_MAX_AGE_DAYS:
+        status = "error"
+        message = (f"verifica manuale scaduta: ultima il {last}, oltre "
+                   f"{MANUAL_CHECK_MAX_AGE_DAYS} giorni; riaprire la fonte e aggiornare la data")
+    else:
+        message = f"non controllabile dalla CI; ultima verifica manuale il {last}"
+    return CheckResult(
+        source_id=source["id"],
+        source_name=source["name"],
+        status=status,
+        current_reachable=None,
+        current_http_status=None,
+        next_version_found=False,
+        next_version_year=None,
+        landing_latest_reference_year=None,
+        message=message,
+    )
+
+
+def check_source(source: dict[str, Any], today: date | None = None) -> CheckResult:
+    checks = source.get("checks", ["reachable"])
+    if "manual" in checks and "reachable" not in checks:
+        return _check_manual_source(source, today or date.today())
     current_ok, current_status = _probe_url(source["data_url"])
     reference_year = int(source["reference_year"])
 
@@ -157,7 +194,10 @@ def render_markdown(results: list[CheckResult]) -> str:
         "|---|---|---:|---:|---|",
     ]
     for result in results:
-        current = "OK" if result.current_reachable else "FAIL"
+        if result.current_reachable is None:
+            current = "manuale"
+        else:
+            current = "OK" if result.current_reachable else "FAIL"
         new_version = str(result.next_version_year) if result.next_version_found else "-"
         lines.append(
             f"| {result.source_name} | {result.status} | {current} | "

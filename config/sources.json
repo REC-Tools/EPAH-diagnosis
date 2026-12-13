@@ -69,8 +69,10 @@
       "update_cadence": "review_on_change",
       "content_type": "html",
       "checks": [
-        "reachable"
+        "manual"
       ],
+      "last_manual_check": "2026-12-13",
+      "manual_check_reason": "The site refuses connections from the CI servers but opens from Italy; see docs/v0_6_verifica_fonte_dpr412.md",
       "used_by": [
         "heating_degree_days"
       ],
