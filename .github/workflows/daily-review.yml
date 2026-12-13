@@ -1,7 +1,8 @@
 name: Revisione giornaliera del codice
 
-# Budget settimanale massimo: 5 x 1,50 USD (leggera, lun-ven) + 1 x 6,00 USD (lunga, sabato)
-# = 13,50 USD, sotto i 15 USD. Il tetto per esecuzione è imposto da --max-budget-usd.
+# Costo: il limite vero e' lo spend limit del workspace in Console (15 USD/settimana).
+# Qui il consumo e' contenuto solo da --max-turns: l'azione ignora --max-budget-usd
+# (verificato nel log del run #4, che non lo passa alle opzioni dell'SDK).
 on:
   schedule:
     # GitHub usa l'ora UTC: 06:30 UTC = 08:30 in Italia con l'ora legale
@@ -40,11 +41,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         with:
+          show_full_output: true   # senza, gli errori API (es. credito) restano nascosti
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: >-
             --model claude-sonnet-5-5
-            --max-turns 12
-            --max-budget-usd 1.5
+            --max-turns 10
             --allowedTools "Read,Glob,Grep,Bash(git log:*),Bash(git diff:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*)"
           prompt: |
             Sei il revisore della repo ${{ github.repository }} (pipeline Python per la diagnosi
@@ -70,11 +71,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         with:
+          show_full_output: true   # senza, gli errori API (es. credito) restano nascosti
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: >-
             --model claude-sonnet-5-5
-            --max-turns 40
-            --max-budget-usd 6
+            --max-turns 30
             --allowedTools "Read,Glob,Grep,Bash(git log:*),Bash(git diff:*),Bash(uv run pytest:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*)"
           prompt: |
             Sei il revisore della repo ${{ github.repository }} (pipeline Python per la diagnosi
