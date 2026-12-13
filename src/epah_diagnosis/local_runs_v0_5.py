@@ -16,8 +16,9 @@ from .review_workflow_v0_4 import ROOT
 
 TRASH = "_da_cancellare"
 SUCCESS = ("technical_review_incomplete", "technical_review_ready")
-_LABEL = {"technical_review_incomplete": "riuscita (incompleta)",
-          "technical_review_ready": "riuscita (completa)",
+# One plain word per state: "riuscita (incompleta)" confused non-technical readers.
+_LABEL = {"technical_review_incomplete": "da completare",
+          "technical_review_ready": "completa",
           "failed": "fallita", "running": "in corso o interrotta",
           None: "illeggibile"}
 
@@ -49,6 +50,8 @@ def inventory(runs_dir: Path | None = None, *, root: Path = ROOT) -> list[dict]:
             "label": _LABEL.get(status, str(status)),
             "failed_step": receipt.get("failed_step") if isinstance(receipt, dict) else None,
             "indicators_available": len(receipt.get("indicators_available") or [])
+            if isinstance(receipt, dict) else 0,
+            "indicators_pending": len(receipt.get("indicators_pending") or [])
             if isinstance(receipt, dict) else 0,
             "hub": (path / "hub" / "index.html").is_file(),
             "comuni": (path / "comuni.html").is_file(),
@@ -94,7 +97,10 @@ def format_inventory(runs: list[dict], base: Path) -> str:
         extra = []
         if r["status"] in SUCCESS:
             extra.append(f"{r['indicators_available']} indicatori")
-            extra.append("comuni.html" if r["comuni"] else "senza comuni.html")
+            if r.get("indicators_pending"):
+                extra.append(f"{r['indicators_pending']} indicatori in attesa di dati")
+            extra.append("comuni.html" if r["comuni"]
+                         else "comuni.html da creare (epah dashboard comuni)")
         if r["status"] == "failed" and r["failed_step"]:
             extra.append(f"fermata a: {r['failed_step']} (vedi logs/)")
         mark = "  <- ultima riuscita" if r["latest_successful"] else ""
