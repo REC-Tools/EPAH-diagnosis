@@ -42,6 +42,25 @@ def test_inventory_lists_newest_first_and_marks_latest_success(base):
     assert "fermata a: atlas" in text and "2 run fallite" in text and "ultima riuscita" in text
 
 
+def test_labels_use_one_plain_word_and_say_what_is_missing(tmp_path):
+    root = tmp_path / "runs"
+    _run(root, "20261213-100000", "technical_review_incomplete",
+         indicators_available=["a"] * 12, indicators_pending=["H03", "H04", "H05", "X"])
+    ready = _run(root, "20261213-090000", "technical_review_ready",
+                 indicators_available=["a"] * 12, indicators_pending=[])
+    (ready / "comuni.html").write_text("<html></html>", encoding="utf-8")
+    items = runs.inventory(root)
+    assert [r["label"] for r in items] == ["da completare", "completa"]
+    assert [r["indicators_pending"] for r in items] == [4, 0]
+    text = runs.format_inventory(items, root)
+    assert "riuscita (" not in text and "incompleta" not in text
+    first, second = (line for line in text.splitlines() if line.startswith("2026"))
+    assert "da completare" in first and "4 indicatori in attesa di dati" in first
+    assert "comuni.html da creare (epah dashboard comuni)" in first
+    assert "in attesa" not in second and "da creare" not in second
+    assert "12 indicatori" in second and "comuni.html" in second
+
+
 def test_clean_moves_only_failed_runs_and_deletes_nothing(base):
     before = sorted(p.read_bytes() for p in base.rglob("*") if p.is_file())
     moved = runs.set_aside_failed(base)
