@@ -48,7 +48,7 @@ def test_real_renderers_produce_consistent_complete_synthetic_bundle(synthetic_h
     result = audit_bundle(synthetic_hub)
     assert result["municipalities"] == 27 and result["indicator_slots"] == 16
     assert result["observations"] == 432
-    assert result["chart_files_checked"] == 48
+    assert result["chart_files_checked"] == 52
     assert result["local_references_checked"] >= 35
     assert result["external_source_links"] == []
     assert result["combined_pages"] == 81 and result["summary_pages"] == 2
@@ -64,8 +64,8 @@ def test_example_receipt_binds_inputs_audits_and_product_manifests(synthetic_exa
     assert receipt["scientific_approval"] is receipt["publication_allowed"] is False
     assert receipt["result"] == "synthetic_example_ready"
     assert receipt["entrypoint"] == "hub/index.html"
-    assert len(receipt["indicators_available"]) == 12
-    assert receipt["indicators_pending"] == ["H03", "H04", "H05", "ADD-HOUSING-01"]
+    assert len(receipt["indicators_available"]) == 13
+    assert receipt["indicators_pending"] == ["H03", "H04", "ADD-HOUSING-01"]
     for name, digest in receipt["inputs_sha256"].items():
         assert _sha(synthetic_example / "inputs" / name) == digest
     for name, digest in receipt["artifacts_sha256"].items():

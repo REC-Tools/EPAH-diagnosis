@@ -16,6 +16,12 @@ def _json(path: Path, value: dict) -> None:
                     encoding="utf-8", newline="\n")
 
 
+# Two fictional Comuni without H05, as Levone and Locana in the real data
+# (no valid residential APE): every output must show "dato mancante", never zero.
+PARTIAL_INDICATOR = "H05"
+MISSING_CODES = ("001026", "001027")
+
+
 def _inputs(directory: Path):
     from . import visual_atlas_v0_4 as atlas
     from .release_artifacts import NUMERIC_FIELDS
@@ -40,19 +46,25 @@ def _inputs(directory: Path):
                     for metric in (*atlas.v3.METRICS, *atlas.NEW))
     indicators = []
     for metric in metrics:
-        available = metric.id not in {"H03", "H04", "H05", "ADD-HOUSING-01"}
+        available = metric.id not in {"H03", "H04", "ADD-HOUSING-01"}
         period = "2026-01-01" if metric.id == "H47" else "2024"
+        count = 27 - len(MISSING_CODES) if metric.id == PARTIAL_INDICATOR else 27
         indicators.append({"id": metric.id, "name": metric.name, "unit": metric.unit,
             "family": metric.family, "source": metric.source,
             "description": "SYNTHETIC TEST ONLY. " + metric.description,
-            "available": available, "count": 27 if available else 0,
+            "available": available, "count": count if available else 0,
             "years": [period] if available else [],
             "evidence": "technical_synthetic_only" if available else "not_available"})
     towns = []
     for index, (code, name) in enumerate(names.items()):
-        towns.append({"code": code, "name": name, "values": {
-            m["id"]: {"value": "ABCDEF"[index % 6] if m["unit"] == "categoria" else float(index),
-                       "year": m["years"][0]} for m in indicators if m["available"]}})
+        values = {m["id"]: {"value": "ABCDEF"[index % 6] if m["unit"] == "categoria" else float(index),
+                            "year": m["years"][0]} for m in indicators if m["available"]}
+        if code in MISSING_CODES:
+            del values[PARTIAL_INDICATOR]  # missing: absent, never zero
+        else:  # H05 carries its fraction of valid residential APE certificates
+            values[PARTIAL_INDICATOR].update(numerator=str(index), denominator="100",
+                                             universe="valid_residential_ape_certificates")
+        towns.append({"code": code, "name": name, "values": values})
     payload = {"status": atlas.STATUS, "publication_allowed": False,
         "scientific_approval": False, "no_composite_score": True,
         "municipality_count": 27, "synthetic_fixture": True,
