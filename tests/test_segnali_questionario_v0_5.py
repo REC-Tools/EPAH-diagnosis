@@ -62,7 +62,7 @@ def test_signals_mark_least_favourable_quarter_only_for_directed_indicators(tmp_
     assert flags == {"001001": False, "001002": False, "001003": False, "001004": True, "001005": True}
     missing = next(r for r in manifest["comuni"] if r["codice"] == "001002")["celle"]["tempo"]
     assert missing == {"valore": None, "segnale": None}
-    assert manifest["no_ranking"] and manifest["no_composite_score"] and manifest["no_signal_count"]
+    assert manifest["no_ranking"] and manifest["no_composite_score"] and not manifest["no_signal_count"]
 
     text = page.read_text(encoding="utf-8")
     assert "dato mancante" in text and "Anziani &lt;65+&gt;" in text
@@ -246,3 +246,21 @@ def test_print_tables_split_many_indicators(tmp_path):
     versi = _versi(tmp_path, {f"x{n}": {"verso": "higher"} for n in range(10)})
     text = segnali.build(atlas, catalog_path=_catalog(tmp_path), versi_path=versi).read_text(encoding="utf-8")
     assert text.count('<table class="print-table">') == 2  # 12 indicators, 7 per sheet
+
+
+def test_count_column_keeps_track_without_reordering():
+    payload = {"municipalities": [
+        {"code": "002", "name": "B", "values": {"X": 9.0, "Y": 1.0}},
+        {"code": "001", "name": "A", "values": {"X": 1.0}},
+        {"code": "003", "name": "C", "values": {"X": 2.0, "Y": 5.0}},
+        {"code": "004", "name": "D", "values": {"X": 3.0, "Y": 6.0}},
+        {"code": "005", "name": "E", "values": {"X": 4.0, "Y": 7.0}}],
+        "indicators": [{"id": "X", "name": "X", "unit": "%"}, {"id": "Y", "name": "Y", "unit": "%"}]}
+    result = segnali.compute(payload, {"X": "higher", "Y": "lower"})
+    rows = {r["codice"]: r for r in result["comuni"]}
+    assert [r["codice"] for r in result["comuni"]] == ["001", "002", "003", "004", "005"]
+    assert (rows["002"]["segnali"], rows["002"]["con_dato"]) == (2, 2)
+    assert (rows["001"]["segnali"], rows["001"]["con_dato"]) == (0, 1)  # missing Y is not counted
+    page = segnali.render_page(result, identical=[], links={})
+    assert segnali.COUNT_HEAD in page and '<td class="count">2 su 2</td>' in page
+    assert '<td class="count">0 su 1</td>' in page

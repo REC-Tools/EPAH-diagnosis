@@ -23,7 +23,10 @@ questionario alle famiglie (Task 4 del piano di lavoro).
   indicata. Con valori uguali il segnale può riguardare più di un quarto dei Comuni; una serie con
   lo stesso valore per tutti i Comuni non è usata.
 - La tabella elenca i 27 Comuni per codice ISTAT, una colonna per indicatore.
-  I segnali **non si sommano, non si contano e non formano una graduatoria**.
+  I segnali **non si pesano, non formano un punteggio e non formano una graduatoria**.
+  Dalla v0.6 l'ultima colonna riporta, per ogni Comune, il conteggio dei segnali sugli
+  indicatori con un dato ("3 su 18"), solo per tenere traccia (decisione del manutentore,
+  14/12/2026): non ordina i Comuni e la tabella resta per codice ISTAT.
 - Gli indicatori di contesto o senza verso sono elencati come non usati.
   Un valore mancante è scritto "dato mancante", mai zero.
 

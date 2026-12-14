@@ -15,8 +15,10 @@ The agreed method is a reading aid, not a score:
   "lower", `statistics.quantiles` method "inclusive") or, for categorical
   items, when it is in a category listed in the register;
 - the table lists the 27 Comuni by ISTAT code, one column per indicator, and
-  never adds, counts, weights or orders the signals. Choosing the Comuni is a
-  decision of the Unione Montana.
+  never weights or orders the signals. Since v0.6 a last column counts, for
+  each Comune, its signals out of the used indicators with a value, only to
+  keep track (maintainer decision, 2026-12-14): it is not a score and does not
+  change the order. Choosing the Comuni is a decision of the Unione Montana.
 
 Indicators with a contextual or undefined direction are listed as not used.
 A missing value is written "dato mancante", never zero. Outputs stay
@@ -64,8 +66,12 @@ METHOD = ("Il verso di ogni indicatore (da che parte sta il lato meno favorevole
           "quello basso (metodo 'inclusive'); per gli indicatori a categorie, se il Comune è in una categoria "
           "indicata nel registro. Con valori uguali il segnale può riguardare più di un quarto dei Comuni.")
 NOTE = ("Strumento di lettura per scegliere i Comuni da cui partire con il questionario. I segnali non si "
-        "sommano, non si contano e non formano una graduatoria: la scelta dei Comuni spetta all'Unione Montana. "
-        "Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.")
+        "pesano, non formano un punteggio e non formano una graduatoria: la scelta dei Comuni spetta all'Unione "
+        "Montana. Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.")
+COUNT_HEAD = "Conteggio segnali"
+COUNT_NOTE = ("L'ultima colonna conta i segnali di ogni Comune sugli indicatori con un dato, solo per tenere "
+              "traccia: non è un punteggio, non ordina i Comuni (la tabella resta per codice ISTAT) e un "
+              "conteggio basso con molti dati mancanti non vuol dire una situazione migliore.")
 
 
 def directions(catalog_path: Path = CATALOG_PATH) -> dict[str, str]:
@@ -186,7 +192,9 @@ def compute(payload: dict, catalog: dict[str, str], versi: dict | None = None) -
             else:
                 hit = value >= ind["soglia"] if ind["verso"] == "higher" else value <= ind["soglia"]
                 cells[ind["id"]] = {"valore": value, "segnale": hit}
-        rows.append({"codice": code, "comune": str(m.get("name", "")), "celle": cells})
+        rows.append({"codice": code, "comune": str(m.get("name", "")), "celle": cells,
+                     "segnali": sum(1 for c in cells.values() if c["segnale"]),
+                     "con_dato": sum(1 for c in cells.values() if c["valore"] is not None)})
     for ind in used:
         del ind["valori"]
     return {"usati": used, "esclusi": excluded, "comuni": rows}
@@ -246,13 +254,20 @@ def csv_text(result: dict, payload: dict) -> str:
     return out.getvalue()
 
 
+def _count(row: dict) -> str:
+    return f'{row["segnali"]} su {row["con_dato"]}'
+
+
 def _print_tables(result: dict) -> str:
     """The same table split in blocks of columns that fit a sheet; the notice repeats with each header."""
     used, tables = result["usati"], []
     for start in range(0, len(used), PRINT_COLUMNS):
         block = used[start:start + PRINT_COLUMNS]
+        last = start + PRINT_COLUMNS >= len(used)
         head = "".join(f'<th scope="col">{_e(i["nome"])}<br><span class="meta">{_e(_threshold(i))}</span></th>'
                        for i in block)
+        if last:
+            head += f'<th scope="col" class="count">{COUNT_HEAD}<br><span class="meta">su indicatori con dato</span></th>'
         body = []
         for row in result["comuni"]:
             tds = []
@@ -264,9 +279,12 @@ def _print_tables(result: dict) -> str:
                     tds.append(f'<td class="sig">● segnale {_e(_fmt(cell["valore"]))}</td>')
                 else:
                     tds.append(f'<td>{_e(_fmt(cell["valore"]))}</td>')
+            if last:
+                tds.append(f'<td class="count">{_e(_count(row))}</td>')
             body.append(f'<tr><th scope="row">{_e(row["comune"])} <span class="meta">{_e(row["codice"])}</span></th>'
                         + "".join(tds) + "</tr>")
-        tables.append(f'<table class="print-table"><colgroup><col class="town">{"<col>" * len(block)}</colgroup><thead><tr><th class="notice" colspan="{len(block) + 1}">'
+        cols = len(block) + last
+        tables.append(f'<table class="print-table"><colgroup><col class="town">{"<col>" * cols}</colgroup><thead><tr><th class="notice" colspan="{cols + 1}">'
                       f'{_e(PRINT_NOTICE)}</th></tr><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
                       f'<tbody>{"".join(body)}</tbody></table>')
     return f'<div class="print-only">{"".join(tables)}</div>' if tables else ""
@@ -288,6 +306,7 @@ def render_page(result: dict, *, identical: list, links: dict[str, str], validat
     used = result["usati"]
     head = "".join(f'<th scope="col">{_e(i["nome"])}<br><span class="meta">{_e(_threshold(i))}</span></th>'
                    for i in used)
+    head += f'<th scope="col" class="count">{COUNT_HEAD}<br><span class="meta">su indicatori con dato</span></th>'
     body = []
     for row in result["comuni"]:
         tds = []
@@ -300,6 +319,7 @@ def render_page(result: dict, *, identical: list, links: dict[str, str], validat
                            f'<span class="meta">{_e(_fmt(cell["valore"]))}</span></td>')
             else:
                 tds.append(f'<td><span class="meta">{_e(_fmt(cell["valore"]))}</span></td>')
+        tds.append(f'<td class="count">{_e(_count(row))}</td>')
         body.append(f'<tr><th scope="row">{_e(row["comune"])}<br><span class="meta">{_e(row["codice"])}</span></th>'
                     + "".join(tds) + "</tr>")
     excluded = "".join(f"<li>{_e(i['nome'])}: {_e(i['motivo'])}</li>" for i in result["esclusi"])
@@ -308,7 +328,7 @@ def render_page(result: dict, *, identical: list, links: dict[str, str], validat
                   f"entrambe le colonne):</p><ul>{same}</ul>" if same else "")
     table = (f'<p class="screen-only"><a href="{CSV_FILE}" download>Scarica la tabella in CSV</a> '
              f'<span class="meta">(per Excel: una riga per Comune e indicatore, ordine per codice ISTAT, '
-             f'senza totali)</span></p><div class="wrap"><table><thead><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
+             f'senza totali)</span></p><p class="meta">{_e(COUNT_NOTE)}</p><div class="wrap"><table><thead><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
              f'<tbody>{"".join(body)}</tbody></table></div>{_print_tables(result)}' if used else
              '<p class="banner">Nessun indicatore ha un verso definito: nessun segnale.</p>')
     back = " · ".join(f'<a href="{_e(href)}">{_e(text)}</a>' for text, href in links.items())
@@ -347,7 +367,7 @@ def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: st
     manifest = {
         "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
         "scientific_approval": False, "no_ranking": True, "no_composite_score": True,
-        "no_signal_count": True, "page": PAGE, "csv": CSV_FILE, "nota": NOTE, "metodo": METHOD,
+        "no_signal_count": False, "conteggio_segnali": COUNT_NOTE, "page": PAGE, "csv": CSV_FILE, "nota": NOTE, "metodo": METHOD,
         "catalogo": "config/indicators.json (interpretation_direction)", "registro_versi": VERSI_LABEL,
         "versi_decisi_da": versi.get("deciso_da", ""), "versi_data": versi.get("data", ""),
         "ordine_tabelle": "codice ISTAT",
@@ -384,6 +404,7 @@ main{max-width:1200px;margin:0 auto;padding:16px}h2{font-size:1.25rem;margin:28p
 .wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
 table{width:100%;font-size:.9rem}th,td{padding:6px 8px;text-align:left;vertical-align:top}
 td.sig{background:var(--pale);font-weight:600}td.missing{color:var(--muted);font-style:italic}
+th.count,td.count{border-left:2px solid var(--line);white-space:nowrap}
 footer{max-width:1200px;margin:0 auto;padding:16px;font-size:.9rem}
 .print-only{display:none}
 @page{size:A4 landscape;margin:10mm}
