@@ -65,7 +65,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
     # Every indicator still has a latest decision; decisions recorded later by command
     # carry the fingerprint of the data they approve.
     latest = dec.latest(payload)
-    assert set(latest) == NEW_SOURCES | {"frequenza-bus", "gas", "fermate-1km", "istat-famiglie", "redditi-mef"}  # chat 2026-12-14
+    assert set(latest) == NEW_SOURCES | {"frequenza-bus", "gas", "fermate-1km", "istat-famiglie", "redditi-mef", "anziani-80"}  # chat 2026-12-14
     assert latest["frequenza-bus"]["voci_approvate"] == ["H28"] and latest["frequenza-bus"]["atlante"] is True
     for entry in payload["decisioni"]:
         if entry["origine"] == "comando" and entry["decisione"] == "approvato":

@@ -321,6 +321,26 @@
         "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
         "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
       ]
+    },
+    {
+      "indicatore": "anziani-80",
+      "decisione": "approvato",
+      "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
+      "voci_approvate": [
+        "quota_80_piu"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Proposta 4 della issue #292. Comando provato sul file POSAS 2026 reale il 14/12 (copertura 27/27). Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Forte sovrapposizione con la quota 65+.",
+        "POSAS 2026 è una stima provvisoria ISTAT.",
+        "Descrittore demografico: non misura la povertà energetica."
+      ]
     }
   ]
 }

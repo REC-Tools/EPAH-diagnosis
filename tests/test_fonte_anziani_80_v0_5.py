@@ -124,3 +124,29 @@ def test_download_uses_injected_opener_and_is_discovered(tmp_path):
     assert seen == [fonte.POSAS_2026_URL] and manifest["origin"] == "download_istat"
     assert registry.discovered()["anziani-80"] == "fonte_anziani_80_v0_5"
     assert "anziani-80" in registry.descriptions()
+
+
+def test_share_enters_the_atlas_from_the_machine_columns(tmp_path):
+    """Decision of 2026-12-14: quota_80_piu in the atlas, reading direction higher; missing stays missing."""
+    import json
+    from epah_diagnosis import decisioni_indicatori_v0_5 as dec
+    from epah_diagnosis.fonti_atlante_v0_6 import atlas_series
+    fonti = tmp_path / "fonti"
+    path = tmp_path / "POSAS_2026_it_Comuni.zip"
+    path.write_bytes(_zip(_csv(ALPETTE, BORGIALLO)))
+    fonte.run(fonti / "anziani-80-20261214-151122", file=path, municipalities=TOWNS)
+    preview = dec.latest_preview(fonti, "anziani-80")
+    register = tmp_path / "decisioni.json"
+    register.write_text(json.dumps({"schema_version": dec.SCHEMA_VERSION, "scientific_approval": False,
+                                    "decisioni": [{
+        "indicatore": "anziani-80", "decisione": "approvato", "scelta": "", "voci_approvate": ["quota_80_piu"],
+        "atlante": True, "approvato_da": "Persona di prova", "ruolo": "manutentore", "data": "2026-12-14",
+        "origine": "comando", "note": "", "limiti_aperti": [],
+        "dati_verificati": {"cartella": preview.folder.name, "tabella_sha256": preview.sha256}}]}), encoding="utf-8")
+    indicators, values, evidence, _ = atlas_series(fonti, register, TOWNS)
+    [item] = [i for i in indicators if i["id"] == "quota_80_piu"]
+    assert item["unit"] == "% dei residenti" and item["family"] == "Demografia" and item["count"] == 2
+    assert values["quota_80_piu"]["001007"]["value"] == pytest.approx(40.0)
+    assert values["quota_80_piu"]["001029"]["value"] == pytest.approx(50 / 350 * 100)
+    assert "001133" not in values["quota_80_piu"]                       # Levone absent: missing, never zero
+    assert evidence["quota_80_piu"]["values_from"] == "colonne della tabella"
