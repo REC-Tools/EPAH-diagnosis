@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385",
+  "registro_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f",
   "convalide": [
     {
       "ente": "Unione Montana Valle Orco e Soana",
@@ -51,8 +51,8 @@
         "dati_verificati": null
       },
       "anteprima": {
-        "cartella": "frequenza-bus-20261214-123312",
-        "creata_utc": "2026-12-14T11:33:23+00:00",
+        "cartella": "frequenza-bus-20261214-154012",
+        "creata_utc": "2026-12-14T14:40:26+00:00",
         "copertura": "27/27",
         "tabella": "frequenza_bus_per_comune.csv",
         "tabella_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691"
@@ -78,7 +78,7 @@
         "data": "2026-12-14",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
         "voci_approvate": [
           "H12"
@@ -88,16 +88,19 @@
           "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
           "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "gas-20261214-154026",
+          "tabella_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737"
+        }
       },
       "anteprima": {
-        "cartella": "gas-20261203-120947",
-        "creata_utc": "2026-12-03T11:09:47+00:00",
+        "cartella": "gas-20261214-154026",
+        "creata_utc": "2026-12-14T14:40:26+00:00",
         "copertura": null,
         "tabella": "gas_per_comune.csv",
-        "tabella_sha256": "d091309cc6b021f8615d338538e512bc5d2460230c01f9bc0bcb941ac484fc1d"
+        "tabella_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20gas%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=solo%20la%20rete%20gas%2C%20a%20categorie%3B%20il%20consumo%20domestico%20resta%20fuori%20finch%C3%A9%20le%20unit%C3%A0%20non%20sono%20verificate&items=H12&limits=%27Non%20indicato%20dalla%20fonte%27%20non%20dimostra%20l%27assenza%20di%20rete.%0ALa%20dichiarazione%20%27COMUNE%20NON%20IN%20GAS%27%20%C3%A8%20della%20fonte%20regionale%2C%20non%20verificata%20sul%20campo.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20gas%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=%27Non%20indicato%20dalla%20fonte%27%20non%20dimostra%20l%27assenza%20di%20rete.%0ALa%20dichiarazione%20%27COMUNE%20NON%20IN%20GAS%27%20%C3%A8%20della%20fonte%20regionale%2C%20non%20verificata%20sul%20campo.",
@@ -153,7 +156,7 @@
         "data": "2026-12-14",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "solo famiglie di una persona, come contesto",
         "voci_approvate": [
           "H32_1"
@@ -163,10 +166,19 @@
           "Non indica l'età: non sono necessariamente anziani soli.",
           "Con meno di 100 famiglie la percentuale è fragile."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "istat-famiglie-20261214-154029",
+          "tabella_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9"
+        }
       },
-      "anteprima": null,
-      "impronta": "non registrata",
+      "anteprima": {
+        "cartella": "istat-famiglie-20261214-154029",
+        "creata_utc": null,
+        "copertura": "27/27",
+        "tabella": "famiglie_per_comune.csv",
+        "tabella_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9"
+      },
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20istat-famiglie%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=solo%20famiglie%20di%20una%20persona%2C%20come%20contesto&items=H32_1&limits=Non%20indica%20l%27et%C3%A0%3A%20non%20sono%20necessariamente%20anziani%20soli.%0ACon%20meno%20di%20100%20famiglie%20la%20percentuale%20%C3%A8%20fragile.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20istat-famiglie%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Non%20indica%20l%27et%C3%A0%3A%20non%20sono%20necessariamente%20anziani%20soli.%0ACon%20meno%20di%20100%20famiglie%20la%20percentuale%20%C3%A8%20fragile.",
@@ -176,6 +188,52 @@
         "approva": "uv run --locked epah decisioni approva istat-famiglie --da \"Nome Cognome\" --scelta 'solo famiglie di una persona, come contesto' --voci H32_1",
         "sospendi": "uv run --locked epah decisioni sospendi istat-famiglie --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi istat-famiglie --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "affitto",
+      "descrizione": "V05-19: quota di famiglie in affitto 2021 dal pacchetto fonti revisionato (offline)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-14",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "quota V05-19 2021 (100 x RENT / ALL) come approvata con riserve il 2026-11-24; verso higher",
+        "voci_approvate": [
+          "quota_affitto"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Anno 2021, non l'anno obiettivo 2025.",
+          "Famiglie senza tetto escluse dall'universo ISTAT.",
+          "Precisione dei conteggi decimali (non risposte) ancora da chiarire.",
+          "Sei residui conservati senza correzione.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "affitto-20261214-153747",
+          "tabella_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6"
+        }
+      },
+      "anteprima": {
+        "cartella": "affitto-20261214-153747",
+        "creata_utc": "2026-12-14T14:37:49+00:00",
+        "copertura": "27/27",
+        "tabella": "affitto_per_comune.csv",
+        "tabella_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20affitto%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=quota%20V05-19%202021%20%28100%20x%20RENT%20%2F%20ALL%29%20come%20approvata%20con%20riserve%20il%202026-11-24%3B%20verso%20higher&items=quota_affitto&limits=Anno%202021%2C%20non%20l%27anno%20obiettivo%202025.%0AFamiglie%20senza%20tetto%20escluse%20dall%27universo%20ISTAT.%0APrecisione%20dei%20conteggi%20decimali%20%28non%20risposte%29%20ancora%20da%20chiarire.%0ASei%20residui%20conservati%20senza%20correzione.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20affitto%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Anno%202021%2C%20non%20l%27anno%20obiettivo%202025.%0AFamiglie%20senza%20tetto%20escluse%20dall%27universo%20ISTAT.%0APrecisione%20dei%20conteggi%20decimali%20%28non%20risposte%29%20ancora%20da%20chiarire.%0ASei%20residui%20conservati%20senza%20correzione.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20affitto%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Anno%202021%2C%20non%20l%27anno%20obiettivo%202025.%0AFamiglie%20senza%20tetto%20escluse%20dall%27universo%20ISTAT.%0APrecisione%20dei%20conteggi%20decimali%20%28non%20risposte%29%20ancora%20da%20chiarire.%0ASei%20residui%20conservati%20senza%20correzione.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva affitto --da \"Nome Cognome\" --scelta 'quota V05-19 2021 (100 x RENT / ALL) come approvata con riserve il 2026-11-24; verso higher' --voci quota_affitto",
+        "sospendi": "uv run --locked epah decisioni sospendi affitto --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi affitto --da \"Nome Cognome\""
       }
     },
     {
@@ -280,7 +338,7 @@
       "anteprima": null,
       "impronta": "non registrata",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20approvato&indicator=consumi-elettrici&decision=approvato&atlas=s%C3%AC&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29.",
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20approvato&indicator=consumi-elettrici&decision=approvato&atlas=no&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20sospeso&indicator=consumi-elettrici&decision=sospeso&atlas=no&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29.",
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20respinto&indicator=consumi-elettrici&decision=respinto&atlas=no&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29."
       },
@@ -320,7 +378,7 @@
       },
       "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20approvato&indicator=decessi-stagionali&decision=approvato&atlas=s%C3%AC&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20approvato&indicator=decessi-stagionali&decision=approvato&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20sospeso&indicator=decessi-stagionali&decision=sospeso&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato.",
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20respinto&indicator=decessi-stagionali&decision=respinto&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato."
       },
@@ -449,7 +507,7 @@
         "data": "2026-12-14",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
         "voci_approvate": [
           "reddito_medio",
@@ -461,10 +519,19 @@
           "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
           "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "redditi-mef-20261214-154042",
+          "tabella_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c"
+        }
       },
-      "anteprima": null,
-      "impronta": "non registrata",
+      "anteprima": {
+        "cartella": "redditi-mef-20261214-154042",
+        "creata_utc": "2026-12-14T14:40:42+00:00",
+        "copertura": "27/27",
+        "tabella": "redditi_mef_per_comune.csv",
+        "tabella_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c"
+      },
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=reddito%20complessivo%20medio%20per%20contribuente%20%28verso%20lower%29%20e%20quota%20del%20reddito%20da%20pensioni%20%28contesto%29&items=reddito_medio%20quota_reddito_pensione&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.",
@@ -734,8 +801,43 @@
         "evidence": "technical_open_source_approved_unreviewed"
       },
       {
+        "id": "H12",
+        "name": "Rete gas nel Comune (fonte regionale)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "H32_1",
+        "name": "Famiglie di una sola persona",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "reddito_medio",
+        "name": "Reddito complessivo medio per contribuente",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "quota_reddito_pensione",
+        "name": "Quota del reddito complessivo da pensioni",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
         "id": "quota_80_piu",
         "name": "Residenti con 80 anni e più",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "quota_affitto",
+        "name": "Famiglie in affitto (2021)",
         "available": true,
         "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"

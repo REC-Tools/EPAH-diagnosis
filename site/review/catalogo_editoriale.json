@@ -563,7 +563,7 @@
       "unit": "corse/ora",
       "family": "Servizi",
       "description": "Indicatore da fonte aperta (epah fonti frequenza-bus), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
-      "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261214-123312",
+      "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261214-154012",
       "available": true,
       "years": [
         "2026-01-07"
@@ -575,6 +575,98 @@
         "operational_meaning": "Corse di autobus all'ora in un giorno feriale (06:00-20:00) (corse/ora); indicatore da fonte aperta, gruppo Servizi.",
         "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti frequenza-bus'. Non sommare agli altri indicatori.",
         "epah_dimension": "Servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H12",
+      "name": "Rete gas nel Comune (fonte regionale)",
+      "unit": "categoria",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti gas), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Dalla fonte regionale: il distributore indicato o la dichiarazione \"COMUNE NON IN GAS\"; uno zero di consumo non prova l'assenza di rete.",
+      "source": "Regione Piemonte, consumi gas per Comune · epah fonti gas · anteprima gas-20261214-154026",
+      "available": true,
+      "years": [
+        "2020"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti gas)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Rete gas nel Comune (fonte regionale) (categoria); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti gas'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H32_1",
+      "name": "Famiglie di una sola persona",
+      "unit": "% delle famiglie",
+      "family": "Demografia",
+      "description": "Indicatore da fonte aperta (epah fonti istat-famiglie), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: solo famiglie di una persona, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Non indica l'età: non sono necessariamente anziani soli.",
+      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261214-154029",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti istat-famiglie)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Famiglie di una sola persona (% delle famiglie); indicatore da fonte aperta, gruppo Demografia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti istat-famiglie'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Demografia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "reddito_medio",
+      "name": "Reddito complessivo medio per contribuente",
+      "unit": "€ per contribuente",
+      "family": "Economia",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito complessivo dichiarato diviso per i contribuenti che lo dichiarano. Non misura la povertà energetica; nei Comuni piccoli pochi redditi alti spostano la media.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Reddito complessivo medio per contribuente (€ per contribuente); indicatore da fonte aperta, gruppo Economia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti redditi-mef'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Economia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "quota_reddito_pensione",
+      "name": "Quota del reddito complessivo da pensioni",
+      "unit": "% del reddito complessivo",
+      "family": "Economia",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da pensione sul reddito complessivo dichiarato. Descrive soprattutto la struttura per età (si sovrappone alla quota 65+): non misura la povertà energetica.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Quota del reddito complessivo da pensioni (% del reddito complessivo); indicatore da fonte aperta, gruppo Economia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti redditi-mef'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Economia",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
@@ -598,6 +690,29 @@
         "operational_meaning": "Residenti con 80 anni e più (% dei residenti); indicatore da fonte aperta, gruppo Demografia.",
         "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti anziani-80'. Non sommare agli altri indicatori.",
         "epah_dimension": "Demografia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "quota_affitto",
+      "name": "Famiglie in affitto (2021)",
+      "unit": "% delle famiglie (2021)",
+      "family": "Abitazione",
+      "description": "Indicatore da fonte aperta (epah fonti affitto), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: quota V05-19 2021 (100 x RENT / ALL) come approvata con riserve il 2026-11-24; verso higher). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota storica 2021 (non 2025), calcolata come 100 × famiglie in affitto / famiglie totali sui conteggi originali ISTAT; famiglie senza tetto escluse; precisione dei conteggi decimali ancora da chiarire. Non misura la povertà energetica.",
+      "source": "ISTAT, Censimento permanente 2021 (titolo di godimento, DF_DCSS_HUDW_1_COM) · epah fonti affitto · anteprima affitto-20261214-153747",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti affitto)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Famiglie in affitto (2021) (% delle famiglie (2021)); indicatore da fonte aperta, gruppo Abitazione.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti affitto'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Abitazione",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false

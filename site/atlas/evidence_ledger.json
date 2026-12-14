@@ -3,9 +3,9 @@
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
-  "atlas_data_sha256": "5b7ca8dd823948c56cb2727aa5bd38e1476dc396f0d9d37570605d0bbf9ee7c2",
+  "atlas_data_sha256": "fa716fe718faf95275ba360a8ca0d49dead869adffc2f97d880711ba1be254a3",
   "municipalities": 27,
-  "indicator_slots": 26,
+  "indicator_slots": 31,
   "indicators": [
     {
       "indicator_id": "population_65_plus",
@@ -4761,7 +4761,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5079,7 +5079,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5397,7 +5397,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5715,7 +5715,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6031,7 +6031,7 @@
         },
         "decision_fingerprint": "non_registrata",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6343,7 +6343,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6655,7 +6655,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6967,7 +6967,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7252,7 +7252,7 @@
       "role": "indicatore_da_fonte_aperta",
       "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti frequenza-bus)",
       "editorial_absence_reason": null,
-      "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261214-123312",
+      "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261214-154012",
       "reference_periods": [
         "2026-01-07"
       ],
@@ -7264,9 +7264,9 @@
       },
       "declared_input_evidence": {
         "preview_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691",
-        "manifest_sha256": "3e3e9642371d97c2981e2cf96d56fccb3e07e6a5605ef761feeffea8f28f8ab8",
+        "manifest_sha256": "78f573e0e08004f2d190c5e23fdad10933f1a2f748f8704edd422dd6e3fa98de",
         "evidence_level": "technical_open_source_approved_unreviewed",
-        "input_location": "work/fonti/frequenza-bus-20261214-123312/frequenza_bus_per_comune.csv",
+        "input_location": "work/fonti/frequenza-bus-20261214-154012/frequenza_bus_per_comune.csv",
         "command": "epah fonti frequenza-bus",
         "values_from": "valore mostrato",
         "decision": {
@@ -7287,7 +7287,7 @@
         },
         "decision_fingerprint": "non_registrata",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7566,6 +7566,1278 @@
       ]
     },
     {
+      "indicator_id": "H12",
+      "title": "Rete gas nel Comune (fonte regionale)",
+      "unit": "categoria",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti gas)",
+      "editorial_absence_reason": null,
+      "source": "Regione Piemonte, consumi gas per Comune · epah fonti gas · anteprima gas-20261214-154026",
+      "reference_periods": [
+        "2020"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737",
+        "manifest_sha256": "f64d7c4799aaef53785950bc84246139d54a72cc36e33b269300081fa411966d",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/gas-20261214-154026/gas_per_comune.csv",
+        "command": "epah fonti gas",
+        "values_from": "valore mostrato",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
+          "voci_approvate": [
+            "H12"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-14",
+          "origine": "comando",
+          "limiti_aperti": [
+            "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
+            "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2020",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
+    },
+    {
+      "indicator_id": "H32_1",
+      "title": "Famiglie di una sola persona",
+      "unit": "% delle famiglie",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti istat-famiglie)",
+      "editorial_absence_reason": null,
+      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261214-154029",
+      "reference_periods": [
+        "2024"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9",
+        "manifest_sha256": "d94c54e05e671d51b096c7b682a46fe896793d3f6bbc551a7e6ee52f811da72a",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/istat-famiglie-20261214-154029/famiglie_per_comune.csv",
+        "command": "epah fonti istat-famiglie",
+        "values_from": "valore mostrato",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "solo famiglie di una persona, come contesto",
+          "voci_approvate": [
+            "H32_1"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-14",
+          "origine": "comando",
+          "limiti_aperti": [
+            "Non indica l'età: non sono necessariamente anziani soli.",
+            "Con meno di 100 famiglie la percentuale è fragile."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
+    },
+    {
+      "indicator_id": "reddito_medio",
+      "title": "Reddito complessivo medio per contribuente",
+      "unit": "€ per contribuente",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
+      "editorial_absence_reason": null,
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "reference_periods": [
+        "2024"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
+        "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+        "command": "epah fonti redditi-mef",
+        "values_from": "colonne della tabella",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+          "voci_approvate": [
+            "reddito_medio",
+            "quota_reddito_pensione"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-14",
+          "origine": "comando",
+          "limiti_aperti": [
+            "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
+            "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+            "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
+    },
+    {
+      "indicator_id": "quota_reddito_pensione",
+      "title": "Quota del reddito complessivo da pensioni",
+      "unit": "% del reddito complessivo",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
+      "editorial_absence_reason": null,
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "reference_periods": [
+        "2024"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
+        "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+        "command": "epah fonti redditi-mef",
+        "values_from": "colonne della tabella",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+          "voci_approvate": [
+            "reddito_medio",
+            "quota_reddito_pensione"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-14",
+          "origine": "comando",
+          "limiti_aperti": [
+            "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
+            "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+            "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
+    },
+    {
       "indicator_id": "quota_80_piu",
       "title": "Residenti con 80 anni e più",
       "unit": "% dei residenti",
@@ -7605,7 +8877,7 @@
         },
         "decision_fingerprint": "non_registrata",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7882,6 +9154,326 @@
           "counts_absence_reason": "not_preserved_in_verified_input"
         }
       ]
+    },
+    {
+      "indicator_id": "quota_affitto",
+      "title": "Famiglie in affitto (2021)",
+      "unit": "% delle famiglie (2021)",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti affitto)",
+      "editorial_absence_reason": null,
+      "source": "ISTAT, Censimento permanente 2021 (titolo di godimento, DF_DCSS_HUDW_1_COM) · epah fonti affitto · anteprima affitto-20261214-153747",
+      "reference_periods": [
+        "2021"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6",
+        "manifest_sha256": "12c908f1f141a742aa21b913d359efae0656eec7321b14890bec496553ea793f",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/affitto-20261214-153747/affitto_per_comune.csv",
+        "command": "epah fonti affitto",
+        "values_from": "colonne della tabella",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "quota V05-19 2021 (100 x RENT / ALL) come approvata con riserve il 2026-11-24; verso higher",
+          "voci_approvate": [
+            "quota_affitto"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-14",
+          "origine": "comando",
+          "limiti_aperti": [
+            "Anno 2021, non l'anno obiettivo 2025.",
+            "Famiglie senza tetto escluse dall'universo ISTAT.",
+            "Precisione dei conteggi decimali (non risposte) ancora da chiarire.",
+            "Sei residui conservati senza correzione.",
+            "Non misura la povertà energetica."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
     }
   ],
   "declared_input_evidence": {
@@ -7961,7 +9553,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "CIT01": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -7986,7 +9578,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "CIT02": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -8011,7 +9603,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "CIT03": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -8036,7 +9628,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "ondate_calore": {
       "preview_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
@@ -8061,7 +9653,7 @@
       },
       "decision_fingerprint": "non_registrata",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "ATA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -8082,7 +9674,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "ADA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -8103,7 +9695,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "degurba": {
       "preview_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
@@ -8124,13 +9716,13 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "H28": {
       "preview_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691",
-      "manifest_sha256": "3e3e9642371d97c2981e2cf96d56fccb3e07e6a5605ef761feeffea8f28f8ab8",
+      "manifest_sha256": "78f573e0e08004f2d190c5e23fdad10933f1a2f748f8704edd422dd6e3fa98de",
       "evidence_level": "technical_open_source_approved_unreviewed",
-      "input_location": "work/fonti/frequenza-bus-20261214-123312/frequenza_bus_per_comune.csv",
+      "input_location": "work/fonti/frequenza-bus-20261214-154012/frequenza_bus_per_comune.csv",
       "command": "epah fonti frequenza-bus",
       "values_from": "valore mostrato",
       "decision": {
@@ -8151,7 +9743,115 @@
       },
       "decision_fingerprint": "non_registrata",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+    },
+    "H12": {
+      "preview_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737",
+      "manifest_sha256": "f64d7c4799aaef53785950bc84246139d54a72cc36e33b269300081fa411966d",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/gas-20261214-154026/gas_per_comune.csv",
+      "command": "epah fonti gas",
+      "values_from": "valore mostrato",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
+        "voci_approvate": [
+          "H12"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-14",
+        "origine": "comando",
+        "limiti_aperti": [
+          "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
+          "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+    },
+    "H32_1": {
+      "preview_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9",
+      "manifest_sha256": "d94c54e05e671d51b096c7b682a46fe896793d3f6bbc551a7e6ee52f811da72a",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/istat-famiglie-20261214-154029/famiglie_per_comune.csv",
+      "command": "epah fonti istat-famiglie",
+      "values_from": "valore mostrato",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "solo famiglie di una persona, come contesto",
+        "voci_approvate": [
+          "H32_1"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-14",
+        "origine": "comando",
+        "limiti_aperti": [
+          "Non indica l'età: non sono necessariamente anziani soli.",
+          "Con meno di 100 famiglie la percentuale è fragile."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+    },
+    "reddito_medio": {
+      "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
+      "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+      "command": "epah fonti redditi-mef",
+      "values_from": "colonne della tabella",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+        "voci_approvate": [
+          "reddito_medio",
+          "quota_reddito_pensione"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-14",
+        "origine": "comando",
+        "limiti_aperti": [
+          "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
+          "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+    },
+    "quota_reddito_pensione": {
+      "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
+      "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+      "command": "epah fonti redditi-mef",
+      "values_from": "colonne della tabella",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+        "voci_approvate": [
+          "reddito_medio",
+          "quota_reddito_pensione"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-14",
+        "origine": "comando",
+        "limiti_aperti": [
+          "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
+          "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     },
     "quota_80_piu": {
       "preview_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d",
@@ -8178,7 +9878,36 @@
       },
       "decision_fingerprint": "non_registrata",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+    },
+    "quota_affitto": {
+      "preview_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6",
+      "manifest_sha256": "12c908f1f141a742aa21b913d359efae0656eec7321b14890bec496553ea793f",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/affitto-20261214-153747/affitto_per_comune.csv",
+      "command": "epah fonti affitto",
+      "values_from": "colonne della tabella",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "quota V05-19 2021 (100 x RENT / ALL) come approvata con riserve il 2026-11-24; verso higher",
+        "voci_approvate": [
+          "quota_affitto"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-14",
+        "origine": "comando",
+        "limiti_aperti": [
+          "Anno 2021, non l'anno obiettivo 2025.",
+          "Famiglie senza tetto escluse dall'universo ISTAT.",
+          "Precisione dei conteggi decimali (non risposte) ancora da chiarire.",
+          "Sei residui conservati senza correzione.",
+          "Non misura la povertà energetica."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
     }
   },
   "limitations": [

@@ -4,22 +4,22 @@
   "publication_allowed": false,
   "scientific_approval": false,
   "municipalities": 27,
-  "indicator_slots": 26,
+  "indicator_slots": 31,
   "reference_atlas_sha256": {
-    "atlas_data.json": "5b7ca8dd823948c56cb2727aa5bd38e1476dc396f0d9d37570605d0bbf9ee7c2",
-    "atlas_manifest.json": "57fe97e4d6d73111c428e4000c0ad6cda5673e164cb5f9b9da512cca46bcf846",
+    "atlas_data.json": "fa716fe718faf95275ba360a8ca0d49dead869adffc2f97d880711ba1be254a3",
+    "atlas_manifest.json": "edfa2d58e616e646a19b8198cfb01c3c9ae755d20355557c98bc8516008df65a",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
-    "catalogo_editoriale.json": "b2fa6abf49937becf6dd9d9e1c1cc7ac85af8b27d906fef163c984951d766c19",
-    "evidence_ledger.html": "2a9c5b54556a8ea65cad8229b5e11b5bc63d8344cd9f6f221bc0206551a3e49b",
-    "evidence_ledger.json": "b11948dc39dc592de61095a299d2d8416126624f010eb659cc6bf177c8717539",
-    "indicator_review_template.csv": "dc9488ec508de80e5202ff495d817b998eee7da1d10585c4d4af640ea172ea4b",
-    "metadata.json": "7ee3ad138984c01fe35ec72affaa46f1f13ec260d4d8deb927109a8c8daf392c",
-    "observations.csv": "63f386f99127fc7c3ccfb0a5c83c671d3a25f5e5563756b31672f3c865731293",
-    "observations_manifest.json": "667c24886b3223a46cb3609844bf9f83f896257d84c01b2a0f4af7deea32c79d",
+    "catalogo_editoriale.json": "c3ea21b6b4bc455d4e4f50d0d0921aa05d002d8391b16de309e82cda8b8324a3",
+    "evidence_ledger.html": "6f45646fe0e45c20b16c9fec1497ac2d771a493c8c6a5c5bce699804782c971e",
+    "evidence_ledger.json": "8a72b1978440524aaf35810a8279e52f3e0f51a8d867ab48064a828f19b34e51",
+    "indicator_review_template.csv": "5a73306bfbf9bf4403f717f1cd10d522d453f1c04b23e713a5f84081e97d1730",
+    "metadata.json": "6c9fe006339ffe3588e9a0ea28b5d6ef3b288a6f266552ef316997ce15de29b2",
+    "observations.csv": "b42d0986ee681bd523705fe7aa9b2d8473a2c1319c2a816849f88b9d1daa15aa",
+    "observations_manifest.json": "91d9d1053e6816d494f39eaf3f88a7ad36da17e933785d05899c49de544e9924",
     "README_REVIEW.txt": "0505cf5d9bd12cb7adbdcc634a466fe1828073f7b7cb4a7f905d65926cfd5b2e",
-    "review.html": "51e408e85634caa5c094836fab17d12cd90f48e66eb696dac73efa4e6c01746c",
-    "review.pdf": "89a3a216ecda996ada4a119688ae8ebca9b9c31f607663b7c39dd0c0acd23afb"
+    "review.html": "49fe6bfb6629b40d20c7b4b2878108aedd915459d2d41672386c6723d74b3033",
+    "review.pdf": "28ea26db890836c922cd440108046ab17932976cff0dca6c9d73c9b84cd0c084"
   }
 }

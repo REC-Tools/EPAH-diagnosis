@@ -18,7 +18,12 @@
     "ADA",
     "degurba",
     "H28",
-    "quota_80_piu"
+    "H12",
+    "H32_1",
+    "reddito_medio",
+    "quota_reddito_pensione",
+    "quota_80_piu",
+    "quota_affitto"
   ],
   "non_acquisiti": [
     {
@@ -28,33 +33,9 @@
       "motivo": "dato mancante per tutti i Comuni"
     },
     {
-      "id": "H12",
-      "nome": "Rete gas nel Comune (fonte regionale)",
-      "comando": "epah fonti gas",
-      "motivo": "voce assente dall'anteprima"
-    },
-    {
       "id": "H27",
       "nome": "Residenti oltre 1 km da una fermata autobus",
       "comando": "epah fonti fermate-1km",
-      "motivo": "nessuna anteprima completa in work/fonti"
-    },
-    {
-      "id": "H32_1",
-      "nome": "Famiglie di una sola persona",
-      "comando": "epah fonti istat-famiglie",
-      "motivo": "nessuna anteprima completa in work/fonti"
-    },
-    {
-      "id": "reddito_medio",
-      "nome": "Reddito complessivo medio per contribuente",
-      "comando": "epah fonti redditi-mef",
-      "motivo": "nessuna anteprima completa in work/fonti"
-    },
-    {
-      "id": "quota_reddito_pensione",
-      "nome": "Quota del reddito complessivo da pensioni",
-      "comando": "epah fonti redditi-mef",
       "motivo": "nessuna anteprima completa in work/fonti"
     }
   ]

@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 702,
+  "observations": 837,
   "municipalities": 27,
   "indicators": [
     {
@@ -208,11 +208,51 @@
       ]
     },
     {
+      "indicator_id": "H12",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2020"
+      ]
+    },
+    {
+      "indicator_id": "H32_1",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
+      "indicator_id": "reddito_medio",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
+      "indicator_id": "quota_reddito_pensione",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
       "indicator_id": "quota_80_piu",
       "available": true,
       "municipalities": 27,
       "reference_periods": [
         "2026"
+      ]
+    },
+    {
+      "indicator_id": "quota_affitto",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
       ]
     }
   ],

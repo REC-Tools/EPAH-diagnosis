@@ -193,6 +193,29 @@
       "comuni_con_valore": 26
     },
     {
+      "id": "H12",
+      "nome": "Rete gas nel Comune (fonte regionale)",
+      "origine": "fonte aperta: gas",
+      "unita": "",
+      "verso": "categoria",
+      "fonte_verso": "registro dei versi",
+      "categorie": [
+        "Comune non in gas"
+      ],
+      "soglia": null,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "reddito_medio",
+      "nome": "Reddito complessivo medio per contribuente",
+      "origine": "fonte aperta: redditi-mef",
+      "unita": "€ per contribuente",
+      "verso": "lower",
+      "fonte_verso": "registro dei versi",
+      "soglia": 22894.33,
+      "comuni_con_valore": 27
+    },
+    {
       "id": "quota_80_piu",
       "nome": "Residenti con 80 anni e più",
       "origine": "fonte aperta: anziani-80",
@@ -200,6 +223,16 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 11.499521009823995,
+      "comuni_con_valore": 27
+    },
+    {
+      "id": "quota_affitto",
+      "nome": "Famiglie in affitto (2021)",
+      "origine": "fonte aperta: affitto",
+      "unita": "% delle famiglie (2021)",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 16.063050026624992,
       "comuni_con_valore": 27
     }
   ],
@@ -256,6 +289,18 @@
       "id": "degurba",
       "nome": "Grado di urbanizzazione (DEGURBA, Eurostat)",
       "origine": "fonte aperta: urbanizzazione",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "H32_1",
+      "nome": "Famiglie di una sola persona",
+      "origine": "fonte aperta: istat-famiglie",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "quota_reddito_pensione",
+      "nome": "Quota del reddito complessivo da pensioni",
+      "origine": "fonte aperta: redditi-mef",
       "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
     }
   ],
@@ -328,8 +373,20 @@
           "valore": 0.21,
           "segnale": true
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 24122.43,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 10.638297872340425,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 13.136027272727272,
           "segnale": false
         }
       }
@@ -402,9 +459,21 @@
           "valore": 1.86,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 24728.97,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 8.17717206132879,
           "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 19.164205821917808,
+          "segnale": true
         }
       }
     },
@@ -476,8 +545,20 @@
           "valore": 0.57,
           "segnale": true
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 25183.33,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 9.293680297397769,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 10.435722297297298,
           "segnale": false
         }
       }
@@ -550,9 +631,21 @@
           "valore": 18.07,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 25831.99,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 7.8361622116068705,
           "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 23.675316971338297,
+          "segnale": true
         }
       }
     },
@@ -624,8 +717,20 @@
           "valore": 0.86,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 21847.74,
+          "segnale": true
+        },
         "quota_80_piu": {
           "valore": 10.311750599520384,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 12.274315510204081,
           "segnale": false
         }
       }
@@ -698,9 +803,21 @@
           "valore": 0.57,
           "segnale": true
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 31211.12,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 11.510791366906476,
           "segnale": true
+        },
+        "quota_affitto": {
+          "valore": 6.710147572815534,
+          "segnale": false
         }
       }
     },
@@ -772,9 +889,21 @@
           "valore": 0.93,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 22667.82,
+          "segnale": true
+        },
         "quota_80_piu": {
           "valore": 5.240174672489083,
           "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 17.169822123893805,
+          "segnale": true
         }
       }
     },
@@ -846,8 +975,20 @@
           "valore": 1.71,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 26364.18,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 8.444444444444445,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 14.821593220338983,
           "segnale": false
         }
       }
@@ -920,9 +1061,21 @@
           "valore": 1.14,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 23120.84,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 7.627118644067797,
           "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 17.690085987261146,
+          "segnale": true
         }
       }
     },
@@ -994,9 +1147,21 @@
           "valore": 13.14,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 25573.53,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 8.277971106190025,
           "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 22.380205238309355,
+          "segnale": true
         }
       }
     },
@@ -1068,8 +1233,20 @@
           "valore": 1.64,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 26457.3,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 9.549492385786802,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 13.14334925975774,
           "segnale": false
         }
       }
@@ -1142,8 +1319,20 @@
           "valore": 1.21,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 22224.1,
+          "segnale": true
+        },
         "quota_80_piu": {
           "valore": 9.926470588235293,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 9.868461486486487,
           "segnale": false
         }
       }
@@ -1216,9 +1405,21 @@
           "valore": 0.43,
           "segnale": true
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 22213.5,
+          "segnale": true
+        },
         "quota_80_piu": {
           "valore": 15.909090909090908,
           "segnale": true
+        },
+        "quota_affitto": {
+          "valore": 14.460577777777777,
+          "segnale": false
         }
       }
     },
@@ -1290,8 +1491,20 @@
           "valore": 1.07,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 26059.02,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 9.453781512605042,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 10.692255172413793,
           "segnale": false
         }
       }
@@ -1364,9 +1577,21 @@
           "valore": 6.5,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 24323.96,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 12.1875,
           "segnale": true
+        },
+        "quota_affitto": {
+          "valore": 11.197547928176794,
+          "segnale": false
         }
       }
     },
@@ -1438,9 +1663,21 @@
           "valore": 2.14,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 21621.4,
+          "segnale": true
+        },
         "quota_80_piu": {
           "valore": 15.463917525773196,
           "segnale": true
+        },
+        "quota_affitto": {
+          "valore": 8.075390909090908,
+          "segnale": false
         }
       }
     },
@@ -1512,8 +1749,20 @@
           "valore": 0.57,
           "segnale": true
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 27265.19,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 7.123655913978495,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 11.307784894259818,
           "segnale": false
         }
       }
@@ -1586,9 +1835,21 @@
           "valore": 11.36,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 24432.08,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 9.181305933046072,
           "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 16.652346301188903,
+          "segnale": true
         }
       }
     },
@@ -1660,8 +1921,20 @@
           "valore": 0.43,
           "segnale": true
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 24992.8,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 10.204081632653061,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 11.480353693181819,
           "segnale": false
         }
       }
@@ -1734,8 +2007,20 @@
           "valore": 0.43,
           "segnale": true
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 26008.43,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 8.558558558558559,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 10.120044782608694,
           "segnale": false
         }
       }
@@ -1808,9 +2093,21 @@
           "valore": null,
           "segnale": null
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 17270.9,
+          "segnale": true
+        },
         "quota_80_piu": {
           "valore": 23.25581395348837,
           "segnale": true
+        },
+        "quota_affitto": {
+          "valore": 9.127238636363636,
+          "segnale": false
         }
       }
     },
@@ -1882,8 +2179,20 @@
           "valore": 2.86,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 28291.23,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 8.508880627839735,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 13.834176245551602,
           "segnale": false
         }
       }
@@ -1956,8 +2265,20 @@
           "valore": 1.71,
           "segnale": false
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 17694.61,
+          "segnale": true
+        },
         "quota_80_piu": {
           "valore": 11.488250652741515,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 12.57685340909091,
           "segnale": false
         }
       }
@@ -2030,8 +2351,20 @@
           "valore": 0.29,
           "segnale": true
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 25773.93,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 6.128133704735376,
+          "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 14.259389349112425,
           "segnale": false
         }
       }
@@ -2104,9 +2437,21 @@
           "valore": 2.93,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 23202.4,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 11.627906976744185,
           "segnale": true
+        },
+        "quota_affitto": {
+          "valore": 14.200657387580302,
+          "segnale": false
         }
       }
     },
@@ -2178,9 +2523,21 @@
           "valore": 2.93,
           "segnale": false
         },
+        "H12": {
+          "valore": "Presente",
+          "segnale": false
+        },
+        "reddito_medio": {
+          "valore": 28823.94,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 8.431306684581793,
           "segnale": false
+        },
+        "quota_affitto": {
+          "valore": 16.512563130173064,
+          "segnale": true
         }
       }
     },
@@ -2252,9 +2609,21 @@
           "valore": 0.21,
           "segnale": true
         },
+        "H12": {
+          "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "reddito_medio": {
+          "valore": 33400.02,
+          "segnale": false
+        },
         "quota_80_piu": {
           "valore": 13.636363636363635,
           "segnale": true
+        },
+        "quota_affitto": {
+          "valore": 15.613536923076923,
+          "segnale": false
         }
       }
     }
