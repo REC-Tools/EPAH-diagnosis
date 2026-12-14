@@ -246,16 +246,16 @@
     {
       "indicatore": "gas",
       "decisione": "approvato",
+      "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
+      "voci_approvate": [
+        "H12"
+      ],
       "atlante": true,
       "approvato_da": "Tommaso Ferrucci",
       "ruolo": "manutentore",
       "data": "2026-12-14",
       "origine": "chat",
       "dati_verificati": null,
-      "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
-      "voci_approvate": [
-        "H12"
-      ],
       "note": "Verso: categoria, segnale per 'Comune non in gas'; Comune assente dalla fonte = dato mancante. Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
       "limiti_aperti": [
         "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
@@ -265,16 +265,16 @@
     {
       "indicatore": "fermate-1km",
       "decisione": "approvato",
+      "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
+      "voci_approvate": [
+        "H27"
+      ],
       "atlante": true,
       "approvato_da": "Tommaso Ferrucci",
       "ruolo": "manutentore",
       "data": "2026-12-14",
       "origine": "chat",
       "dati_verificati": null,
-      "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
-      "voci_approvate": [
-        "H27"
-      ],
       "note": "Verso: higher. Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
       "limiti_aperti": [
         "Distanza in linea retta dal punto della sezione di censimento, non a piedi.",
@@ -285,16 +285,16 @@
     {
       "indicatore": "istat-famiglie",
       "decisione": "approvato",
+      "scelta": "solo famiglie di una persona, come contesto",
+      "voci_approvate": [
+        "H32_1"
+      ],
       "atlante": true,
       "approvato_da": "Tommaso Ferrucci",
       "ruolo": "manutentore",
       "data": "2026-12-14",
       "origine": "chat",
       "dati_verificati": null,
-      "scelta": "solo famiglie di una persona, come contesto",
-      "voci_approvate": [
-        "H32_1"
-      ],
       "note": "Verso: contesto (nell'atlante, non nella pagina Segnali). Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
       "limiti_aperti": [
         "Non indica l'età: non sono necessariamente anziani soli.",
@@ -356,6 +356,31 @@
       "origine": "chat",
       "dati_verificati": null,
       "note": "Definizione e calcolo approvati con riserve il 2026-11-24 (docs/v0_4_rent_decision_20261124.json); il 2026-12-14 il manutentore ha deciso l'ingresso nell'atlante con verso higher. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Anno 2021, non l'anno obiettivo 2025.",
+        "Famiglie senza tetto escluse dall'universo ISTAT.",
+        "Precisione dei conteggi decimali (non risposte) ancora da chiarire.",
+        "Sei residui conservati senza correzione.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "affitto",
+      "decisione": "approvato",
+      "scelta": "quota V05-19 2021 (100 x RENT / ALL) come approvata con riserve il 2026-11-24; verso higher",
+      "voci_approvate": [
+        "quota_affitto"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "affitto-20261214-153747",
+        "tabella_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6"
+      },
+      "note": "",
       "limiti_aperti": [
         "Anno 2021, non l'anno obiettivo 2025.",
         "Famiglie senza tetto escluse dall'universo ISTAT.",
