@@ -291,6 +291,25 @@ nell'atlante, verso `higher` (i grandi anziani sono più sensibili al freddo e p
 Si sovrappone molto alla quota 65+ e non misura la povertà energetica; POSAS 2026 è una stima
 provvisoria. Provato sul file reale il 14/12/2026: copertura 27/27.
 
+## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
+
+```powershell
+uv run --locked epah fonti affitto
+uv run --locked epah fonti affitto --source-pack work/source-review
+```
+
+Non è un nuovo calcolo. Definizione e calcolo della quota V05-19 (100 × famiglie in affitto / famiglie
+totali, ISTAT 2021, conteggi originali, sei residui conservati) sono stati approvati con riserve il
+24/11/2026 ([decisione](v0_4_rent_decision_20261124.json)). Il comando ripete lo stesso calcolo sul
+pacchetto delle fonti revisionato (`work/source-review`, dopo il controllo `audit_hub`) e verifica che
+la decisione corrisponda ancora ai dati (impronta `evidence_sha256`); solo allora scrive l'anteprima per
+l'atlante (`quota_affitto`). Si ferma se il pacchetto manca (e spiega come ricrearlo, vedi
+[acquisizione affitto](v0_5_tenure_intake.md)), se gli originali sono cambiati o se la decisione non
+corrisponde più. Decisione del manutentore del 14/12/2026: nell'atlante, verso `higher` (chi è in
+affitto difficilmente può riqualificare la casa). Restano le cinque riserve: 2021 e non 2025, famiglie
+senza tetto escluse, conteggi decimali da chiarire, sei residui senza correzione, non è una prevalenza
+di povertà energetica. I sei Comuni con residuo sono segnalati.
+
 ## Prossime fonti candidate
 
 Griglie climatiche ARPA per H03/H04. Ciascuna in
