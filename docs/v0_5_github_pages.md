@@ -40,6 +40,13 @@ Per sapere prima cosa verrebbe pubblicato, senza toccare `site/`:
 stessi controlli e stampa run, stato, numero di pagine HTML e PDF, dimensione
 e file per cartella.
 
+Il file `site-manifest.json` elenca gli SHA-256 dei file finali di `site/`,
+escluso il manifest stesso. `epah sito prepara` li controlla prima di sostituire
+il sito. I manifest copiati dal pacchetto della run riportano
+`output_hash_scope: local_run_before_site_preparation`: i loro hash documentano
+i file della run locale prima dell'aggiunta delle pagine, dei banner e della
+rimozione dei percorsi del PC.
+
 Il push va fatto su `main` (direttamente o con una PR). Il workflow controlla di
 nuovo percorsi locali e cartella riservata prima di pubblicare.
 

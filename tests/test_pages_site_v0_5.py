@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 
@@ -50,6 +51,50 @@ def test_prepare_publishes_the_signals_csv_linked_from_the_page(tmp_path):
     raw = (out / "atlas" / "segnali.csv").read_bytes()
     assert raw.startswith(b"\xef\xbb\xbfcodice_istat;")  # BOM kept by the path rewriting
     assert str(tmp_path) not in raw.decode("utf-8-sig")
+
+
+def test_site_manifest_hashes_the_final_files_and_preserves_run_provenance(tmp_path):
+    run = _hub(tmp_path)
+    hub = run / "hub"
+    home = hub / "index.html"
+    home.write_text('<html><body><a href="manifest.json">Manifest SHA-256 del pacchetto</a>'
+                    '</body></html>', encoding="utf-8")
+    original_digest = hashlib.sha256(home.read_bytes()).hexdigest()
+    original_receipt = json.dumps({"outputs_sha256": {"index.html": original_digest}})
+    (hub / "manifest.json").write_text(original_receipt, encoding="utf-8")
+
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+
+    path = out / "site-manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    assert manifest["run"] == run.name
+    expected = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in out.rglob("*") if p.is_file() and p != path}
+    assert manifest["outputs_sha256"] == expected
+    assert expected["index.html"] != original_digest
+    assert "comuni.html" in expected
+    assert 'href="site-manifest.json"' in (out / "index.html").read_text(encoding="utf-8")
+
+    published_receipt = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert published_receipt["output_hash_scope"] == "local_run_before_site_preparation"
+    assert published_receipt["outputs_sha256"]["index.html"] == original_digest
+    assert (hub / "manifest.json").read_text(encoding="utf-8") == original_receipt
+
+
+def test_hash_mismatch_leaves_prepared_site_intact(tmp_path, monkeypatch):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    before = (out / "index.html").read_bytes()
+    check = site._check
+
+    def alter_after_check(stage):
+        check(stage)
+        (stage / "index.html").write_text("modified after hashing", encoding="utf-8")
+
+    monkeypatch.setattr(site, "_check", alter_after_check)
+    with pytest.raises(ValueError, match="Hash dei file preparati"):
+        site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
+    assert (out / "index.html").read_bytes() == before
 
 
 def _welcome_block(home: str) -> str:
