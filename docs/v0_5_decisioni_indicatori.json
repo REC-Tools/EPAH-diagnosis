@@ -478,6 +478,28 @@
         "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
         "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
       ]
+    },
+    {
+      "indicatore": "istat-famiglie",
+      "decisione": "approvato",
+      "scelta": "solo famiglie di una persona, come contesto",
+      "voci_approvate": [
+        "H32_1"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "istat-famiglie-20261214-154029",
+        "tabella_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Non indica l'età: non sono necessariamente anziani soli.",
+        "Con meno di 100 famiglie la percentuale è fragile."
+      ]
     }
   ]
 }
