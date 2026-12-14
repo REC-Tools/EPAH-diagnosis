@@ -139,8 +139,32 @@ def test_prefill_links_use_form_ids_and_dropdown_options(tmp_path):
     # A command missing from the form's list becomes "altro"; the name stays in the title.
     other = parse_qs(urlsplit(pan.prefill_url("nuova-fonte", "approvato", None, form)).query)
     assert other["indicator"] == ["altro"] and other["title"] == ["[Decisione] nuova-fonte: approvato"]
+    assert other["atlas"] == ["sì"]
     # No control pretends to write the register.
     assert "<form" not in page and "method=" not in page and "fetch(" not in page
+
+
+@pytest.mark.parametrize("name", ["decessi-stagionali", "consumi-elettrici"])
+def test_approval_link_preserves_latest_atlas_exclusion(tmp_path, name):
+    fonti, registry, atlas = _setup(tmp_path)
+    payload = json.loads(registry.read_text(encoding="utf-8"))
+    payload["decisioni"] += [_entry(name, "approvato", atlante=True),
+                             _entry(name, "approvato", atlante=False)]
+    registry.write_text(json.dumps(payload), encoding="utf-8")
+    before = registry.read_bytes()
+    card = _cards(pan.build(atlas, fonti, decisions_path=registry).read_text(encoding="utf-8"))[name]
+    assert "Ultima decisione: approvato" in card
+    assert "<dt>In atlante</dt><dd>no</dd>" in card
+    links = _links(card)
+    manifest = json.loads((atlas / "decisioni.json").read_text(encoding="utf-8"))
+    item = next(i for i in manifest["indicatori"] if i["indicatore"] == name)
+    assert item["decisione"]["atlante"] is False
+    for action, decision, label in pan.ACTIONS:
+        query = parse_qs(urlsplit(links[label]).query)
+        assert query["decision"] == [decision]
+        assert query["atlas"] == ["no"]
+        assert item["modulo_github"][action] == links[label]
+    assert registry.read_bytes() == before
 
 
 def test_pc_commands_and_copy_button(tmp_path):

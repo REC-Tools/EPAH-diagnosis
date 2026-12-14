@@ -131,7 +131,8 @@ def prefill_url(name: str, decision: str, entry: dict | None, form: dict) -> str
     indicator_options = options.get("indicator", [])
     add("indicator", name if name in indicator_options else "altro" if "altro" in indicator_options else "")
     add("decision", decision)
-    add("atlas", "sì" if decision == "approvato" else "no")
+    atlas_allowed = decision == "approvato" and (entry is None or entry["atlante"])
+    add("atlas", "sì" if atlas_allowed else "no")
     if entry is not None:
         if decision == "approvato":
             add("choice", entry.get("scelta") or "")
