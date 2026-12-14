@@ -433,8 +433,9 @@ Messaggi `BLOCKED` tipici:
 
 Serve al gruppo di lavoro che sceglie i Comuni da cui partire con il questionario.
 Per ogni indicatore con un verso di lettura dichiarato segna i Comuni nel quarto meno
-favorevole (o nelle categorie indicate). I segnali **non si sommano, non si contano e
-non formano una graduatoria**; un dato mancante resta "dato mancante". La scelta dei
+favorevole (o nelle categorie indicate). I segnali **non si pesano, non formano un punteggio e
+non formano una graduatoria**; l'ultima colonna conta i segnali di ogni Comune sugli
+indicatori con un dato, solo per tenere traccia. Un dato mancante resta "dato mancante". La scelta dei
 Comuni spetta all'Unione Montana. Metodo e limiti:
 [segnali per il questionario](v0_5_segnali_questionario.md).
 
