@@ -341,6 +341,28 @@
         "POSAS 2026 è una stima provvisoria ISTAT.",
         "Descrittore demografico: non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "affitto",
+      "decisione": "approvato",
+      "scelta": "quota V05-19 2021 (100 × RENT / ALL) come approvata con riserve il 2026-11-24; verso higher",
+      "voci_approvate": [
+        "quota_affitto"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Definizione e calcolo approvati con riserve il 2026-11-24 (docs/v0_4_rent_decision_20261124.json); il 2026-12-14 il manutentore ha deciso l'ingresso nell'atlante con verso higher. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Anno 2021, non l'anno obiettivo 2025.",
+        "Famiglie senza tetto escluse dall'universo ISTAT.",
+        "Precisione dei conteggi decimali (non risposte) ancora da chiarire.",
+        "Sei residui conservati senza correzione.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }

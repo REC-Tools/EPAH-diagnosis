@@ -46,6 +46,7 @@ NUMERIC = {
     "reddito_medio": (("reddito_medio_euro",), None, "€ per contribuente"),
     "quota_reddito_pensione": (("pensione_ammontare_euro",), "reddito_complessivo_ammontare_euro",
                                "% del reddito complessivo"),
+    "quota_affitto": (("famiglie_affitto",), "famiglie_totali", "% delle famiglie (2021)"),
     "quota_80_piu": (("residenti_80_piu",), "popolazione_totale", "% dei residenti"),
 }
 # Categorical items with a machine column: column and {code in the column: label}.

@@ -329,6 +329,16 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti anziani-80",
       "verso": "higher"
+    },
+    {
+      "id": "quota_affitto",
+      "nome": "Famiglie in affitto (2021)",
+      "unita": "% delle famiglie (2021)",
+      "gruppo": "Abitazione",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti affitto",
+      "verso": "higher"
     }
   ]
 }
