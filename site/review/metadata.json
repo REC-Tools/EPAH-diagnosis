@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 837,
+  "observations": 864,
   "municipalities": 27,
   "indicators": [
     {
@@ -213,6 +213,14 @@
       "municipalities": 27,
       "reference_periods": [
         "2020"
+      ]
+    },
+    {
+      "indicator_id": "H27",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
       ]
     },
     {

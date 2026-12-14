@@ -3,9 +3,9 @@
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
-  "atlas_data_sha256": "fa716fe718faf95275ba360a8ca0d49dead869adffc2f97d880711ba1be254a3",
+  "atlas_data_sha256": "77fcbda3e73611ce016b177c91965e4f710909b4d7a202c4ef60cba22bd99e4a",
   "municipalities": 27,
-  "indicator_slots": 31,
+  "indicator_slots": 32,
   "indicators": [
     {
       "indicator_id": "population_65_plus",
@@ -4771,7 +4771,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5089,7 +5089,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5407,7 +5407,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5725,7 +5725,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6031,17 +6031,17 @@
           "voci_approvate": [],
           "atlante": true,
           "ruolo": "manutentore",
-          "data": "2026-12-07",
-          "origine": "chat",
+          "data": "2026-12-14",
+          "origine": "comando",
           "limiti_aperti": [
             "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
             "Metodo di passaggio dalla griglia al Comune da confermare.",
             "Sono proiezioni climatiche, non osservazioni."
           ]
         },
-        "decision_fingerprint": "non_registrata",
+        "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6353,7 +6353,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6665,7 +6665,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6977,7 +6977,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7288,16 +7288,16 @@
           "atlante": true,
           "ruolo": "manutentore",
           "data": "2026-12-14",
-          "origine": "chat",
+          "origine": "comando",
           "limiti_aperti": [
             "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
             "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
             "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
           ]
         },
-        "decision_fingerprint": "non_registrata",
+        "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7614,7 +7614,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7893,6 +7893,324 @@
       ]
     },
     {
+      "indicator_id": "H27",
+      "title": "Residenti oltre 1 km da una fermata autobus",
+      "unit": "% dei residenti (censimento 2021)",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti fermate-1km)",
+      "editorial_absence_reason": null,
+      "source": "Regione Piemonte (fermate TPL) e ISTAT (sezioni di censimento 2021) · epah fonti fermate-1km · anteprima distanza-fermate-20261214-155027",
+      "reference_periods": [
+        "2021"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3",
+        "manifest_sha256": "4d074bf54e3c4ddb8bcdeac0b085e3b827f0cbee4cf66a5bc996432a40f0d258",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/distanza-fermate-20261214-155027/fermate_entro_1km_per_comune.csv",
+        "command": "epah fonti fermate-1km",
+        "values_from": "valore mostrato",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
+          "voci_approvate": [
+            "H27"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-14",
+          "origine": "comando",
+          "limiti_aperti": [
+            "Distanza in linea retta dal punto della sezione di censimento, non a piedi.",
+            "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
+            "Popolazione del censimento 2021."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
+    },
+    {
       "indicator_id": "H32_1",
       "title": "Famiglie di una sola persona",
       "unit": "% delle famiglie",
@@ -7931,7 +8249,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8250,7 +8568,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8569,7 +8887,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8878,16 +9196,16 @@
           "atlante": true,
           "ruolo": "manutentore",
           "data": "2026-12-14",
-          "origine": "chat",
+          "origine": "comando",
           "limiti_aperti": [
             "Forte sovrapposizione con la quota 65+.",
             "POSAS 2026 è una stima provvisoria ISTAT.",
             "Descrittore demografico: non misura la povertà energetica."
           ]
         },
-        "decision_fingerprint": "non_registrata",
+        "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9207,7 +9525,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9563,7 +9881,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "CIT01": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9588,7 +9906,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "CIT02": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9613,7 +9931,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "CIT03": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9638,7 +9956,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "ondate_calore": {
       "preview_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
@@ -9653,17 +9971,17 @@
         "voci_approvate": [],
         "atlante": true,
         "ruolo": "manutentore",
-        "data": "2026-12-07",
-        "origine": "chat",
+        "data": "2026-12-14",
+        "origine": "comando",
         "limiti_aperti": [
           "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
           "Metodo di passaggio dalla griglia al Comune da confermare.",
           "Sono proiezioni climatiche, non osservazioni."
         ]
       },
-      "decision_fingerprint": "non_registrata",
+      "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "ATA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -9684,7 +10002,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "ADA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -9705,7 +10023,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "degurba": {
       "preview_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
@@ -9726,7 +10044,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "H28": {
       "preview_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691",
@@ -9744,16 +10062,16 @@
         "atlante": true,
         "ruolo": "manutentore",
         "data": "2026-12-14",
-        "origine": "chat",
+        "origine": "comando",
         "limiti_aperti": [
           "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
           "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
           "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
         ]
       },
-      "decision_fingerprint": "non_registrata",
+      "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "H12": {
       "preview_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737",
@@ -9779,7 +10097,34 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+    },
+    "H27": {
+      "preview_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3",
+      "manifest_sha256": "4d074bf54e3c4ddb8bcdeac0b085e3b827f0cbee4cf66a5bc996432a40f0d258",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/distanza-fermate-20261214-155027/fermate_entro_1km_per_comune.csv",
+      "command": "epah fonti fermate-1km",
+      "values_from": "valore mostrato",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
+        "voci_approvate": [
+          "H27"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-14",
+        "origine": "comando",
+        "limiti_aperti": [
+          "Distanza in linea retta dal punto della sezione di censimento, non a piedi.",
+          "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
+          "Popolazione del censimento 2021."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "H32_1": {
       "preview_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9",
@@ -9805,7 +10150,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "reddito_medio": {
       "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
@@ -9833,7 +10178,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "quota_reddito_pensione": {
       "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
@@ -9861,7 +10206,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "quota_80_piu": {
       "preview_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d",
@@ -9879,16 +10224,16 @@
         "atlante": true,
         "ruolo": "manutentore",
         "data": "2026-12-14",
-        "origine": "chat",
+        "origine": "comando",
         "limiti_aperti": [
           "Forte sovrapposizione con la quota 65+.",
           "POSAS 2026 è una stima provvisoria ISTAT.",
           "Descrittore demografico: non misura la povertà energetica."
         ]
       },
-      "decision_fingerprint": "non_registrata",
+      "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     },
     "quota_affitto": {
       "preview_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6",
@@ -9917,7 +10262,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f"
+      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
     }
   },
   "limitations": [

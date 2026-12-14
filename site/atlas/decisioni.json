@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "3af0536c1c6ec463c94109664b5cb12681a6b7ebae4bc2f8deadfac7859bef5f",
+  "registro_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144",
   "convalide": [
     {
       "ente": "Unione Montana Valle Orco e Soana",
@@ -37,7 +37,7 @@
         "data": "2026-12-14",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante",
         "voci_approvate": [
           "H28"
@@ -48,7 +48,10 @@
           "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
           "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "frequenza-bus-20261214-154012",
+          "tabella_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691"
+        }
       },
       "anteprima": {
         "cartella": "frequenza-bus-20261214-154012",
@@ -57,7 +60,7 @@
         "tabella": "frequenza_bus_per_comune.csv",
         "tabella_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=corse%20all%27ora%2006%3A00-20%3A00%20nel%20giorno%20feriale%20tipo%3B%20Comuni%20senza%20corse%20nel%20feed%20%3D%20dato%20mancante&items=H28&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.",
@@ -121,7 +124,7 @@
         "data": "2026-12-14",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
         "voci_approvate": [
           "H27"
@@ -132,10 +135,19 @@
           "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
           "Popolazione del censimento 2021."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "distanza-fermate-20261214-155027",
+          "tabella_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3"
+        }
       },
-      "anteprima": null,
-      "impronta": "non registrata",
+      "anteprima": {
+        "cartella": "distanza-fermate-20261214-155027",
+        "creata_utc": "2026-12-14T14:50:58+00:00",
+        "copertura": "27/27",
+        "tabella": "fermate_entro_1km_per_comune.csv",
+        "tabella_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3"
+      },
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fermate-1km%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=quota%20di%20residenti%20oltre%201%20km%20in%20linea%20retta%20da%20una%20fermata%20%28formula%20del%20manuale%20EPAH%29&items=H27&limits=Distanza%20in%20linea%20retta%20dal%20punto%20della%20sezione%20di%20censimento%2C%20non%20a%20piedi.%0ALe%20fermate%20non%20indicano%20frequenza%20n%C3%A9%20orari%20%28per%20quelli%20vedi%20H28%29.%0APopolazione%20del%20censimento%202021.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fermate-1km%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Distanza%20in%20linea%20retta%20dal%20punto%20della%20sezione%20di%20censimento%2C%20non%20a%20piedi.%0ALe%20fermate%20non%20indicano%20frequenza%20n%C3%A9%20orari%20%28per%20quelli%20vedi%20H28%29.%0APopolazione%20del%20censimento%202021.",
@@ -245,7 +257,7 @@
         "data": "2026-12-14",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
         "voci_approvate": [
           "quota_80_piu"
@@ -256,7 +268,10 @@
           "POSAS 2026 è una stima provvisoria ISTAT.",
           "Descrittore demografico: non misura la povertà energetica."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "anziani-80-20261214-151122",
+          "tabella_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d"
+        }
       },
       "anteprima": {
         "cartella": "anziani-80-20261214-151122",
@@ -265,7 +280,7 @@
         "tabella": "anziani_80_per_comune.csv",
         "tabella_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=quota%20di%20residenti%20con%2080%20anni%20e%20pi%C3%B9%20%28ISTAT%20POSAS%29%2C%20verso%20higher&items=quota_80_piu&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
@@ -436,10 +451,10 @@
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-07",
+        "data": "2026-12-14",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
+        "origine": "comando",
         "scelta": "",
         "voci_approvate": [],
         "atlante": true,
@@ -448,7 +463,10 @@
           "Metodo di passaggio dalla griglia al Comune da confermare.",
           "Sono proiezioni climatiche, non osservazioni."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "ondate-calore-freddo-20261207-152804",
+          "tabella_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a"
+        }
       },
       "anteprima": {
         "cartella": "ondate-calore-freddo-20261207-152804",
@@ -457,7 +475,7 @@
         "tabella": "ondate_calore_freddo_per_comune.csv",
         "tabella_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
         "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20approvato&indicator=ondate-calore-freddo&decision=approvato&atlas=s%C3%AC&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20sospeso&indicator=ondate-calore-freddo&decision=sospeso&atlas=no&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni.",
@@ -803,6 +821,13 @@
       {
         "id": "H12",
         "name": "Rete gas nel Comune (fonte regionale)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "H27",
+        "name": "Residenti oltre 1 km da una fermata autobus",
         "available": true,
         "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"

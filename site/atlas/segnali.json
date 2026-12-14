@@ -206,6 +206,16 @@
       "comuni_con_valore": 27
     },
     {
+      "id": "H27",
+      "nome": "Residenti oltre 1 km da una fermata autobus",
+      "origine": "fonte aperta: fermate-1km",
+      "unita": "% dei residenti (censimento 2021)",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 8.45,
+      "comuni_con_valore": 27
+    },
+    {
       "id": "reddito_medio",
       "nome": "Reddito complessivo medio per contribuente",
       "origine": "fonte aperta: redditi-mef",
@@ -377,6 +387,10 @@
           "valore": "Presente",
           "segnale": false
         },
+        "H27": {
+          "valore": 0.0,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 24122.43,
           "segnale": false
@@ -463,6 +477,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 0.0,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 24728.97,
           "segnale": false
@@ -547,6 +565,10 @@
         },
         "H12": {
           "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "H27": {
+          "valore": 19.9,
           "segnale": true
         },
         "reddito_medio": {
@@ -635,6 +657,10 @@
           "valore": "Presente",
           "segnale": false
         },
+        "H27": {
+          "valore": 1.7,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 25831.99,
           "segnale": false
@@ -719,6 +745,10 @@
         },
         "H12": {
           "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "H27": {
+          "valore": 23.9,
           "segnale": true
         },
         "reddito_medio": {
@@ -807,6 +837,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 8.2,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 31211.12,
           "segnale": false
@@ -892,6 +926,10 @@
         "H12": {
           "valore": "Comune non in gas",
           "segnale": true
+        },
+        "H27": {
+          "valore": 1.3,
+          "segnale": false
         },
         "reddito_medio": {
           "valore": 22667.82,
@@ -979,6 +1017,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 7.9,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 26364.18,
           "segnale": false
@@ -1063,6 +1105,10 @@
         },
         "H12": {
           "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "H27": {
+          "valore": 8.7,
           "segnale": true
         },
         "reddito_medio": {
@@ -1151,6 +1197,10 @@
           "valore": "Presente",
           "segnale": false
         },
+        "H27": {
+          "valore": 0.0,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 25573.53,
           "segnale": false
@@ -1235,6 +1285,10 @@
         },
         "H12": {
           "valore": "Presente",
+          "segnale": false
+        },
+        "H27": {
+          "valore": 0.8,
           "segnale": false
         },
         "reddito_medio": {
@@ -1323,6 +1377,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 0.0,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 22224.1,
           "segnale": true
@@ -1407,6 +1465,10 @@
         },
         "H12": {
           "valore": "Comune non in gas",
+          "segnale": true
+        },
+        "H27": {
+          "valore": 33.3,
           "segnale": true
         },
         "reddito_medio": {
@@ -1495,6 +1557,10 @@
           "valore": "Presente",
           "segnale": false
         },
+        "H27": {
+          "valore": 0.0,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 26059.02,
           "segnale": false
@@ -1579,6 +1645,10 @@
         },
         "H12": {
           "valore": "Presente",
+          "segnale": false
+        },
+        "H27": {
+          "valore": 6.8,
           "segnale": false
         },
         "reddito_medio": {
@@ -1667,6 +1737,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 3.7,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 21621.4,
           "segnale": true
@@ -1751,6 +1825,10 @@
         },
         "H12": {
           "valore": "Presente",
+          "segnale": false
+        },
+        "H27": {
+          "valore": 7.6,
           "segnale": false
         },
         "reddito_medio": {
@@ -1839,6 +1917,10 @@
           "valore": "Presente",
           "segnale": false
         },
+        "H27": {
+          "valore": 0.3,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 24432.08,
           "segnale": false
@@ -1924,6 +2006,10 @@
         "H12": {
           "valore": "Presente",
           "segnale": false
+        },
+        "H27": {
+          "valore": 18.3,
+          "segnale": true
         },
         "reddito_medio": {
           "valore": 24992.8,
@@ -2011,6 +2097,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 5.2,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 26008.43,
           "segnale": false
@@ -2097,6 +2187,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 0.0,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 17270.9,
           "segnale": true
@@ -2181,6 +2275,10 @@
         },
         "H12": {
           "valore": "Presente",
+          "segnale": false
+        },
+        "H27": {
+          "valore": 7.6,
           "segnale": false
         },
         "reddito_medio": {
@@ -2269,6 +2367,10 @@
           "valore": "Comune non in gas",
           "segnale": true
         },
+        "H27": {
+          "valore": 22.9,
+          "segnale": true
+        },
         "reddito_medio": {
           "valore": 17694.61,
           "segnale": true
@@ -2353,6 +2455,10 @@
         },
         "H12": {
           "valore": "Presente",
+          "segnale": false
+        },
+        "H27": {
+          "valore": 0.0,
           "segnale": false
         },
         "reddito_medio": {
@@ -2441,6 +2547,10 @@
           "valore": "Presente",
           "segnale": false
         },
+        "H27": {
+          "valore": 1.0,
+          "segnale": false
+        },
         "reddito_medio": {
           "valore": 23202.4,
           "segnale": false
@@ -2527,6 +2637,10 @@
           "valore": "Presente",
           "segnale": false
         },
+        "H27": {
+          "valore": 11.5,
+          "segnale": true
+        },
         "reddito_medio": {
           "valore": 28823.94,
           "segnale": false
@@ -2612,6 +2726,10 @@
         "H12": {
           "valore": "Comune non in gas",
           "segnale": true
+        },
+        "H27": {
+          "valore": 2.2,
+          "segnale": false
         },
         "reddito_medio": {
           "valore": 33400.02,

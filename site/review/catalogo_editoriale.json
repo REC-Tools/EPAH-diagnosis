@@ -470,7 +470,7 @@
       "name": "Giorni di ondata di calore all'anno (proiezione)",
       "unit": "giorni/anno (proiezione)",
       "family": "Clima",
-      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
+      "description": "Indicatore da fonte aperta (epah fonti ondate-calore-freddo), approvato per l'atlante dal manutentore il 2026-12-14. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Descrive, come proiezione climatica, l'indicatore EPAH 'Frequency of heat waves' (Handbook EPAH 1, tabella 5, Clima). PROIEZIONE di modelli climatici (EURO-CORDEX corretti, media d'insieme, media trentennale), non dato osservato: da tenere separata dalle serie UTCI osservate (utci_*). Griglia 0,1 gradi (circa 8 x 11 km): più Comuni piccoli possono condividere la stessa cella. Valore del Comune = media semplice delle celle con centro nel Comune, o cella più vicina entro 10 km: scelta da confermare. Bozza tecnica, non pubblicare.",
       "source": "Copernicus C3S, Heat waves and cold spells in Europe (proiezioni EURO-CORDEX) · epah fonti ondate-calore-freddo · anteprima ondate-calore-freddo-20261207-152804",
       "available": true,
       "years": [
@@ -562,7 +562,7 @@
       "name": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
       "unit": "corse/ora",
       "family": "Servizi",
-      "description": "Indicatore da fonte aperta (epah fonti frequenza-bus), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
+      "description": "Indicatore da fonte aperta (epah fonti frequenza-bus), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia.",
       "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261214-154012",
       "available": true,
       "years": [
@@ -598,6 +598,29 @@
         "operational_meaning": "Rete gas nel Comune (fonte regionale) (categoria); indicatore da fonte aperta, gruppo Edifici.",
         "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti gas'. Non sommare agli altri indicatori.",
         "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "H27",
+      "name": "Residenti oltre 1 km da una fermata autobus",
+      "unit": "% dei residenti (censimento 2021)",
+      "family": "Servizi",
+      "description": "Indicatore da fonte aperta (epah fonti fermate-1km), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio.",
+      "source": "Regione Piemonte (fermate TPL) e ISTAT (sezioni di censimento 2021) · epah fonti fermate-1km · anteprima distanza-fermate-20261214-155027",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti fermate-1km)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Residenti oltre 1 km da una fermata autobus (% dei residenti (censimento 2021)); indicatore da fonte aperta, gruppo Servizi.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti fermate-1km'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Servizi",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
@@ -677,7 +700,7 @@
       "name": "Residenti con 80 anni e più",
       "unit": "% dei residenti",
       "family": "Demografia",
-      "description": "Indicatore da fonte aperta (epah fonti anziani-80), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: quota di residenti con 80 anni e più (ISTAT POSAS), verso higher). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: non misura la povertà energetica e si sovrappone alla quota 65+. L'anno più recente è una stima provvisoria ISTAT. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
+      "description": "Indicatore da fonte aperta (epah fonti anziani-80), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: quota di residenti con 80 anni e più (ISTAT POSAS), verso higher). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: non misura la povertà energetica e si sovrappone alla quota 65+. L'anno più recente è una stima provvisoria ISTAT.",
       "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261214-151122",
       "available": true,
       "years": [
