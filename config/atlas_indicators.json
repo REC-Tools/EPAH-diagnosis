@@ -299,6 +299,26 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti istat-famiglie",
       "verso": "contesto"
+    },
+    {
+      "id": "reddito_medio",
+      "nome": "Reddito complessivo medio per contribuente",
+      "unita": "€ per contribuente",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti redditi-mef",
+      "verso": "lower"
+    },
+    {
+      "id": "quota_reddito_pensione",
+      "nome": "Quota del reddito complessivo da pensioni",
+      "unita": "% del reddito complessivo",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti redditi-mef",
+      "verso": "contesto"
     }
   ]
 }

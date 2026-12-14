@@ -25,7 +25,7 @@ def test_fonti_without_name_lists_all_sources_and_exits_0(capsys):
     assert cli.main(["fonti"]) == 0
     captured = capsys.readouterr()
     names = registry.sources()
-    assert len(names) == 17 and captured.err == ""
+    assert len(names) == 18 and captured.err == ""
     assert f"Fonti pubbliche disponibili ({len(names)})" in captured.out
     for command, text in registry.descriptions().items():
         assert text, command
