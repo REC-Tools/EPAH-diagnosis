@@ -524,6 +524,29 @@
         "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
         "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
       ]
+    },
+    {
+      "indicatore": "fermate-1km",
+      "decisione": "approvato",
+      "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
+      "voci_approvate": [
+        "H27"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "distanza-fermate-20261214-155027",
+        "tabella_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Distanza in linea retta dal punto della sezione di censimento, non a piedi.",
+        "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
+        "Popolazione del censimento 2021."
+      ]
     }
   ]
 }
