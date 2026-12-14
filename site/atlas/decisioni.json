@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189",
+  "registro_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385",
   "convalide": [
     {
       "ente": "Unione Montana Valle Orco e Soana",
@@ -70,25 +70,151 @@
       }
     },
     {
+      "indicatore": "gas",
+      "descrizione": "",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-14",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
+        "voci_approvate": [
+          "H12"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
+          "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "gas-20261203-120947",
+        "creata_utc": "2026-12-03T11:09:47+00:00",
+        "copertura": null,
+        "tabella": "gas_per_comune.csv",
+        "tabella_sha256": "d091309cc6b021f8615d338538e512bc5d2460230c01f9bc0bcb941ac484fc1d"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20gas%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=solo%20la%20rete%20gas%2C%20a%20categorie%3B%20il%20consumo%20domestico%20resta%20fuori%20finch%C3%A9%20le%20unit%C3%A0%20non%20sono%20verificate&items=H12&limits=%27Non%20indicato%20dalla%20fonte%27%20non%20dimostra%20l%27assenza%20di%20rete.%0ALa%20dichiarazione%20%27COMUNE%20NON%20IN%20GAS%27%20%C3%A8%20della%20fonte%20regionale%2C%20non%20verificata%20sul%20campo.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20gas%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=%27Non%20indicato%20dalla%20fonte%27%20non%20dimostra%20l%27assenza%20di%20rete.%0ALa%20dichiarazione%20%27COMUNE%20NON%20IN%20GAS%27%20%C3%A8%20della%20fonte%20regionale%2C%20non%20verificata%20sul%20campo.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20gas%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=%27Non%20indicato%20dalla%20fonte%27%20non%20dimostra%20l%27assenza%20di%20rete.%0ALa%20dichiarazione%20%27COMUNE%20NON%20IN%20GAS%27%20%C3%A8%20della%20fonte%20regionale%2C%20non%20verificata%20sul%20campo."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva gas --da \"Nome Cognome\" --scelta 'solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate' --voci H12",
+        "sospendi": "uv run --locked epah decisioni sospendi gas --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi gas --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "fermate-1km",
+      "descrizione": "",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-14",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
+        "voci_approvate": [
+          "H27"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Distanza in linea retta dal punto della sezione di censimento, non a piedi.",
+          "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
+          "Popolazione del censimento 2021."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fermate-1km%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=quota%20di%20residenti%20oltre%201%20km%20in%20linea%20retta%20da%20una%20fermata%20%28formula%20del%20manuale%20EPAH%29&items=H27&limits=Distanza%20in%20linea%20retta%20dal%20punto%20della%20sezione%20di%20censimento%2C%20non%20a%20piedi.%0ALe%20fermate%20non%20indicano%20frequenza%20n%C3%A9%20orari%20%28per%20quelli%20vedi%20H28%29.%0APopolazione%20del%20censimento%202021.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fermate-1km%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Distanza%20in%20linea%20retta%20dal%20punto%20della%20sezione%20di%20censimento%2C%20non%20a%20piedi.%0ALe%20fermate%20non%20indicano%20frequenza%20n%C3%A9%20orari%20%28per%20quelli%20vedi%20H28%29.%0APopolazione%20del%20censimento%202021.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fermate-1km%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Distanza%20in%20linea%20retta%20dal%20punto%20della%20sezione%20di%20censimento%2C%20non%20a%20piedi.%0ALe%20fermate%20non%20indicano%20frequenza%20n%C3%A9%20orari%20%28per%20quelli%20vedi%20H28%29.%0APopolazione%20del%20censimento%202021."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva fermate-1km --da \"Nome Cognome\" --scelta 'quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)' --voci H27",
+        "sospendi": "uv run --locked epah decisioni sospendi fermate-1km --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi fermate-1km --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "istat-famiglie",
+      "descrizione": "",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-14",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "solo famiglie di una persona, come contesto",
+        "voci_approvate": [
+          "H32_1"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Non indica l'età: non sono necessariamente anziani soli.",
+          "Con meno di 100 famiglie la percentuale è fragile."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20istat-famiglie%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=solo%20famiglie%20di%20una%20persona%2C%20come%20contesto&items=H32_1&limits=Non%20indica%20l%27et%C3%A0%3A%20non%20sono%20necessariamente%20anziani%20soli.%0ACon%20meno%20di%20100%20famiglie%20la%20percentuale%20%C3%A8%20fragile.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20istat-famiglie%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Non%20indica%20l%27et%C3%A0%3A%20non%20sono%20necessariamente%20anziani%20soli.%0ACon%20meno%20di%20100%20famiglie%20la%20percentuale%20%C3%A8%20fragile.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20istat-famiglie%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Non%20indica%20l%27et%C3%A0%3A%20non%20sono%20necessariamente%20anziani%20soli.%0ACon%20meno%20di%20100%20famiglie%20la%20percentuale%20%C3%A8%20fragile."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva istat-famiglie --da \"Nome Cognome\" --scelta 'solo famiglie di una persona, come contesto' --voci H32_1",
+        "sospendi": "uv run --locked epah decisioni sospendi istat-famiglie --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi istat-famiglie --da \"Nome Cognome\""
+      }
+    },
+    {
       "indicatore": "anziani-80",
       "descrizione": "residenti con 80 anni e più per Comune (ISTAT POSAS, online)",
       "comando_presente": true,
-      "decisione": null,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-14",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
+        "voci_approvate": [
+          "quota_80_piu"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Forte sovrapposizione con la quota 65+.",
+          "POSAS 2026 è una stima provvisoria ISTAT.",
+          "Descrittore demografico: non misura la povertà energetica."
+        ],
+        "dati_verificati": null
+      },
       "anteprima": {
-        "cartella": "anziani-80-20261213-132202",
-        "creata_utc": "2026-12-13T12:22:39+00:00",
+        "cartella": "anziani-80-20261214-151122",
+        "creata_utc": "2026-12-14T14:11:26+00:00",
         "copertura": "27/27",
         "tabella": "anziani_80_per_comune.csv",
         "tabella_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d"
       },
       "impronta": "non registrata",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=quota%20di%20residenti%20con%2080%20anni%20e%20pi%C3%B9%20%28ISTAT%20POSAS%29%2C%20verso%20higher&items=quota_80_piu&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva anziani-80 --da \"Nome Cognome\"",
+        "approva": "uv run --locked epah decisioni approva anziani-80 --da \"Nome Cognome\" --scelta 'quota di residenti con 80 anni e più (ISTAT POSAS), verso higher' --voci quota_80_piu",
         "sospendi": "uv run --locked epah decisioni sospendi anziani-80 --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi anziani-80 --da \"Nome Cognome\""
       }
@@ -312,6 +438,42 @@
         "approva": "uv run --locked epah decisioni approva patto-sindaci --da \"Nome Cognome\"",
         "sospendi": "uv run --locked epah decisioni sospendi patto-sindaci --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi patto-sindaci --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "redditi-mef",
+      "descrizione": "reddito medio e quota da pensioni per Comune (MEF IRPEF, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-14",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+        "voci_approvate": [
+          "reddito_medio",
+          "quota_reddito_pensione"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
+          "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=reddito%20complessivo%20medio%20per%20contribuente%20%28verso%20lower%29%20e%20quota%20del%20reddito%20da%20pensioni%20%28contesto%29&items=reddito_medio%20quota_reddito_pensione&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva redditi-mef --da \"Nome Cognome\" --scelta 'reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)' --voci reddito_medio quota_reddito_pensione",
+        "sospendi": "uv run --locked epah decisioni sospendi redditi-mef --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi redditi-mef --da \"Nome Cognome\""
       }
     },
     {
@@ -569,6 +731,13 @@
         "name": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
         "available": true,
         "count": 26,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "quota_80_piu",
+        "name": "Residenti con 80 anni e più",
+        "available": true,
+        "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"
       }
     ]

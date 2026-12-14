@@ -191,6 +191,16 @@
       "fonte_verso": "registro dei versi",
       "soglia": 0.57,
       "comuni_con_valore": 26
+    },
+    {
+      "id": "quota_80_piu",
+      "nome": "Residenti con 80 anni e più",
+      "origine": "fonte aperta: anziani-80",
+      "unita": "% dei residenti",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 11.499521009823995,
+      "comuni_con_valore": 27
     }
   ],
   "esclusi": [
@@ -317,6 +327,10 @@
         "H28": {
           "valore": 0.21,
           "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 10.638297872340425,
+          "segnale": false
         }
       }
     },
@@ -386,6 +400,10 @@
         },
         "H28": {
           "valore": 1.86,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 8.17717206132879,
           "segnale": false
         }
       }
@@ -457,6 +475,10 @@
         "H28": {
           "valore": 0.57,
           "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 9.293680297397769,
+          "segnale": false
         }
       }
     },
@@ -526,6 +548,10 @@
         },
         "H28": {
           "valore": 18.07,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 7.8361622116068705,
           "segnale": false
         }
       }
@@ -597,6 +623,10 @@
         "H28": {
           "valore": 0.86,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 10.311750599520384,
+          "segnale": false
         }
       }
     },
@@ -666,6 +696,10 @@
         },
         "H28": {
           "valore": 0.57,
+          "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 11.510791366906476,
           "segnale": true
         }
       }
@@ -737,6 +771,10 @@
         "H28": {
           "valore": 0.93,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 5.240174672489083,
+          "segnale": false
         }
       }
     },
@@ -806,6 +844,10 @@
         },
         "H28": {
           "valore": 1.71,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 8.444444444444445,
           "segnale": false
         }
       }
@@ -877,6 +919,10 @@
         "H28": {
           "valore": 1.14,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 7.627118644067797,
+          "segnale": false
         }
       }
     },
@@ -946,6 +992,10 @@
         },
         "H28": {
           "valore": 13.14,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 8.277971106190025,
           "segnale": false
         }
       }
@@ -1017,6 +1067,10 @@
         "H28": {
           "valore": 1.64,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 9.549492385786802,
+          "segnale": false
         }
       }
     },
@@ -1086,6 +1140,10 @@
         },
         "H28": {
           "valore": 1.21,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 9.926470588235293,
           "segnale": false
         }
       }
@@ -1157,6 +1215,10 @@
         "H28": {
           "valore": 0.43,
           "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 15.909090909090908,
+          "segnale": true
         }
       }
     },
@@ -1226,6 +1288,10 @@
         },
         "H28": {
           "valore": 1.07,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 9.453781512605042,
           "segnale": false
         }
       }
@@ -1297,6 +1363,10 @@
         "H28": {
           "valore": 6.5,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 12.1875,
+          "segnale": true
         }
       }
     },
@@ -1367,6 +1437,10 @@
         "H28": {
           "valore": 2.14,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 15.463917525773196,
+          "segnale": true
         }
       }
     },
@@ -1437,6 +1511,10 @@
         "H28": {
           "valore": 0.57,
           "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 7.123655913978495,
+          "segnale": false
         }
       }
     },
@@ -1506,6 +1584,10 @@
         },
         "H28": {
           "valore": 11.36,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 9.181305933046072,
           "segnale": false
         }
       }
@@ -1577,6 +1659,10 @@
         "H28": {
           "valore": 0.43,
           "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 10.204081632653061,
+          "segnale": false
         }
       }
     },
@@ -1647,6 +1733,10 @@
         "H28": {
           "valore": 0.43,
           "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 8.558558558558559,
+          "segnale": false
         }
       }
     },
@@ -1717,6 +1807,10 @@
         "H28": {
           "valore": null,
           "segnale": null
+        },
+        "quota_80_piu": {
+          "valore": 23.25581395348837,
+          "segnale": true
         }
       }
     },
@@ -1786,6 +1880,10 @@
         },
         "H28": {
           "valore": 2.86,
+          "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 8.508880627839735,
           "segnale": false
         }
       }
@@ -1857,6 +1955,10 @@
         "H28": {
           "valore": 1.71,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 11.488250652741515,
+          "segnale": false
         }
       }
     },
@@ -1927,6 +2029,10 @@
         "H28": {
           "valore": 0.29,
           "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 6.128133704735376,
+          "segnale": false
         }
       }
     },
@@ -1997,6 +2103,10 @@
         "H28": {
           "valore": 2.93,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 11.627906976744185,
+          "segnale": true
         }
       }
     },
@@ -2067,6 +2177,10 @@
         "H28": {
           "valore": 2.93,
           "segnale": false
+        },
+        "quota_80_piu": {
+          "valore": 8.431306684581793,
+          "segnale": false
         }
       }
     },
@@ -2136,6 +2250,10 @@
         },
         "H28": {
           "valore": 0.21,
+          "segnale": true
+        },
+        "quota_80_piu": {
+          "valore": 13.636363636363635,
           "segnale": true
         }
       }

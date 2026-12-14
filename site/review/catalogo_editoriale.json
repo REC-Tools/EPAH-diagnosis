@@ -579,6 +579,29 @@
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
       }
+    },
+    {
+      "id": "quota_80_piu",
+      "name": "Residenti con 80 anni e più",
+      "unit": "% dei residenti",
+      "family": "Demografia",
+      "description": "Indicatore da fonte aperta (epah fonti anziani-80), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: quota di residenti con 80 anni e più (ISTAT POSAS), verso higher). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: non misura la povertà energetica e si sovrappone alla quota 65+. L'anno più recente è una stima provvisoria ISTAT. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
+      "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261214-151122",
+      "available": true,
+      "years": [
+        "2026"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti anziani-80)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Residenti con 80 anni e più (% dei residenti); indicatore da fonte aperta, gruppo Demografia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti anziani-80'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Demografia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
     }
   ],
   "semantic_only": true,

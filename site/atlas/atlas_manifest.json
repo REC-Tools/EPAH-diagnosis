@@ -3,7 +3,7 @@
   "publication_allowed": false,
   "no_composite_score": true,
   "municipalities": 27,
-  "indicator_slots": 25,
+  "indicator_slots": 26,
   "indicators_available": [
     "population_65_plus",
     "income_vulnerability",
@@ -29,7 +29,8 @@
     "ATA",
     "ADA",
     "degurba",
-    "H28"
+    "H28",
+    "quota_80_piu"
   ],
   "indicators_pending": [],
   "visualization": "newly_rendered_metric_EPSG32632_not_legacy_png",
@@ -112,7 +113,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "CIT01": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -137,7 +138,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "CIT02": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -162,7 +163,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "CIT03": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -187,7 +188,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "ondate_calore": {
       "preview_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
@@ -212,7 +213,7 @@
       },
       "decision_fingerprint": "non_registrata",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "ATA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -233,7 +234,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "ADA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -254,7 +255,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "degurba": {
       "preview_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
@@ -275,7 +276,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     },
     "H28": {
       "preview_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691",
@@ -302,7 +303,34 @@
       },
       "decision_fingerprint": "non_registrata",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189"
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
+    },
+    "quota_80_piu": {
+      "preview_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d",
+      "manifest_sha256": "46a74154b3dd54c32bcd01fe7e88cf34d80baa71c6cada922c8fb22fefca648c",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/anziani-80-20261214-151122/anziani_80_per_comune.csv",
+      "command": "epah fonti anziani-80",
+      "values_from": "colonne della tabella",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
+        "voci_approvate": [
+          "quota_80_piu"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-14",
+        "origine": "chat",
+        "limiti_aperti": [
+          "Forte sovrapposizione con la quota 65+.",
+          "POSAS 2026 è una stima provvisoria ISTAT.",
+          "Descrittore demografico: non misura la povertà energetica."
+        ]
+      },
+      "decision_fingerprint": "non_registrata",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "dfa9890bb4d661bc299314ec42477b5b8d678d00bdbabb9ebe1f2e0454729385"
     }
   },
   "identical_numeric_series_review": [
@@ -312,111 +340,115 @@
     ]
   ],
   "output_sha256": {
-    "atlas_data.json": "b513ba2e5e29b95c549f3cb92d22999c4ac1b4f614a14e2e93b84cb2c56e3bb4",
-    "catalogo_editoriale.json": "f7674f2a993a4b0a6e7c9a63104dc60b19c3ff10e9aa1e6286d8ecd3804c1248",
+    "atlas_data.json": "5b7ca8dd823948c56cb2727aa5bd38e1476dc396f0d9d37570605d0bbf9ee7c2",
+    "catalogo_editoriale.json": "b2fa6abf49937becf6dd9d9e1c1cc7ac85af8b27d906fef163c984951d766c19",
     "charts/ADA_distribution.png": "300d5e804841aa6ea3cf2ab3f5edcd89153543feaf9717df80d4f8beec21ae19",
-    "charts/ADA_distribution.svg": "fccc5d0974f776214ae18bd88e5e6b5268d73dcdac8c8f2a8af58b2dded7805c",
+    "charts/ADA_distribution.svg": "8c2a7870f7d71df9839f9b1bdac1dcebb9d3abcb1be81541269e8d32ddea1385",
     "charts/ADA_map.png": "f2340d8743b02cb3b6cfbc502a40472e30929831398a8210cf54ffc1e3697a27",
-    "charts/ADA_map.svg": "088095944593812308dfd6bce521e0b99ed91db60d9481e584dcf077bec537a0",
+    "charts/ADA_map.svg": "d5e1da24edf397fd3a8ace720fc9189dd8dd20b3626f21ea4e3e4cc50653e228",
     "charts/ADD-HOUSING-01_distribution.png": "4a33e02f380e129a03d5200789de872c4690a816669608bd9dfe2ad8b6211b8b",
-    "charts/ADD-HOUSING-01_distribution.svg": "26d2f10646698b71bfae19300bd56a21343d31dbac8348a6751ee8bd3193ebe4",
+    "charts/ADD-HOUSING-01_distribution.svg": "095c59504f918c7f53ad9de90452d7138065884cce3369f25a442dce4521a429",
     "charts/ADD-HOUSING-01_map.png": "35649ef60597ba0b710a700adc6eed949ec4aa9b8566d42e9a25a5baf66f10c8",
-    "charts/ADD-HOUSING-01_map.svg": "710b6d8034ec830010bff88e2a48d9ed00e2a736ed9497f76604fb952353e3b9",
+    "charts/ADD-HOUSING-01_map.svg": "5664757194732e6090dd21c5f2a5088bbe872bd3397ef44cb68055d49e295265",
     "charts/APE_A_distribution.png": "d7fbcaa4faa5e9c522c1e25fb8aa10b130a9fa2edbf2ee08618174607a62483f",
-    "charts/APE_A_distribution.svg": "9fdca0beee4dda9b8fdec36c384d3b2ac0213ee3bc6ff7e7bb8654552486f143",
+    "charts/APE_A_distribution.svg": "27d17b93a7f7ad8d2e05ce5270368b5789298d6058a7fc6889b9b50826199287",
     "charts/APE_A_map.png": "e334861f9c641abcff1c2ce96f78b3d81afe3ee1192ddac9542ac009c51118f2",
-    "charts/APE_A_map.svg": "67215fa14cf131fbb346a3bb3f96c90eedd832879e9cfdef362e06ac03068675",
+    "charts/APE_A_map.svg": "63a6e924ddf0cfbf87ea85e1eae9955557ce4631fc9fea5ba769aaf6c5ea9998",
     "charts/ATA_distribution.png": "70b13ca75c1d43c23bd724bca2506ad1e14214b597d43f8ee6d10d69cf263c8e",
-    "charts/ATA_distribution.svg": "0d540d07b171671b4300eef9cfd3341ea2ce59c71d7ad1428e8dead0a463a021",
+    "charts/ATA_distribution.svg": "768930a37c9dbb67fcedd9c3b02d0fee2d978c4207a71034dd2c82437aee1e4d",
     "charts/ATA_map.png": "ae670cd5cc1642f944a2780d5fe1fe05eb862469e47d5f4abaa563cb5ea4b205",
-    "charts/ATA_map.svg": "5e04d5433d54fbc746f71022a8ebb2ebe6c61ab34e7e5fa3706c047e29a3fd37",
+    "charts/ATA_map.svg": "38a69ce0e9c52baeef7eef46b44aec604ab94cdb78e4677d19e97d48b2c23a26",
     "charts/CIT01_distribution.png": "8ee6b7444e3d34b9db6aa6d097432559ab64d8bfb3654c2dbedc4a0f3b2dee06",
-    "charts/CIT01_distribution.svg": "9a9107612fec3d748661e1b8dbbf06470e3da6c45e3345db3b526c7b76f254e5",
+    "charts/CIT01_distribution.svg": "d7d1f83ca9bab90a47d9fc26ec078801780580fd81d6cfc248bf3f3bc82dae2d",
     "charts/CIT01_map.png": "1742060b1a9219719f63b666ca1e717b41cad1bb83f8f1220fb5b233d88865ea",
-    "charts/CIT01_map.svg": "699c59d9cffd9be8bfbd910b8dd4c9ebfac00a6677d750160c11a07639b6714a",
+    "charts/CIT01_map.svg": "68a071b4004e0670bbdb0432e5cbb91c4a4bde0dfffab750a93479d6272c3316",
     "charts/CIT02_distribution.png": "e0ab4f486ba168374a82be2dc748c33e90bdc7190b60dd0e605e743d9ae80876",
-    "charts/CIT02_distribution.svg": "da144c8a9cbcdbc4aae92205c32db57c93944295d33d0825a1f7d5a9f378a343",
+    "charts/CIT02_distribution.svg": "f3c7631025e3656f8f785e4a6624d175b070a022b7a9a57df55cd19058cca8b0",
     "charts/CIT02_map.png": "08d0246717c0cf3eb9d419215dae9a522ba5e2e5b0a1b2f965e3da3a8244211e",
-    "charts/CIT02_map.svg": "5fdf43dbdb4c75526909bad5541279b22229a21c25cc1c6d56f339ed1dcc8a0c",
+    "charts/CIT02_map.svg": "8bbf8a10e82b8282d795b5d0aaa6805cb4f06f81fc7911d1ee96776d4b6ed467",
     "charts/CIT03_distribution.png": "888d13520f259ed538bf6cf18cd3199d687ea76065fcc727fba9b52135945f2a",
-    "charts/CIT03_distribution.svg": "f3c21e20009633695492e59eb5cb33f6e2e4dc0b10c660244a80861a96390291",
+    "charts/CIT03_distribution.svg": "7f16db843bea2316b3e6768cd88da9b8bb79f973e6790282f5bac7835bff145e",
     "charts/CIT03_map.png": "62197afc5bfa2612be1ad0ffef768069f2a40673720cb2253dfef26122930fcb",
-    "charts/CIT03_map.svg": "8087cb6603c6914b22429535ad468ebe3aa77bfdca25ac5f43bb0eb7b07d3d19",
+    "charts/CIT03_map.svg": "b65f348167b57c3b7cd9321c8c2031d3aac866ed55b714c128fac2b856e6221e",
     "charts/dea_accessibility_distribution.png": "97cf413548b66f25de4f853ff2352f6ec535ed4e6efca69ca2ef38cad7049e63",
-    "charts/dea_accessibility_distribution.svg": "fa734cda15c91a6d3cb371139a39c055b731cc8c80370b44d0a8a3af54b49c8a",
+    "charts/dea_accessibility_distribution.svg": "28d198bad5495cabf628c4ef6912a6ab97855d61d97dc213eb1a861151c9c38a",
     "charts/dea_accessibility_map.png": "aee3dd0e07a31fea74c51f6ff27f888d43cdc4d11aced4ac08a8bd444f34e8d9",
-    "charts/dea_accessibility_map.svg": "2f3dd191c9e49cdd76adabcac873d68bf02c41ab50d5f345f3c4bc61f2d74836",
+    "charts/dea_accessibility_map.svg": "d0dee55cce6475c52fe45e9075f7556ac021f89543da61b02f720043165896a9",
     "charts/degurba_distribution.png": "2d158685757541d58595a0aedcded807e65eb77e26def08ea1ddb0d8df5788b6",
-    "charts/degurba_distribution.svg": "eebd2edbebf828544630024ee72da5efaa3a3cb4aaf76db5cc6fecf9330a8893",
+    "charts/degurba_distribution.svg": "f36804e615f85679fe8cfa560999cb4e2267ffb46e7da1fcb2d5e6767ad34ba3",
     "charts/degurba_map.png": "f64b6bfd126be3fa4dd4cab760fe16194e2886ccaace21c6d21b27a70512d7bc",
-    "charts/degurba_map.svg": "65e2180823e0792faebb787b52445e4fb88c0e39d4e3d1ac76204b2a845da47c",
+    "charts/degurba_map.svg": "7fadd13f531e7008a4008d2e20fe80588fd87d913f5a5373e10d443366af4654",
     "charts/H03_distribution.png": "d15f20813317063853cd009dd62c03e5cde9b7a84b75332a75cc62fc3318d7b2",
-    "charts/H03_distribution.svg": "e438a2712e153b73d97a501b50b03ce3fd61e22d14ed8ae4512db9abfe716bc4",
+    "charts/H03_distribution.svg": "2d2e325baed0ffcf515174055de63a2fffc3fe32d0ce7726a4fe108cbd696adb",
     "charts/H03_map.png": "6739060b7ab20952c4a7a0d674bad82db9517c2ca239d47f23d1c9906638d846",
-    "charts/H03_map.svg": "94c61ededbc0fe2fa5cf4fbc1a94c19615e07377e0ffc61941fa00aecf3366e6",
+    "charts/H03_map.svg": "1c2c99bc1b2b17ec46e28236df36b2105eac372453767669dcf44f18759bf6e7",
     "charts/H04_distribution.png": "2227c5f9a0a8c59dbf28cabb749976436be01c99a49b22a4f79d9e3637706743",
-    "charts/H04_distribution.svg": "b9aa4bb41ecf01f0d76fec4f818de071df51be4b6c4f433fadd665f763906899",
+    "charts/H04_distribution.svg": "7d4345d2ab2d83f3522ff3dff26346314a64c5652df92406fbbbb968c98748fc",
     "charts/H04_map.png": "7142a0c814f4d6d16ed6ecd29dc37f63d0cd956fdd4755b896ad6d6a6de3e1fe",
-    "charts/H04_map.svg": "68a963757edde639c57ac7b3b1b2c0d91c42f95244985d4c763d4bf6579ecd8e",
+    "charts/H04_map.svg": "7e4cb650abc459590b4b25967bbcdc65d45308c2db5eeae535bfc539bfa9cd07",
     "charts/H05_distribution.png": "795da7aaa93b6ac98f03b40d3169bd421c15699538ae400aafd0d4d738ec736e",
-    "charts/H05_distribution.svg": "97580dbf5498c7694f9f050fdd55d5bdc4efacbd83ee505ed3c5fa8e57383e98",
+    "charts/H05_distribution.svg": "82e5c56be4f97ef8512eeb5986e8f0a76673db5f1320e6bf7d9fd6a01b71f117",
     "charts/H05_map.png": "4669ebf80e145694f6f3d2c40372fafc65644ec661fa2ab0d6c79558cb9bf4ad",
-    "charts/H05_map.svg": "490c64082b1b5adc69fd42eedfd763a564dec06522ac5e35d0c531e7e861c712",
+    "charts/H05_map.svg": "b65d1b2a2a37fc790b0237ef543693f0771eb561277757a58cb5027532858b82",
     "charts/H28_distribution.png": "6fe0a9f65ac3eb59e160d6848c45effea43672ed7347576ccb266641752a50ec",
-    "charts/H28_distribution.svg": "4ad924baaf160f22007ac2c4ad0496dcf7a2378481e7c1f4c44fb7e33838b029",
+    "charts/H28_distribution.svg": "e14ba6577d072e8964eb10b429f4a7d22e4cfa684cd2188c34c04c73ff1c5cb0",
     "charts/H28_map.png": "e95a881f7296690520d0a7a549701b6667beed50dc65363b1b35651de3465c2f",
-    "charts/H28_map.svg": "847e8751eebd9ba41c9baf433513afd9a6877228d471ec08f67a13b2049db607",
+    "charts/H28_map.svg": "c812b6dd90545f1f2b07a3ac29d3ff3d66f5ea4e19a47987f039638fd9de2149",
     "charts/H46_distribution.png": "6a91eaba352c3439d6611031c16b55d71d0330070267b271769020d251272a9f",
-    "charts/H46_distribution.svg": "ed799f58bb4d4ebf076ae3d4bb1cda2f5d32acfa73a473ed0132025c2af55025",
+    "charts/H46_distribution.svg": "b37a0533d70d98ac81cab4b44dce04113b6403b656715347ceee6ae3dc139de1",
     "charts/H46_map.png": "72d50a1d2690aab1f94ad7b38b0eb637b62aaef6bd0ee78b6040ee455a3cec4e",
-    "charts/H46_map.svg": "5a33590a04c40f5c6a49c89b66d790643127e91fcf3306ae269c80f0d1ff27bf",
+    "charts/H46_map.svg": "2c362cbdb48090e6a214493ce2f60f3ef398d7791a927b3a8c3619f621c243a1",
     "charts/H47_distribution.png": "73c239381fd2171ff4902c9042c8b413efb678886086a0ec7af5f465349e5c4c",
-    "charts/H47_distribution.svg": "4c214ecb335029c5fa01b4598a3730706f5c8746f49fbf0ed2b36ba165f89a15",
+    "charts/H47_distribution.svg": "b56f34acaa3b876d2d488dd824bcd2a04191a213c6e88c73c4a2cc6782434ad5",
     "charts/H47_map.png": "64b89585aeadb9b9e55293b9d13f4225455b770550c6a1848c6140ff647d1408",
-    "charts/H47_map.svg": "532dc0141a34b67ef54642b2bb5dabd38cde5d84e946bccdd9fafdceea8ae2aa",
+    "charts/H47_map.svg": "cd813f53c5c24196077eb01d9d414e15ac7a8da97de80f29403c896fba70b9a5",
     "charts/H50_distribution.png": "5658d2db714a0b48ef586bfafe3d21555d9185b416219320600ba450205a2306",
-    "charts/H50_distribution.svg": "221fe8b83bdd8b93940077e469ee74444815bb4f9a818cf8de57ed7b9b8b4c24",
+    "charts/H50_distribution.svg": "edfecc878f002b44a9760d889d470306d417fe679137399b0287825efa96e139",
     "charts/H50_map.png": "47cc7527c621382b55d115b8faaf5ad9f86902e2918cd16170141806f88b4d33",
-    "charts/H50_map.svg": "2ca93cb34a39298d0337d1b0dfc65ca3057402e2e79fd84f5fb570fa68095ecc",
+    "charts/H50_map.svg": "64ed4251240bd3956dd461f37c7c08383d81525223c47cd68ede1abad2f8c377",
     "charts/heating_degree_days_distribution.png": "7ab585f86e75786821ee0115255cc5603d343eda0dc5c5f2a22b3b671ae9fe24",
-    "charts/heating_degree_days_distribution.svg": "b6fa480420f80d7f9395281c4612889532455e61a72525f3a0616295bc001a31",
+    "charts/heating_degree_days_distribution.svg": "33436a77aa3e679fbbf9b4dfd0a85e0cac4a3c4d64352c5898a2d83fadc78741",
     "charts/heating_degree_days_map.png": "dc094589ca95644257f0989c4d6f1a344a15212efd1215c8d27d6777c4b1b9c1",
-    "charts/heating_degree_days_map.svg": "f0d9cbcd38c05bb81921a41b6c964b3614cda0df7d83971587f9215a5101c784",
+    "charts/heating_degree_days_map.svg": "074dd84a7199d561ebcf09745593d53d9c843501591a166621a271bcf1bd1c3e",
     "charts/income_vulnerability_distribution.png": "d2dc0bea40a6eb198388d4036a3f2e5d41b48327d1ab3c513855b1fda433d856",
-    "charts/income_vulnerability_distribution.svg": "78728e801ac3c9f15603942907c52917bf3e4d6977d9eea115707f3b49bb1173",
+    "charts/income_vulnerability_distribution.svg": "134172e79ca84116512f2b4664511fbc710ed04808af3b7fa6a1523c41c53320",
     "charts/income_vulnerability_map.png": "470294c167f27aff88313c9c8d1ec8e9f77aaa847c2bc88a457d0a4653cdf82d",
-    "charts/income_vulnerability_map.svg": "43f1a7eb78e0d54afa1326b4c26fde66b169f84272c64e62b7cee3e60f6f4584",
+    "charts/income_vulnerability_map.svg": "8e964bfddbffa68165f91f6ab569cbccfd811e2212a2ed6f0dee8e84383245e3",
     "charts/mean_altitude_distribution.png": "f8f815036161bd60763a89999351d0c732a904a40c61e07344fe0777a0d15ba7",
-    "charts/mean_altitude_distribution.svg": "6000ceba378abef0d51508f880afca743661f5c5f40c6570291727f2ae0cde1c",
+    "charts/mean_altitude_distribution.svg": "d462a581a52b0c0773e2a532f41d744f040996905f9125334ce7a246fef42c4d",
     "charts/mean_altitude_map.png": "9fc9a5b5364185a7e549207be83a6ee1cde3027cc7ef2f8f5bef18633d519396",
-    "charts/mean_altitude_map.svg": "f2dc11bcc1430066b92ba06da3f09fafa176aec6330fd4f99aa933babbbd7a97",
+    "charts/mean_altitude_map.svg": "0d41d92ead87035f59416081741066bd108d8eff0130db653ed437ba7e835fc9",
     "charts/old_building_stock_distribution.png": "7cf4a55acd08467cc4e764ee90cb01da694ebbade2c573ebe816fb101b389dc2",
-    "charts/old_building_stock_distribution.svg": "eb5583ddf3a406b9f5b2972ec75f40eb5fac1c82ee2b7504c2d28a0e3ba180f9",
+    "charts/old_building_stock_distribution.svg": "ba4ca30fbe8fdea9ca9738f932a3785c1072828034fb095623da903b87c24494",
     "charts/old_building_stock_map.png": "37a06a2e28fbc300668a63d3d93768b97d5bd3ddc32412929e1b69eff31b6a94",
-    "charts/old_building_stock_map.svg": "8c485938ad1bd763caad2b0fe4f710126c5bf2a75d3c6a7eb3b5f821ce18bae2",
+    "charts/old_building_stock_map.svg": "76cc320d0bbbc589c13c2d6c2811a41cd8b075d9aa8e4989b0ea05f56286e714",
     "charts/ondate_calore_distribution.png": "01f5e1b45bf17aeff5e3ad209865459d1b0699cd5498b9ea297db92bf8863435",
-    "charts/ondate_calore_distribution.svg": "75f9f32f639e29846334599b4e6a781d0a688d981ec794e81ef6c7dc2509d35d",
+    "charts/ondate_calore_distribution.svg": "64eb0e8d3e32431661b83b6e67e4fd6ba7dfeab55dc5591d468c9fb0d1d6f638",
     "charts/ondate_calore_map.png": "5ef7ce2f7667fe45b5df29b70925fd4b85721512c9db2164837075c17b6c963b",
-    "charts/ondate_calore_map.svg": "3714a1e30bdd18ffc092f2ddcf9694a0a878ec9e3c539704620e2070c1ed2e1f",
+    "charts/ondate_calore_map.svg": "8276d62d9e5e00dca501c8fb4862efe37364a5a31d9fbc7597608667e0441cca",
     "charts/population_65_plus_distribution.png": "b9c0fb411efd3bcd4c0c8cc9e7c949af67f9e78219d3da913d1f3a204c1d133e",
-    "charts/population_65_plus_distribution.svg": "e6130cfb9572363878244a7f058ef6b892023ffe74a36181171198330dd56353",
+    "charts/population_65_plus_distribution.svg": "2b1fa2d6efe0eaabf707dc21e701facb6463face6cabcabf980bdc9f4a52b921",
     "charts/population_65_plus_map.png": "06c0ea53f0c7e86a1691a45c1f840d797815ee220792a3774f1670133852f2f1",
-    "charts/population_65_plus_map.svg": "3cebe4a0adbfc69d6ee87773030b507a182ebdf5348039f16c76605382a949cb",
+    "charts/population_65_plus_map.svg": "996ab947bd8840b93e444ccd560fff91439cb646597e5a7d917a8699946051e2",
+    "charts/quota_80_piu_distribution.png": "048e21797024e3b75af3a19988d2f5e52dd816c2a69438ec9fd97e039f6e82c0",
+    "charts/quota_80_piu_distribution.svg": "ebfe6417a26f6af854cb36f8945d83cedadcc31763b0e65e2e0575f2a68e02ed",
+    "charts/quota_80_piu_map.png": "2c16dd2f2c81e7750983878a3f5fe1f7e03d56080e75b97d5cd07eef8496cdb8",
+    "charts/quota_80_piu_map.svg": "fe5f6c78edafbfb145f081a439ae0ab7950350af2a5c6308bff4aa84aa41613e",
     "charts/rail_accessibility_distribution.png": "8953e15cdac569de3e49229eeb525d4b8bd53e523098711f11f5eda0e90d6c43",
-    "charts/rail_accessibility_distribution.svg": "8d84aa1d77df0fa9b7c60bd51a9381da2a1a3255c4e37872780a3f104a4b9939",
+    "charts/rail_accessibility_distribution.svg": "bbf1ab170b12b5ea277199cde47998b25afd3ea7134bdd6ef6f46efd0c46daec",
     "charts/rail_accessibility_map.png": "7c06dc6563164d0620354161722c43bcdd59c41f9abcf45965e4481af58ecc42",
-    "charts/rail_accessibility_map.svg": "75ea58599abca607b9585d2d65c462e4449619d5d17cd1886f25b7a93732a967",
+    "charts/rail_accessibility_map.svg": "f68c598abb68631ec94adbe2dfd3cf5e5c05180a4fabda55ef3fab0e63858835",
     "charts/snai_classification_distribution.png": "330494058861c59979ccac8c875e87e769762cdb9193a885971687298d46b00e",
-    "charts/snai_classification_distribution.svg": "afce4c1e5f1aae4728db1441969b3a58e0ff230cc23a2152fefbbfb7761eb961",
+    "charts/snai_classification_distribution.svg": "ddc7707e73799a330344df6006532ed89d2354903e2b63f8de6002764c378c82",
     "charts/snai_classification_map.png": "f0a54a8a9bb20776494dc76f3fab5f25b93cb6226578cc15c705547731127bb9",
-    "charts/snai_classification_map.svg": "dd9ca0b8890f555dc6ae5120f129343c2d06e4b3cd2a0c89af038bae604f22ef",
+    "charts/snai_classification_map.svg": "aba72bace42f857a78731178b9a36793b912db2e3e36dccfe740b841bfe53940",
     "charts/upper_secondary_accessibility_distribution.png": "47659509b3b2012bd6c480125f0ec6cb3bb8090e33338330fc29e970276eed08",
-    "charts/upper_secondary_accessibility_distribution.svg": "ff69353ba8ca1f37cbcba8ffc9eec26c812dbb3b6e50f8704452ee5680c32a51",
+    "charts/upper_secondary_accessibility_distribution.svg": "d6442efbc4813edb812f81592d04345eec69ef34b8fa594a6c06df65f442ce55",
     "charts/upper_secondary_accessibility_map.png": "d47a631895774f3fa0ec6e65250d59558df63fa4d7b91364b893639f0c800d27",
-    "charts/upper_secondary_accessibility_map.svg": "3f697ed83a8b28504a27daa9c1d857a343df7dc3724bdcf46e7661f1f6820277",
-    "index.html": "c19622d3bec3d0258f510a6aac290f7b358be9cedebe9a28285da1dfa830e6c7",
-    "evidence_ledger.json": "7d9d7ca622bfd20779154ec78e01e33a9f0ceeb6593dc6d2c5234d81a38a6516",
-    "evidence_ledger.html": "bf25ad8cfbb054e97b7469bc85bd8071f93b6b21cf2c955baf133ab252551c82"
+    "charts/upper_secondary_accessibility_map.svg": "d7c979a2f9d64a45f589c8f68d1d360808380fd441eddc34cc2f081b8390caf4",
+    "index.html": "9c8132c195c20924876b1466e9cb44385f75010b6328d263e7472d4ab77bbee4",
+    "evidence_ledger.json": "595ddbaa5d05fab97ceaf4947debec3c94602bf532f2127927ce2b56298b61a6",
+    "evidence_ledger.html": "2a9c5b54556a8ea65cad8229b5e11b5bc63d8344cd9f6f221bc0206551a3e49b"
   },
   "limitations": "Old nine series reproduce technical v0.1 source values. Candidate H47/H50/H46/H03 are separate exploratory snapshots, not scientific approvals or measured household energy poverty.",
   "open_indicators_not_acquired": [
@@ -425,6 +457,36 @@
       "nome": "Giorni di ondata di freddo all'anno (proiezione)",
       "comando": "epah fonti ondate-calore-freddo",
       "motivo": "dato mancante per tutti i Comuni"
+    },
+    {
+      "id": "H12",
+      "nome": "Rete gas nel Comune (fonte regionale)",
+      "comando": "epah fonti gas",
+      "motivo": "voce assente dall'anteprima"
+    },
+    {
+      "id": "H27",
+      "nome": "Residenti oltre 1 km da una fermata autobus",
+      "comando": "epah fonti fermate-1km",
+      "motivo": "nessuna anteprima completa in work/fonti"
+    },
+    {
+      "id": "H32_1",
+      "nome": "Famiglie di una sola persona",
+      "comando": "epah fonti istat-famiglie",
+      "motivo": "nessuna anteprima completa in work/fonti"
+    },
+    {
+      "id": "reddito_medio",
+      "nome": "Reddito complessivo medio per contribuente",
+      "comando": "epah fonti redditi-mef",
+      "motivo": "nessuna anteprima completa in work/fonti"
+    },
+    {
+      "id": "quota_reddito_pensione",
+      "nome": "Quota del reddito complessivo da pensioni",
+      "comando": "epah fonti redditi-mef",
+      "motivo": "nessuna anteprima completa in work/fonti"
     }
   ],
   "schema_version": "0.4-technical-atlas",

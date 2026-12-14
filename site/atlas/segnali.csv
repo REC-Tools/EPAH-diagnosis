@@ -15,6 +15,7 @@
 001007;Alpette;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001007;Alpette;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001007;Alpette;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,21;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001007;Alpette;quota_80_piu;Residenti con 80 anni e più;10,638297872340425;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001029;Borgiallo;population_65_plus;Residenti con 65 anni e più;26,75;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001029;Borgiallo;income_vulnerability;Contribuenti con reddito fino a 15.000 €;30,21;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001029;Borgiallo;old_building_stock;Edifici residenziali precedenti al 1981;87,28;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -31,6 +32,7 @@
 001029;Borgiallo;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001029;Borgiallo;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001029;Borgiallo;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);1,86;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001029;Borgiallo;quota_80_piu;Residenti con 80 anni e più;8,17717206132879;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001052;Canischio;population_65_plus;Residenti con 65 anni e più;33,46;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001052;Canischio;income_vulnerability;Contribuenti con reddito fino a 15.000 €;24,04;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001052;Canischio;old_building_stock;Edifici residenziali precedenti al 1981;91,21;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -47,6 +49,7 @@
 001052;Canischio;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001052;Canischio;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001052;Canischio;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,57;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001052;Canischio;quota_80_piu;Residenti con 80 anni e più;9,293680297397769;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001066;Castellamonte;population_65_plus;Residenti con 65 anni e più;26,22;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001066;Castellamonte;income_vulnerability;Contribuenti con reddito fino a 15.000 €;27,46;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001066;Castellamonte;old_building_stock;Edifici residenziali precedenti al 1981;87,48;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -63,6 +66,7 @@
 001066;Castellamonte;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001066;Castellamonte;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001066;Castellamonte;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);18,07;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001066;Castellamonte;quota_80_piu;Residenti con 80 anni e più;7,8361622116068705;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001067;Castelnuovo Nigra;population_65_plus;Residenti con 65 anni e più;33,81;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001067;Castelnuovo Nigra;income_vulnerability;Contribuenti con reddito fino a 15.000 €;33,75;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001067;Castelnuovo Nigra;old_building_stock;Edifici residenziali precedenti al 1981;95,88;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -79,6 +83,7 @@
 001067;Castelnuovo Nigra;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001067;Castelnuovo Nigra;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001067;Castelnuovo Nigra;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,86;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001067;Castelnuovo Nigra;quota_80_piu;Residenti con 80 anni e più;10,311750599520384;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001073;Ceresole Reale;population_65_plus;Residenti con 65 anni e più;33,09;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001073;Ceresole Reale;income_vulnerability;Contribuenti con reddito fino a 15.000 €;29,32;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001073;Ceresole Reale;old_building_stock;Edifici residenziali precedenti al 1981;77,04;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -95,6 +100,7 @@
 001073;Ceresole Reale;ondate_calore;Giorni di ondata di calore all'anno (proiezione);8,018;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001073;Ceresole Reale;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001073;Ceresole Reale;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,57;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001073;Ceresole Reale;quota_80_piu;Residenti con 80 anni e più;11,510791366906476;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001079;Chiesanuova;population_65_plus;Residenti con 65 anni e più;25,33;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001079;Chiesanuova;income_vulnerability;Contribuenti con reddito fino a 15.000 €;35,26;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001079;Chiesanuova;old_building_stock;Edifici residenziali precedenti al 1981;82,19;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -111,6 +117,7 @@
 001079;Chiesanuova;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001079;Chiesanuova;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001079;Chiesanuova;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,93;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001079;Chiesanuova;quota_80_piu;Residenti con 80 anni e più;5,240174672489083;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001084;Cintano;population_65_plus;Residenti con 65 anni e più;29,33;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001084;Cintano;income_vulnerability;Contribuenti con reddito fino a 15.000 €;29,76;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001084;Cintano;old_building_stock;Edifici residenziali precedenti al 1981;84,29;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -127,6 +134,7 @@
 001084;Cintano;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001084;Cintano;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001084;Cintano;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);1,71;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001084;Cintano;quota_80_piu;Residenti con 80 anni e più;8,444444444444445;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001091;Colleretto Castelnuovo;population_65_plus;Residenti con 65 anni e più;26,27;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001091;Colleretto Castelnuovo;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,63;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001091;Colleretto Castelnuovo;old_building_stock;Edifici residenziali precedenti al 1981;90,99;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -143,6 +151,7 @@
 001091;Colleretto Castelnuovo;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001091;Colleretto Castelnuovo;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001091;Colleretto Castelnuovo;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);1,14;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001091;Colleretto Castelnuovo;quota_80_piu;Residenti con 80 anni e più;7,627118644067797;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001098;Cuorgnè;population_65_plus;Residenti con 65 anni e più;27,51;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001098;Cuorgnè;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,82;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001098;Cuorgnè;old_building_stock;Edifici residenziali precedenti al 1981;87,03;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -159,6 +168,7 @@
 001098;Cuorgnè;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001098;Cuorgnè;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001098;Cuorgnè;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);13,14;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001098;Cuorgnè;quota_80_piu;Residenti con 80 anni e più;8,277971106190025;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001107;Forno Canavese;population_65_plus;Residenti con 65 anni e più;30,08;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001107;Forno Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,98;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001107;Forno Canavese;old_building_stock;Edifici residenziali precedenti al 1981;92,08;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -175,6 +185,7 @@
 001107;Forno Canavese;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,795;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001107;Forno Canavese;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001107;Forno Canavese;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);1,64;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001107;Forno Canavese;quota_80_piu;Residenti con 80 anni e più;9,549492385786802;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001108;Frassinetto;population_65_plus;Residenti con 65 anni e più;32,35;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001108;Frassinetto;income_vulnerability;Contribuenti con reddito fino a 15.000 €;36,41;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001108;Frassinetto;old_building_stock;Edifici residenziali precedenti al 1981;93,98;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -191,6 +202,7 @@
 001108;Frassinetto;ondate_calore;Giorni di ondata di calore all'anno (proiezione);14,389;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001108;Frassinetto;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001108;Frassinetto;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);1,21;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001108;Frassinetto;quota_80_piu;Residenti con 80 anni e più;9,926470588235293;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001121;Ingria;population_65_plus;Residenti con 65 anni e più;43,18;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001121;Ingria;income_vulnerability;Contribuenti con reddito fino a 15.000 €;18,75;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001121;Ingria;old_building_stock;Edifici residenziali precedenti al 1981;99,23;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -207,6 +219,7 @@
 001121;Ingria;ondate_calore;Giorni di ondata di calore all'anno (proiezione);14,389;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001121;Ingria;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001121;Ingria;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,43;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001121;Ingria;quota_80_piu;Residenti con 80 anni e più;15,909090909090908;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001133;Levone;population_65_plus;Residenti con 65 anni e più;30,04;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001133;Levone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,17;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001133;Levone;old_building_stock;Edifici residenziali precedenti al 1981;96,28;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -223,6 +236,7 @@
 001133;Levone;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,795;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001133;Levone;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001133;Levone;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);1,07;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001133;Levone;quota_80_piu;Residenti con 80 anni e più;9,453781512605042;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001134;Locana;population_65_plus;Residenti con 65 anni e più;37,58;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001134;Locana;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,56;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001134;Locana;old_building_stock;Edifici residenziali precedenti al 1981;82,59;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -239,6 +253,7 @@
 001134;Locana;ondate_calore;Giorni di ondata di calore all'anno (proiezione);9,471;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001134;Locana;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001134;Locana;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);6,5;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001134;Locana;quota_80_piu;Residenti con 80 anni e più;12,1875;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001165;Noasca;population_65_plus;Residenti con 65 anni e più;42,27;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001165;Noasca;income_vulnerability;Contribuenti con reddito fino a 15.000 €;36,26;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001165;Noasca;old_building_stock;Edifici residenziali precedenti al 1981;96,34;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -255,6 +270,7 @@
 001165;Noasca;ondate_calore;Giorni di ondata di calore all'anno (proiezione);7,541;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001165;Noasca;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001165;Noasca;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);2,14;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001165;Noasca;quota_80_piu;Residenti con 80 anni e più;15,463917525773196;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001187;Pertusio;population_65_plus;Residenti con 65 anni e più;26,61;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001187;Pertusio;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,67;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001187;Pertusio;old_building_stock;Edifici residenziali precedenti al 1981;99,45;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -271,6 +287,7 @@
 001187;Pertusio;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001187;Pertusio;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001187;Pertusio;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,57;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001187;Pertusio;quota_80_piu;Residenti con 80 anni e più;7,123655913978495;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001199;Pont Canavese;population_65_plus;Residenti con 65 anni e più;30,66;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001199;Pont Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;24,98;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001199;Pont Canavese;old_building_stock;Edifici residenziali precedenti al 1981;92,09;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -287,6 +304,7 @@
 001199;Pont Canavese;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001199;Pont Canavese;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001199;Pont Canavese;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);11,36;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001199;Pont Canavese;quota_80_piu;Residenti con 80 anni e più;9,181305933046072;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001206;Prascorsano;population_65_plus;Residenti con 65 anni e più;31,63;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001206;Prascorsano;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,94;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001206;Prascorsano;old_building_stock;Edifici residenziali precedenti al 1981;84,55;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -303,6 +321,7 @@
 001206;Prascorsano;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001206;Prascorsano;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001206;Prascorsano;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,43;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001206;Prascorsano;quota_80_piu;Residenti con 80 anni e più;10,204081632653061;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001207;Pratiglione;population_65_plus;Residenti con 65 anni e più;32,21;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001207;Pratiglione;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,96;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001207;Pratiglione;old_building_stock;Edifici residenziali precedenti al 1981;82,14;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -319,6 +338,7 @@
 001207;Pratiglione;ondate_calore;Giorni di ondata di calore all'anno (proiezione);10,681;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001207;Pratiglione;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001207;Pratiglione;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,43;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001207;Pratiglione;quota_80_piu;Residenti con 80 anni e più;8,558558558558559;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001212;Ribordone;population_65_plus;Residenti con 65 anni e più;53,49;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001212;Ribordone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;41,46;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001212;Ribordone;old_building_stock;Edifici residenziali precedenti al 1981;96,31;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -335,6 +355,7 @@
 001212;Ribordone;ondate_calore;Giorni di ondata di calore all'anno (proiezione);10,681;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001212;Ribordone;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001212;Ribordone;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);dato mancante;corse/ora;dato mancante;dato mancante;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001212;Ribordone;quota_80_piu;Residenti con 80 anni e più;23,25581395348837;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001216;Rivara;population_65_plus;Residenti con 65 anni e più;28,21;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001216;Rivara;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,47;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001216;Rivara;old_building_stock;Edifici residenziali precedenti al 1981;80,95;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -351,6 +372,7 @@
 001216;Rivara;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,795;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001216;Rivara;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001216;Rivara;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);2,86;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001216;Rivara;quota_80_piu;Residenti con 80 anni e più;8,508880627839735;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001224;Ronco Canavese;population_65_plus;Residenti con 65 anni e più;28,98;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001224;Ronco Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;43,56;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001224;Ronco Canavese;old_building_stock;Edifici residenziali precedenti al 1981;99,63;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -367,6 +389,7 @@
 001224;Ronco Canavese;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,096;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001224;Ronco Canavese;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001224;Ronco Canavese;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);1,71;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001224;Ronco Canavese;quota_80_piu;Residenti con 80 anni e più;11,488250652741515;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001238;San Colombano Belmonte;population_65_plus;Residenti con 65 anni e più;22,84;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001238;San Colombano Belmonte;income_vulnerability;Contribuenti con reddito fino a 15.000 €;30,22;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001238;San Colombano Belmonte;old_building_stock;Edifici residenziali precedenti al 1981;76,73;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -383,6 +406,7 @@
 001238;San Colombano Belmonte;ondate_calore;Giorni di ondata di calore all'anno (proiezione);12,536;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001238;San Colombano Belmonte;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001238;San Colombano Belmonte;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,29;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001238;San Colombano Belmonte;quota_80_piu;Residenti con 80 anni e più;6,128133704735376;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001267;Sparone;population_65_plus;Residenti con 65 anni e più;30,12;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001267;Sparone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,77;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001267;Sparone;old_building_stock;Edifici residenziali precedenti al 1981;77,71;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -399,6 +423,7 @@
 001267;Sparone;ondate_calore;Giorni di ondata di calore all'anno (proiezione);10,681;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001267;Sparone;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001267;Sparone;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);2,93;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001267;Sparone;quota_80_piu;Residenti con 80 anni e più;11,627906976744185;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001287;Valperga;population_65_plus;Residenti con 65 anni e più;27,44;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001287;Valperga;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,49;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001287;Valperga;old_building_stock;Edifici residenziali precedenti al 1981;92,02;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -415,6 +440,7 @@
 001287;Valperga;ondate_calore;Giorni di ondata di calore all'anno (proiezione);13,909;giorni/anno (proiezione);2030 (media 30 anni);sì;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001287;Valperga;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001287;Valperga;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);2,93;corse/ora;2026-01-07;no;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001287;Valperga;quota_80_piu;Residenti con 80 anni e più;8,431306684581793;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
 001288;Valprato Soana;population_65_plus;Residenti con 65 anni e più;28,41;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001288;Valprato Soana;income_vulnerability;Contribuenti con reddito fino a 15.000 €;37,93;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish
 001288;Valprato Soana;old_building_stock;Edifici residenziali precedenti al 1981;90,25;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish
@@ -431,3 +457,4 @@
 001288;Valprato Soana;ondate_calore;Giorni di ondata di calore all'anno (proiezione);9,842;giorni/anno (proiezione);2030 (media 30 anni);no;soglia ≥ 13,91 giorni/anno (proiezione);fonte aperta: ondate-calore-freddo;bozza tecnica · technical_draft_do_not_publish
 001288;Valprato Soana;ATA;Comune ad alta tensione abitativa (CIPE 2003);No;;2003;no;segnale se: Sì (nell'elenco ATA);fonte aperta: tensione-abitativa;bozza tecnica · technical_draft_do_not_publish
 001288;Valprato Soana;H28;Corse di autobus all'ora in un giorno feriale (06:00-20:00);0,21;corse/ora;2026-01-07;sì;soglia ≤ 0,57 corse/ora;fonte aperta: frequenza-bus;bozza tecnica · technical_draft_do_not_publish
+001288;Valprato Soana;quota_80_piu;Residenti con 80 anni e più;13,636363636363635;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish
