@@ -36,7 +36,8 @@ BUILTIN_HELP = {
 }
 # BUILTIN commands that write a "preview" block like the `fonte_*` modules, so `epah decisioni`
 # and the atlas can use them: {command: folder prefix in work/fonti}.
-DECIDABLE_BUILTIN = {"frequenza-bus": "frequenza-bus"}
+DECIDABLE_BUILTIN = {"frequenza-bus": "frequenza-bus", "gas": "gas", "fermate-1km": "distanza-fermate",
+                     "istat-famiglie": "istat-famiglie"}
 PREFIX, SUFFIX = "fonte_", "_v0_5"
 PACKAGE_DIR = Path(__file__).resolve().parent
 

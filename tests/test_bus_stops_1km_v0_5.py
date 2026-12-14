@@ -184,8 +184,9 @@ def test_cli_and_dashboard_preview_for_27_municipalities(tmp_path, capsys):
     text = capsys.readouterr().out
     assert "NON PUBBLICARE" in text and "non misura la povertà energetica" in text
     item = load_previews(tmp_path / "fonti")["by_code"][codes[0]][0]
-    assert item["id"] == "H27_1km" and item["value"] == "50,0 %" and item["flag"] is False
-    assert item["detail"] == "300 su 600 residenti; 2 su 3 sezioni"
+    # Residents BEYOND 1 km (maintainer decision 2026-12-14), read through the "preview" block.
+    assert item["id"] == "H27" and item["value"] == "50,0 %" and item["flag"] is False
+    assert item["detail"] == "300 su 600 residenti oltre 1 km; 1 su 3 sezioni"
     assert "non misura la povertà energetica" in item["note"] and "linea retta" in item["note"]
     assert json.loads((out / "manifest.json").read_text())["coverage"] == "27/27"
 

@@ -12,6 +12,8 @@ tabella per Comune e manifest SHA-256. Stato sempre `technical_draft_do_not_publ
 uv run --locked epah fonti istat-famiglie
 ```
 
+**Atlante (decisione del manutentore, 14/12/2026).** Entra solo `H32_1`, quota di famiglie di una sola persona, come **contesto** (nell'atlante, non nella pagina Segnali): non indica l'età, non sono necessariamente anziani soli. La tabella ha in testa le colonne mostrate `H32_1_*` e `H32_5_*` e il manifest il blocco `preview`; approvata solo la voce `H32_1`, la quota di famiglie di 5 o più componenti esce anche dalla Dashboard per Comune. Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la Dashboard per Comune le mostra ancora come prima, l'atlante no; rilanciare il comando.
+
 | Voce | Contenuto |
 | --- | --- |
 | Fonte | ISTAT, Censimento permanente, dataflow `DF_DCSS_FAMIGLIE_TV_1` (SDMX) |
@@ -45,6 +47,8 @@ uv run --locked epah fonti istat-famiglie --structure-file struttura.xml --data-
 ```powershell
 uv run --locked epah fonti gas
 ```
+
+**Atlante (decisione del manutentore, 14/12/2026).** Entra solo `H12`, la rete gas, **a categorie**: «Presente» (distributore indicato), «Comune non in gas» (dichiarato dalla fonte regionale), «Non indicato dalla fonte». Un Comune assente dalla fonte è **dato mancante**, non una categoria. Segnale solo per «Comune non in gas». Il consumo domestico (`H06_gas`) resta fuori finché le unità non sono verificate e, approvata solo `H12`, esce anche dalla Dashboard per Comune. Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la Dashboard per Comune le mostra ancora come prima, l'atlante no; rilanciare il comando.
 
 | Voce | Contenuto |
 | --- | --- |
@@ -154,6 +158,8 @@ scaricati; `--installa` copia in `work/dati-reali/abitazioni` solo se vuota.
 "Non occupate da residenti" **non** significa sfitte né seconde case.
 
 ## H27: residenti entro 1 km da una fermata (sezioni di censimento)
+
+**Atlante (decisione del manutentore, 14/12/2026).** Il valore mostrato è la quota di residenti **oltre** 1 km (`H27_valore`, es. `25,0 %`), come la formula del manuale EPAH, verso `higher`. Le colonne `entro 1 km` restano nella tabella. Un Comune senza residenti nelle sezioni è dato mancante. La cartella si chiama `distanza-fermate-*` (`DECIDABLE_BUILTIN`: `fermate-1km` → `distanza-fermate`). Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la Dashboard per Comune le mostra ancora come prima, l'atlante no; rilanciare il comando.
 
 ```powershell
 uv run --locked epah fonti fermate          # prima, se non c'è già una run fermate-*
