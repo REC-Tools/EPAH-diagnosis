@@ -305,3 +305,21 @@ def test_h28_is_decidable_and_enters_the_atlas_without_zeros(tmp_path):
     assert "001003" not in values["H28"]                                 # missing, never zero
     assert evidence["H28"]["decision_fingerprint"] == "coincide"
     assert "H28" not in {m["id"] for m in missing}
+
+
+def test_folders_without_preview_block_still_reach_the_dashboard_once(tmp_path):
+    """Runs made before 2026-12-14 have no "preview" block: shown as before, never twice."""
+    from epah_diagnosis.online_previews_v0_5 import load_previews
+    fonti = tmp_path / "fonti"
+    old = fonti / "frequenza-bus-20260101-000000"
+    freq.build(old, gtfs=[gtfs(tmp_path / "f.zip")], boundaries=boundaries(tmp_path), registry=registry(tmp_path),
+               now=NOW)
+    manifest = json.loads((old / "manifest.json").read_text(encoding="utf-8"))
+    del manifest["preview"]
+    (old / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    [card] = [i for i in load_previews(fonti, None)["by_code"]["001001"] if i["id"] == "H28"]
+    assert card["value"] == "9 partenze"                                 # legacy card
+    freq.build(fonti / "frequenza-bus-20260102-000000", gtfs=[gtfs(tmp_path / "g.zip")],
+               boundaries=boundaries(tmp_path), registry=registry(tmp_path), now=NOW)
+    cards = [i for i in load_previews(fonti, None)["by_code"]["001001"] if i["id"] == "H28"]
+    assert [c["value"] for c in cards] == ["0,64 corse/ora"]             # new block only, no duplicate

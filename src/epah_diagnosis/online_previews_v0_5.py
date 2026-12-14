@@ -44,6 +44,16 @@ def _num(text: str) -> str:
     return text.replace(".", ",") if text else ""
 
 
+def _has_preview(fonti_dir: Path, prefix: str) -> bool:
+    """True when a complete `<prefisso>-*` folder declares the "preview" block read by _generic."""
+    for folder in fonti_dir.iterdir():
+        if folder.is_dir() and folder.name.startswith(prefix + "-"):
+            preview = (_manifest(folder) or {}).get("preview")
+            if isinstance(preview, dict) and preview.get("prefix") == prefix and preview.get("complete") is True:
+                return True
+    return False
+
+
 def _source(folder: Path, table: str, label: str, year: str) -> dict:
     return {"label": label, "folder": folder.name, "table": table, "year": year,
             "sha256": hashlib.sha256((folder / table).read_bytes()).hexdigest()}
@@ -147,7 +157,30 @@ def load_previews(fonti_dir: Path | None, decisions_path: Path | None = DECISION
                            f"{row['sezioni_entro_1km']} su {row['sezioni']} sezioni",
                  "year": row.get("anno_popolazione", ""), "source": label, "flag": empty,
                  "note": caveat})
-    # H28 (frequenza-bus) writes a "preview" block since 2026-12-14: read by _generic below.
+    # Folders written before 2026-12-14 have no "preview" block: shown as before, unless a newer
+    # folder with the block exists (then _generic below shows it, no duplicate card).
+    freq = None if _has_preview(fonti_dir, "frequenza-bus") else _latest(fonti_dir, "frequenza-bus", "frequenza_bus_per_comune.csv",
+                   lambda m: bool(m.get("coverage")) and m["coverage"].split("/")[0] == m["coverage"].split("/")[-1])
+    if freq:
+        folder, manifest = freq
+        label = "Regione Piemonte, Servizio programmato del TPL (GTFS autobus)"
+        sources.append(_source(folder, "frequenza_bus_per_comune.csv", label,
+                               manifest.get("definizione", {}).get("giorno", "")[:4]))
+        caveat = ("Indicatore descrittivo di accessibilità, non misura la povertà energetica. "
+                  "Anteprima candidata (H28): un solo giorno feriale tipo, orario programmato, entrambi i sensi.")
+        notes = {"nessuna_fermata_nel_feed": "Nessuna fermata nel feed: non dimostra l'assenza di servizio. ",
+                 "fermate_senza_corse_nel_giorno": "Fermate presenti ma nessuna partenza nel giorno tipo. "}
+        for code, row in _rows(folder / "frequenza_bus_per_comune.csv").items():
+            flag = row["esito"] != "servizio_nel_feed" or row.get("possibile_doppio_conteggio") == "True"
+            extra = "Più feed con corse: possibile doppio conteggio. " if row.get("possibile_doppio_conteggio") == "True" else ""
+            by_code.setdefault(code, []).append(
+                {"id": "H28", "label": "Partenze di autobus in un giorno feriale (06:00-20:00)",
+                 "value": f"{row['corse_giorno']} partenze",
+                 "detail": f"{_num(row['corse_per_ora_fascia'])} all'ora su {row['ore_fascia']} ore; "
+                           f"{row['linee']} linee; {row['fermate_servite']} fermate servite su "
+                           f"{row['fermate_nel_comune']}; giorno {row['giorno']}",
+                 "year": row["giorno"][:4], "source": label, "flag": flag,
+                 "note": notes.get(row["esito"], "") + extra + caveat})
     decisions = {}
     if decisions_path is not None:
         from .decisioni_indicatori_v0_5 import decisions_by_prefix
