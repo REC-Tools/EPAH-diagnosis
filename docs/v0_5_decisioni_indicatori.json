@@ -570,6 +570,29 @@
         "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
         "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
       ]
+    },
+    {
+      "indicatore": "anziani-80",
+      "decisione": "approvato",
+      "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
+      "voci_approvate": [
+        "quota_80_piu"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "anziani-80-20261214-151122",
+        "tabella_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Forte sovrapposizione con la quota 65+.",
+        "POSAS 2026 è una stima provvisoria ISTAT.",
+        "Descrittore demografico: non misura la povertà energetica."
+      ]
     }
   ]
 }
