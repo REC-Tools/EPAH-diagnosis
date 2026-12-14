@@ -85,6 +85,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti gas` | Rete gas presente o "Comune non in gas"; consumo domestico per famiglia (Regione Piemonte) |
 | `epah fonti fermate` | Fermate autobus per Comune (registro regionale TPL) |
 | `epah fonti frequenza-bus` | **H28**, corse di autobus all'ora in un giorno feriale 06:00-20:00 per Comune (GTFS regionale): descrittiva, nell'atlante dal 14/12/2026; senza partenze nel feed = dato mancante |
+| `epah fonti redditi-mef` | Reddito complessivo medio per contribuente e quota del reddito da pensioni per Comune (MEF IRPEF, anno d'imposta 2024); `--file` per uno ZIP già scaricato |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
 

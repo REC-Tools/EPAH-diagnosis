@@ -257,6 +257,28 @@ scolastico, o anche sabato e festivo); se contare entrambi i sensi o solo
 l'andata; soglia di "servizio utile"; uso del feed GTT urbano/suburbano e
 chiarimento della licenza; gestione del doppio conteggio tra feed.
 
+## Redditi MEF: reddito medio e quota da pensioni (nell'atlante dal 14/12/2026)
+
+```powershell
+uv run --locked epah fonti redditi-mef
+uv run --locked epah fonti redditi-mef --file Redditi_e_principali_variabili_IRPEF_su_base_comunale_CSV_2024.zip
+```
+
+Dallo stesso file comunale MEF già usato per `income_vulnerability` (proposte 2 e 3 della issue #292):
+
+| Voce | Definizione | Verso |
+| --- | --- | --- |
+| `reddito_medio` | `Reddito complessivo - Ammontare in euro` / `Reddito complessivo - Frequenza` (€ per contribuente) | `lower` |
+| `quota_reddito_pensione` | `Reddito da pensione - Ammontare in euro` / `Reddito complessivo - Ammontare in euro` (%) | `contesto` |
+
+Decisione del manutentore del 14/12/2026. Non misurano la povertà energetica; solo redditi dichiarati
+(esclusi i redditi sotto soglia e le pensioni esenti). Il reddito medio si sovrappone a
+`income_vulnerability`, la quota da pensioni alla quota 65+. Con meno di 100 contribuenti il valore è
+segnalato come instabile. Un Comune assente dal file o con una cella vuota è dato mancante, mai zero.
+**I nomi delle colonne non sono ancora stati verificati su un file reale:** se una colonna manca il
+comando si ferma (`BLOCKED`) ed elenca le colonne del file, senza indovinare. Licenza CC BY 3.0 IT da
+verificare sulla pagina dell'anno scaricato.
+
 ## Prossime fonti candidate
 
 Griglie climatiche ARPA per H03/H04. Ciascuna in

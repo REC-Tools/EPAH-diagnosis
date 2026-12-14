@@ -21,6 +21,8 @@
     "H28": {"verso": "lower", "nota": "corse di autobus all'ora: poche corse = lato meno favorevole (decisione 2026-12-14)"},
     "H12": {"verso": "categoria", "categorie": ["Comune non in gas"], "nota": "Comune dichiarato non in gas dalla fonte regionale (decisione 2026-12-14)"},
     "H27": {"verso": "higher", "nota": "residenti oltre 1 km da una fermata, come la formula del manuale EPAH (decisione 2026-12-14)"},
-    "H32_1": {"verso": "contesto", "nota": "famiglie di una persona: non necessariamente anziani soli (decisione 2026-12-14)"}
+    "H32_1": {"verso": "contesto", "nota": "famiglie di una persona: non necessariamente anziani soli (decisione 2026-12-14)"},
+    "reddito_medio": {"verso": "lower", "nota": "reddito complessivo medio per contribuente: valori bassi = lato meno favorevole (decisione 2026-12-14)"},
+    "quota_reddito_pensione": {"verso": "contesto", "nota": "quota del reddito da pensioni: struttura per età più che disagio (decisione 2026-12-14)"}
   }
 }

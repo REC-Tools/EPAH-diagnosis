@@ -49,7 +49,8 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
             if e["origine"] == "chat" and e["data"] == "2026-12-07"}
     assert set(chat) == NEW_SOURCES
     # Sources added after 2026-12-07 are previews without a decision until the maintainer records one.
-    assert set(dec.indicators()) - NEW_SOURCES <= {"anziani-80", "frequenza-bus", "gas", "fermate-1km", "istat-famiglie"}
+    assert set(dec.indicators()) - NEW_SOURCES <= {"anziani-80", "frequenza-bus", "gas", "fermate-1km", "istat-famiglie",
+                                                 "redditi-mef"}
     assert NEW_SOURCES <= set(dec.indicators())
     for name, entry in chat.items():
         assert entry["decisione"] == "approvato"
@@ -64,7 +65,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
     # Every indicator still has a latest decision; decisions recorded later by command
     # carry the fingerprint of the data they approve.
     latest = dec.latest(payload)
-    assert set(latest) == NEW_SOURCES | {"frequenza-bus", "gas", "fermate-1km", "istat-famiglie"}  # chat 2026-12-14
+    assert set(latest) == NEW_SOURCES | {"frequenza-bus", "gas", "fermate-1km", "istat-famiglie", "redditi-mef"}  # chat 2026-12-14
     assert latest["frequenza-bus"]["voci_approvate"] == ["H28"] and latest["frequenza-bus"]["atlante"] is True
     for entry in payload["decisioni"]:
         if entry["origine"] == "comando" and entry["decisione"] == "approvato":
