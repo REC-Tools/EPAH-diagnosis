@@ -177,8 +177,11 @@ def test_preview_card_and_cli_wiring(tmp_path, capsys):
     freq.build(out, gtfs=[gtfs(tmp_path / "f.zip")], boundaries=boundaries(tmp_path), registry=registry(tmp_path), now=NOW)
     previews = load_previews(fonti)
     items = {c: i[0] for c, i in previews["by_code"].items()}
-    assert items["001001"]["id"] == "H28" and items["001001"]["value"] == "9 partenze" and not items["001001"]["flag"]
-    assert items["001003"]["flag"] is True and "non dimostra" in items["001003"]["note"]
+    # Read through the generic "preview" block (no H28-specific dashboard code).
+    assert items["001001"]["id"] == "H28" and items["001001"]["value"] == "0,64 corse/ora"
+    assert not items["001001"]["flag"] and "9 partenze in 14 ore" in items["001001"]["detail"]
+    assert items["001003"]["value"] == "" and items["001003"]["flag"] is True
+    assert "non dimostra" in items["001003"]["note"] and "non vale zero" in items["001003"]["note"]
     assert "non misura la povertà energetica" in items["001001"]["note"]
     assert "frequenza-bus" in update.ONLINE_SOURCES
     assert "frequenza-bus" in cli._HELP_EPILOG
@@ -254,3 +257,51 @@ def test_regional_feed_gives_up_after_repeated_non_zip(tmp_path):
 
     with _pytest.raises(ValueError, match="non è uno ZIP"):
         freq.download_regional(tmp_path / "feed.zip", opener, attempts=2, sleep=lambda s: None)
+
+
+def test_h28_columns_keep_missing_as_missing(tmp_path):
+    manifest = run(tmp_path)
+    rows = table(tmp_path)
+    assert manifest["preview"] == {"prefix": "frequenza-bus", "table": freq.TABLE, "year": "2026", "complete": True,
+                                   "source": "feed.zip", "items": [freq.PREVIEW_ITEM]}
+    assert rows["001001"]["H28_valore"] == "0,64 corse/ora" and rows["001001"]["H28_segnala"] == "False"
+    assert rows["001002"]["H28_valore"] == "0,07 corse/ora"            # 1 departure in 14 hours
+    assert rows["001001"]["H28_anno"] == manifest["definizione"]["giorno"]
+    m3 = rows["001003"]                                                 # no stop in the feed
+    assert m3["H28_valore"] == "" and m3["H28_segnala"] == "True" and "non vale zero" in m3["H28_nota"]
+    assert m3["corse_giorno"] == "0"                                    # raw count kept for the expert
+    assert list(rows["001001"])[:3] == ["codice_istat", "comune", "H28_valore"]
+
+
+def test_h28_two_feeds_flag_possible_double_counting(tmp_path):
+    run(tmp_path, gtfs=[gtfs(tmp_path / "one.zip"), gtfs(tmp_path / "two.zip")])
+    row = table(tmp_path)["001001"]
+    assert row["H28_valore"] == "1,29 corse/ora" and row["H28_segnala"] == "True"
+    assert "possibile doppio conteggio" in row["H28_nota"]
+
+
+def test_h28_is_decidable_and_enters_the_atlas_without_zeros(tmp_path):
+    from epah_diagnosis import decisioni_indicatori_v0_5 as dec
+    from epah_diagnosis.fonti_atlante_v0_6 import atlas_series
+    assert dec.indicators()["frequenza-bus"] == "frequenza-bus"
+    fonti = tmp_path / "fonti"
+    freq.build(fonti / "frequenza-bus-20260102-000000", gtfs=[gtfs(tmp_path / "f.zip")],
+               boundaries=boundaries(tmp_path), registry=registry(tmp_path), now=NOW)
+    preview = dec.latest_preview(fonti, "frequenza-bus")
+    assert preview is not None and preview.table == freq.TABLE
+    register = tmp_path / "decisioni.json"
+    register.write_text(json.dumps({"schema_version": dec.SCHEMA_VERSION, "scientific_approval": False,
+                                    "decisioni": [{
+        "indicatore": "frequenza-bus", "decisione": "approvato", "scelta": "", "voci_approvate": ["H28"],
+        "atlante": True, "approvato_da": "Persona di prova", "ruolo": "manutentore", "data": "2026-12-14",
+        "origine": "comando", "dati_verificati": {"cartella": preview.folder.name, "tabella_sha256": preview.sha256},
+        "note": "", "limiti_aperti": []}]}), encoding="utf-8")
+    names = {"001001": "Comune 001001", "001002": "Comune 001002", "001003": "Comune 001003"}
+    indicators, values, evidence, missing = atlas_series(fonti, register, names)
+    [h28] = [i for i in indicators if i["id"] == "H28"]
+    assert h28["unit"] == "corse/ora" and h28["count"] == 2 and h28["family"] == "Servizi"
+    assert values["H28"]["001001"]["value"] == pytest.approx(0.64)
+    assert values["H28"]["001002"]["value"] == pytest.approx(0.07)
+    assert "001003" not in values["H28"]                                 # missing, never zero
+    assert evidence["H28"]["decision_fingerprint"] == "coincide"
+    assert "H28" not in {m["id"] for m in missing}

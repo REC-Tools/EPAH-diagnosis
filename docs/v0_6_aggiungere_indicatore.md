@@ -15,6 +15,8 @@ acquisiti nel manifest dell'atlante ([dettagli](v0_5_atlante_integrativi.md)).
 1. **Fonte.** Un comando `epah fonti NOME` (un modulo `src/epah_diagnosis/fonte_*_v0_5.py`)
    produce l'anteprima in `work/fonti/`, con le colonne `<id>_valore` per Comune. Nessun dato
    reale nella repo.
+   Un comando originale (`BUILTIN` in `fonti_registry_v0_5.py`) può fare lo stesso se scrive il
+   blocco `preview` nel manifest: va aggiunto a `DECIDABLE_BUILTIN` (esempio: `frequenza-bus`, H28).
 2. **Decisione del manutentore.** `epah decisioni approva NOME` con atlante "sì": la decisione
    finisce nel registro `docs/v0_5_decisioni_indicatori.json`.
 3. **Verso di lettura.** Il manutentore dichiara da che parte sta il lato meno favorevole:

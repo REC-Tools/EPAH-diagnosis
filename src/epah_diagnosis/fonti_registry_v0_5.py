@@ -34,6 +34,9 @@ BUILTIN_HELP = {
     "clima": "H03/H04: gradi-giorno da griglie ARPA NWIOI (online)",
     "frequenza-bus": "H28 candidata: corse bus in un giorno feriale per Comune (GTFS, online)",
 }
+# BUILTIN commands that write a "preview" block like the `fonte_*` modules, so `epah decisioni`
+# and the atlas can use them: {command: folder prefix in work/fonti}.
+DECIDABLE_BUILTIN = {"frequenza-bus": "frequenza-bus"}
 PREFIX, SUFFIX = "fonte_", "_v0_5"
 PACKAGE_DIR = Path(__file__).resolve().parent
 

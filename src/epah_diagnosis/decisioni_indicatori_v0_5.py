@@ -158,8 +158,11 @@ def write(path: Path, payload: dict) -> None:
 # --- indicators and previews ----------------------------------------------------------------------
 
 def indicators(package_dir: Path = fonti_registry.PACKAGE_DIR) -> dict[str, str]:
-    """{comando: prefisso della cartella} for the discovered `epah fonti` modules."""
-    found = {}
+    """{comando: prefisso della cartella} for the discovered `epah fonti` modules.
+
+    Includes the BUILTIN commands that write a "preview" block (`DECIDABLE_BUILTIN`, e.g. H28).
+    """
+    found = dict(fonti_registry.DECIDABLE_BUILTIN)
     for command, module in fonti_registry.discovered(package_dir).items():
         prefix = command
         tree = ast.parse((package_dir / f"{module}.py").read_text(encoding="utf-8"))

@@ -259,6 +259,16 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti urbanizzazione",
       "verso": "contesto"
+    },
+    {
+      "id": "H28",
+      "nome": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
+      "unita": "corse/ora",
+      "gruppo": "Servizi",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti frequenza-bus",
+      "verso": "lower"
     }
   ]
 }
