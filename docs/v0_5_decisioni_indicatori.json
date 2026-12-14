@@ -547,6 +547,29 @@
         "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
         "Popolazione del censimento 2021."
       ]
+    },
+    {
+      "indicatore": "frequenza-bus",
+      "decisione": "approvato",
+      "scelta": "corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante",
+      "voci_approvate": [
+        "H28"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "frequenza-bus-20261214-154012",
+        "tabella_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
+        "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
+        "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
+      ]
     }
   ]
 }
