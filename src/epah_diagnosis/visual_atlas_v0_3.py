@@ -318,7 +318,7 @@ def _make_map(features: dict, metric: Metric, values: dict, output: Path, fmt: s
         ax.autoscale_view()
         ax.set_aspect("equal", adjustable="box")
         ax.set_axis_off()
-        ax.set_title(metric.name, loc="left", fontsize=17, fontweight="semibold", color="#0F2940", pad=17)
+        ax.set_title(metric.name, loc="left", fontsize=17, fontweight="bold", color="#0F2940", pad=17)
         if categorical:
             legend = [Patch(facecolor=SNAI_COLORS[k], label="SNAI " + k) for k in sorted(set(present))]
             ax.legend(handles=legend, loc="upper left", bbox_to_anchor=(0, -.01),
