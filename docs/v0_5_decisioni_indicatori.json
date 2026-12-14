@@ -222,6 +222,26 @@
       },
       "note": "",
       "limiti_aperti": []
+    },
+    {
+      "indicatore": "frequenza-bus",
+      "decisione": "approvato",
+      "scelta": "corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante",
+      "voci_approvate": [
+        "H28"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "H28 tra gli indicatori approvati dall'Unione Montana il 2026-12-09; verso di lettura lower. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
+        "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
+        "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
+      ]
     }
   ]
 }

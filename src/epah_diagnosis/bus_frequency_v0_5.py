@@ -37,7 +37,16 @@ from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
 LABEL = "Indicatore descrittivo di accessibilità, non misura la povertà energetica"
+PREFIX = "frequenza-bus"
 TABLE = "frequenza_bus_per_comune.csv"
+# Displayed value (maintainer decision, 2026-12-14): departures per hour in the 06:00-20:00 window
+# of the representative weekday. A Comune without departures in the feed is a missing value, never
+# zero: the regional feed may not include the contract that serves it.
+PREVIEW_ITEM = {"id": "H28", "label": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
+                "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo "
+                        "giorno feriale tipo, orario programmato, entrambi i sensi di marcia."}
+H28_MISSING = {"nessuna_fermata_nel_feed": "Nessuna fermata nel feed: non dimostra l'assenza di servizio.",
+               "fermate_senza_corse_nel_giorno": "Fermate presenti ma nessuna partenza nel giorno tipo."}
 FEED_TABLE = "frequenza_bus_per_feed.csv"
 
 REGIONAL_FEED = {
@@ -343,6 +352,29 @@ def _file_sha(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def _decimal(value: float) -> str:
+    return f"{value:.2f}".replace(".", ",")
+
+
+def h28_cells(esito: str, corse: int, linee: int, servite: int, fermate: int, day: date,
+              double: bool) -> dict[str, str]:
+    """Display cells `H28_valore`, `_dettaglio`, `_anno`, `_nota`, `_segnala` for one Comune.
+
+    Departures per hour in the window, e.g. "3,57 corse/ora". Without departures in the feed
+    the value is empty (missing, never zero) and flagged.
+    """
+    note = PREVIEW_ITEM["note"]
+    if esito != "servizio_nel_feed":
+        return {"H28_valore": "", "H28_dettaglio": f"{fermate} fermate nel feed, nessuna partenza 06:00-20:00",
+                "H28_anno": day.isoformat(), "H28_nota": f"{H28_MISSING[esito]} Dato mancante: non vale zero. {note}",
+                "H28_segnala": "True"}
+    extra = "Più feed con corse: possibile doppio conteggio. " if double else ""
+    return {"H28_valore": f"{_decimal(corse / WINDOW_HOURS)} corse/ora",
+            "H28_dettaglio": f"{corse} partenze in {WINDOW_HOURS} ore; {linee} linee; {servite} fermate servite "
+                             f"su {fermate}; giorno {day.isoformat()}",
+            "H28_anno": day.isoformat(), "H28_nota": extra + note, "H28_segnala": str(double)}
+
+
 def _write_csv(path: Path, rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
@@ -513,7 +545,9 @@ def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, no
             esito = "fermate_senza_corse_nel_giorno"
         else:
             esito = "nessuna_fermata_nel_feed"
-        table.append({"codice_istat": code, "comune": name, "fermate_nel_comune": in_municipality,
+        table.append({"codice_istat": code, "comune": name,
+                      **h28_cells(esito, corse, len(routes), len(stops), in_municipality, chosen, flags_feed > 1),
+                      "fermate_nel_comune": in_municipality,
                       "fermate_servite": len(stops), "linee": len(routes), "corse_giorno": corse,
                       "ore_fascia": WINDOW_HOURS, "corse_per_ora_fascia": f"{corse / WINDOW_HOURS:.2f}",
                       "orari_mancanti": missing_time, "feed_con_corse": flags_feed,
@@ -561,7 +595,11 @@ def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, no
                    "il feed programmato non è il servizio effettuato"],
         "created_at_utc": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
         "tabella_sha256": hashlib.sha256((out_dir / TABLE).read_bytes()).hexdigest(),
-        "scientific_approval": False, "publication_allowed": False, "no_ranking": True}
+        "scientific_approval": False, "publication_allowed": False, "no_ranking": True,
+        # Same block as the `fonte_*` commands: Dashboard per Comune, `epah decisioni` and the atlas
+        # read H28 from the `H28_*` columns without code specific to this source.
+        "preview": {"prefix": PREFIX, "table": TABLE, "year": str(chosen.year), "complete": True,
+                    "source": "; ".join(label for label, _, _ in sources), "items": [PREVIEW_ITEM]}}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                                            encoding="utf-8")
     return manifest

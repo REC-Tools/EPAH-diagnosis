@@ -17,6 +17,7 @@
     "ondate_freddo": {"verso": "higher", "nota": "giorni di ondata di freddo (proiezione)"},
     "ATA": {"verso": "categoria", "categorie": ["Sì (nell'elenco ATA)"], "nota": "Comune ad alta tensione abitativa"},
     "ADA": {"verso": "contesto", "nota": "classi di disagio abitativo"},
-    "degurba": {"verso": "contesto", "nota": "grado di urbanizzazione"}
+    "degurba": {"verso": "contesto", "nota": "grado di urbanizzazione"},
+    "H28": {"verso": "lower", "nota": "corse di autobus all'ora: poche corse = lato meno favorevole (decisione 2026-12-14)"}
   }
 }
