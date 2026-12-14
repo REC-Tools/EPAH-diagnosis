@@ -500,6 +500,30 @@
         "Non indica l'età: non sono necessariamente anziani soli.",
         "Con meno di 100 famiglie la percentuale è fragile."
       ]
+    },
+    {
+      "indicatore": "redditi-mef",
+      "decisione": "approvato",
+      "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+      "voci_approvate": [
+        "reddito_medio",
+        "quota_reddito_pensione"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "redditi-mef-20261214-154042",
+        "tabella_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
+        "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+        "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+      ]
     }
   ]
 }
