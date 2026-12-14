@@ -132,7 +132,7 @@ def render(features: list[dict], out: Path) -> list[dict]:
                                              linewidth=0.65))
             x, y = interior_label_point(feature["geometry"], transformer)
             map_axis.text(x, y, str(pos), ha="center", va="center", fontsize=7,
-                          fontweight="semibold", color="#102a41", zorder=3,
+                          fontweight="bold", color="#102a41", zorder=3,
                           bbox={"boxstyle": "circle,pad=0.21", "facecolor": "#ffffff",
                                 "edgecolor": "#6b8593", "linewidth": 0.5})
             labels.append({"index": pos, "municipality": name, "municipality_code": code})
@@ -161,7 +161,7 @@ def render(features: list[dict], out: Path) -> list[dict]:
             index_axis.text(0, 0.985 - (item["index"] - 1) * 0.0352, line,
                             fontsize=7.6, va="top", color="#243e50")
         fig.text(0.047, 0.92, "I 27 Comuni della Green Community", fontsize=20,
-                 weight="semibold", color="#102a41")
+                 weight="bold", color="#102a41")
         fig.text(0.047, 0.877, "Tavola di orientamento · confini comunali · codici ISTAT",
                  fontsize=10, color="#4f6979")
         fig.text(0.047, 0.047,

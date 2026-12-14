@@ -95,7 +95,7 @@ def _draw_sparse_labels(fig, ax, labels: list[MapLabel]) -> list[str]:
     for item in labels:
         artist = ax.text(
             item.x, item.y, item.name, ha="center", va="center",
-            fontsize=7.5, color=brand.INK, fontweight="semibold", zorder=8,
+            fontsize=7.5, color=brand.INK, fontweight="bold", zorder=8,
             bbox={"boxstyle": "round,pad=0.22", "facecolor": "white",
                   "edgecolor": "none", "alpha": 0.9},
         )
@@ -157,7 +157,7 @@ def render_thematic_map(geography: dict, metric, values: dict,
         ax.set_aspect("equal", adjustable="box")
         ax.set_axis_off()
         ax.set_title(metric.name, loc="left", fontsize=17,
-                     fontweight="semibold", color=brand.INK, pad=17)
+                     fontweight="bold", color=brand.INK, pad=17)
         missing = len(geography["features"]) - len(values)
         missing_patch = Patch(facecolor=brand.MISSING, hatch="///", edgecolor="#FFFFFF",
                               label=f"Dato mancante ({missing})")
