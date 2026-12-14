@@ -113,6 +113,50 @@ def summarize(gas_run: Path, households: Path | None = None) -> tuple[list[dict]
     return table, info
 
 
+PREFIX = "gas"
+TABLE = "gas_per_comune.csv"
+# Preview items (same block as the `fonte_*` commands). H12 enters the atlas as a category, with a
+# signal only for "Comune non in gas" (maintainer decision, 2026-12-14); H06_gas (domestic
+# consumption, units still under review) stays a Dashboard per Comune preview.
+PREVIEW_ITEMS = [
+    {"id": "H12", "label": "Rete gas", "note": "Dalla fonte regionale: il distributore indicato o la dichiarazione "
+                                               "\"COMUNE NON IN GAS\"; uno zero di consumo non prova l'assenza di rete."},
+    {"id": "H06_gas", "label": "Consumo domestico di gas per famiglia",
+     "note": "Unità ancora da verificare nella fonte; non è un consumo energetico totale."},
+]
+NETWORK_TEXT = {"distributore_indicato": ("Presente", "Distributore indicato dalla fonte"),
+                "comune_non_in_gas_secondo_la_fonte": ("Comune non in gas", "Dichiarato dalla fonte regionale"),
+                "nessun_distributore_nella_fonte": ("Non indicato dalla fonte",
+                                                   "La fonte non indica un distributore")}
+
+
+def preview_cells(row: dict) -> dict[str, str]:
+    """`H12_*` and `H06_gas_*` display cells. A Comune absent from the source is missing, never a category."""
+    network = row["rete_gas"]
+    value, detail = NETWORK_TEXT.get(network, ("", "Comune assente dalla fonte"))
+    if row["distributori"]:
+        detail += f": {row['distributori']} (indicato nel {row['anno_distributore']})"
+    note = ("Senza gas il riscaldamento dipende da legna, GPL, gasolio o elettricità."
+            if network == "comune_non_in_gas_secondo_la_fonte" else "")
+    if not value:
+        note = "Dato mancante nella fonte: non vale zero."
+    cells = {"H12_valore": value, "H12_dettaglio": detail,
+             "H12_anno": str(row["anno_distributore"] or row["anno"]), "H12_nota": note,
+             "H12_segnala": str(network in {"nessun_distributore_nella_fonte", "sconosciuto"})}
+    state, per_family = row["stato_consumo_domestico"], row["consumo_domestico_per_famiglia"]
+    if per_family != "":
+        consumption = (f"{per_family} per famiglia",
+                       f"{row['consumo_domestico']} in tutto, famiglie ISTAT {row['anno_famiglie']}")
+    elif state == "source_zero":
+        consumption = ("0", "Consumo domestico pari a zero nella fonte")
+    else:
+        consumption = ("", f"Valore non disponibile ({state or 'assente'})")
+    cells.update({"H06_gas_valore": consumption[0], "H06_gas_dettaglio": consumption[1],
+                  "H06_gas_anno": str(row["anno"]), "H06_gas_nota": PREVIEW_ITEMS[1]["note"],
+                  "H06_gas_segnala": "True"})
+    return cells
+
+
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -140,7 +184,8 @@ def _fill(out_dir: Path, *, gas_run: Path | None, years: list[int] | None, house
         acquire("gas", registry, gas_run, years=years, fetch=fetch, now=clock)
     households = households if households is not None else latest_household_run(root)
     table, info = summarize(gas_run, households)
-    target = out_dir / "gas_per_comune.csv"
+    table = [{"codice_istat": r["codice_istat"], "comune": r["comune"], **preview_cells(r), **r} for r in table]
+    target = out_dir / TABLE
     with target.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(table[0]), lineterminator="\n")
         writer.writeheader()
@@ -157,7 +202,9 @@ def _fill(out_dir: Path, *, gas_run: Path | None, years: list[int] | None, house
                 "created_at_utc": clock.astimezone(timezone.utc).isoformat(timespec="seconds"),
                 "gas_per_comune_sha256": _sha(target),
                 "scientific_approval": False, "publication_allowed": False,
-                "canonical_data_modified": False, "no_ranking": True}
+                "canonical_data_modified": False, "no_ranking": True,
+                "preview": {"prefix": PREFIX, "table": TABLE, "year": str(info["year"]), "complete": True,
+                            "source": "Regione Piemonte, consumi gas per Comune", "items": PREVIEW_ITEMS}}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                                            encoding="utf-8")
     return manifest

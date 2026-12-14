@@ -12,6 +12,8 @@ tabella per Comune e manifest SHA-256. Stato sempre `technical_draft_do_not_publ
 uv run --locked epah fonti istat-famiglie
 ```
 
+**Atlante (decisione del manutentore, 14/12/2026).** Entra solo `H32_1`, quota di famiglie di una sola persona, come **contesto** (nell'atlante, non nella pagina Segnali): non indica l'età, non sono necessariamente anziani soli. La tabella ha in testa le colonne mostrate `H32_1_*` e `H32_5_*` e il manifest il blocco `preview`; approvata solo la voce `H32_1`, la quota di famiglie di 5 o più componenti esce anche dalla Dashboard per Comune. Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la Dashboard per Comune le mostra ancora come prima, l'atlante no; rilanciare il comando.
+
 | Voce | Contenuto |
 | --- | --- |
 | Fonte | ISTAT, Censimento permanente, dataflow `DF_DCSS_FAMIGLIE_TV_1` (SDMX) |
@@ -45,6 +47,8 @@ uv run --locked epah fonti istat-famiglie --structure-file struttura.xml --data-
 ```powershell
 uv run --locked epah fonti gas
 ```
+
+**Atlante (decisione del manutentore, 14/12/2026).** Entra solo `H12`, la rete gas, **a categorie**: «Presente» (distributore indicato), «Comune non in gas» (dichiarato dalla fonte regionale), «Non indicato dalla fonte». Un Comune assente dalla fonte è **dato mancante**, non una categoria. Segnale solo per «Comune non in gas». Il consumo domestico (`H06_gas`) resta fuori finché le unità non sono verificate e, approvata solo `H12`, esce anche dalla Dashboard per Comune. Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la Dashboard per Comune le mostra ancora come prima, l'atlante no; rilanciare il comando.
 
 | Voce | Contenuto |
 | --- | --- |
@@ -155,6 +159,8 @@ scaricati; `--installa` copia in `work/dati-reali/abitazioni` solo se vuota.
 
 ## H27: residenti entro 1 km da una fermata (sezioni di censimento)
 
+**Atlante (decisione del manutentore, 14/12/2026).** Il valore mostrato è la quota di residenti **oltre** 1 km (`H27_valore`, es. `25,0 %`), come la formula del manuale EPAH, verso `higher`. Le colonne `entro 1 km` restano nella tabella. Un Comune senza residenti nelle sezioni è dato mancante. La cartella si chiama `distanza-fermate-*` (`DECIDABLE_BUILTIN`: `fermate-1km` → `distanza-fermate`). Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la Dashboard per Comune le mostra ancora come prima, l'atlante no; rilanciare il comando.
+
 ```powershell
 uv run --locked epah fonti fermate          # prima, se non c'è già una run fermate-*
 uv run --locked epah fonti fermate-1km
@@ -227,7 +233,7 @@ dall'Unione Montana il 9/12/2026.
 | Assegnazione | Punto in poligono delle coordinate della fermata sui confini dei 27 Comuni (`municipality_profile.geojson` del bundle pilota in `work/dati-reali/pilota/`, o `--confini`). Solo libreria standard: nessuna nuova dipendenza |
 | Conteggio | Una partenza = riga di `stop_times` di una corsa autobus (`route_type` 3, 11, 200-299, 700-799, 800) con orario di partenza in `[06:00, 20:00)`. Sono esclusi l'ultima fermata di ogni corsa, le fermate senza salita (`pickup_type=1`) e i doppioni (stessa linea, senso, fermata e orario). Entrambi i sensi di marcia |
 | Tabelle | `frequenza_bus_per_comune.csv`: colonne mostrate `H28_valore` (es. `0,64 corse/ora`, vuota senza partenze), `H28_dettaglio`, `H28_anno` (giorno tipo), `H28_nota`, `H28_segnala`; poi `corse_giorno` (numeratore), `ore_fascia` = 14 (denominatore), `corse_per_ora_fascia`, `linee`, `fermate_servite`, `fermate_nel_comune`, `orari_mancanti`, `esito`; `frequenza_bus_per_feed.csv`: lo stesso per feed. Manifest con URL, `feed_info`, SHA-256, giorno scelto e giorni scartati. Cartella `work/fonti/frequenza-bus-*`, scritta in staging e pubblicata solo se completa |
-| Atlante e dashboard | Il manifest ha il blocco `preview` delle fonti `fonte_*`: `frequenza-bus` compare in `epah decisioni` (`DECIDABLE_BUILTIN` in `fonti_registry_v0_5.py`) e, approvato con atlante sì, entra nell'atlante dopo gli altri indicatori da fonti aperte (`config/atlas_indicators.json`). Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: rilanciare `epah fonti frequenza-bus`. Nella Dashboard per Comune la scheda dice «Indicatore descrittivo di accessibilità, non misura la povertà energetica» |
+| Atlante e dashboard | Il manifest ha il blocco `preview` delle fonti `fonte_*`: `frequenza-bus` compare in `epah decisioni` (`DECIDABLE_BUILTIN` in `fonti_registry_v0_5.py`) e, approvato con atlante sì, entra nell'atlante dopo gli altri indicatori da fonti aperte (`config/atlas_indicators.json`). Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la dashboard le mostra ancora come prima (partenze nel giorno), l'atlante no; rilanciare `epah fonti frequenza-bus`. Nella Dashboard per Comune la scheda dice «Indicatore descrittivo di accessibilità, non misura la povertà energetica» |
 
 **Zeri.** Uno zero è un vero zero solo se il feed copre l'area. `esito` distingue
 `servizio_nel_feed`, `fermate_senza_corse_nel_giorno` e `nessuna_fermata_nel_feed`:

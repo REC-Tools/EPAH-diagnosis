@@ -241,6 +241,39 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+PREFIX = "istat-famiglie"
+TABLE = "famiglie_per_comune.csv"
+# Preview items (same block as the `fonte_*` commands). H32_1 enters the atlas as context
+# (maintainer decision, 2026-12-14); H32_5 stays a Dashboard per Comune preview.
+PREVIEW_ITEMS = [
+    {"id": "H32_1", "label": "Famiglie di una sola persona",
+     "note": "Non indica l'età: non sono necessariamente anziani soli."},
+    {"id": "H32_5", "label": "Famiglie di 5 o più componenti", "note": ""},
+]
+
+
+def _decimal_pct(text: str) -> str:
+    return f"{float(text):.1f}".replace(".", ",") + " %"
+
+
+def preview_cells(row: dict) -> dict[str, str]:
+    """`H32_1_*` and `H32_5_*` display cells; a missing share stays empty (never zero)."""
+    small = "Meno di 100 famiglie: percentuale fragile. " if row["denominatore_piccolo"] else ""
+    rebuilt = f"Zeri ricostruiti da ISTAT: {row['zeri_ricostruiti']}. " if row["zeri_ricostruiti"] else ""
+    cells = {}
+    for iid, share, count, extra in (("H32_1", "quota_1_componente_pct", "famiglie_1_componente",
+                                      "Non indica l'età: non sono necessariamente anziani soli."),
+                                     ("H32_5", "quota_5_e_piu_pct", "famiglie_5_e_piu_componenti", rebuilt)):
+        present = row[share] not in (None, "")
+        cells.update({
+            f"{iid}_valore": _decimal_pct(row[share]) if present else "",
+            f"{iid}_dettaglio": f"{row[count]} su {row['famiglie_totali']} famiglie" if present else "",
+            f"{iid}_anno": str(row["anno"] or ""),
+            f"{iid}_nota": (small + extra) if present else "Dato mancante nella fonte: non vale zero.",
+            f"{iid}_segnala": str(bool(small) or not present)})
+    return cells
+
+
 def default_out_dir(now: datetime | None = None, *, root: Path = ROOT) -> Path:
     return root / "work" / "fonti" / f"istat-famiglie-{(now or datetime.now()):%Y%m%d-%H%M%S}"
 
@@ -281,8 +314,10 @@ def acquire(out_dir: Path, *, registry_path: Path = ROOT / "data/municipalities.
                                            "labels": labels})
             _publish(work, out_dir)
             raise
+        table = [{"codice_istat": r["codice_istat"], "comune": r["comune"], **preview_cells(r), **r}
+                 for r in table]
         fields = list(table[0])
-        with (work / "famiglie_per_comune.csv").open("w", encoding="utf-8", newline="") as stream:
+        with (work / TABLE).open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             writer.writerows(table)
@@ -298,7 +333,10 @@ def acquire(out_dir: Path, *, registry_path: Path = ROOT / "data/municipalities.
                     "registry_sha256": _sha(registry_path),
                     "files_sha256": {p.name: _sha(p) for p in sorted(work.iterdir())},
                     "scientific_approval": False, "publication_allowed": False,
-                    "canonical_data_modified": False, "no_ranking": True}
+                    "canonical_data_modified": False, "no_ranking": True,
+                    "preview": {"prefix": PREFIX, "table": TABLE, "year": str(codebook["year"]),
+                                "source": "ISTAT, Censimento permanente (famiglie per numero di componenti)",
+                                "complete": coverage == len(table), "items": PREVIEW_ITEMS}}
         _json(work / "manifest.json", manifest)
         _publish(work, out_dir)
     return manifest

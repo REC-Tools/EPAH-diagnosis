@@ -47,6 +47,26 @@ MAX_ZIP_BYTES = 800 * 1024 * 1024
 MAX_MEMBER_BYTES = 1024 * 1024 * 1024
 STOP_LAYER = "FermateGomma"
 TABLE = "fermate_entro_1km_per_comune.csv"
+PREFIX = "distanza-fermate"
+# Displayed value (maintainer decision, 2026-12-14): share of residents BEYOND 1 km, as the EPAH
+# handbook formula ("persons living more than 1 km from the nearest station"); reading direction higher.
+PREVIEW_ITEM = {"id": "H27", "label": "Residenti oltre 1 km da una fermata autobus",
+                "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in "
+                        "linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza "
+                        "del servizio."}
+
+
+def h27_cells(p: int, p_in: int, s: int, s_in: int) -> dict[str, str]:
+    """`H27_*` display cells: share of residents beyond 1 km; no population = missing, never zero."""
+    note = PREVIEW_ITEM["note"]
+    if not p:
+        return {"H27_valore": "", "H27_dettaglio": f"{s} sezioni senza residenti nel censimento",
+                "H27_anno": SECTIONS_YEAR, "H27_nota": "Dato mancante: non vale zero. " + note,
+                "H27_segnala": "True"}
+    beyond = f"{100 * (p - p_in) / p:.1f}".replace(".", ",")
+    return {"H27_valore": f"{beyond} %",
+            "H27_dettaglio": f"{p - p_in} su {p} residenti oltre 1 km; {s - s_in} su {s} sezioni",
+            "H27_anno": SECTIONS_YEAR, "H27_nota": note, "H27_segnala": "False"}
 SECTION_TABLE = "sezioni_distanza_fermate.csv"
 
 
@@ -346,7 +366,8 @@ def evaluate(sections: list[dict], index: StopIndex, registry: dict[str, str]) -
     table = []
     for code, b in sorted(per.items()):
         table.append({
-            "codice_istat": code, "comune": registry[code], "sezioni": b["s"],
+            "codice_istat": code, "comune": registry[code], **h27_cells(b["p"], b["p_in"], b["s"], b["s_in"]),
+            "sezioni": b["s"],
             "sezioni_entro_1km": b["s_in"], "popolazione": b["p"], "popolazione_entro_1km": b["p_in"],
             "quota_popolazione_entro_1km_pct": f"{100 * b['p_in'] / b['p']:.1f}" if b["p"] else "",
             "quota_sezioni_entro_1km_pct": f"{100 * b['s_in'] / b['s']:.1f}",
@@ -462,7 +483,10 @@ def _fill(out_dir: Path, *, stops_run, pages, archive, registry, assume_srs, ope
                    "fermate oltre il confine regionale non sono nel registro: effetto di bordo possibile"],
         "created_at_utc": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
         "tabella_sha256": _sha((out_dir / TABLE).read_bytes()),
-        "scientific_approval": False, "publication_allowed": False, "no_ranking": True}
+        "scientific_approval": False, "publication_allowed": False, "no_ranking": True,
+        "preview": {"prefix": PREFIX, "table": TABLE, "year": SECTIONS_YEAR, "complete": len(table) == len(names),
+                    "source": "Regione Piemonte (fermate TPL) e ISTAT (sezioni di censimento 2021)",
+                    "items": [PREVIEW_ITEM]}}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                                            encoding="utf-8")
     return manifest
