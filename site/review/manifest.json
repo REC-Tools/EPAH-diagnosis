@@ -4,22 +4,22 @@
   "publication_allowed": false,
   "scientific_approval": false,
   "municipalities": 27,
-  "indicator_slots": 24,
+  "indicator_slots": 25,
   "reference_atlas_sha256": {
-    "atlas_data.json": "66695f14df5662a1e0aef6f4cbff1154460c93e2904ac771a51ee53053fa58a8",
-    "atlas_manifest.json": "bb2e911f75ddc77d989c932eaf78160cc1a0ae46d0ba0940d639c59ef4306b83",
+    "atlas_data.json": "b513ba2e5e29b95c549f3cb92d22999c4ac1b4f614a14e2e93b84cb2c56e3bb4",
+    "atlas_manifest.json": "b7d96d9bc29407d3d466faa3bb21bc8109864e870e339eec0b90cade56d07d7b",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
-    "catalogo_editoriale.json": "adbc0ee1b36f7ad33661bfbb35b8cb4a6ecfb517dbd4c1a07f334304aadbb951",
-    "evidence_ledger.html": "b466603495290323f689be0081118b339aac5b6cdb739899c7a58050f53d659f",
-    "evidence_ledger.json": "96e0397b1d8798b3dce824e0c04835a59afd2e81b950d833f50b41dfe092a2df",
-    "indicator_review_template.csv": "c1d822e72bcfdccd421679adebfb05f7f9b2ff712203e04dc0686eb89b81454f",
-    "metadata.json": "c72494710a5b65f99cf15593468e761ea92ab7d6c57292137836f02d9d6466f5",
-    "observations.csv": "b81328a6028fd49cd45f79f632fd6a70975d782e0bb8059b5f405e2c34201a62",
-    "observations_manifest.json": "777114c51f4a3e1302288996b433c42ebf02792473c7728f1215890522b6a5aa",
-    "README_REVIEW.txt": "3d685be64a088dbc1e764f413e7d090cc06aec393e4b31cd1f25a0fdefa6abd4",
-    "review.html": "835e87db175ca78cec3b396979105e233c876370e54a3affd36b9276a88c771e",
-    "review.pdf": "bdf4f58201c20fc2bc098204c11bf99918054d738743668b728f9a85123b564f"
+    "catalogo_editoriale.json": "f7674f2a993a4b0a6e7c9a63104dc60b19c3ff10e9aa1e6286d8ecd3804c1248",
+    "evidence_ledger.html": "bf25ad8cfbb054e97b7469bc85bd8071f93b6b21cf2c955baf133ab252551c82",
+    "evidence_ledger.json": "bacad504a9b019ea3ab36628c75701c75982c8be5f68d7242e440f80476ff5f9",
+    "indicator_review_template.csv": "a7f3617f9c8e2e9ac0834906a710675623f9796766347b4256e6a8ac061b409a",
+    "metadata.json": "cb628fbf3e9c2109666d69802beb75d566f7d7ab2added9f8d4d99b262ece88f",
+    "observations.csv": "d5d044b574416f04519ba483df917730202eb7aeb9e6da67d944b69583d91998",
+    "observations_manifest.json": "307cf7fceef5a06ad0bc87aef81c627aa36ae29780fe74710971bc544e9d03e7",
+    "README_REVIEW.txt": "0505cf5d9bd12cb7adbdcc634a466fe1828073f7b7cb4a7f905d65926cfd5b2e",
+    "review.html": "b11d2225a439dee1af58bd7e66b2af452af284cee82f84af10304a7ebb27559c",
+    "review.pdf": "4f0d7ca140ebe9fda081991303f2ad80ab58d32247135bfdcbe63b185d7dd5a5"
   }
 }

@@ -1,14 +1,14 @@
 {
-  "schema_version": "0.4-two-page-sheets",
+  "schema_version": "0.6-readable-sheets",
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
   "municipalities": 27,
-  "indicator_slots": 24,
+  "indicator_slots": 25,
   "pages_per_municipality": 3,
   "combined_book_pages": 81,
-  "reference_atlas_data_sha256": "66695f14df5662a1e0aef6f4cbff1154460c93e2904ac771a51ee53053fa58a8",
-  "reference_observations_csv_sha256": "b81328a6028fd49cd45f79f632fd6a70975d782e0bb8059b5f405e2c34201a62",
+  "reference_atlas_data_sha256": "b513ba2e5e29b95c549f3cb92d22999c4ac1b4f614a14e2e93b84cb2c56e3bb4",
+  "reference_observations_csv_sha256": "d5d044b574416f04519ba483df917730202eb7aeb9e6da67d944b69583d91998",
   "municipality_codes": [
     "001007",
     "001029",
@@ -40,7 +40,7 @@
   ],
   "limitations": [
     "Technical descriptions, not measured household energy-poverty prevalence.",
-    "Only the first six available metrics are previewed on page one, in catalog order.",
+    "Rounded for reading; the comparison is minimum, unweighted median and maximum among municipalities.",
     "No rank, score, missing value imputation, or source approval.",
     "Visual layout must be reviewed on original territorial inputs before sharing."
   ],

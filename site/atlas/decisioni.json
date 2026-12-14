@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "6ea3b57733321fafe8df9b86bce083159356f5d80f4b80daca14c745c4515930",
+  "registro_sha256": "bf4df65dcdff238371b3e254b4ad9956c473ff10c034bd8b5ad0e9bf96a6d189",
   "convalide": [
     {
       "ente": "Unione Montana Valle Orco e Soana",
@@ -28,6 +28,71 @@
   ],
   "registro_convalide": "docs/v0_5_convalide_enti.json",
   "indicatori": [
+    {
+      "indicatore": "frequenza-bus",
+      "descrizione": "",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-14",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante",
+        "voci_approvate": [
+          "H28"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
+          "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
+          "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": {
+        "cartella": "frequenza-bus-20261214-123312",
+        "creata_utc": "2026-12-14T11:33:23+00:00",
+        "copertura": "27/27",
+        "tabella": "frequenza_bus_per_comune.csv",
+        "tabella_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=corse%20all%27ora%2006%3A00-20%3A00%20nel%20giorno%20feriale%20tipo%3B%20Comuni%20senza%20corse%20nel%20feed%20%3D%20dato%20mancante&items=H28&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva frequenza-bus --da \"Nome Cognome\" --scelta 'corse all''ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante' --voci H28",
+        "sospendi": "uv run --locked epah decisioni sospendi frequenza-bus --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi frequenza-bus --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "anziani-80",
+      "descrizione": "residenti con 80 anni e più per Comune (ISTAT POSAS, online)",
+      "comando_presente": true,
+      "decisione": null,
+      "anteprima": {
+        "cartella": "anziani-80-20261213-132202",
+        "creata_utc": "2026-12-13T12:22:39+00:00",
+        "copertura": "27/27",
+        "tabella": "anziani_80_per_comune.csv",
+        "tabella_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva anziani-80 --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi anziani-80 --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi anziani-80 --da \"Nome Cognome\""
+      }
+    },
     {
       "indicatore": "ape-ab",
       "descrizione": "APE residenziali in classe migliore di B (A4-A1 e A4-B), da snapshot APE (online)",
@@ -63,7 +128,7 @@
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20respinto&indicator=ape-ab&decision=respinto&atlas=no"
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva ape-ab --da \"Nome Cognome\"",
+        "approva": "uv run --locked epah decisioni approva ape-ab --da \"Nome Cognome\" --scelta 'solo A4–A1 (classe B esclusa)' --voci APE_A",
         "sospendi": "uv run --locked epah decisioni sospendi ape-ab --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi ape-ab --da \"Nome Cognome\""
       }
@@ -94,7 +159,7 @@
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20consumi-elettrici%3A%20respinto&indicator=consumi-elettrici&decision=respinto&atlas=no&limits=Il%20comando%20non%20funziona%20ancora%20sui%20file%20reali%20ARERA%202024%20%28la%20provincia%20di%20Torino%20non%20viene%20riconosciuta%29."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva consumi-elettrici --da \"Nome Cognome\"",
+        "approva": "uv run --locked epah decisioni approva consumi-elettrici --da \"Nome Cognome\" --senza-atlante",
         "sospendi": "uv run --locked epah decisioni sospendi consumi-elettrici --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi consumi-elettrici --da \"Nome Cognome\""
       }
@@ -134,7 +199,7 @@
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20decessi-stagionali%3A%20respinto&indicator=decessi-stagionali&decision=respinto&atlas=no&limits=Metodo%20dell%27eccesso%20di%20mortalit%C3%A0%20stagionale%20non%20deciso%3A%20nessun%20eccesso%20viene%20calcolato."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva decessi-stagionali --da \"Nome Cognome\"",
+        "approva": "uv run --locked epah decisioni approva decessi-stagionali --da \"Nome Cognome\" --senza-atlante",
         "sospendi": "uv run --locked epah decisioni sospendi decessi-stagionali --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi decessi-stagionali --da \"Nome Cognome\""
       }
@@ -497,6 +562,13 @@
         "name": "Grado di urbanizzazione (DEGURBA, Eurostat)",
         "available": true,
         "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "H28",
+        "name": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
+        "available": true,
+        "count": 26,
         "evidence": "technical_open_source_approved_unreviewed"
       }
     ]

@@ -556,6 +556,29 @@
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
       }
+    },
+    {
+      "id": "H28",
+      "name": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
+      "unit": "corse/ora",
+      "family": "Servizi",
+      "description": "Indicatore da fonte aperta (epah fonti frequenza-bus), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Attenzione: non è ancora stato verificato che i dati mostrati siano gli stessi esaminati al momento dell'approvazione.",
+      "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261214-123312",
+      "available": true,
+      "years": [
+        "2026-01-07"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti frequenza-bus)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Corse di autobus all'ora in un giorno feriale (06:00-20:00) (corse/ora); indicatore da fonte aperta, gruppo Servizi.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti frequenza-bus'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
     }
   ],
   "semantic_only": true,
