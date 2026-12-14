@@ -319,6 +319,16 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti redditi-mef",
       "verso": "contesto"
+    },
+    {
+      "id": "quota_80_piu",
+      "nome": "Residenti con 80 anni e più",
+      "unita": "% dei residenti",
+      "gruppo": "Demografia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti anziani-80",
+      "verso": "higher"
     }
   ]
 }

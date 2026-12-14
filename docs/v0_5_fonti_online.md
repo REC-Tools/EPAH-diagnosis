@@ -279,6 +279,18 @@ segnalato come instabile. Un Comune assente dal file o con una cella vuota è da
 comando si ferma (`BLOCKED`) ed elenca le colonne del file, senza indovinare. Licenza CC BY 3.0 IT da
 verificare sulla pagina dell'anno scaricato.
 
+## Residenti con 80 anni e più (nell'atlante dal 14/12/2026)
+
+```powershell
+uv run --locked epah fonti anziani-80
+```
+
+Quota di residenti con 80 anni compiuti o più sul totale (`quota_80_piu`), dallo stesso file ISTAT
+POSAS letto per la quota 65+ (proposta 4 della issue #292). Decisione del manutentore del 14/12/2026:
+nell'atlante, verso `higher` (i grandi anziani sono più sensibili al freddo e passano più ore in casa).
+Si sovrappone molto alla quota 65+ e non misura la povertà energetica; POSAS 2026 è una stima
+provvisoria. Provato sul file reale il 14/12/2026: copertura 27/27.
+
 ## Prossime fonti candidate
 
 Griglie climatiche ARPA per H03/H04. Ciascuna in

@@ -194,7 +194,7 @@ def test_open_indicators_flow_through_atlas_sheets_portal_dashboard_and_signals(
     assert manifest["indicators_available"][-2:] == EXPECTED_OPEN
     assert {m["id"] for m in manifest["open_indicators_not_acquired"]} == {"APE_A", "CIT02", "CIT03", "ondate_calore",
                                                                             "ondate_freddo", "ATA", "ADA", "H28", "H12", "H27", "H32_1",
-                                                                            "reddito_medio", "quota_reddito_pensione"}
+                                                                            "reddito_medio", "quota_reddito_pensione", "quota_80_piu"}
     assert payload["no_composite_score"] is True and payload["status"] == STATUS
     for code in CIT_MISSING:
         town = next(t for t in payload["municipalities"] if t["code"] == code)
