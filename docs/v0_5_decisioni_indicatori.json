@@ -242,6 +242,64 @@
         "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
         "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
       ]
+    },
+    {
+      "indicatore": "gas",
+      "decisione": "approvato",
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "chat",
+      "dati_verificati": null,
+      "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
+      "voci_approvate": [
+        "H12"
+      ],
+      "note": "Verso: categoria, segnale per 'Comune non in gas'; Comune assente dalla fonte = dato mancante. Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
+        "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
+      ]
+    },
+    {
+      "indicatore": "fermate-1km",
+      "decisione": "approvato",
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "chat",
+      "dati_verificati": null,
+      "scelta": "quota di residenti oltre 1 km in linea retta da una fermata (formula del manuale EPAH)",
+      "voci_approvate": [
+        "H27"
+      ],
+      "note": "Verso: higher. Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Distanza in linea retta dal punto della sezione di censimento, non a piedi.",
+        "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
+        "Popolazione del censimento 2021."
+      ]
+    },
+    {
+      "indicatore": "istat-famiglie",
+      "decisione": "approvato",
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "chat",
+      "dati_verificati": null,
+      "scelta": "solo famiglie di una persona, come contesto",
+      "voci_approvate": [
+        "H32_1"
+      ],
+      "note": "Verso: contesto (nell'atlante, non nella pagina Segnali). Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Non indica l'età: non sono necessariamente anziani soli.",
+        "Con meno di 100 famiglie la percentuale è fragile."
+      ]
     }
   ]
 }

@@ -69,7 +69,9 @@ def load_previews(fonti_dir: Path | None, decisions_path: Path | None = DECISION
         return None
     by_code: dict[str, list[dict]] = {}
     sources = []
-    families = _latest(fonti_dir, "istat-famiglie", "famiglie_per_comune.csv",
+    # Folders written before 2026-12-14 have no "preview" block: the cards below show them as before;
+    # a folder with the block is shown by _generic instead (no duplicate card).
+    families = None if _has_preview(fonti_dir, "istat-famiglie") else _latest(fonti_dir, "istat-famiglie", "famiglie_per_comune.csv",
                        lambda m: m.get("coverage") == "27/27")
     if families:
         folder, manifest = families
@@ -90,7 +92,7 @@ def load_previews(fonti_dir: Path | None, decisions_path: Path | None = DECISION
                  "year": row["anno"], "source": label, "flag": small,
                  "note": note + ("Zeri ricostruiti da ISTAT: " + row["zeri_ricostruiti"] + ". "
                                  if row.get("zeri_ricostruiti") else "")}])
-    gas = _latest(fonti_dir, "gas", "gas_per_comune.csv", lambda m: "network_counts" in m)
+    gas = None if _has_preview(fonti_dir, "gas") else _latest(fonti_dir, "gas", "gas_per_comune.csv", lambda m: "network_counts" in m)
     if gas:
         folder, manifest = gas
         label = "Regione Piemonte, consumi gas per Comune"
@@ -138,7 +140,7 @@ def load_previews(fonti_dir: Path | None, decisions_path: Path | None = DECISION
                  "year": year, "source": label, "flag": zero,
                  "note": ("Nessuna fermata nel registro regionale: non significa assenza di ogni servizio. "
                           if zero else "") + "Conta le fermate, non la distanza delle abitazioni né le corse."})
-    near = _latest(fonti_dir, "distanza-fermate", "fermate_entro_1km_per_comune.csv",
+    near = None if _has_preview(fonti_dir, "distanza-fermate") else _latest(fonti_dir, "distanza-fermate", "fermate_entro_1km_per_comune.csv",
                    lambda m: bool(m.get("coverage")) and m["coverage"].split("/")[0] == m["coverage"].split("/")[-1])
     if near:
         folder, manifest = near

@@ -269,6 +269,36 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti frequenza-bus",
       "verso": "lower"
+    },
+    {
+      "id": "H12",
+      "nome": "Rete gas nel Comune (fonte regionale)",
+      "unita": "",
+      "gruppo": "Edifici",
+      "tipo": "categorical",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti gas",
+      "verso": "categoria"
+    },
+    {
+      "id": "H27",
+      "nome": "Residenti oltre 1 km da una fermata autobus",
+      "unita": "% dei residenti (censimento 2021)",
+      "gruppo": "Servizi",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti fermate-1km",
+      "verso": "higher"
+    },
+    {
+      "id": "H32_1",
+      "nome": "Famiglie di una sola persona",
+      "unita": "% delle famiglie",
+      "gruppo": "Demografia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti istat-famiglie",
+      "verso": "contesto"
     }
   ]
 }

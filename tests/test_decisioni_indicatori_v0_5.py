@@ -49,7 +49,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
             if e["origine"] == "chat" and e["data"] == "2026-12-07"}
     assert set(chat) == NEW_SOURCES
     # Sources added after 2026-12-07 are previews without a decision until the maintainer records one.
-    assert set(dec.indicators()) - NEW_SOURCES <= {"anziani-80", "frequenza-bus"}
+    assert set(dec.indicators()) - NEW_SOURCES <= {"anziani-80", "frequenza-bus", "gas", "fermate-1km", "istat-famiglie"}
     assert NEW_SOURCES <= set(dec.indicators())
     for name, entry in chat.items():
         assert entry["decisione"] == "approvato"
@@ -64,7 +64,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
     # Every indicator still has a latest decision; decisions recorded later by command
     # carry the fingerprint of the data they approve.
     latest = dec.latest(payload)
-    assert set(latest) == NEW_SOURCES | {"frequenza-bus"}  # H28 decided in chat on 2026-12-14
+    assert set(latest) == NEW_SOURCES | {"frequenza-bus", "gas", "fermate-1km", "istat-famiglie"}  # chat 2026-12-14
     assert latest["frequenza-bus"]["voci_approvate"] == ["H28"] and latest["frequenza-bus"]["atlante"] is True
     for entry in payload["decisioni"]:
         if entry["origine"] == "comando" and entry["decisione"] == "approvato":
@@ -77,8 +77,11 @@ def test_approved_item_ids_exist_in_the_source_modules():
     # The ids of the approved items are the ones the fonte module writes.
     from epah_diagnosis import fonte_ape_ab_v0_5 as ape_ab
     assert {i["id"] for i in ape_ab.ITEMS} >= set(dec.latest(dec.load())["ape-ab"]["voci_approvate"])
-    # The folder prefix of every new source is its command name.
-    assert all(prefix == name for name, prefix in dec.indicators().items())
+    # The folder prefix of every new source is its command name; BUILTIN commands declare theirs.
+    from epah_diagnosis import fonti_registry_v0_5 as fonti_registry
+    known = dec.indicators()
+    assert all(prefix == name for name, prefix in known.items() if name not in fonti_registry.DECIDABLE_BUILTIN)
+    assert known["fermate-1km"] == "distanza-fermate" and known["gas"] == "gas"
 
 
 def test_validate_rejects_bad_entries():
