@@ -388,6 +388,96 @@
         "Sei residui conservati senza correzione.",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "gas",
+      "decisione": "approvato",
+      "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
+      "voci_approvate": [
+        "H12"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "gas-20261214-154026",
+        "tabella_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
+        "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
+      ]
+    },
+    {
+      "indicatore": "istat-famiglie",
+      "decisione": "approvato",
+      "scelta": "solo famiglie di una persona, come contesto",
+      "voci_approvate": [
+        "H32_1"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "istat-famiglie-20261214-154029",
+        "tabella_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Non indica l'età: non sono necessariamente anziani soli.",
+        "Con meno di 100 famiglie la percentuale è fragile."
+      ]
+    },
+    {
+      "indicatore": "redditi-mef",
+      "decisione": "approvato",
+      "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+      "voci_approvate": [
+        "reddito_medio",
+        "quota_reddito_pensione"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "redditi-mef-20261214-154042",
+        "tabella_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
+        "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+        "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+      ]
+    },
+    {
+      "indicatore": "gas",
+      "decisione": "approvato",
+      "scelta": "solo la rete gas, a categorie; il consumo domestico resta fuori finché le unità non sono verificate",
+      "voci_approvate": [
+        "H12"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-14",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "gas-20261214-154026",
+        "tabella_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
+        "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
+      ]
     }
   ]
 }
