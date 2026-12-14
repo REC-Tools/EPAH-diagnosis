@@ -99,3 +99,11 @@ def test_preview_and_cli(tmp_path, capsys):
     previews = load_previews(tmp_path / "fonti")
     item = previews["by_code"][CODES[2]][0]
     assert item["id"] == "H27_fermate" and item["value"] == "0" and item["flag"] is True
+
+
+def test_page_size_is_accepted_by_the_regional_wfs():
+    """The WFS refuses pages of 5000 features with HTTP 400 (2026-12-14); 1000 works."""
+    from urllib.parse import parse_qs, urlparse
+    query = parse_qs(urlparse(stops.page_url(2 * stops.PAGE)).query)
+    assert query["count"] == ["1000"] and query["startIndex"] == ["2000"]
+    assert stops.PAGE * stops.MAX_PAGES >= 200_000

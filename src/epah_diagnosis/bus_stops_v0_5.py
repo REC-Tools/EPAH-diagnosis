@@ -32,8 +32,10 @@ from .review_workflow_v0_4 import ROOT
 STATUS = "technical_draft_do_not_publish"
 WFS = "https://geoservices.csi.it/ms/wfs/fermatetpl/rp-01/fermatetplwfs/wfs_tpl_fermate"
 LAYER = "ms:FermateGomma"
-PAGE = 5000
-MAX_PAGES = 40
+# The WFS answers HTTP 400 to pages of 5000 features (seen on 2026-12-14); 1000 works.
+# 200 pages keep the same ceiling as before (200 000 features) for the whole region.
+PAGE = 1000
+MAX_PAGES = 200
 
 
 def _local(tag: str) -> str:
