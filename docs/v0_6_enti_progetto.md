@@ -43,10 +43,9 @@ comune, con un testo uguale per tutti:
 - gli enti locali con **delibera di Giunta**;
 - CERS FERVORES ed Enercade con un **atto del proprio organo amministrativo**.
 
-Gli atti vanno a CERS FERVORES, che li raccoglie come capofila. Lo stato è nel
-registro pubblico [`v0_6_approvazioni_piattaforma.json`](v0_6_approvazioni_piattaforma.json):
-un ente passa da `da_avviare` a `richiesta` quando riceve la richiesta ufficiale,
-e ad `approvata` con data ed estremi dell'atto quando l'atto è adottato.
+Gli atti vanno a CERS FERVORES, che li raccoglie come capofila. Lo stato delle
+approvazioni sarà pubblicato in un registro pubblico da febbraio 2027, con data ed
+estremi di ciascun atto adottato.
 
 L'approvazione riguarda l'uso della piattaforma come strumento conoscitivo. Non
 cambia lo stato degli output, che restano bozze tecniche
