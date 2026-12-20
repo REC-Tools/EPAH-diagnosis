@@ -5,10 +5,11 @@
   "scientific_approval": false,
   "no_ranking": true,
   "no_composite_score": true,
-  "no_signal_count": true,
+  "no_signal_count": false,
+  "conteggio_segnali": "L'ultima colonna conta i segnali di ogni Comune sugli indicatori con un dato, solo per tenere traccia: non è un punteggio, non ordina i Comuni (la tabella resta per codice ISTAT) e un conteggio basso con molti dati mancanti non vuol dire una situazione migliore.",
   "page": "segnali.html",
   "csv": "segnali.csv",
-  "nota": "Strumento di lettura per scegliere i Comuni da cui partire con il questionario. I segnali non si sommano, non si contano e non formano una graduatoria: la scelta dei Comuni spetta all'Unione Montana. Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.",
+  "nota": "Strumento di lettura per scegliere i Comuni da cui partire con il questionario. I segnali non si pesano, non formano un punteggio e non formano una graduatoria: la scelta dei Comuni spetta all'Unione Montana. Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.",
   "metodo": "Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo config/indicators.json e, per gli altri, dal registro docs/v0_5_versi_segnali.json. Un Comune ha un segnale se il suo valore è nel quarto meno favorevole dei Comuni con un valore: pari o superiore al terzo quartile quando il lato sfavorevole è quello alto, pari o inferiore al primo quartile quando è quello basso (metodo 'inclusive'); per gli indicatori a categorie, se il Comune è in una categoria indicata nel registro. Con valori uguali il segnale può riguardare più di un quarto dei Comuni.",
   "catalogo": "config/indicators.json (interpretation_direction)",
   "registro_versi": "docs/v0_5_versi_segnali.json",
@@ -17,7 +18,7 @@
   "ordine_tabelle": "codice ISTAT",
   "convalide": [
     {
-      "ente": "Unione Montana Valle Orco e Soana",
+      "ente": "Unione Montana Valli Orco e Soana",
       "data": "2026-12-09",
       "oggetto": [
         "set di indicatori della diagnosi: 16 indicatori dell'atlante e indicatori da fonti aperte approvati",
@@ -403,7 +404,9 @@
           "valore": 13.136027272727272,
           "segnale": false
         }
-      }
+      },
+      "segnali": 3,
+      "con_dato": 21
     },
     {
       "codice": "001029",
@@ -493,7 +496,9 @@
           "valore": 19.164205821917808,
           "segnale": true
         }
-      }
+      },
+      "segnali": 4,
+      "con_dato": 21
     },
     {
       "codice": "001052",
@@ -583,7 +588,9 @@
           "valore": 10.435722297297298,
           "segnale": false
         }
-      }
+      },
+      "segnali": 5,
+      "con_dato": 21
     },
     {
       "codice": "001066",
@@ -673,7 +680,9 @@
           "valore": 23.675316971338297,
           "segnale": true
         }
-      }
+      },
+      "segnali": 3,
+      "con_dato": 21
     },
     {
       "codice": "001067",
@@ -763,7 +772,9 @@
           "valore": 12.274315510204081,
           "segnale": false
         }
-      }
+      },
+      "segnali": 8,
+      "con_dato": 21
     },
     {
       "codice": "001073",
@@ -853,7 +864,9 @@
           "valore": 6.710147572815534,
           "segnale": false
         }
-      }
+      },
+      "segnali": 7,
+      "con_dato": 21
     },
     {
       "codice": "001079",
@@ -943,7 +956,9 @@
           "valore": 17.169822123893805,
           "segnale": true
         }
-      }
+      },
+      "segnali": 8,
+      "con_dato": 21
     },
     {
       "codice": "001084",
@@ -1033,7 +1048,9 @@
           "valore": 14.821593220338983,
           "segnale": false
         }
-      }
+      },
+      "segnali": 4,
+      "con_dato": 21
     },
     {
       "codice": "001091",
@@ -1123,7 +1140,9 @@
           "valore": 17.690085987261146,
           "segnale": true
         }
-      }
+      },
+      "segnali": 6,
+      "con_dato": 21
     },
     {
       "codice": "001098",
@@ -1213,7 +1232,9 @@
           "valore": 22.380205238309355,
           "segnale": true
         }
-      }
+      },
+      "segnali": 2,
+      "con_dato": 21
     },
     {
       "codice": "001107",
@@ -1303,7 +1324,9 @@
           "valore": 13.14334925975774,
           "segnale": false
         }
-      }
+      },
+      "segnali": 2,
+      "con_dato": 21
     },
     {
       "codice": "001108",
@@ -1393,7 +1416,9 @@
           "valore": 9.868461486486487,
           "segnale": false
         }
-      }
+      },
+      "segnali": 8,
+      "con_dato": 21
     },
     {
       "codice": "001121",
@@ -1483,7 +1508,9 @@
           "valore": 14.460577777777777,
           "segnale": false
         }
-      }
+      },
+      "segnali": 16,
+      "con_dato": 21
     },
     {
       "codice": "001133",
@@ -1573,7 +1600,9 @@
           "valore": 10.692255172413793,
           "segnale": false
         }
-      }
+      },
+      "segnali": 2,
+      "con_dato": 19
     },
     {
       "codice": "001134",
@@ -1663,7 +1692,9 @@
           "valore": 11.197547928176794,
           "segnale": false
         }
-      }
+      },
+      "segnali": 2,
+      "con_dato": 19
     },
     {
       "codice": "001165",
@@ -1753,7 +1784,9 @@
           "valore": 8.075390909090908,
           "segnale": false
         }
-      }
+      },
+      "segnali": 13,
+      "con_dato": 21
     },
     {
       "codice": "001187",
@@ -1843,7 +1876,9 @@
           "valore": 11.307784894259818,
           "segnale": false
         }
-      }
+      },
+      "segnali": 2,
+      "con_dato": 21
     },
     {
       "codice": "001199",
@@ -1933,7 +1968,9 @@
           "valore": 16.652346301188903,
           "segnale": true
         }
-      }
+      },
+      "segnali": 1,
+      "con_dato": 18
     },
     {
       "codice": "001206",
@@ -2023,7 +2060,9 @@
           "valore": 11.480353693181819,
           "segnale": false
         }
-      }
+      },
+      "segnali": 3,
+      "con_dato": 21
     },
     {
       "codice": "001207",
@@ -2113,7 +2152,9 @@
           "valore": 10.120044782608694,
           "segnale": false
         }
-      }
+      },
+      "segnali": 7,
+      "con_dato": 21
     },
     {
       "codice": "001212",
@@ -2203,7 +2244,9 @@
           "valore": 9.127238636363636,
           "segnale": false
         }
-      }
+      },
+      "segnali": 13,
+      "con_dato": 20
     },
     {
       "codice": "001216",
@@ -2293,7 +2336,9 @@
           "valore": 13.834176245551602,
           "segnale": false
         }
-      }
+      },
+      "segnali": 0,
+      "con_dato": 21
     },
     {
       "codice": "001224",
@@ -2383,7 +2428,9 @@
           "valore": 12.57685340909091,
           "segnale": false
         }
-      }
+      },
+      "segnali": 13,
+      "con_dato": 21
     },
     {
       "codice": "001238",
@@ -2473,7 +2520,9 @@
           "valore": 14.259389349112425,
           "segnale": false
         }
-      }
+      },
+      "segnali": 1,
+      "con_dato": 21
     },
     {
       "codice": "001267",
@@ -2563,7 +2612,9 @@
           "valore": 14.200657387580302,
           "segnale": false
         }
-      }
+      },
+      "segnali": 3,
+      "con_dato": 21
     },
     {
       "codice": "001287",
@@ -2653,7 +2704,9 @@
           "valore": 16.512563130173064,
           "segnale": true
         }
-      }
+      },
+      "segnali": 3,
+      "con_dato": 21
     },
     {
       "codice": "001288",
@@ -2743,7 +2796,9 @@
           "valore": 15.613536923076923,
           "segnale": false
         }
-      }
+      },
+      "segnali": 12,
+      "con_dato": 21
     }
   ]
 }
