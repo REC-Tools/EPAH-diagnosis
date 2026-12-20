@@ -38,3 +38,12 @@ I grafici numerici v0.4 riportano tutti i **27 nomi** su righe separate, in ordi
 ## Step 7 — Navigazione da tastiera e mobile
 
 Il nuovo atlante v0.4 conserva gli stessi dati e grafici, ma aggiunge ricerca anche senza accenti, selezione diretta del Comune, conteggi dei risultati annunciabili, intestazioni tabellari semantiche e scorrimento su schermi piccoli. I test automatici non sostituiscono verifiche manuali su browser e lettori di schermo. [Guida Step 7](v0_4_atlas_accessibility_step7.md).
+
+## Confini degli enti della candidatura (v0.6)
+
+Nelle mappe tematiche dell'atlante una linea scura segna il confine di ciascun
+ente della candidatura EPAH (le cinque Unioni Montane e il Comune di Cuorgnè),
+con il nome scritto fuori dalla mappa e collegato da una linea. L'abbinamento
+Comune–ente viene da [`v0_6_comuni_unioni.json`](v0_6_comuni_unioni.json). È un
+riferimento amministrativo: non raggruppa i valori e non ordina gli enti. Con i
+codici fittizi dell'esempio sintetico le linee non compaiono.
