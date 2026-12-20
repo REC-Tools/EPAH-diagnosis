@@ -31,9 +31,12 @@ Non è necessario imporre tutti i campi a una correzione ortografica: il templat
 - **Autore:** prepara modifica, fonte e verifiche, senza autoattribuire approvazione metodologica.
 - **Revisore tecnico:** valuta compatibilità, qualità, riproducibilità e controlli.
 - **Revisore metodologico (esperto EPAH/progetto):** valuta coerenza del significato diagnostico; autorizza modifiche di formule, pesi, soglie e categorie.
-- **Responsabile della diffusione (team beneficiario):** verifica che le mappe e i report siano condivisibili e contestualizzati.
+- **Responsabile della diffusione (CERS FERVORES, capofila):** verifica che le mappe e i report siano condivisibili e contestualizzati.
 
 In un team piccolo la stessa persona può coprire più ruoli, ma le decisioni devono restare documentate. Nessun vincolo di approvazione automatica è attivato da questa PR.
+
+## Enti del progetto e catena decisionale
+Sugli output decide prima CERS FERVORES (capofila), poi i partner e gli enti locali della candidatura, infine EPAH. La piattaforma è approvata da ciascun ente della candidatura con il proprio atto; lo stato è nel registro [`v0_6_approvazioni_piattaforma.json`](v0_6_approvazioni_piattaforma.json). Ruoli e percorso: [enti del progetto](v0_6_enti_progetto.md).
 
 ## Conflitti e compatibilità
 Se una modifica influenza gli ID, la matrice o la struttura degli output, separare migrazione applicativa e modifica metodologica. Prima di fondere il branch descrivere la transizione, il ripristino dei dati e gli effetti sui prodotti precedenti. Non rigenerare distruttivamente `data/verification_matrix.csv`.

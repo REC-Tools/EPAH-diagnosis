@@ -33,7 +33,7 @@ def load(path: Path = REGISTER_PATH) -> dict[str, str]:
     return mapping
 
 
-def for_codes(codes: list[str | None], path: Path = REGISTER_PATH) -> dict[str, str] | None:
+def for_codes(codes: list[str], path: Path = REGISTER_PATH) -> dict[str, str] | None:
     """Mapping restricted to the snapshot's Comuni; None if it covers none of them.
 
     The synthetic example has fictitious codes, so it gets no filter.

@@ -23,8 +23,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .directory_publication import _rename_with_retry, publish_directory
+from .provenance import sha256_file
 
 MARKER = ".epah-site.json"
+SITE_MANIFEST = "site-manifest.json"
+RUN_MANIFESTS = ("manifest.json", "atlas/atlas_manifest.json", "review/manifest.json",
+                 "review/observations_manifest.json", "sheets/manifest.json")
 BACKUP_SUFFIX = ".precedente"
 TEXT_SUFFIXES = {".html", ".json", ".txt", ".csv", ".md", ".svg", ".geojson", ".js", ".css", ".xml"}
 # Files that cannot be rewritten safely: a leftover local path blocks the site.
@@ -145,6 +149,29 @@ def _add_welcome(home: Path, site: Path) -> None:
     home.write_text(text[:at] + block + text[at:], encoding="utf-8", newline="\n")
 
 
+def _label_run_manifests(site: Path) -> None:
+    for relative_path in RUN_MANIFESTS:
+        path = site / relative_path
+        if path.is_file():
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            manifest["output_hash_scope"] = "local_run_before_site_preparation"
+            path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                            encoding="utf-8", newline="\n")
+
+    home = site / "index.html"
+    text = home.read_text(encoding="utf-8").replace(
+        '<a href="manifest.json">Manifest SHA-256 del pacchetto</a>',
+        f'<a href="{SITE_MANIFEST}">Manifest SHA-256 del sito</a> · '
+        '<a href="manifest.json">Manifest della run locale</a>',
+    )
+    home.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _site_hashes(site: Path) -> dict[str, str]:
+    return {path.relative_to(site).as_posix(): sha256_file(path)
+            for path in sorted(site.rglob("*")) if path.is_file() and path != site / SITE_MANIFEST}
+
+
 def _strip_local_paths(path: Path, roots: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
     for root in roots:
@@ -207,6 +234,7 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
                 if path.suffix.lower() == ".html":
                     _add_banner(path, stage)
         _add_welcome(stage / "index.html", stage)
+        _label_run_manifests(stage)
         (stage / ".nojekyll").write_text("", encoding="utf-8")
         (stage / MARKER).write_text(json.dumps({
             "run": run_dir.name,
@@ -214,8 +242,18 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
             "status": "technical_draft_published_by_maintainer_decision",
             "scientific_approval": False,
             "prepared_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "site_manifest": SITE_MANIFEST,
         }, indent=2) + "\n", encoding="utf-8")
+        manifest_path = stage / SITE_MANIFEST
+        manifest_path.write_text(json.dumps({
+            "schema_version": "1.0",
+            "run": run_dir.name,
+            "outputs_sha256": _site_hashes(stage),
+        }, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         _check(stage)
+        expected_hashes = json.loads(manifest_path.read_text(encoding="utf-8"))["outputs_sha256"]
+        if _site_hashes(stage) != expected_hashes:
+            raise ValueError(f"Hash dei file preparati non corrispondenti a {SITE_MANIFEST}")
         if preview:
             return _summary(stage, run_dir, run)
         _replace_site(stage, site_dir)
@@ -248,7 +286,7 @@ def _print_summary(summary: dict, site_dir: Path) -> None:
     for folder, count in summary["folders"].items():
         print(f"    {folder:<24} {count} file")
     print("  Controlli superati: barra BOZZA TECNICA su ogni pagina, nessun percorso del PC, "
-          "nessun file di riservato/.")
+          "nessun file di riservato/, hash SHA-256 del sito verificati.")
 
 
 def _backup_path(site_dir: Path) -> Path:
