@@ -56,7 +56,8 @@ def validate_snapshot(payload: dict) -> None:
             raise ValueError(f"Valori per indicatori sconosciuti in {town['code']}: {sorted(unknown)}")
 
 
-def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None = None) -> str:
+def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None = None,
+              unioni: dict[str, str] | None = None) -> str:
     keep_indicator = ("id", "name", "unit", "family", "source", "description",
                       "available", "count", "years")
     data = {
@@ -71,7 +72,8 @@ def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None 
                        for item in payload["indicators"]],
         "municipalities": [{"code": t["code"], "name": t["name"],
                             "values": t.get("values", {}),
-                            "sheet": sheet_links.get(t["code"])}
+                            "sheet": sheet_links.get(t["code"]),
+                            "ente": (unioni or {}).get(t["code"])}
                            for t in payload["municipalities"]],
         "previews": previews,
     }
@@ -93,8 +95,12 @@ _PALETTE = {
 @branded
 def render(payload: dict, sheet_links: dict[str, str] | None = None,
            previews: dict | None = None, integrativi_href: str | None = None,
-           decisioni_href: str | None = None) -> str:
-    """Return one self-contained HTML page; all text is inserted with textContent."""
+           decisioni_href: str | None = None, unioni: dict[str, str] | None = None) -> str:
+    """Return one self-contained HTML page; all text is inserted with textContent.
+
+    ``unioni`` ({ISTAT code: ente}, see unioni_v0_6) adds a filter of the
+    Comune list by Unione Montana; context and medians stay on all Comuni.
+    """
     validate_snapshot(payload)
     synthetic = payload.get("synthetic_fixture") is True
     title = ("ESEMPIO SINTETICO · " if synthetic else "") + "Dashboard per Comune"
@@ -107,7 +113,7 @@ def render(payload: dict, sheet_links: dict[str, str] | None = None,
         "indicatori</a>: stato delle decisioni tecniche del manutentore sui nuovi indicatori e link per "
         "proporne di nuove (non approvazione scientifica).</p>") if decisioni_href else "")
     return template.replace("__TITLE__", html.escape(title)).replace(
-        "__DATA__", _embedded(payload, sheet_links or {}, previews))
+        "__DATA__", _embedded(payload, sheet_links or {}, previews, unioni))
 
 
 def _sheet_links(sheets_dir: Path | None, out_path: Path, codes: list[str]) -> dict[str, str]:
@@ -210,7 +216,9 @@ def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
         segnali.build(atlas_dir, comuni_href=comuni_href)
         decisions_href = Path(os.path.relpath(written.resolve(), out_path.resolve().parent)).as_posix()
     previews = without_atlas_items(load_previews(fonti_dir), payload)
-    page = render(payload, links, previews, None, decisions_href)
+    from . import unioni_v0_6
+    unioni = unioni_v0_6.for_codes([t["code"] for t in payload["municipalities"]])
+    page = render(payload, links, previews, None, decisions_href, unioni)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
@@ -261,6 +269,7 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 __INTEGRATIVI__
 __DECISIONI__
 <section class="panel controls" aria-label="Scelta del Comune">
+<div id="ente-box" hidden><label for="ente">Ente della candidatura</label><select id="ente"></select></div>
 <div><label for="town">Comune</label><select id="town"></select></div>
 <div class="noprint" style="flex:0 1 auto;display:flex;gap:8px;flex-wrap:wrap">
 <button id="download" type="button">Scarica CSV del Comune</button>
@@ -268,6 +277,7 @@ __DECISIONI__
 </section>
 <section aria-labelledby="town-name">
 <h2 id="town-name"></h2>
+<p id="ente-name" class="meta" hidden></p>
 <p id="sheet" class="meta"></p>
 <div class="summary" role="status" aria-live="polite">
 <div><strong id="n-present">0</strong>indicatori con valore</div>
@@ -282,7 +292,7 @@ __DECISIONI__
 <p id="preview-sources" class="meta"></p></section>
 </section>
 <section class="panel"><h2>Come leggere la pagina</h2>
-<p>Il pallino blu, più grande, è il Comune scelto; i punti grigio-azzurro sono gli altri Comuni con un valore; la tacca verticale blu scuro è la mediana non ponderata. Passando il mouse su un punto (o usando le frecce della tastiera dopo aver selezionato il grafico) compaiono nome del Comune e valore; i Comuni sono scorsi in ordine di codice ISTAT, non di valore. La posizione serve solo come contesto: per alcuni indicatori (altitudine, tempi di accesso) un valore alto non indica di per sé maggiore vulnerabilità, e nessun valore va letto come soglia di rischio.</p>
+<p>Il pallino blu, più grande, è il Comune scelto; i punti grigio-azzurro sono gli altri Comuni con un valore; la tacca verticale blu scuro è la mediana non ponderata. Passando il mouse su un punto (o usando le frecce della tastiera dopo aver selezionato il grafico) compaiono nome del Comune e valore; i Comuni sono scorsi in ordine di codice ISTAT, non di valore. La posizione serve solo come contesto: per alcuni indicatori (altitudine, tempi di accesso) un valore alto non indica di per sé maggiore vulnerabilità, e nessun valore va letto come soglia di rischio. Il filtro per ente (Unione Montana o Comune) restringe solo l'elenco dei Comuni: mediana, minimo, massimo e punti restano calcolati su tutti i Comuni.</p>
 <p class="meta">Schema <code id="schema"></code> · stato <code>technical_draft_do_not_publish</code></p></section>
 </main>
 <div id="tip" role="tooltip"></div><p id="tip-live" class="sr-only" aria-live="polite"></p>
@@ -392,7 +402,9 @@ function card(item,town){
 }
 function draw(code){
   const town=data.municipalities.find(t=>t.code===code)||sorted[0];
+  if(town.ente&&$('ente').value&&$('ente').value!==town.ente){$('ente').value=town.ente;fillTowns()}
   $('town').value=town.code;$('town-name').textContent=town.name+' · ISTAT '+town.code;
+  $('ente-name').hidden=!town.ente;$('ente-name').textContent=town.ente?'Ente della candidatura: '+town.ente:'';
   const sheet=$('sheet');sheet.replaceChildren();
   if(town.sheet){const a=el('a',null,'Apri la scheda PDF del Comune');a.href=town.sheet;sheet.append(a)}
   let p=0,m=0,q=0;const groups=$('groups');groups.replaceChildren();const fam=new Map();
@@ -430,7 +442,14 @@ function downloadCsv(){
   const a=el('a');a.href=URL.createObjectURL(blob);a.download='epah_'+town.code+'_bozza_tecnica.csv';document.body.append(a);a.click();a.remove();
 }
 const sorted=[...data.municipalities].sort((a,b)=>a.name.localeCompare(b.name,'it-IT'));
-for(const t of sorted){const o=el('option',null,t.name+' · '+t.code);o.value=t.code;$('town').append(o)}
+// Filter by Unione: it only narrows the list; cards and context keep all Comuni.
+const enti=[...new Set(data.municipalities.map(t=>t.ente).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'it-IT'));
+function fillTowns(){const f=$('ente').value,sel=$('town');sel.replaceChildren();
+  for(const t of sorted)if(!f||t.ente===f){const o=el('option',null,t.name+' · '+t.code);o.value=t.code;sel.append(o)}}
+if(enti.length){$('ente-box').hidden=false;const all=el('option',null,'Tutti i '+data.municipalities.length+' Comuni');all.value='';$('ente').append(all);
+  for(const e of enti){const n=data.municipalities.filter(t=>t.ente===e).length;const o=el('option',null,e+' ('+n+')');o.value=e;$('ente').append(o)}}
+fillTowns();
+$('ente').addEventListener('change',()=>{fillTowns();draw($('town').value)});
 (function legend(){const L=$('legend');
   const key=(shape,text)=>{const sp=el('span');const g=svg('svg',{viewBox:'0 0 18 18','aria-hidden':'true'});g.append(shape);sp.append(g,document.createTextNode(text));L.append(sp)};
   key(svg('circle',{cx:9,cy:9,r:7,class:'own'}),'Comune scelto');
