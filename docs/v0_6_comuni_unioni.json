@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.6-comuni-unioni-1",
+  "descrizione": "Ente locale della candidatura EPAH a cui appartiene ciascuno dei 27 Comuni (Unione Montana, o il Comune stesso se non aderisce a un'Unione). Serve solo a filtrare la Dashboard per Comune: non cambia valori, mediane né contesto, che restano calcolati sui 27 Comuni.",
+  "aggiornato": "2026-12-20",
+  "note": [
+    "Sparone: indicato con l'Unione Montana Valli Orco e Soana su indicazione del manutentore (20/12/2026); lo statuto 2024 dell'Unione Montana Gran Paradiso lo elencava tra i propri Comuni.",
+    "Valperga: Unione Montana Val Gallenca su indicazione del manutentore (20/12/2026).",
+    "Unione Montana Valle Sacra: composizione da verificare con lo statuto vigente.",
+    "Cuorgnè non aderisce a un'Unione Montana: compare come Comune di Cuorgnè."
+  ],
+  "comuni": [
+    {
+      "codice_istat": "001007",
+      "comune": "Alpette",
+      "ente": "Unione Montana Gran Paradiso"
+    },
+    {
+      "codice_istat": "001029",
+      "comune": "Borgiallo",
+      "ente": "Unione Montana Valle Sacra"
+    },
+    {
+      "codice_istat": "001052",
+      "comune": "Canischio",
+      "ente": "Unione Montana Val Gallenca"
+    },
+    {
+      "codice_istat": "001066",
+      "comune": "Castellamonte",
+      "ente": "Unione Montana Valle Sacra"
+    },
+    {
+      "codice_istat": "001067",
+      "comune": "Castelnuovo Nigra",
+      "ente": "Unione Montana Valle Sacra"
+    },
+    {
+      "codice_istat": "001073",
+      "comune": "Ceresole Reale",
+      "ente": "Unione Montana Gran Paradiso"
+    },
+    {
+      "codice_istat": "001079",
+      "comune": "Chiesanuova",
+      "ente": "Unione Montana Valle Sacra"
+    },
+    {
+      "codice_istat": "001084",
+      "comune": "Cintano",
+      "ente": "Unione Montana Valle Sacra"
+    },
+    {
+      "codice_istat": "001091",
+      "comune": "Colleretto Castelnuovo",
+      "ente": "Unione Montana Valle Sacra"
+    },
+    {
+      "codice_istat": "001098",
+      "comune": "Cuorgnè",
+      "ente": "Comune di Cuorgnè"
+    },
+    {
+      "codice_istat": "001107",
+      "comune": "Forno Canavese",
+      "ente": "Unione Montana Alto Canavese"
+    },
+    {
+      "codice_istat": "001108",
+      "comune": "Frassinetto",
+      "ente": "Unione Montana Valli Orco e Soana"
+    },
+    {
+      "codice_istat": "001121",
+      "comune": "Ingria",
+      "ente": "Unione Montana Valli Orco e Soana"
+    },
+    {
+      "codice_istat": "001133",
+      "comune": "Levone",
+      "ente": "Unione Montana Alto Canavese"
+    },
+    {
+      "codice_istat": "001134",
+      "comune": "Locana",
+      "ente": "Unione Montana Gran Paradiso"
+    },
+    {
+      "codice_istat": "001165",
+      "comune": "Noasca",
+      "ente": "Unione Montana Valli Orco e Soana"
+    },
+    {
+      "codice_istat": "001187",
+      "comune": "Pertusio",
+      "ente": "Unione Montana Val Gallenca"
+    },
+    {
+      "codice_istat": "001199",
+      "comune": "Pont Canavese",
+      "ente": "Unione Montana Valli Orco e Soana"
+    },
+    {
+      "codice_istat": "001206",
+      "comune": "Prascorsano",
+      "ente": "Unione Montana Val Gallenca"
+    },
+    {
+      "codice_istat": "001207",
+      "comune": "Pratiglione",
+      "ente": "Unione Montana Alto Canavese"
+    },
+    {
+      "codice_istat": "001212",
+      "comune": "Ribordone",
+      "ente": "Unione Montana Gran Paradiso"
+    },
+    {
+      "codice_istat": "001216",
+      "comune": "Rivara",
+      "ente": "Unione Montana Alto Canavese"
+    },
+    {
+      "codice_istat": "001224",
+      "comune": "Ronco Canavese",
+      "ente": "Unione Montana Valli Orco e Soana"
+    },
+    {
+      "codice_istat": "001238",
+      "comune": "San Colombano Belmonte",
+      "ente": "Unione Montana Val Gallenca"
+    },
+    {
+      "codice_istat": "001267",
+      "comune": "Sparone",
+      "ente": "Unione Montana Valli Orco e Soana"
+    },
+    {
+      "codice_istat": "001287",
+      "comune": "Valperga",
+      "ente": "Unione Montana Val Gallenca"
+    },
+    {
+      "codice_istat": "001288",
+      "comune": "Valprato Soana",
+      "ente": "Unione Montana Valli Orco e Soana"
+    }
+  ]
+}

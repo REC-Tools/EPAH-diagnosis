@@ -68,3 +68,13 @@ La pagina riusa `atlas_data.json` e non sostituisce l'audit del pacchetto
 né la revisione umana delle fonti. Accessibilità da tastiera e leggibilità a
 390 px sono state controllate sul solo esempio sintetico; la revisione visiva
 con utenti reali resta da fare.
+
+## Filtro per ente (v0.6)
+
+Sopra la scelta del Comune c'è il menu **Ente della candidatura**: restringe
+l'elenco ai Comuni di una Unione Montana (o al Comune di Cuorgnè, che non
+aderisce a un'Unione). L'abbinamento Comune–ente è nel registro
+[`v0_6_comuni_unioni.json`](v0_6_comuni_unioni.json), con le note sui casi da
+verificare. Il filtro non cambia valori, mediane né contesto, che restano
+calcolati su tutti i 27 Comuni; nell'esempio sintetico (codici fittizi) il menu
+non compare.
