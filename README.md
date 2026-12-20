@@ -2,7 +2,7 @@
 
 <img src="src/epah_diagnosis/assets/epah_technical_assistance.png" alt="EU Energy Poverty Advisory Hub · Technical Assistance" width="260">
 
-Assistenza tecnica EPAH **26-IT-Unione-TA26** per CERS FERVORES. I loghi non sono coperti dalla licenza MIT: vedi [la nota](src/epah_diagnosis/assets/NOTICE.md).
+Assistenza tecnica EPAH **26-IT-Unione-TA26**: capofila CERS FERVORES, partner Enercade e Unione Montana Valli Orco e Soana, con le Unioni Montane Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra e il Comune di Cuorgnè ([enti del progetto e approvazione](docs/v0_6_enti_progetto.md)). I loghi non sono coperti dalla licenza MIT: vedi [la nota](src/epah_diagnosis/assets/NOTICE.md).
 
 ![versione](https://img.shields.io/badge/software-v0.5.0-17324d) ![perimetro](https://img.shields.io/badge/perimetro-27%20Comuni-0b6e8a) ![stato](https://img.shields.io/badge/output-bozza%20tecnica%2C%20non%20validata-a66a2c)
 
@@ -109,6 +109,7 @@ La pagina `atlas/segnali.html` usa insieme tutti gli indicatori dell'atlante, co
 
 - **Guida per Windows (esperto EPAH ed Enercade):** [passo per passo in PowerShell](docs/guida_operativa_esperto_enercade.md)
 - **Per il gruppo di lavoro:** [nota delle decisioni aperte](docs/nota_decisioni_gruppo_di_lavoro.md)
+- **Enti del progetto:** [ruoli, catena decisionale e approvazione della piattaforma](docs/v0_6_enti_progetto.md)
 - **Guide d'uso:** [cartella dati](docs/v0_5_local_data_folder.md) · [dashboard per Comune](docs/v0_4_municipal_dashboard.md) · [fonti online](docs/v0_5_fonti_online.md) · [indice completo](docs/index.md)
 - **Metodo:** [metodologia v0.5](docs/v0_5_methodology.md) · [decisioni scientifiche aperte](docs/v0_4_scientific_decisions.md) · [governance](docs/governance.md)
 - **Storico:** [versioni v0.2–v0.4](docs/v0_5_storico_versioni.md) · [note di release v0.5.0](docs/releases/v0.5.0.md) · [workflow CI](docs/ci_workflows.md)
@@ -139,7 +140,7 @@ uv run --locked pytest -q
 uv run --locked python scripts/check_documentation.py
 ```
 
-Regole in [CONTRIBUTING.md](CONTRIBUTING.md) e, per gli agenti automatici, in `AGENTS.md`: PR piccole e in bozza, nessuna modifica a `data/`, `config/` o alle release senza decisione umana. I test verificano il software; **non sostituiscono** la revisione delle fonti né l'approvazione dell'Unione Montana o di EPAH ([protezione dei dati](docs/data_change_protection.md)).
+Regole in [CONTRIBUTING.md](CONTRIBUTING.md) e, per gli agenti automatici, in `AGENTS.md`: PR piccole e in bozza, nessuna modifica a `data/`, `config/` o alle release senza decisione umana. I test verificano il software; **non sostituiscono** la revisione delle fonti né l'approvazione degli enti del progetto o di EPAH ([protezione dei dati](docs/data_change_protection.md)).
 
 </details>
 

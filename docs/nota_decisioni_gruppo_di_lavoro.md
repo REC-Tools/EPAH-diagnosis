@@ -97,8 +97,12 @@ parte del revisore metodologico (esperto EPAH/progetto) → registrazione della
 decisione con data, responsabile e hash in una ricevuta nuova.
 
 **Da decidere:** chi è il revisore metodologico nominato; chi riceve la richiesta
-di export ai detentori dei dati; se serve un'approvazione dell'Unione Montana o
-di EPAH prima di un uso istituzionale (il README lo indica; da verificare).
+di export ai detentori dei dati.
+
+**Deciso (20 dicembre 2026):** prima di un uso istituzionale la piattaforma è
+approvata da tutti gli enti della candidatura EPAH (enti locali con delibera di
+Giunta, CERS FERVORES ed Enercade con atto dell'organo amministrativo). Percorso e
+stato: [enti del progetto](v0_6_enti_progetto.md).
 
 ## 5. Cosa non si fa
 
