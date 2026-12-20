@@ -111,9 +111,94 @@ def _draw_sparse_labels(fig, ax, labels: list[MapLabel]) -> list[str]:
     return shown
 
 
+def _ente_boundaries(geography: dict, transform: Transformer,
+                     enti: dict[str, str]) -> dict[str, list[tuple]]:
+    """Outer edges of each ente: polygon edges not shared by two of its Comuni.
+
+    Coordinates are rounded to 1 m so that shared municipal borders cancel even
+    with tiny floating-point differences; without shared vertices the Comuni of
+    an ente simply keep their own outline (never a wrong merge).
+    """
+    counts: dict[str, dict[tuple, int]] = {}
+    for feature in geography["features"]:
+        ente = enti.get(feature.get("properties", {}).get("municipality_code"))
+        if not ente:
+            continue
+        edges = counts.setdefault(ente, {})
+        for rings in _polygons(feature["geometry"]):
+            for ring in rings:
+                pts = [tuple(round(c) for c in transform.transform(x, y)) for x, y in ring]
+                for a, b in zip(pts, pts[1:] + pts[:1]):
+                    if a != b:
+                        key = (a, b) if a < b else (b, a)
+                        edges[key] = edges.get(key, 0) + 1
+    return {ente: [edge for edge, n in edges.items() if n == 1] for ente, edges in counts.items()}
+
+
+def _draw_enti(ax, geography: dict, transform: Transformer, enti: dict[str, str]) -> list[str]:
+    """Dark outline per ente and its name outside the map, with a leader line.
+
+    Purely administrative: the outline neither groups values nor ranks enti.
+    """
+    from matplotlib.collections import LineCollection
+    boundaries = _ente_boundaries(geography, transform, enti)
+    if not boundaries:
+        return []
+    for edges in boundaries.values():
+        ax.add_collection(LineCollection(edges, colors=brand.INK, linewidths=1.6, zorder=6,
+                                         capstyle="round", joinstyle="round"))
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    cx, cy, half = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) / 2
+    anchors = []
+    for ente, edges in boundaries.items():
+        xs = [p[0] for edge in edges for p in edge]
+        ys = [p[1] for edge in edges for p in edge]
+        ax_, ay_ = sum(xs) / len(xs), sum(ys) / len(ys)
+        anchors.append((math.atan2(ay_ - cy, ax_ - cx), ente, ax_, ay_))
+    anchors.sort()
+    # Spread the angles so that labels on the ring around the map never touch.
+    gap = min(math.radians(40), 2 * math.pi / max(len(anchors), 1))
+    angles = [a for a, *_ in anchors]
+    for _ in range(50):
+        moved = False
+        for i in range(1, len(angles)):
+            if angles[i] - angles[i - 1] < gap:
+                shift = (gap - (angles[i] - angles[i - 1])) / 2
+                angles[i - 1] -= shift
+                angles[i] += shift
+                moved = True
+        if not moved:
+            break
+    radius = half * 1.3
+    for angle, (_, ente, _, _) in zip(angles, anchors):
+        # The leader line starts on the ente's outline, on the side facing its label.
+        ux, uy = math.cos(angle), math.sin(angle)
+        px, py = max((p for edge in boundaries[ente] for p in edge),
+                     key=lambda p: (p[0] - cx) * ux + (p[1] - cy) * uy)
+        tx, ty = cx + radius * ux, cy + radius * uy
+        ax.annotate(
+            ente.replace("Unione Montana ", "UM "), xy=(px, py), xytext=(tx, ty),
+            ha="left" if math.cos(angle) > .2 else "right" if math.cos(angle) < -.2 else "center",
+            va="center", fontsize=8.5, color=brand.INK, fontweight="bold", zorder=9,
+            arrowprops={"arrowstyle": "-", "color": brand.INK, "linewidth": .8,
+                        "shrinkA": 2, "shrinkB": 0},
+            annotation_clip=False,
+        )
+    pad = half * .7
+    ax.set_xlim(cx - half - pad, cx + half + pad)
+    ax.set_ylim(cy - half - pad * .5, cy + half + pad * .5)
+    return sorted(boundaries)
+
+
 def render_thematic_map(geography: dict, metric, values: dict,
-                        output: Path, fmt: str, labels: list[MapLabel]) -> list[str]:
-    """Draw the same v0.3 absolute numeric/categorical scale with sparse labels."""
+                        output: Path, fmt: str, labels: list[MapLabel],
+                        enti: dict[str, str] | None = None) -> list[str]:
+    """Draw the same v0.3 absolute numeric/categorical scale with sparse labels.
+
+    ``enti`` ({ISTAT code: ente}, unioni_v0_6) adds the outline of each
+    Unione Montana and its name outside the map; absent for synthetic codes.
+    """
     if fmt not in {"png", "svg"}:
         raise ValueError("Map output must be PNG or SVG")
     if not values:
@@ -154,6 +239,7 @@ def render_thematic_map(geography: dict, metric, values: dict,
                     hatch=None if observation else "///",
                 ))
         ax.autoscale_view()
+        drawn_enti = _draw_enti(ax, geography, transform, enti) if enti else []
         ax.set_aspect("equal", adjustable="box")
         ax.set_axis_off()
         ax.set_title(metric.name, loc="left", fontsize=17,
@@ -192,7 +278,9 @@ def render_thematic_map(geography: dict, metric, values: dict,
         fig.text(
             .07, .045,
             "Nomi: fino a 5 Comuni con poligoni più estesi; tutti i 27 nella tabella. "
-            "NON indica priorità. BOZZA TECNICA.",
+            + ("Linee scure: confini degli enti della candidatura (nomi fuori dalla mappa). "
+               if drawn_enti else "")
+            + "NON indica priorità. BOZZA TECNICA.",
             fontsize=7.5, color=brand.MUTED,
         )
         output.parent.mkdir(parents=True, exist_ok=True)

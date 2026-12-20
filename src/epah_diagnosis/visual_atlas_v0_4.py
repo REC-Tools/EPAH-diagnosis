@@ -260,6 +260,9 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     # the stable v0.3 chart renderer and its outputs are never modified.
     label_visibility = {}
     distribution_policy = {}
+    from epah_diagnosis import unioni_v0_6
+    enti = unioni_v0_6.for_codes(
+        [f.get("properties", {}).get("municipality_code") for f in geometry["features"]])
     for metric in metrics:
         series = {town["code"]: town["values"][metric.id]
                   for town in payload["municipalities"]
@@ -273,7 +276,8 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
         for suffix in ("png", "svg"):
             shown = render_thematic_map(
                 geometry, metric, series,
-                stage / "charts" / f"{metric.id}_map.{suffix}", suffix, labels)
+                stage / "charts" / f"{metric.id}_map.{suffix}", suffix, labels,
+                **({"enti": enti} if enti else {}))
             label_visibility[metric.id][suffix] = shown
         # Re-render v0.4 distributions for ALL available indicators, without
         # changing the stable v0.3 chart builder or original data bundle.
