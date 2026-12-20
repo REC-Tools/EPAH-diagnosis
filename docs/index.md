@@ -12,6 +12,8 @@ Revisione affitto: [nota breve delle scelte del tecnico](v0_5_review_notes.md).
 
 Affitto: [acquisizione limitata per Comune e replay della fonte](v0_5_tenure_intake.md).
 
+Enti del progetto: [capofila, partner, catena decisionale e approvazione della piattaforma](v0_6_enti_progetto.md).
+
 Questionario alle famiglie: [segnali per scegliere i Comuni da cui partire](v0_5_segnali_questionario.md).
 
 Atlante v0.6: [aggiungere un indicatore e registro unico `config/atlas_indicators.json`](v0_6_aggiungere_indicatore.md).
