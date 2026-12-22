@@ -160,7 +160,7 @@ def test_check_and_aggregate_from_the_command_line(data, capsys):
     assert qmain(["aggrega", str(path), "--dir", str(data)]) == 0
     manifest = next((data / "questionario-aggregato").glob("*/manifest.json"))
     content = json.loads(manifest.read_text(encoding="utf-8"))
-    assert content["input_format"] == "kobotoolbox" and content["excluded_not_approved"] == 0
+    assert content["input_format"] == "kobotoolbox" and "excluded_not_approved" not in content
     assert content["test_data"] is True and manifest.parent.name.startswith("PROVA-")
     out = "".join(p.read_text(encoding="utf-8") for p in manifest.parent.iterdir())
     assert service(0)[1] not in out

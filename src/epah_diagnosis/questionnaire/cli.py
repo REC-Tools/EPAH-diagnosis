@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     form.add_argument("--prova", action="store_true", help="Modulo di prova, con l'avviso di usare risposte inventate")
     model = actions.add_parser("modello", help="Scrive CSV vuoto e codebook in riservato/questionario/")
     check = actions.add_parser("controlla", help="Controlla un CSV esportato dal modulo (sola lettura)")
-    agg = actions.add_parser("aggrega", help="Conteggi per Comune con soppressione delle celle piccole")
+    agg = actions.add_parser("aggrega", help="Conteggio unico per Comune, a raccolta chiusa, con le celle piccole nascoste")
     for sub in (form, model, check, agg):
         sub.add_argument("--dir", type=Path, default=DEFAULT_DIR, help="Cartella dati (predefinita work/dati-reali)")
     for sub in (check, agg):
@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
         parser.exit(2, f"BLOCKED: {exc}\n")
     m = done["manifest"]
     print("CONTEGGI DESCRITTIVI, NON STIME DI PREVALENZA - BOZZA TECNICA, NON PUBBLICARE")
-    print(f"Risposte: {m['n_responses']}; Comuni con campione insufficiente: "
-          f"{len(m['insufficient_municipalities'])}")
+    print(f"Risposte ricevute: {done['received']} (numero da non diffondere); contate nelle tabelle: "
+          f"{m['n_responses']}; Comuni con campione insufficiente: {len(m['insufficient_municipalities'])}")
     print(f"Scritto in {done['folder']} (nessun dato riga per riga fuori da riservato/)")
     return 0

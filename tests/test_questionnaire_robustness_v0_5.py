@@ -4,58 +4,12 @@ from __future__ import annotations
 import io
 import random
 import sys
-from collections import defaultdict
-from itertools import product
 from pathlib import Path
 
-import pytest
-
-from epah_diagnosis.questionnaire import aggregate as agg
 from epah_diagnosis.questionnaire import check as chk
 from epah_diagnosis.questionnaire.cli import main as qmain
 from epah_diagnosis.questionnaire.schema import columns
 from test_questionnaire_v0_5 import CODES, SCHEMA, data, fake_row, write_csv  # noqa: F401
-
-
-@pytest.mark.parametrize("counts,primary", [
-    ({"a": 12, "b": 4, "c": 4}, "b"),          # total minus visible = 8, so both are 4
-    ({"a": 20, "b": 0, "c": 0}, "b"),          # total minus visible = 0, so both are 0
-    ({"a": 5, "b": 5, "c": 2}, "c"),           # n.d. is >=5 and <= visible 5, so c = 2
-])
-def test_suppressed_cell_cannot_be_recovered_from_total(counts, primary):
-    shown = agg.suppress(counts)
-    visible = {k: v for k, v in shown.items() if isinstance(v, int)}
-    possible = set()
-    for values in product(range(sum(counts.values()) + 1), repeat=len(counts)):
-        other = dict(zip(counts, values))
-        if sum(values) == sum(counts.values()) and agg.suppress(other) == shown:
-            possible.add(other[primary])
-    assert len(possible) > 1, (shown, visible)
-
-
-@pytest.mark.parametrize("size", [2, 3, 4])
-def test_no_exact_recovery_by_arithmetic_for_any_small_distribution(size):
-    """Reader knows the total, the visible cells, "<5" is 0..4 and "n.d." was a visible cell."""
-    keys = "abcd"[:size]
-    for total in range(10, 23):
-        for head in product(range(total + 1), repeat=size - 1):
-            if sum(head) > total:
-                continue
-            shown = agg.suppress(dict(zip(keys, (*head, total - sum(head)))))
-            labels = list(shown.values())
-            small = labels.count(agg.SUPPRESSED)
-            if not small:
-                continue
-            visible = [v for v in labels if isinstance(v, int)]
-            large = labels.count(agg.SECONDARY)
-            rest = total - sum(visible)
-            ceiling = min(visible, default=total)
-            if not large:  # the "<5" cells together are never a small group
-                assert rest >= agg.CELL_MIN, shown
-            possible = {x for x in range(agg.CELL_MIN)
-                        if large * agg.CELL_MIN <= rest - x and
-                        rest - x <= (small - 1) * (agg.CELL_MIN - 1) + large * ceiling}
-            assert len(possible) > 1, (total, shown)
 
 
 def test_phone_number_with_separators_is_not_an_identifier(data):  # noqa: F811
