@@ -6,9 +6,7 @@ l'atlante dei 27 Comuni (`atlas/`), le schede comunali (`sheets/`), la revisione
 
 Sono **bozze tecniche senza approvazione scientifica**: la pubblicazione è una
 scelta del manutentore. Ogni pagina ha in alto una barra "BOZZA TECNICA" con i
-collegamenti Home · 27 Comuni · Singolo Comune, più "Indicatori da fonti aperte"
-quando esiste la [pagina degli indicatori da fonti aperte](v0_5_atlante_integrativi.md)
-`atlas/integrativi.html`, "Decisioni" quando esiste la pagina
+collegamenti Home · 27 Comuni · Singolo Comune, più "Decisioni" quando esiste la pagina
 `atlas/decisioni.html` ([decisioni sugli indicatori](v0_5_decisioni_indicatori.md#dal-sito-pagina-decisioni))
 e "Segnali per il questionario" quando esiste la pagina `atlas/segnali.html`
 ([segnali per scegliere i Comuni del questionario](v0_5_segnali_questionario.md)).

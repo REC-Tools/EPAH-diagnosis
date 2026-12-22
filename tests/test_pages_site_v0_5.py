@@ -144,7 +144,7 @@ def test_bar_is_prepended_to_a_page_without_body(tmp_path):
 ])
 def test_check_requires_exactly_one_bar_on_every_page(tmp_path, content):
     (tmp_path / "atlas").mkdir()
-    (tmp_path / "index.html").write_text('<div id="epah-bozza"></div>', encoding="utf-8")
+    (tmp_path / "index.html").write_text('<div id="epah-bozza">BOZZA TECNICA</div>', encoding="utf-8")
     (tmp_path / "atlas" / "pagina.html").write_text(content, encoding="utf-8")
     with pytest.raises(ValueError, match="barra BOZZA TECNICA") as error:
         site._check(tmp_path)
@@ -211,13 +211,55 @@ def test_bar_style_keeps_anchors_visible_and_menu_on_one_line_on_phones(tmp_path
     text = (tmp_path / "index.html").read_text(encoding="utf-8")
     css = re.search(r"<style>(.*?)</style>(?=<div id=)", text, re.DOTALL)[1]
     wide, phone = css.split("@media (max-width:600px)")
-    assert re.search(r"html\{scroll-padding-top:\d+px\}", wide)
-    assert "scroll-padding-top" in phone
+    # One rule for every width, not lower than the bar measured at 390 px (70.4 px).
+    assert int(re.search(r"html\{scroll-padding-top:(\d+)px\}", wide)[1]) >= 71
+    assert "scroll-padding-top" not in phone
+    # The host pages draw an amber focus outline, invisible on the amber bar.
+    # !important: the atlas has `:focus-visible{outline:...!important}`.
+    assert ("#epah-bozza a:focus-visible{outline:2px solid #083B4C!important;"
+            "outline-offset:0!important}") in wide
     menu = re.search(r"#epah-bozza nav\{([^}]*)\}", phone)[1]
     assert "flex-wrap:nowrap" in menu and "overflow-x:auto" in menu
     assert "position:sticky;top:0;z-index:9999" in wide
-    # Segnali prints without links: no rule on the links may set `display` or be !important.
-    assert not re.search(r"#epah-bozza a[^{]*\{[^}]*display", css) and "!important" not in css
+    # Segnali prints without links: no rule on the links may set `display`.
+    assert not re.search(r"#epah-bozza a[^{]*\{[^}]*display", css)
+
+
+_HIDDEN_FAKES = [
+    '<template><div id="epah-bozza">BOZZA TECNICA</div></template>',
+    '<div id="epah-bozza" hidden>BOZZA TECNICA</div>',
+]
+_EMPTY_FAKES = [
+    '<div id="epah-bozza"></div>',
+    '<div id="epah-bozza"><script>"BOZZA TECNICA"</script></div>',
+    '<br id="epah-bozza"><p>BOZZA TECNICA</p>',
+]
+
+
+@pytest.mark.parametrize("fake", _HIDDEN_FAKES + _EMPTY_FAKES)
+def test_check_rejects_a_fake_bar(tmp_path, fake):
+    (tmp_path / "pagina.html").write_text(f"<html><body>{fake}</body></html>", encoding="utf-8")
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA"):
+        site._check(tmp_path)
+
+
+@pytest.mark.parametrize("fake", _HIDDEN_FAKES)
+def test_prepare_adds_a_visible_bar_beside_a_hidden_one(tmp_path, fake):
+    run = _hub(tmp_path)
+    (run / "hub" / "nota.html").write_text(f"<html><body>{fake}</body></html>", encoding="utf-8")
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    page = (out / "nota.html").read_text(encoding="utf-8")
+    assert '<body><style>' in page and page.count("<nav aria-label") == 1
+    assert site._banner_count(page) == 1
+
+
+@pytest.mark.parametrize("fake", _EMPTY_FAKES)
+def test_prepare_blocks_on_a_bar_without_the_notice(tmp_path, fake):
+    run = _hub(tmp_path)
+    (run / "hub" / "nota.html").write_text(f"<html><body>{fake}</body></html>", encoding="utf-8")
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA"):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    assert not (tmp_path / "site").exists()
 
 
 def _welcome_block(home: str) -> str:

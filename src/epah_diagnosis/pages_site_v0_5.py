@@ -41,7 +41,7 @@ BANNER_ID = "epah-bozza"
 
 # A <style> instead of style="" attributes, so that phones can get their own rules.
 # The id selectors beat the global styles of the host pages. The links must never
-# get `display` or !important here: the print CSS of the Signals page hides them
+# get `display` here: the print CSS of the Signals page hides them
 # with `#epah-bozza a{display:none}`, which comes earlier in that page.
 # scroll-padding-top keeps the target of an in-page link below the sticky bar.
 _BANNER_STYLE = (
@@ -54,8 +54,10 @@ _BANNER_STYLE = (
     f"#{BANNER_ID} nav{{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}}"
     f"#{BANNER_ID} a{{color:#0D47A1;font-weight:600}}"
     f'#{BANNER_ID} a[aria-current="page"]{{font-weight:800;text-decoration:underline;text-decoration-thickness:3px}}'
+    # The host pages' amber or ochre focus outlines hardly show on the amber bar,
+    # and the atlas sets its own with !important. Offset 0: the phone menu clips.
+    f"#{BANNER_ID} a:focus-visible{{outline:2px solid #083B4C!important;outline-offset:0!important}}"
     "@media (max-width:600px){"
-    "html{scroll-padding-top:72px}"
     f"#{BANNER_ID}{{padding:5px 10px;font-size:12px;gap:2px}}"
     # min-width:0 lets the menu scroll sideways instead of widening the page.
     f"#{BANNER_ID} nav{{flex-wrap:nowrap;overflow-x:auto;width:100%;min-width:0;gap:12px;padding:3px 2px}}"
@@ -87,21 +89,53 @@ def _banner(prefix: str, decisioni: bool = False, segnali: bool = False, current
 
 
 class _BannerCounter(HTMLParser):
-    """Count start tags with the bar id; comments, <style> and <script> are not tags."""
+    """Find the elements with the bar id that can be shown, and the text inside them.
+
+    Comments, <style>, <script> and <template> content and elements with `hidden`
+    do not count. Text is read only from a <div>, the element the bar is made of.
+    """
 
     def __init__(self) -> None:
         super().__init__()
         self.count = 0
+        self.text = ""
+        self._depth = 0  # open <div>s of the bar, itself included
+        self._skip: str | None = None  # <script> or <style> being read
+        self._templates = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.count += ("id", BANNER_ID) in attrs
+        if tag == "template":
+            self._templates += 1
+        elif tag in ("script", "style"):
+            self._skip = tag
+        elif self._depth and tag == "div":
+            self._depth += 1
+        elif not self._templates and ("id", BANNER_ID) in attrs and "hidden" not in dict(attrs):
+            self.count += 1
+            self._depth = int(tag == "div")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "template":
+            self._templates = max(self._templates - 1, 0)
+        elif tag == self._skip:
+            self._skip = None
+        elif self._depth and tag == "div":
+            self._depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._depth and not self._skip and not self._templates:
+            self.text += data
 
 
-def _banner_count(text: str) -> int:
+def _find_banner(text: str) -> _BannerCounter:
     counter = _BannerCounter()
     counter.feed(text)
     counter.close()
-    return counter.count
+    return counter
+
+
+def _banner_count(text: str) -> int:
+    return _find_banner(text).count
 
 
 def _add_banner(path: Path, site: Path) -> None:
@@ -239,11 +273,15 @@ def _check(site: Path) -> None:
             if LOCAL_PATH.search(path.read_text(encoding="utf-8", errors="replace")):
                 raise ValueError(f"Percorso locale rimasto in {path.relative_to(site)}; sito non preparato")
         if path.is_file() and path.suffix.lower() == ".html":
-            count = _banner_count(path.read_text(encoding="utf-8", errors="replace"))
-            if count != 1:
+            bar = _find_banner(path.read_text(encoding="utf-8", errors="replace"))
+            if bar.count != 1:
                 raise ValueError(
                     f"La pagina {path.relative_to(site).as_posix()} deve avere una sola barra BOZZA TECNICA "
-                    f"(trovate: {count}); sito non preparato")
+                    f"(trovate: {bar.count}); sito non preparato")
+            if "BOZZA TECNICA" not in bar.text:
+                raise ValueError(
+                    f"La barra BOZZA TECNICA della pagina {path.relative_to(site).as_posix()} "
+                    "non contiene l'avviso; sito non preparato")
         if path.is_file() and path.suffix.lower() in BINARY_SCAN_SUFFIXES and _binary_has_local_path(path):
             raise ValueError(
                 f"Percorso locale nel file {path.relative_to(site)} (per esempio nei metadati del PDF); "
