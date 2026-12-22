@@ -339,6 +339,26 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti affitto",
       "verso": "higher"
+    },
+    {
+      "id": "pensione_media",
+      "nome": "Reddito medio da pensione",
+      "unita": "€ all'anno per pensionato",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti redditi-mef",
+      "verso": "lower"
+    },
+    {
+      "id": "fuori_centro",
+      "nome": "Residenti fuori dai centri abitati",
+      "unita": "% dei residenti (censimento 2021)",
+      "gruppo": "Territorio",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti localita",
+      "verso": "contesto"
     }
   ]
 }

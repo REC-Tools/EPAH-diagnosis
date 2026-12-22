@@ -660,6 +660,54 @@
         "Conta le corse programmate, non la distanza dalle abitazioni né la popolazione servita.",
         "Per molte corse il feed elenca solo alcune fermate: un autobus che attraversa il Comune senza una fermata elencata non è contato."
       ]
+    },
+    {
+      "indicatore": "localita",
+      "decisione": "approvato",
+      "scelta": "quota di residenti in nuclei abitati, case sparse e località produttive, come contesto",
+      "voci_approvate": [
+        "fuori_centro"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-22",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "localita-20261222-170000",
+        "tabella_sha256": "04cc7c5666a2f609b6be5b7ef39dcfc0fe7bf8fbbd5877abb12214457520653f"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Censimento 2021, non aggiornato ogni anno.",
+        "Dice dove vivono i residenti, non se hanno difficoltà con l'energia.",
+        "Si sovrappone in parte a H27 (residenti oltre 1 km da una fermata)."
+      ]
+    },
+    {
+      "indicatore": "redditi-mef",
+      "decisione": "approvato",
+      "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
+      "voci_approvate": [
+        "reddito_medio",
+        "quota_reddito_pensione",
+        "pensione_media"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-22",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "redditi-mef-20261222-170000",
+        "tabella_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6"
+      },
+      "note": "Aggiunta la pensione media; reddito medio e quota da pensioni invariati rispetto al 2026-12-14.",
+      "limiti_aperti": [
+        "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+        "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+        "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
+      ]
     }
   ]
 }

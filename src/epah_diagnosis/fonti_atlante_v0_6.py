@@ -48,6 +48,8 @@ NUMERIC = {
                                "% del reddito complessivo"),
     "quota_affitto": (("famiglie_affitto",), "famiglie_totali", "% delle famiglie (2021)"),
     "quota_80_piu": (("residenti_80_piu",), "popolazione_totale", "% dei residenti"),
+    "pensione_media": (("pensione_media_euro",), None, "€ all'anno per pensionato"),
+    "fuori_centro": (("residenti_fuori_centro",), "residenti_totali", "% dei residenti (censimento 2021)"),
 }
 # Categorical items with a machine column: column and {code in the column: label}.
 CATEGORICAL = {

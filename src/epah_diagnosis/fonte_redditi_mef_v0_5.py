@@ -2,7 +2,7 @@
 
 Reader: the expert and the maintainer choosing which indicators to show. The
 atlas already shows the share of taxpayers with income up to 15,000 EUR
-(`income_vulnerability`, same MEF file). This command adds two continuous
+(`income_vulnerability`, same MEF file). This command adds three continuous
 descriptors from the same municipal file:
 
 - `reddito_medio`: total income declared / taxpayers declaring a total income
@@ -10,9 +10,12 @@ descriptors from the same municipal file:
   `mef_income.IncomeVulnerability.mean_total_income_eur`; reading direction lower;
 - `quota_reddito_pensione`: income from pensions / total income declared
   ("Reddito da pensione - Ammontare in euro" / "Reddito complessivo - Ammontare in
-  euro"); context only (it describes the age structure more than hardship).
+  euro"); context only (it describes the age structure more than hardship);
+- `pensione_media`: income from pensions / taxpayers declaring it ("Reddito da
+  pensione - Ammontare in euro" / "- Frequenza"), i.e. EUR a year per pensioner;
+  reading direction lower. A few high incomes cannot hide low pensions here.
 
-Neither measures energy poverty. Declared income only: income below the filing
+None of them measures energy poverty. Declared income only: income below the filing
 threshold and tax-exempt pensions are not in the file. If a column is not found
 the run stops and prints the columns of the file: nothing is guessed. Candidate
 preview only: no ranking, no score.
@@ -32,7 +35,7 @@ from . import fonti_output_v0_5 as out
 from .download import fetch
 from .mef_income import _detect_header, _find_exact_column, _to_float_it, _to_int
 
-HELP = "reddito medio e quota da pensioni per Comune (MEF IRPEF, online)"
+HELP = "reddito medio, quota da pensioni e pensione media per Comune (MEF IRPEF, online)"
 PREFIX = "redditi-mef"
 TABLE = "redditi_mef_per_comune.csv"
 SOURCE = "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale"
@@ -42,9 +45,10 @@ URL_PATTERN = ("https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/
 LICENCE = "CC BY 3.0 IT (Open Data Dichiarazioni, MEF): verificare sulla pagina dell'anno scaricato."
 DEFAULT_YEAR = "2024"
 SMALL_TAXPAYERS = 100  # below this a mean or a share moves a lot with a few declarations
+SMALL_PENSIONERS = 50
 MAX_BYTES = 200 * 1024 * 1024
 USER_AGENT = "EPAH-diagnosis/0.6"
-MEAN_ID, PENSION_ID = "reddito_medio", "quota_reddito_pensione"
+MEAN_ID, PENSION_ID, AVERAGE_PENSION_ID = "reddito_medio", "quota_reddito_pensione", "pensione_media"
 ITEMS = [
     {"id": MEAN_ID, "label": "Reddito complessivo medio per contribuente (MEF)",
      "note": "Reddito complessivo dichiarato diviso per i contribuenti che lo dichiarano. Non misura la povertà "
@@ -52,12 +56,16 @@ ITEMS = [
     {"id": PENSION_ID, "label": "Quota del reddito complessivo da pensioni (MEF)",
      "note": "Reddito da pensione sul reddito complessivo dichiarato. Descrive soprattutto la struttura per età "
              "(si sovrappone alla quota 65+): non misura la povertà energetica."},
+    {"id": AVERAGE_PENSION_ID, "label": "Reddito medio da pensione (MEF)",
+     "note": "Reddito da pensione dichiarato diviso per i contribuenti che lo dichiarano, euro lordi all'anno. Non "
+             "misura la povertà energetica; le pensioni esenti non compaiono."},
 ]
 CODE_COLUMNS = ("Codice Istat Comune", "Codice comune", "Codice Istat")
 NAME_COLUMNS = ("Denominazione Comune", "Comune")
 TAXPAYERS_COLUMNS = ("Numero contribuenti",)
 TOTAL_FREQUENCY = ("Reddito complessivo - Frequenza",)
 TOTAL_AMOUNT = ("Reddito complessivo - Ammontare in euro", "Reddito complessivo - Ammontare")
+PENSION_FREQUENCY = ("Reddito da pensione - Frequenza",)
 PENSION_AMOUNT = ("Reddito da pensione - Ammontare in euro", "Reddito da pensione - Ammontare")
 
 
@@ -101,7 +109,7 @@ def _column(fields: list[str], candidates: tuple[str, ...]) -> str:
 
 
 def read_rows(text: str) -> tuple[dict[str, dict], dict]:
-    """{code: {"nome", "contribuenti", "rc_freq", "rc_ammontare", "pensione"}} and the columns used."""
+    """{code: {"nome", "contribuenti", "rc_freq", "rc_ammontare", "pensione", "pensionati"}} and the columns used."""
     table, delimiter = _detect_header(text)
     rows = list(csv.DictReader(io.StringIO(table), delimiter=delimiter))
     if not rows:
@@ -109,7 +117,8 @@ def read_rows(text: str) -> tuple[dict[str, dict], dict]:
     fields = [f for f in rows[0].keys() if f is not None]
     columns = {"codice": _column(fields, CODE_COLUMNS), "comune": _column(fields, NAME_COLUMNS),
                "contribuenti": _column(fields, TAXPAYERS_COLUMNS), "rc_freq": _column(fields, TOTAL_FREQUENCY),
-               "rc_ammontare": _column(fields, TOTAL_AMOUNT), "pensione": _column(fields, PENSION_AMOUNT)}
+               "rc_ammontare": _column(fields, TOTAL_AMOUNT), "pensione": _column(fields, PENSION_AMOUNT),
+               "pensionati": _column(fields, PENSION_FREQUENCY)}
     found: dict[str, dict] = {}
     for row in rows:
         code = _code(row.get(columns["codice"]))
@@ -123,6 +132,7 @@ def read_rows(text: str) -> tuple[dict[str, dict], dict]:
             "rc_freq": _to_int(row.get(columns["rc_freq"])) if (row.get(columns["rc_freq"]) or "").strip() else None,
             "rc_ammontare": _to_float_it(row.get(columns["rc_ammontare"])),
             "pensione": _to_float_it(row.get(columns["pensione"])),
+            "pensionati": _to_int(row.get(columns["pensionati"])) if (row.get(columns["pensionati"]) or "").strip() else None,
         }
     return found, columns
 
@@ -152,6 +162,14 @@ def preview_values(found: dict[str, dict], municipalities: dict[str, str], year:
                                              detail=f"{_thousands(pension)} € su {_thousands(amount)} €",
                                              year=year, note=caution, flag=small)
                 columns.update(pensione_ammontare_euro=f"{pension:.2f}")
+        pension, pensioners = entry["pensione"], entry["pensionati"]
+        if pensioners and pension is not None and pension > 0:
+            few = pensioners < SMALL_PENSIONERS
+            cells[AVERAGE_PENSION_ID] = out.item(
+                value=f"{_thousands(pension / pensioners)} €",
+                detail=f"{_thousands(pension)} € su {_thousands(pensioners)} contribuenti con reddito da pensione",
+                year=year, note=f"meno di {SMALL_PENSIONERS} pensionati: valore instabile" if few else "", flag=few)
+            columns.update(pensione_media_euro=f"{pension / pensioners:.2f}", pensione_frequenza=str(pensioners))
         if cells:
             values[code] = cells
             extra[code] = columns
@@ -185,15 +203,17 @@ def run(out_dir: Path, *, file: Path | None = None, year: str | None = None,
         raw_name = Path(url).name
     found, columns = read_rows(csv_text(data, raw_name))
     values, extra = preview_values(found, municipalities, year)
-    missing = {iid: sorted(c for c in municipalities if iid not in values.get(c, {})) for iid in (MEAN_ID, PENSION_ID)}
+    missing = {iid: sorted(c for c in municipalities if iid not in values.get(c, {})) 
+               for iid in (MEAN_ID, PENSION_ID, AVERAGE_PENSION_ID)}
     manifest = {
         "origin": origin, "source_url": url, "source_page": PAGE, "source_file": raw_name,
         "tax_year": year, "licence": LICENCE,
         "definitions": {MEAN_ID: "Reddito complessivo - Ammontare in euro / Reddito complessivo - Frequenza",
-                        PENSION_ID: "Reddito da pensione - Ammontare in euro / Reddito complessivo - Ammontare in euro"},
+                        PENSION_ID: "Reddito da pensione - Ammontare in euro / Reddito complessivo - Ammontare in euro",
+                        AVERAGE_PENSION_ID: "Reddito da pensione - Ammontare in euro / Reddito da pensione - Frequenza"},
         "not_measured": "povertà energetica; redditi sotto la soglia di dichiarazione e pensioni esenti",
         "overlaps": {MEAN_ID: "income_vulnerability (stesso file MEF)", PENSION_ID: "population_65_plus"},
-        "small_taxpayers_threshold": SMALL_TAXPAYERS, "reading": {"columns": columns},
+        "small_taxpayers_threshold": SMALL_TAXPAYERS, "small_pensioners_threshold": SMALL_PENSIONERS, "reading": {"columns": columns},
         "missing_codes": missing,
     }
     return out.write_preview(out_dir, prefix=PREFIX, table=TABLE, source=f"{SOURCE}, anno d'imposta {year}",

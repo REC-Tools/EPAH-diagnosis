@@ -79,7 +79,13 @@ def test_mean_income_and_pension_share_with_missing_values(tmp_path):
     assert rows[SMALL]["reddito_medio_segnala"] == "True" and "meno di 100" in rows[SMALL]["reddito_medio_nota"]
     assert rows[MISSING]["reddito_medio_valore"] == "" and rows[MISSING]["reddito_medio_segnala"] == "True"
     assert manifest["missing_codes"] == {"reddito_medio": [MISSING],
-                                         "quota_reddito_pensione": sorted([MISSING, NO_PENSION])}
+                                         "quota_reddito_pensione": sorted([MISSING, NO_PENSION]),
+                                         "pensione_media": sorted([MISSING, NO_PENSION])}
+    # 4.000.000 € over 333 pensioners; the small Comune has 26 pensioners.
+    assert first["pensione_media_valore"] == "12.012 €" and first["pensione_media_segnala"] == "False"
+    assert first["pensione_media_dettaglio"] == "4.000.000 € su 333 contribuenti con reddito da pensione"
+    assert "meno di 50 pensionati" in rows[SMALL]["pensione_media_nota"]
+    assert rows[NO_PENSION]["pensione_media_valore"] == ""
     assert "001272" not in rows
 
 
