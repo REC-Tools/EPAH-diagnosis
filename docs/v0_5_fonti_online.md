@@ -261,7 +261,7 @@ scolastico, o anche sabato e festivo); se contare entrambi i sensi o solo
 l'andata; soglia di "servizio utile"; uso del feed GTT urbano/suburbano e
 chiarimento della licenza; gestione del doppio conteggio tra feed.
 
-## Redditi MEF: reddito medio, quota da pensioni e pensione media (i primi due nell'atlante dal 14/12/2026)
+## Redditi MEF: reddito medio, quota da pensioni e pensione media (nell'atlante dal 14/12/2026, la pensione media dal 22/12/2026)
 
 ```powershell
 uv run --locked epah fonti redditi-mef
@@ -274,13 +274,13 @@ Dallo stesso file comunale MEF già usato per `income_vulnerability` (proposte 2
 | --- | --- | --- |
 | `reddito_medio` | `Reddito complessivo - Ammontare in euro` / `Reddito complessivo - Frequenza` (€ per contribuente) | `lower` |
 | `quota_reddito_pensione` | `Reddito da pensione - Ammontare in euro` / `Reddito complessivo - Ammontare in euro` (%) | `contesto` |
-| `pensione_media` | `Reddito da pensione - Ammontare in euro` / `Reddito da pensione - Frequenza` (€ lordi all'anno per contribuente con pensione) | `lower` (proposto) |
+| `pensione_media` | `Reddito da pensione - Ammontare in euro` / `Reddito da pensione - Frequenza` (€ lordi all'anno per contribuente con pensione) | `lower` |
 
-**Pensione media** (proposta del 22/12/2026, entra nell'atlante solo dopo l'approvazione del manutentore): il
+**Pensione media** (decisione del manutentore, 22/12/2026): il
 reddito medio può essere alto per pochi redditi elevati, mentre le pensioni restano basse. A Valprato Soana il
 reddito medio è 33.400 €, la pensione media 16.623 € (anno d'imposta 2024). Sotto 50 pensionati il valore è
-segnalato come instabile. Le cartelle create prima non hanno questa voce: rilanciando il comando la tabella
-cambia e anche le due voci già approvate vanno approvate di nuovo.
+segnalato come instabile. Le cartelle create prima non hanno questa voce: rilanciare il comando.
+Reddito medio e quota da pensioni non cambiano.
 
 Decisione del manutentore del 14/12/2026. Non misurano la povertà energetica; solo redditi dichiarati
 (esclusi i redditi sotto soglia e le pensioni esenti). Il reddito medio si sovrappone a
@@ -321,7 +321,7 @@ affitto difficilmente può riqualificare la casa). Restano le cinque riserve: 20
 senza tetto escluse, conteggi decimali da chiarire, sei residui senza correzione, non è una prevalenza
 di povertà energetica. I sei Comuni con residuo sono segnalati.
 
-## Residenti fuori dai centri abitati (proposta del 22/12/2026)
+## Residenti fuori dai centri abitati (nell'atlante dal 22/12/2026)
 
 ```powershell
 uv run --locked epah fonti localita
@@ -330,9 +330,9 @@ uv run --locked epah fonti localita --file R01_21.zip
 
 ISTAT assegna ogni sezione di censimento a un tipo di località: centro abitato, nucleo abitato, località
 produttiva o case sparse ([descrizione dei dati](https://www.istat.it/wp-content/uploads/2024/07/Descrizione-dei-dati-Basi-territoriali.pdf)).
-`fuori_centro` è la quota di residenti che non vive in un centro abitato (censimento 2021). Verso proposto
-`contesto`: dice quanto è dispersa la popolazione e aiuta a decidere come raggiungere le famiglie; non entra nei
-Segnali e non misura la povertà energetica. Entra nell'atlante solo dopo l'approvazione del manutentore. Il file
+`fuori_centro` è la quota di residenti che non vive in un centro abitato (censimento 2021). Verso
+`contesto` (decisione del manutentore, 22/12/2026): dice quanto è dispersa la popolazione e aiuta a decidere come raggiungere le famiglie; non entra nei
+Segnali e non misura la povertà energetica. Il file
 è lo stesso di `epah fonti fermate-1km`: se quel comando lo ha già scaricato viene riusato, altrimenti si
 scarica (77 MB). Sotto 100 residenti la quota è segnalata.
 
