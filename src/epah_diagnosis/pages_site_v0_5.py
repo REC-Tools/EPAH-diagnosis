@@ -39,20 +39,50 @@ LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)
 BANNER_ID = "epah-bozza"
 
 
-def _banner(prefix: str, decisioni: bool = False, segnali: bool = False) -> str:
+# A <style> instead of style="" attributes, so that phones can get their own rules.
+# The id selectors beat the global styles of the host pages. The links must never
+# get `display` or !important here: the print CSS of the Signals page hides them
+# with `#epah-bozza a{display:none}`, which comes earlier in that page.
+# scroll-padding-top keeps the target of an in-page link below the sticky bar.
+_BANNER_STYLE = (
+    "<style>"
+    "html{scroll-padding-top:72px}"
+    f"#{BANNER_ID}{{position:sticky;top:0;z-index:9999;box-sizing:border-box;margin:0;padding:8px 14px;"
+    "background:#F9AD32;color:#242438;border-bottom:2px solid #083B4C;font:14px/1.4 system-ui,sans-serif;"
+    "text-align:left;display:flex;flex-wrap:wrap;gap:4px 16px}"
+    f"#{BANNER_ID} strong{{display:block;margin:0;padding:0;font:inherit;font-weight:700;color:inherit}}"
+    f"#{BANNER_ID} nav{{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}}"
+    f"#{BANNER_ID} a{{color:#0D47A1;font-weight:600}}"
+    f'#{BANNER_ID} a[aria-current="page"]{{font-weight:800;text-decoration:underline;text-decoration-thickness:3px}}'
+    "@media (max-width:600px){"
+    "html{scroll-padding-top:72px}"
+    f"#{BANNER_ID}{{padding:5px 10px;font-size:12px;gap:2px}}"
+    # min-width:0 lets the menu scroll sideways instead of widening the page.
+    f"#{BANNER_ID} nav{{flex-wrap:nowrap;overflow-x:auto;width:100%;min-width:0;gap:12px;padding:3px 2px}}"
+    f"#{BANNER_ID} a{{white-space:nowrap}}"
+    "}"
+    "</style>"
+)
+
+
+def _banner(prefix: str, decisioni: bool = False, segnali: bool = False, current: str = "") -> str:
+    """The bar and its style; `current` is the page path relative to the site."""
     # The open-source indicators are inside the atlas (v0.6): no separate link for
     # atlas/integrativi.html, which stays only as a pointer for old links.
-    extra = (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/decisioni.html">Decisioni</a>'
-              if decisioni else "")
-    extra += (f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/segnali.html">Segnali per il questionario</a>'
-              if segnali else "")
+    pages = [("index.html", "Home"), ("atlas/index.html", "27 Comuni"), ("comuni.html", "Singolo Comune")]
+    if decisioni:
+        pages.append(("atlas/decisioni.html", "Decisioni"))
+    if segnali:
+        pages.append(("atlas/segnali.html", "Segnali per il questionario"))
+    mark = ' aria-current="page"'  # outside the f-string: Python 3.11
+    links = "".join(
+        f'<a href="{prefix}{page}"{mark if page == current else ""}>{label}</a>'
+        for page, label in pages)
+    # No nested <div>: _add_welcome takes the first </div> as the end of the bar.
     return (
-        f'<div id="{BANNER_ID}" style="position:sticky;top:0;z-index:9999;background:#F9AD32;color:#242438;border-bottom:2px solid #083B4C;'
-        'font:14px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:16px;flex-wrap:wrap">'
+        f'{_BANNER_STYLE}<div id="{BANNER_ID}">'
         "<strong>BOZZA TECNICA · dati non validati scientificamente, non usare per decisioni</strong>"
-        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}index.html">Home</a>'
-        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}atlas/index.html">27 Comuni</a>'
-        f'<a style="color:#0D47A1;font-weight:600" href="{prefix}comuni.html">Singolo Comune</a>{extra}</div>'
+        f'<nav aria-label="Pagine del sito">{links}</nav></div>'
     )
 
 
@@ -78,9 +108,9 @@ def _add_banner(path: Path, site: Path) -> None:
     text = path.read_text(encoding="utf-8")
     if _banner_count(text) > 0:
         return
-    depth = len(path.relative_to(site).parts) - 1
-    banner = _banner("../" * depth, (site / "atlas" / "decisioni.html").is_file(),
-                     (site / "atlas" / "segnali.html").is_file())
+    relative = path.relative_to(site)
+    banner = _banner("../" * (len(relative.parts) - 1), (site / "atlas" / "decisioni.html").is_file(),
+                     (site / "atlas" / "segnali.html").is_file(), relative.as_posix())
     match = re.search(r"<body[^>]*>", text, re.IGNORECASE)
     text = text[:match.end()] + banner + text[match.end():] if match else banner + text
     path.write_text(text, encoding="utf-8", newline="\n")

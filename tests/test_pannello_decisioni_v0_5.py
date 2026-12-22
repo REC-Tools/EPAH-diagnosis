@@ -269,7 +269,7 @@ def test_dashboard_chain_writes_page_and_links_it(tmp_path):
     assert 'href="atlas/decisioni.html">Decisioni sugli indicatori</a>' in (out / "comuni.html").read_text(
         encoding="utf-8")
     decisions = (out / "atlas" / "decisioni.html").read_text(encoding="utf-8")
-    assert decisions.count(site.BANNER_ID) == 1 and 'href="../comuni.html"' in decisions
+    assert site._banner_count(decisions) == 1 and 'href="../comuni.html"' in decisions
 
 
 def test_integrativi_page_links_decisions(tmp_path):

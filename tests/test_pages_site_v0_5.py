@@ -35,7 +35,7 @@ def test_prepare_copies_hub_adds_dashboard_banner_and_strips_paths(tmp_path):
     assert str(tmp_path) not in manifest and "work" in manifest
     # A second run replaces the previous site without asking.
     site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
-    assert (out / "index.html").read_text().count(site.BANNER_ID) == 1
+    assert site._banner_count((out / "index.html").read_text()) == 1
 
 
 def test_prepare_publishes_the_signals_csv_linked_from_the_page(tmp_path):
@@ -114,7 +114,8 @@ def test_bar_is_added_when_the_id_is_only_mentioned(tmp_path, mention):
     site._add_banner(page, tmp_path)
     text = page.read_text(encoding="utf-8")
     assert site._banner_count(text) == 1
-    assert f'<BODY class=x><div id="{site.BANNER_ID}"' in text
+    assert '<BODY class=x><style>' in text
+    assert f'</style><div id="{site.BANNER_ID}"' in text
 
 
 @pytest.mark.parametrize("content", [
@@ -133,7 +134,8 @@ def test_bar_is_prepended_to_a_page_without_body(tmp_path):
     page.write_text("<p>solo testo</p>", encoding="utf-8")
     site._add_banner(page, tmp_path)
     text = page.read_text(encoding="utf-8")
-    assert text.startswith(f'<div id="{site.BANNER_ID}"') and site._banner_count(text) == 1
+    assert text.startswith("<style>") and f'</style><div id="{site.BANNER_ID}"' in text
+    assert site._banner_count(text) == 1
 
 
 @pytest.mark.parametrize("content", [
@@ -159,6 +161,63 @@ def test_missing_bar_blocks_and_leaves_prepared_site_intact(tmp_path, monkeypatc
         site.prepare(run, out, repo_root=tmp_path, fonti_dir=None, preview=preview)
     assert {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()} == before
     assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
+
+
+def _site_pages(tmp_path, *names):
+    """Pages with every menu target present, each with the bar added."""
+    (tmp_path / "atlas").mkdir(exist_ok=True)
+    (tmp_path / "review").mkdir(exist_ok=True)
+    for name in ("index.html", "atlas/index.html", "comuni.html", "atlas/decisioni.html",
+                 "atlas/segnali.html", *names):
+        (tmp_path / name).write_text("<html><body><p>x</p></body></html>", encoding="utf-8")
+    for page in tmp_path.rglob("*.html"):
+        site._add_banner(page, tmp_path)
+
+
+def _bar(text: str) -> str:
+    start = text.index(f'<div id="{site.BANNER_ID}"')
+    return text[start:text.index("</div>", start) + len("</div>")]
+
+
+def test_bar_links_are_in_a_labelled_nav_without_nested_divs(tmp_path):
+    _site_pages(tmp_path)
+    text = (tmp_path / "index.html").read_text(encoding="utf-8")
+    bar = _bar(text)
+    assert bar.count("<div") == 1  # _add_welcome looks for the first </div>
+    assert site._banner_count(text) == 1
+    nav = re.search(r'<nav aria-label="Pagine del sito">(.*?)</nav>', bar)
+    assert nav and nav[1].count("<a ") == bar.count("<a ") == 5
+    assert "style=" not in bar
+
+
+@pytest.mark.parametrize("page, href", [
+    ("index.html", "index.html"),
+    ("atlas/index.html", "../atlas/index.html"),
+    ("comuni.html", "comuni.html"),
+    ("atlas/decisioni.html", "../atlas/decisioni.html"),
+    ("atlas/segnali.html", "../atlas/segnali.html"),
+    ("review/review.html", None),
+])
+def test_only_the_link_to_the_current_page_is_marked(tmp_path, page, href):
+    _site_pages(tmp_path, "review/review.html")
+    bar = _bar((tmp_path / page).read_text(encoding="utf-8"))
+    marked = re.findall(r'<a href="([^"]+)" aria-current="page">', bar)
+    assert marked == ([href] if href else [])
+    assert bar.count("aria-current") == len(marked)
+
+
+def test_bar_style_keeps_anchors_visible_and_menu_on_one_line_on_phones(tmp_path):
+    _site_pages(tmp_path)
+    text = (tmp_path / "index.html").read_text(encoding="utf-8")
+    css = re.search(r"<style>(.*?)</style>(?=<div id=)", text, re.DOTALL)[1]
+    wide, phone = css.split("@media (max-width:600px)")
+    assert re.search(r"html\{scroll-padding-top:\d+px\}", wide)
+    assert "scroll-padding-top" in phone
+    menu = re.search(r"#epah-bozza nav\{([^}]*)\}", phone)[1]
+    assert "flex-wrap:nowrap" in menu and "overflow-x:auto" in menu
+    assert "position:sticky;top:0;z-index:9999" in wide
+    # Segnali prints without links: no rule on the links may set `display` or be !important.
+    assert not re.search(r"#epah-bozza a[^{]*\{[^}]*display", css) and "!important" not in css
 
 
 def _welcome_block(home: str) -> str:
@@ -195,7 +254,7 @@ def test_home_welcome_is_bilingual_and_links_only_existing_pages(tmp_path):
     # Idempotent: a second preparation keeps one bar and one block.
     site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
     home = (out / "index.html").read_text()
-    assert home.count(site.BANNER_ID) == 1 and home.count(site.WELCOME_ID) == 1
+    assert site._banner_count(home) == 1 and home.count(site.WELCOME_ID) == 1
 
 
 def test_home_welcome_without_main_follows_bar_and_skips_missing_pages(tmp_path):
