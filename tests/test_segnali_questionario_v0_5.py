@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -185,7 +186,7 @@ def test_csv_one_row_per_town_and_indicator_by_istat_code_without_totals(tmp_pat
     rows = _read_csv(atlas)
 
     assert list(rows[0]) == ["codice_istat", "comune", "indicatore_id", "indicatore", "valore", "unita",
-                             "periodo", "segnale", "criterio", "origine", "stato"]
+                             "periodo", "segnale", "criterio", "origine", "stato", "avvertenza"]
     assert [(r["codice_istat"], r["indicatore_id"]) for r in rows] == [
         (f"00100{i}", iid) for i in range(1, 6) for iid in ("anziani", "tempo")]
     assert rows[0]["valore"] == "10,125" and rows[0]["periodo"] == "2025" and rows[0]["segnale"] == "no"
@@ -261,6 +262,61 @@ def test_count_column_keeps_track_without_reordering():
     assert [r["codice"] for r in result["comuni"]] == ["001", "002", "003", "004", "005"]
     assert (rows["002"]["segnali"], rows["002"]["con_dato"]) == (2, 2)
     assert (rows["001"]["segnali"], rows["001"]["con_dato"]) == (0, 1)  # missing Y is not counted
-    page = segnali.render_page(result, identical=[], links={})
+    page = segnali.render_page(result, links={})
     assert segnali.COUNT_HEAD in page and '<td class="count">2 su 2</td>' in page
     assert '<td class="count">0 su 1</td>' in page
+
+
+def _five(**series):
+    """Five Comuni; a cell is a number or (number, note flagged by its source)."""
+    def cell(raw):
+        return {"value": raw[0], "flag": True, "note": raw[1]} if isinstance(raw, tuple) else {"value": raw}
+    return {"municipalities": [{"code": f"00{n + 1}", "name": f"Comune {n + 1}", "values": {
+        iid: cell(values[n]) for iid, values in series.items() if values[n] is not None}} for n in range(5)],
+        "indicators": [{"id": iid, "name": f"Nome {iid}", "unit": "min"} for iid in series]}
+
+
+def test_identical_series_keep_their_columns_but_count_once():
+    times = [1.0, 2.0, 3.0, 4.0, 5.0]
+    payload = _five(SCUOLA=times, TRENO=times, ALTRO=[5.0, 4.0, 3.0, 2.0, 1.0])
+    result = segnali.compute(payload, dict.fromkeys(("SCUOLA", "TRENO", "ALTRO"), "higher"))
+    assert [i["conta_con"] for i in result["usati"]] == [None, "SCUOLA", None]
+    last = result["comuni"][-1]
+    assert last["celle"]["SCUOLA"]["segnale"] and last["celle"]["TRENO"]["segnale"]
+    assert (last["segnali"], last["con_dato"]) == (1, 2)
+    assert "conta una volta sola con: Nome SCUOLA" in segnali.render_page(result, links={})
+    # the same numbers read in the opposite direction, or with one gap, are two different facts
+    opposite = segnali.compute(payload, {"SCUOLA": "higher", "TRENO": "lower"})
+    gap = segnali.compute(_five(SCUOLA=times, TRENO=[None, *times[1:]]), {"SCUOLA": "higher", "TRENO": "higher"})
+    assert all(i["conta_con"] is None for r in (opposite, gap) for i in r["usati"])
+
+
+def test_values_on_few_cases_keep_the_signal_and_show_a_warning():
+    few, other = "Meno di 20 gruppi: quota molto instabile.", "4 certificati in quarantena esclusi dal conteggio."
+    payload = _five(CIT=[1.0, 2.0, (3.0, other), 4.0, (33.3, few)])
+    result = segnali.compute(payload, {"CIT": "higher"})
+    plain = segnali.compute(_five(CIT=[1.0, 2.0, 3.0, 4.0, 33.3]), {"CIT": "higher"})
+    assert [r["segnali"] for r in result["comuni"]] == [r["segnali"] for r in plain["comuni"]]
+    cell = result["comuni"][-1]["celle"]["CIT"]
+    assert cell == {"valore": 33.3, "segnale": True, "avvertenza": few}
+    page = segnali.render_page(result, links={})
+    assert page.count(f'<span class="warn">{segnali.UNSTABLE}</span>') == 2  # screen and print, one Comune
+    assert "Comune 5 (meno di 20 gruppi: quota molto instabile; dà un segnale)" in page
+    rows = list(csv.DictReader(io.StringIO(segnali.csv_text(result, payload)), delimiter=";"))
+    assert [r["avvertenza"] for r in rows] == ["", "", other, "", few]
+
+
+@pytest.mark.parametrize("note,expected", [
+    ("Classe di installazione a cavallo dei 20 anni: valore minimo.Meno di 20 gruppi. ", "Meno di 20 gruppi"),
+    ("meno di 100 contribuenti: valore instabile", "meno di 100 contribuenti: valore instabile"),
+    ("Residuo originale = 0.000001, conservato senza correzione.", ""), ("", "")])
+def test_only_few_cases_are_called_unstable(note, expected):
+    assert segnali.few_cases(note) == expected
+
+
+def test_category_signals_use_words_that_the_sources_really_write():
+    """A misspelled category in the register would silently switch every signal off."""
+    source = "".join(p.read_text(encoding="utf-8") for p in Path(segnali.__file__).parent.glob("*.py"))
+    versi = segnali.load_versi()["versi"]
+    words = [word for entry in versi.values() for word in entry.get("categorie", [])]
+    assert words and all(word in source for word in words)
