@@ -28,12 +28,16 @@ Pagina unica, senza risorse esterne (CSP restrittiva); l'indirizzo
 
 Se in `work/fonti/` ci sono esecuzioni di [`epah fonti`](v0_5_fonti_online.md),
 la pagina aggiunge per ogni Comune una sezione separata **Anteprime da fonti
-online**: famiglie di una persona e di 5 o più componenti (ISTAT), rete gas e
-consumo domestico per famiglia (Regione Piemonte). Usa per ogni fonte la
+online**: le voci delle fonti online che non sono già nell'atlante della run. Usa per ogni fonte la
 cartella completa più recente, mostra anno, fonte, cartella e SHA-256, e
 segnala denominatori piccoli, zeri ricostruiti e unità da verificare.
-Le anteprime non entrano nell'atlante a 16 indicatori né nel contesto
-min/mediana/max; nel CSV del Comune compaiono come `anteprima_fonte_online`.
+Le voci approvate per l'atlante e presenti nella run compaiono fra gli indicatori
+dell'atlante ([regole](v0_5_atlante_integrativi.md)) e non si ripetono qui. Se di
+una fonte sono approvate solo alcune voci, le altre non compaiono; una fonte
+respinta non compare. Restano anteprime le fonti senza decisione, sospese o
+approvate senza atlante e le voci approvate che la run non include: sono fuori
+dall'atlante e dal contesto min/mediana/max; nel CSV del Comune compaiono come
+`anteprima_fonte_online`.
 `--fonti-dir` sceglie un'altra cartella, `--senza-anteprime` le esclude.
 
 ## Uso

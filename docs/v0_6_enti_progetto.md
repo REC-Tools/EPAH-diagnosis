@@ -1,9 +1,9 @@
 # Enti del progetto e approvazione della piattaforma
 
 L'assistenza tecnica EPAH **26-IT-Unione-TA26** è stata richiesta con una
-candidatura aggregata. Il capofila è **CERS FERVORES**. La piattaforma
-EPAH Diagnosis viene approvata da tutti gli enti della candidatura, ciascuno con
-il proprio atto.
+candidatura aggregata. Il capofila è **CERS FERVORES**. Le Unioni Montane
+approvano la piattaforma EPAH Diagnosis e delegano CERS FERVORES, che poi la
+approva in via definitiva.
 
 ## Chi c'è nel progetto
 
@@ -37,16 +37,14 @@ Canavese ([`data/municipalities.csv`](../data/municipalities.csv)).
 
 ## Approvazione della piattaforma
 
-Ogni ente della candidatura approva la piattaforma come strumento conoscitivo
-comune, con un testo uguale per tutti:
+La piattaforma si approva come strumento conoscitivo comune. Il percorso, deciso
+il 21 dicembre 2026, ha due passi:
 
-- gli enti locali con **delibera di Giunta**;
-- CERS FERVORES ed Enercade con un **atto del proprio organo amministrativo**.
+1. le Unioni Montane approvano con **delibera di Giunta** e delegano CERS FERVORES;
+2. dopo le deleghe, CERS FERVORES approva in via definitiva con un **atto del
+   proprio organo amministrativo**.
 
-Gli atti vanno a CERS FERVORES, che li raccoglie come capofila. Lo stato è nel
-registro pubblico [`v0_6_approvazioni_piattaforma.json`](v0_6_approvazioni_piattaforma.json):
-un ente passa da `da_avviare` a `richiesta` quando riceve la richiesta ufficiale,
-e ad `approvata` con data ed estremi dell'atto quando l'atto è adottato.
+Il registro pubblico delle approvazioni sarà aggiunto da febbraio 2027 (#311).
 
 L'approvazione riguarda l'uso della piattaforma come strumento conoscitivo. Non
 cambia lo stato degli output, che restano bozze tecniche

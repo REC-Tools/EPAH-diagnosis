@@ -36,7 +36,7 @@ Non è necessario imporre tutti i campi a una correzione ortografica: il templat
 In un team piccolo la stessa persona può coprire più ruoli, ma le decisioni devono restare documentate. Nessun vincolo di approvazione automatica è attivato da questa PR.
 
 ## Enti del progetto e catena decisionale
-Sugli output decide prima CERS FERVORES (capofila), poi i partner e gli enti locali della candidatura, infine EPAH. La piattaforma è approvata da ciascun ente della candidatura con il proprio atto; lo stato è nel registro [`v0_6_approvazioni_piattaforma.json`](v0_6_approvazioni_piattaforma.json). Ruoli e percorso: [enti del progetto](v0_6_enti_progetto.md).
+Sugli output decide prima CERS FERVORES (capofila), poi i partner e gli enti locali della candidatura, infine EPAH. Le Unioni Montane approvano la piattaforma con delibera di Giunta e delegano CERS FERVORES; dopo le deleghe, CERS FERVORES la approva in via definitiva con un atto del proprio organo amministrativo. Il registro pubblico delle approvazioni sarà aggiunto da febbraio 2027 (#311). Ruoli e percorso: [enti del progetto](v0_6_enti_progetto.md).
 
 ## Conflitti e compatibilità
 Se una modifica influenza gli ID, la matrice o la struttura degli output, separare migrazione applicativa e modifica metodologica. Prima di fondere il branch descrivere la transizione, il ripristino dei dati e gli effetti sui prodotti precedenti. Non rigenerare distruttivamente `data/verification_matrix.csv`.

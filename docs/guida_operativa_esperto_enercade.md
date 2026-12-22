@@ -164,7 +164,7 @@ Dettagli e cautele: [fonti pubbliche online](v0_5_fonti_online.md).
 | `epah fonti abitazioni --installa` | Abitazioni non occupate da residenti (ISTAT 2023) | `work\fonti\abitazioni-<data-ora>\abitazioni\`, e con `--installa` copia in `work\dati-reali\abitazioni\` |
 | `epah fonti fermate` | Fermate autobus per Comune (registro regionale TPL) | `work\fonti\fermate-<data-ora>\fermate_per_comune.csv` |
 | `epah fonti fermate-1km` | Residenti entro 1 km da una fermata (sezioni ISTAT 2021) | `work\fonti\distanza-fermate-<data-ora>\` |
-| `epah fonti frequenza-bus` | Corse autobus in un giorno feriale (GTFS, candidata) | `work\fonti\frequenza-bus-<data-ora>\` |
+| `epah fonti frequenza-bus` | Corse autobus in un giorno feriale (GTFS, H28) | `work\fonti\frequenza-bus-<data-ora>\` |
 | `epah fonti clima --maschera FILE --installa` | H03/H04: gradi-giorno ARPA NWIOI | `work\fonti\clima-<data-ora>\`, e con `--installa` copia in `work\dati-reali\h03\` e `h04\` |
 
 Ogni cartella contiene anche originali, codebook, manifest con SHA-256 e
@@ -266,7 +266,7 @@ uv run --locked epah fonti fermate
 ```
 
 - Conta le fermate autobus per Comune dal registro regionale. È solo un primo passo
-  (H27): **non misura la frequenza** del servizio (per quella c'è la candidata H28,
+  (H27): **non misura la frequenza** del servizio (per quella c'è H28,
   `epah fonti frequenza-bus`).
 - Il comando scarica le pagine una dopo l'altra. Se non riesce a completare la
   lettura, si ferma e non scrive un risultato parziale.
@@ -315,9 +315,12 @@ uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --inst
 | `epah fonti consumi-elettrici` | Consumo elettrico domestico, provincia di Torino e Italia | Contesto, non per Comune |
 | `epah fonti decessi-stagionali` | Decessi estate/inverno, somma dei 27 Comuni | Non per Comune |
 | `epah fonti patto-sindaci` | Patto dei Sindaci | Raccolta a mano, in tre passi: `modello`, `controlla FILE`, poi `epah fonti patto-sindaci FILE` |
+| `epah fonti anziani-80` | Quota di residenti con 80 anni e più (ISTAT POSAS) | Online; `--file FILE` per un file già scaricato |
+| `epah fonti redditi-mef` | Reddito medio per contribuente e quota del reddito da pensioni (MEF IRPEF) | Online; `--file FILE` per un file già scaricato |
+| `epah fonti affitto` | Quota di famiglie in affitto nel 2021 (V05-19) | Offline: serve il pacchetto fonti revisionato in `work\source-review\` (oppure `--source-pack`) |
 
 Le cartelle di anteprima sono in `work\fonti\`. `epah aggiorna --con-fonti` **non**
-scarica queste otto fonti: vanno lanciate a mano.
+esegue queste undici fonti: vanno lanciate a mano.
 
 ---
 
@@ -370,8 +373,7 @@ Per vedere un indicatore da fonte aperta servono:
 2. un'anteprima completa della fonte in `work\fonti\` (punto 4);
 3. output rigenerati dopo questi due passi, con `epah aggiorna` (oppure i punti 5 e 6).
 
-Secondo la versione del software, questi indicatori compaiono nella pagina
-"Indicatori da fonti aperte" collegata all'atlante oppure direttamente nell'atlante.
+Questi indicatori compaiono direttamente nell'atlante, dopo quelli del nucleo.
 Un indicatore senza anteprima non viene inventato: resta fuori.
 
 ### 5.2 Registro delle decisioni
@@ -415,7 +417,7 @@ uv run --locked epah dashboard comuni
   Se esiste già, il comando crea `comuni-2.html`, `comuni-3.html` e così via.
 - Scrive anche, in `work\runs\<run>\hub\atlas\`, le pagine **Segnali**
   (`segnali.html`) e **Decisioni** (`decisioni.html`) e, quando prevista, la pagina
-  `integrativi.html` sugli indicatori da fonti aperte.
+  `integrativi.html`, breve rimando all'atlante per i vecchi link.
 - Aprirlo con un doppio clic nel browser. La pagina porta la scritta
   "BOZZA TECNICA - NON PUBBLICARE".
 - Le anteprime online (`work\fonti\`) compaiono in una sezione separata, fuori
@@ -562,16 +564,41 @@ uv run --locked epah fonti fermate
 uv run --locked epah decisioni elenco
 uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
 uv run --locked epah dashboard comuni
-uv run --locked epah sito prepara
-git add site
-git commit -m "sito: aggiorna"
-git push
 uv run --locked epah runs elenco
 uv run --locked epah runs pulisci --prova
 ```
 
 Le fonti del punto 4 sono opzionali (qui sopra solo le prime cinque). Ognuna va lanciata una volta alla volta e
 controllata prima della successiva.
+
+### Pubblicazione del sito: a parte, dopo la conferma
+
+Non incollare questi comandi insieme ai precedenti. Prima controllare cosa
+verrebbe pubblicato, senza toccare `site\`:
+
+```powershell
+uv run --locked epah sito prepara --solo-controllo
+```
+
+Solo se il controllo riesce **e** il manutentore ha confermato (punto 7):
+
+```powershell
+uv run --locked epah sito prepara
+```
+
+Solo se è riuscito:
+
+```powershell
+git add site
+git status
+git commit -m "sito: aggiorna" -- site
+```
+
+Infine, da solo (invia anche eventuali altri commit locali: controllarli prima):
+
+```powershell
+git push
+```
 
 ### Scorciatoia: `epah aggiorna`
 

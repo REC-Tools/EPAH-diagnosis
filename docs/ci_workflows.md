@@ -24,6 +24,7 @@ senza motivo. Esecuzioni ripetute sulla stessa PR sostituiscono le precedenti.
 | Workflow | Quando | Esito atteso |
 | --- | --- | --- |
 | `source-monitor.yml` | Ogni lunedì e a mano | Se una fonte esterna registrata cambia, commenta o apre la issue "[Source monitor] External data source needs attention" e il run risulta **fallito di proposito** come avviso |
+| `daily-review.yml` | Dal lunedì al sabato alle 06:30 UTC e a mano | Un revisore automatico (modello di IA) legge il codice: revisione leggera delle ultime 24 ore nei giorni feriali, revisione lunga con i test il sabato. Può aprire una issue con etichetta `daily-review`; non modifica file e non apre PR |
 | `update-mef-income.yml` | 30 aprile e a mano | Propone una PR in bozza con i redditi MEF aggiornati |
 | `update-population-65plus.yml` | 15 aprile e a mano | Propone una PR in bozza con la popolazione 65+ aggiornata |
 

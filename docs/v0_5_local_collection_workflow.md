@@ -2,8 +2,8 @@
 
 Destinatario: tecnico incaricato e revisore della diagnosi EPAH per i 27 Comuni.
 Punto di partenza concordato: **contesto climatico e abitativo**, prima delle
-interviste e delle misure dichiarate dalle famiglie. Software stabile v0.4.0;
-questo incremento prepara la v0.5, senza pubblicare nuove osservazioni.
+interviste e delle misure dichiarate dalle famiglie. Software stabile v0.5.0;
+questo workflow è nato per prepararla, senza pubblicare nuove osservazioni.
 
 ## 1. Partire da una proposta e da una domanda diagnostica
 
