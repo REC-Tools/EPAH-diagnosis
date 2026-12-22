@@ -1,6 +1,6 @@
 # Comandi principali — EPAH Diagnosis
 
-**Percorso corrente: software v0.3.0.** I prodotti v0.2 (rapporto, schede, dashboard) sono invariati; i candidati v0.3 hanno pipeline proprie e un atlante separato, e non entrano nel bundle v0.2. Per una sequenza completa e il significato dei risultati iniziare dalla [guida operativa](operational_guide.md). I percorsi v0.1 e i finalizzatori rimangono come prerequisiti, strumenti legacy o pipeline canoniche separate.
+**Percorso corrente: software v0.5.0.** I prodotti v0.2 (rapporto, schede, dashboard) sono invariati; i candidati v0.3 hanno pipeline proprie e un atlante separato, e non entrano nel bundle v0.2. Per una sequenza completa e il significato dei risultati iniziare dalla [guida operativa](operational_guide.md). I percorsi v0.1 e i finalizzatori rimangono come prerequisiti, strumenti legacy o pipeline canoniche separate.
 
 La cartella [scripts](../scripts/README.md) conserva i comandi, con una guida che li raggruppa per uso: questo documento presenta i **flussi attuali**.
 

@@ -31,9 +31,8 @@ a 11 Comuni e in tutti la somma coincide con il totale.
 **Cosa misura e cosa no.** Le famiglie di una persona e quelle numerose sono
 profili di vulnerabilità indicati dall'Handbook 1 (H32) e dal JRC (composizione
 familiare). **Non** identificano anziani soli o genitori soli, non misurano il
-reddito né la povertà energetica e non entrano nell'atlante a 16 indicatori:
-sono un'anteprima per la revisione, come i candidati H46/H50 prima della loro
-integrazione. Nessuna graduatoria.
+reddito né la povertà energetica. Nell'atlante entra solo la voce approvata
+(`H32_1`); le voci non approvate per l'atlante ne restano fuori. Nessuna graduatoria.
 
 In modalità offline, per riprodurre un'esecuzione o lavorare su un export
 scaricato a mano:
@@ -179,7 +178,7 @@ che vivono a più di 1 km dalla stazione di trasporto pubblico più vicina.
 | Popolazione | Attributo `POP21` dello stesso shapefile: residenti al censimento 2021. Stesso anno della geometria, nessun incrocio tra file. I dati per sezione 2023 ([`Dati_regionali_2023.zip`](https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip), usato da `abitazioni`) usano le stesse basi 2021 e potrebbero sostituire `POP21` in una PR successiva |
 | Calcolo | Un punto per sezione (centroide di area; se cade fuori dalla sezione, un punto interno), distanza dalla fermata più vicina in EPSG:32632, soglia `<= 1000 m`. Solo `pyshp`, `pyproj` e matematica elementare (già nel lockfile) |
 | Tabelle | `fermate_entro_1km_per_comune.csv`: sezioni e residenti totali e entro 1 km (numeratore e denominatore), quote %, anno; `sezioni_distanza_fermate.csv`: una riga per sezione con punto, distanza e esito. Cartella `work/fonti/distanza-fermate-*`, scritta in staging e pubblicata solo se completa |
-| Dashboard | Scheda di anteprima per Comune, separata dai 16 indicatori dell'atlante, con l'etichetta "Indicatore descrittivo di accessibilità, non misura la povertà energetica" |
+| Dashboard | H27 è approvato per l'atlante: compare fra gli indicatori dell'atlante quando la run lo include, altrimenti come scheda di anteprima separata, con l'etichetta "Indicatore descrittivo di accessibilità, non misura la povertà energetica" |
 
 Il comando si ferma, senza lasciare cartelle parziali, se mancano i campi
 `PRO_COM`, `SEZ21_ID`, `POP21`, se una sezione è ripetuta, se un Comune non ha

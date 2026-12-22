@@ -32,8 +32,9 @@ online**: famiglie di una persona e di 5 o più componenti (ISTAT), rete gas e
 consumo domestico per famiglia (Regione Piemonte). Usa per ogni fonte la
 cartella completa più recente, mostra anno, fonte, cartella e SHA-256, e
 segnala denominatori piccoli, zeri ricostruiti e unità da verificare.
-Le anteprime non entrano nell'atlante a 16 indicatori né nel contesto
-min/mediana/max; nel CSV del Comune compaiono come `anteprima_fonte_online`.
+Le fonti approvate per l'atlante entrano nell'atlante
+([regole](v0_5_atlante_integrativi.md)) e non si ripetono in questa sezione. Le
+altre restano anteprime, fuori dall'atlante e dal contesto min/mediana/max; nel CSV del Comune compaiono come `anteprima_fonte_online`.
 `--fonti-dir` sceglie un'altra cartella, `--senza-anteprime` le esclude.
 
 ## Uso

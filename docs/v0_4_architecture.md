@@ -1,7 +1,7 @@
 # Architettura dello strumento EPAH Diagnosis
 
 Destinatari: chi valuta la repository, sviluppa il software o verifica un
-prodotto territoriale. Il software stabile è v0.4.0 (solo sorgenti); il percorso v0.4
+prodotto territoriale. Il software stabile è v0.5.0 (solo sorgenti); il percorso v0.4
 produce bozze tecniche. Non cambia fonti, metodi o stati canonici.
 
 ## Il percorso da comprendere per primo

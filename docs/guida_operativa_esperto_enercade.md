@@ -315,9 +315,12 @@ uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --inst
 | `epah fonti consumi-elettrici` | Consumo elettrico domestico, provincia di Torino e Italia | Contesto, non per Comune |
 | `epah fonti decessi-stagionali` | Decessi estate/inverno, somma dei 27 Comuni | Non per Comune |
 | `epah fonti patto-sindaci` | Patto dei Sindaci | Raccolta a mano, in tre passi: `modello`, `controlla FILE`, poi `epah fonti patto-sindaci FILE` |
+| `epah fonti anziani-80` | Quota di residenti con 80 anni e più (ISTAT POSAS) | Online; `--file FILE` per un file già scaricato |
+| `epah fonti redditi-mef` | Reddito medio per contribuente e quota del reddito da pensioni (MEF IRPEF) | Online; `--file FILE` per un file già scaricato |
+| `epah fonti affitto` | Quota di famiglie in affitto nel 2021 (V05-19) | Offline: serve il pacchetto fonti revisionato in `work\source-review\` (oppure `--source-pack`) |
 
 Le cartelle di anteprima sono in `work\fonti\`. `epah aggiorna --con-fonti` **non**
-scarica queste otto fonti: vanno lanciate a mano.
+esegue queste undici fonti: vanno lanciate a mano.
 
 ---
 
@@ -370,8 +373,7 @@ Per vedere un indicatore da fonte aperta servono:
 2. un'anteprima completa della fonte in `work\fonti\` (punto 4);
 3. output rigenerati dopo questi due passi, con `epah aggiorna` (oppure i punti 5 e 6).
 
-Secondo la versione del software, questi indicatori compaiono nella pagina
-"Indicatori da fonti aperte" collegata all'atlante oppure direttamente nell'atlante.
+Questi indicatori compaiono direttamente nell'atlante, dopo quelli del nucleo.
 Un indicatore senza anteprima non viene inventato: resta fuori.
 
 ### 5.2 Registro delle decisioni
@@ -562,16 +564,31 @@ uv run --locked epah fonti fermate
 uv run --locked epah decisioni elenco
 uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
 uv run --locked epah dashboard comuni
-uv run --locked epah sito prepara
-git add site
-git commit -m "sito: aggiorna"
-git push
 uv run --locked epah runs elenco
 uv run --locked epah runs pulisci --prova
 ```
 
 Le fonti del punto 4 sono opzionali (qui sopra solo le prime cinque). Ognuna va lanciata una volta alla volta e
 controllata prima della successiva.
+
+### Pubblicazione del sito: a parte, dopo la conferma
+
+Non incollare questi comandi insieme ai precedenti. Prima controllare cosa
+verrebbe pubblicato, senza toccare `site\`:
+
+```powershell
+uv run --locked epah sito prepara --solo-controllo
+```
+
+Solo se il controllo riesce **e** il manutentore ha confermato (punto 7), lanciare
+un comando alla volta e fermarsi al primo errore:
+
+```powershell
+uv run --locked epah sito prepara
+git add site
+git commit -m "sito: aggiorna"
+git push
+```
 
 ### Scorciatoia: `epah aggiorna`
 
