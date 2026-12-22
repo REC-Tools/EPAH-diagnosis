@@ -5,10 +5,12 @@ con un modulo online e le elaboreranno sul proprio computer. Il modulo si costru
 parte: qui c'è lo schema, il controllo dei dati esportati e i conteggi aggregati.
 **Bozza tecnica, non pubblicare.**
 
-**Strumento del questionario:** EUSurvey (dati nell'UE), decisione del 10 dicembre 2026 al
-posto di Google Forms. Oggi `epah questionario controlla` riconosce ancora l'export di Google
-Forms; il supporto all'export EUSurvey è in preparazione. Le indicazioni su Google Forms qui
-sotto descrivono il comportamento attuale del controllo.
+**Strumento del questionario:** KoboToolbox, sul server UE (`eu.kobotoolbox.org`), decisione del
+22 dicembre 2026. Sostituisce EUSurvey, scelto il 10 dicembre: dal 30 giugno 2026 chi non lavora
+in un'istituzione UE non può più [creare indagini su EUSurvey](https://github.com/EUSurvey/EUSURVEY/issues/605).
+Oggi `epah questionario controlla` accetta solo le colonne dello schema e la data di Google Forms:
+il supporto all'export di KoboToolbox, che aggiunge colonne di servizio, è in preparazione. Le
+indicazioni su Google Forms qui sotto descrivono il comportamento attuale del controllo.
 
 > [!IMPORTANT]
 > I conteggi sono **descrittivi**: contano le risposte di un campione auto-selezionato.

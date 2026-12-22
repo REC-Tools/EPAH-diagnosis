@@ -43,7 +43,7 @@ visibili come "non acquisito".
   prima della raccolta: unità intervistata, periodo di richiamo, formulazione della
   domanda, campione, canale di reclutamento, copertura geografica, numero di
   eleggibili, contattati e rispondenti (documento metodologico v0.5).
-- **Già fissato:** lo strumento è EUSurvey. I conteggi sono soppressi sotto 5 risposte
+- **Già fissato:** lo strumento è KoboToolbox, sul server UE. I conteggi sono soppressi sotto 5 risposte
   per cella; un Comune con meno di 10 risposte risulta "campione insufficiente"
   ([regole complete](v0_5_questionario.md)). Le risposte riga per riga restano in `riservato/`.
 - **Da decidere:** testi delle domande e fasce, da validare prima di costruire il modulo;

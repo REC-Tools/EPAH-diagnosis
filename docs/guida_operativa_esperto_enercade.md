@@ -526,9 +526,9 @@ uv run --locked epah runs pulisci
 
 ### 9.1 Questionario famiglie
 
-Lo strumento scelto per il questionario è **EUSurvey**. Attenzione:
-`epah questionario controlla` oggi riconosce solo l'export di **Google Forms**; il
-supporto all'export EUSurvey non c'è ancora. Prima di elaborare un export EUSurvey,
+Lo strumento scelto per il questionario è **KoboToolbox**, sul server UE. Attenzione:
+`epah questionario controlla` non riconosce ancora le colonne di servizio del suo export.
+Prima di elaborare un export di KoboToolbox,
 controllare lo stato in [questionario famiglie](v0_5_questionario.md) e chiedere al
 manutentore. Non adattare a mano i dati fuori da `riservato\`.
 
