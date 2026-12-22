@@ -212,13 +212,17 @@ esecuzione sul PC controllare `manifest.json` (`campo_*`, `crs_sezioni`,
 uv run --locked epah fonti frequenza-bus
 uv run --locked epah fonti frequenza-bus --giorno 2026-03-11
 uv run --locked epah fonti frequenza-bus --gtfs feed1.zip feed2.zip   # offline, uno o più feed
+uv run --locked epah fonti frequenza-bus --run work/fonti/frequenza-bus-20261214-154012   # ricalcola sul feed già scaricato
 ```
 
 Indicatore **descrittivo di accessibilità, non misura la povertà energetica**.
-Risponde a: quante partenze di autobus (orario programmato) ci sono, in un giorno
-feriale tipo tra le 06:00 e le 20:00, dalle fermate che stanno dentro ciascun
-Comune. **Decisione del manutentore (14/12/2026):** il valore mostrato è il numero di
-corse all'ora nella fascia 06:00-20:00 (partenze divise per 14 ore), il verso di lettura è
+Risponde a: su quante corse di autobus (orario programmato) si può salire dentro ciascun
+Comune, in un giorno feriale tipo tra le 06:00 e le 20:00. **Decisione del manutentore
+(22/12/2026):** si contano le **corse distinte**: un autobus con quattro fermate nel Comune vale
+una corsa. Prima si contavano le partenze da ogni fermata, e i Comuni con più fermate
+sembravano serviti meglio (Locana: 91 partenze, 18 corse). Le partenze restano nella colonna
+`partenze_giorno`. **Decisione del manutentore (14/12/2026):** il valore mostrato è il numero di
+corse all'ora nella fascia 06:00-20:00 (corse divise per 14 ore), il verso di lettura è
 `lower` (poche corse = lato meno favorevole) e H28 entra nell'atlante; i Comuni senza
 partenze nel feed sono **dato mancante**, non zero. H28 è tra gli indicatori approvati
 dall'Unione Montana il 9/12/2026.
@@ -230,13 +234,13 @@ dall'Unione Montana il 9/12/2026.
 | Giorno tipo | Primo mercoledì della validità comune dei feed che non sia festivo nazionale, settimana di Pasqua, 23 dic-6 gen o pausa estiva (10 giu-12 set, approssimata) e in cui il feed abbia corse. `--giorno AAAA-MM-GG` lo sostituisce; un giorno fuori validità blocca il comando. Il calendario scolastico regionale non è codificato |
 | Calendario | `calendar.txt` e `calendar_dates.txt` (aggiunte `1` e rimozioni `2`); le corse del giorno prima con orari oltre le 24:00 che cadono nel giorno tipo sono incluse |
 | Assegnazione | Punto in poligono delle coordinate della fermata sui confini dei 27 Comuni (`municipality_profile.geojson` del bundle pilota in `work/dati-reali/pilota/`, o `--confini`). Solo libreria standard: nessuna nuova dipendenza |
-| Conteggio | Una partenza = riga di `stop_times` di una corsa autobus (`route_type` 3, 11, 200-299, 700-799, 800) con orario di partenza in `[06:00, 20:00)`. Sono esclusi l'ultima fermata di ogni corsa, le fermate senza salita (`pickup_type=1`) e i doppioni (stessa linea, senso, fermata e orario). Entrambi i sensi di marcia |
-| Tabelle | `frequenza_bus_per_comune.csv`: colonne mostrate `H28_valore` (es. `0,64 corse/ora`, vuota senza partenze), `H28_dettaglio`, `H28_anno` (giorno tipo), `H28_nota`, `H28_segnala`; poi `corse_giorno` (numeratore), `ore_fascia` = 14 (denominatore), `corse_per_ora_fascia`, `linee`, `fermate_servite`, `fermate_nel_comune`, `orari_mancanti`, `esito`; `frequenza_bus_per_feed.csv`: lo stesso per feed. Manifest con URL, `feed_info`, SHA-256, giorno scelto e giorni scartati. Cartella `work/fonti/frequenza-bus-*`, scritta in staging e pubblicata solo se completa |
+| Conteggio | Una corsa conta in un Comune se ha almeno una partenza da una sua fermata; più partenze della stessa corsa contano una volta, e così le corse pubblicate due volte (stessa linea, senso, fermate e orari nel Comune). Una partenza = riga di `stop_times` di una corsa autobus (`route_type` 3, 11, 200-299, 700-799, 800) con orario di partenza in `[06:00, 20:00)`. Sono esclusi l'ultima fermata di ogni corsa, le fermate senza salita (`pickup_type=1`) e i doppioni (stessa linea, senso, fermata e orario). Entrambi i sensi di marcia |
+| Tabelle | `frequenza_bus_per_comune.csv`: colonne mostrate `H28_valore` (es. `0,64 corse/ora`, vuota senza partenze), `H28_dettaglio`, `H28_anno` (giorno tipo), `H28_nota`, `H28_segnala`; poi `corse_giorno` (numeratore), `partenze_giorno`, `ore_fascia` = 14 (denominatore), `corse_per_ora_fascia`, `linee`, `fermate_servite`, `fermate_nel_comune`, `orari_mancanti`, `esito`; `frequenza_bus_per_feed.csv`: lo stesso per feed. Manifest con URL, `feed_info`, SHA-256, giorno scelto e giorni scartati. Cartella `work/fonti/frequenza-bus-*`, scritta in staging e pubblicata solo se completa |
 | Atlante e dashboard | Il manifest ha il blocco `preview` delle fonti `fonte_*`: `frequenza-bus` compare in `epah decisioni` (`DECIDABLE_BUILTIN` in `fonti_registry_v0_5.py`) e, approvato con atlante sì, entra nell'atlante dopo gli altri indicatori da fonti aperte (`config/atlas_indicators.json`). Le cartelle create prima del 14/12/2026 non hanno il blocco `preview`: la dashboard le mostra ancora come prima (partenze nel giorno), l'atlante no; rilanciare `epah fonti frequenza-bus`. Nella Dashboard per Comune la scheda dice «Indicatore descrittivo di accessibilità, non misura la povertà energetica» |
 
 **Zeri.** Uno zero è un vero zero solo se il feed copre l'area. `esito` distingue
-`servizio_nel_feed`, `fermate_senza_corse_nel_giorno` e `nessuna_fermata_nel_feed`:
-gli ultimi due **non** dimostrano l'assenza di servizio (il feed potrebbe non
+`servizio_nel_feed`, `corse_senza_orario` (la fonte indica corse di passaggio ma non l'orario),
+`fermate_senza_corse_nel_giorno` e `nessuna_fermata_nel_feed`: gli ultimi tre **non** dimostrano l'assenza di servizio (il feed potrebbe non
 includere il contratto che serve il Comune): `H28_valore` resta vuoto, la nota dice
 «Dato mancante: non vale zero» e nell'atlante quei Comuni sono senza valore.
 
@@ -244,7 +248,8 @@ includere il contratto che serve il Comune): `H28_valore` resta vuoto, la nota d
 
 - *Un solo giorno.* Non descrive sabato, festivi né periodo non scolastico.
 - *Programmato, non effettuato.* Orario dei feed, non corse realmente svolte.
-- *Partenze, non servizio utile.* Nessuna destinazione, coincidenza né regolarità (una partenza ogni 10 minuti e dieci partenze al mattino valgono lo stesso).
+- *Corse, non servizio utile.* Nessuna destinazione, coincidenza né regolarità (una corsa ogni 10 minuti e dieci corse al mattino valgono lo stesso).
+- *Fermate elencate.* Per molte corse il feed riporta solo alcune fermate: un autobus che attraversa il Comune senza una fermata elencata non è contato.
 - *Fermata, non residenti.* Non dice quanti residenti vivono vicino alle fermate (vedi H27).
 - *Confini generalizzati.* Una fermata sul confine può essere assegnata al Comune vicino.
 - *Orari mancanti.* Gli orari vuoti delle fermate intermedie non sono interpolati (`orari_mancanti`).

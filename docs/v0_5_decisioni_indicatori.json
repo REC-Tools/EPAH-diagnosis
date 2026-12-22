@@ -636,6 +636,30 @@
         "Non indica l'età: non sono necessariamente anziani soli.",
         "Con meno di 100 famiglie la percentuale è fragile."
       ]
+    },
+    {
+      "indicatore": "frequenza-bus",
+      "decisione": "approvato",
+      "scelta": "corse distinte all'ora 06:00-20:00 nel giorno feriale tipo; più fermate della stessa corsa nel Comune contano una volta; Comuni senza corse nel feed = dato mancante",
+      "voci_approvate": [
+        "H28"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-22",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "frequenza-bus-20261222-160000",
+        "tabella_sha256": "5fa78582df276f2c169ba8dff2fb44c86642be9bf29f8d31bd891c35558b72ad"
+      },
+      "note": "Nuovo conteggio deciso il 2026-12-22: corse distinte al posto delle partenze da ogni fermata. Stesso feed del 2026-12-14.",
+      "limiti_aperti": [
+        "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
+        "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
+        "Conta le corse programmate, non la distanza dalle abitazioni né la popolazione servita.",
+        "Per molte corse il feed elenca solo alcune fermate: un autobus che attraversa il Comune senza una fermata elencata non è contato."
+      ]
     }
   ]
 }
