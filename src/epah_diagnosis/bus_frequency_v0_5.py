@@ -1,11 +1,13 @@
-"""Bus departures per municipality on a representative weekday from GTFS (EPAH H28, candidate preview).
+"""Bus trips per municipality on a representative weekday from GTFS (EPAH H28, candidate preview).
 
 Reader: the expert and Enercade. EPAH H28 asks how often public transport
 serves the population. This first, descriptive step counts, from the official
-open GTFS feed(s), the bus departures that leave from stops located inside each
-of the 27 municipalities on one representative weekday between 06:00 and 20:00,
-plus the number of distinct routes and of served stops. Numerator (departures)
-and denominator (hours of the window) are both kept.
+open GTFS feed(s), the distinct bus trips that can be boarded inside each of the
+27 municipalities on one representative weekday between 06:00 and 20:00: a bus
+calling at four stops of a Comune is one trip (maintainer decision, 2026-12-22;
+until then every departure from every stop was counted). Departures, distinct
+routes and served stops stay in the table. Numerator (trips) and denominator
+(hours of the window) are both kept.
 
 Candidate definition, to be confirmed by the working group: weekday = first
 Wednesday of the feed validity outside national holidays, Christmas, Easter and
@@ -40,15 +42,18 @@ STATUS = "technical_draft_do_not_publish"
 LABEL = "Indicatore descrittivo di accessibilità, non misura la povertà energetica"
 PREFIX = "frequenza-bus"
 TABLE = "frequenza_bus_per_comune.csv"
-# Displayed value (maintainer decision, 2026-12-14): departures per hour in the 06:00-20:00 window
+# Displayed value (maintainer decisions, 2026-12-14 and 2026-12-22): distinct trips per hour in the 06:00-20:00 window
 # of the representative weekday. A Comune without departures in the feed is a missing value, never
 # zero: the regional feed may not include the contract that serves it.
 PREVIEW_ITEM = {"id": "H28", "label": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
                 "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo "
-                        "giorno feriale tipo, orario programmato, entrambi i sensi di marcia."}
+                        "giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate "
+                        "nel Comune conta una volta."}
 H28_MISSING = {"nessuna_fermata_nel_feed": "Nessuna fermata nel feed: non dimostra l'assenza di servizio.",
-               "fermate_senza_corse_nel_giorno": "Fermate presenti ma nessuna partenza nel giorno tipo."}
+               "fermate_senza_corse_nel_giorno": "Fermate presenti ma nessuna partenza nel giorno tipo.",
+               "corse_senza_orario": "La fonte indica corse di passaggio ma senza orario: non è assenza di servizio."}
 FEED_TABLE = "frequenza_bus_per_feed.csv"
+RAW_NAME = "gtfs_regione_piemonte_autobus.zip"
 
 REGIONAL_FEED = {
     "name": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it)",
@@ -252,8 +257,13 @@ def _runs_on_day(trips: dict) -> bool:
     return any(0 in offsets for _, _, offsets in trips.values())
 
 
-def count_departures(feed: Feed, day: date, located: dict[str, str], trips: dict) -> dict:
-    """Departures per municipality; the last stop of a trip and no-boarding stops are not departures."""
+def count_trips(feed: Feed, day: date, located: dict[str, str], trips: dict) -> dict:
+    """Distinct trips and departures per municipality.
+
+    A trip counts once in each Comune where it can be boarded in the window; its last stop and
+    the no-boarding stops are not departures. Trips published twice (same route, direction,
+    stops and times in the Comune) count once.
+    """
     last: dict[str, int] = {}
     candidates = []
     missing_time = defaultdict(int)
@@ -279,8 +289,9 @@ def count_departures(feed: Feed, day: date, located: dict[str, str], trips: dict
         if (row.get("pickup_type") or "0").strip() == "1":
             continue
         candidates.append((trip, seq, stop, seconds))
-    per = defaultdict(lambda: {"corse": 0, "stops": set(), "routes": set()})
+    per = defaultdict(lambda: {"corse": set(), "partenze": 0, "stops": set(), "routes": set()})
     seen, duplicates = set(), 0
+    calls = defaultdict(set)  # (Comune, trip, offset) -> {(stop, time)}
     for trip, seq, stop, seconds in candidates:
         if seq == last[trip]:
             continue  # arrival only
@@ -289,15 +300,19 @@ def count_departures(feed: Feed, day: date, located: dict[str, str], trips: dict
             effective = seconds - 86400 * offset
             if not WINDOW_START_S <= effective < WINDOW_END_S:
                 continue
+            calls[located[stop], trip, offset].add((stop, effective))
             key = (route, direction, stop, effective)
             if key in seen:
                 duplicates += 1
                 continue
             seen.add(key)
             bucket = per[located[stop]]
-            bucket["corse"] += 1
+            bucket["partenze"] += 1
             bucket["stops"].add(stop)
             bucket["routes"].add(route)
+    for (code, trip, _), where in calls.items():
+        route, direction, _ = trips[trip]
+        per[code]["corse"].add((route, direction, frozenset(where)))
     return {"per": per, "duplicati_scartati": duplicates, "orari_mancanti": dict(missing_time),
             "corse_attive_nel_giorno": len(trips)}
 
@@ -358,11 +373,11 @@ def _decimal(value: float) -> str:
     return f"{value:.2f}".replace(".", ",")
 
 
-def h28_cells(esito: str, corse: int, linee: int, servite: int, fermate: int, day: date,
+def h28_cells(esito: str, corse: int, partenze: int, linee: int, servite: int, fermate: int, day: date,
               double: bool) -> dict[str, str]:
     """Display cells `H28_valore`, `_dettaglio`, `_anno`, `_nota`, `_segnala` for one Comune.
 
-    Departures per hour in the window, e.g. "3,57 corse/ora". Without departures in the feed
+    Distinct trips per hour in the window, e.g. "3,57 corse/ora". Without departures in the feed
     the value is empty (missing, never zero) and flagged.
     """
     note = PREVIEW_ITEM["note"]
@@ -372,7 +387,7 @@ def h28_cells(esito: str, corse: int, linee: int, servite: int, fermate: int, da
                 "H28_segnala": "True"}
     extra = "Più feed con corse: possibile doppio conteggio. " if double else ""
     return {"H28_valore": f"{_decimal(corse / WINDOW_HOURS)} corse/ora",
-            "H28_dettaglio": f"{corse} partenze in {WINDOW_HOURS} ore; {linee} linee; {servite} fermate servite "
+            "H28_dettaglio": f"{corse} corse in {WINDOW_HOURS} ore ({partenze} partenze dalle fermate); {linee} linee; {servite} fermate servite "
                              f"su {fermate}; giorno {day.isoformat()}",
             "H28_anno": day.isoformat(), "H28_nota": extra + note, "H28_segnala": str(double)}
 
@@ -448,16 +463,25 @@ def download(url: str, target: Path, opener=urlopen, timeout: int = 600) -> None
         raise ValueError("Il download non è uno ZIP: controllare l'URL del feed")
 
 
-def build(out_dir: Path, *, gtfs: list[Path] | None = None, day: date | None = None,
+def previous_feed(run: Path) -> tuple[Path, dict]:
+    """Regional feed kept by an earlier run and its origin, checked against that run's manifest."""
+    meta = json.loads((run / "manifest.json").read_text(encoding="utf-8"))["feeds"][0]
+    path = run / "raw" / RAW_NAME
+    if not path.is_file() or _file_sha(path) != meta["sha256"]:
+        raise ValueError(f"{run}: feed regionale assente o diverso da quello del suo manifest")
+    return path, {**{k: meta[k] for k in ("origine", "licenza", "nota_fonte")}, "riuso_da": run.name}
+
+
+def build(out_dir: Path, *, gtfs: list[Path] | None = None, run: Path | None = None, day: date | None = None,
           boundaries: Path | None = None, registry: Path = ROOT / "data/municipalities.csv",
           opener=urlopen, timeout: int = 600, now: datetime | None = None) -> dict:
     """Write the package in a hidden stage; ``out_dir`` appears only when complete."""
     with staged_directory(out_dir) as stage:
-        return _fill(stage, gtfs=gtfs, day=day, boundaries=boundaries or ROOT / DEFAULT_BOUNDARIES,
+        return _fill(stage, gtfs=gtfs, run=run, day=day, boundaries=boundaries or ROOT / DEFAULT_BOUNDARIES,
                      registry=registry, opener=opener, timeout=timeout, now=now)
 
 
-def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, now) -> dict:
+def _fill(out_dir: Path, *, gtfs, run, day, boundaries, registry, opener, timeout, now) -> dict:
     names = _registry(registry)
     if not boundaries.is_file():
         raise ValueError("Confini dei 27 Comuni non trovati: copiare il bundle pilota in work/dati-reali/pilota "
@@ -469,8 +493,12 @@ def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, no
     if gtfs:
         for path in gtfs:
             sources.append((path.name, path, {"origine": "file_locale", "file": path.name}))
+    elif run is not None:
+        path, origin = previous_feed(run)
+        shutil.copyfile(path, raw_dir / RAW_NAME)
+        sources.append((REGIONAL_FEED["name"], raw_dir / RAW_NAME, origin))
     else:
-        target = raw_dir / "gtfs_regione_piemonte_autobus.zip"
+        target = raw_dir / RAW_NAME
         print("Download del feed GTFS autobus della Regione Piemonte (può richiedere alcuni minuti)", flush=True)
         url = download_regional(target, opener, timeout)
         sources.append((REGIONAL_FEED["name"], target,
@@ -515,38 +543,43 @@ def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, no
             trips, route_info = feed.active_trips(chosen)
             if not _runs_on_day(trips):
                 raise ValueError(f"{feed.label}: nessuna corsa autobus attiva il {chosen}")
-            result = count_departures(feed, chosen, located[index][0], trips)
+            result = count_trips(feed, chosen, located[index][0], trips)
             results.append({**result, **route_info})
         for feed in feeds:
             feed.zip.close()
     table, detail = [], []
     for code, name in sorted(names.items()):
-        corse, stops, routes, flags_feed, missing_time, in_municipality = 0, set(), set(), 0, 0, 0
+        corse, partenze, stops, routes, flags_feed, missing_time, in_municipality = 0, 0, set(), set(), 0, 0, 0
         for index, (res, (loc, _)) in enumerate(zip(results, located)):
             bucket = res["per"].get(code)
             stops_here = sum(1 for c in loc.values() if c == code)
             in_municipality += stops_here
             missing_time += res["orari_mancanti"].get(code, 0)
             if bucket:
-                corse += bucket["corse"]
+                corse += len(bucket["corse"])
+                partenze += bucket["partenze"]
                 stops |= {(index, s) for s in bucket["stops"]}
                 routes |= {(index, r) for r in bucket["routes"]}
                 flags_feed += 1
             detail.append({"codice_istat": code, "comune": name, "feed": index + 1,
                            "fermate_nel_comune": stops_here,
-                           "corse_giorno": bucket["corse"] if bucket else 0,
+                           "corse_giorno": len(bucket["corse"]) if bucket else 0,
+                           "partenze_giorno": bucket["partenze"] if bucket else 0,
                            "linee": len(bucket["routes"]) if bucket else 0,
                            "fermate_servite": len(bucket["stops"]) if bucket else 0})
         if corse:
             esito = "servizio_nel_feed"
+        elif missing_time:
+            esito = "corse_senza_orario"
         elif in_municipality:
             esito = "fermate_senza_corse_nel_giorno"
         else:
             esito = "nessuna_fermata_nel_feed"
         table.append({"codice_istat": code, "comune": name,
-                      **h28_cells(esito, corse, len(routes), len(stops), in_municipality, chosen, flags_feed > 1),
+                      **h28_cells(esito, corse, partenze, len(routes), len(stops), in_municipality, chosen, flags_feed > 1),
                       "fermate_nel_comune": in_municipality,
                       "fermate_servite": len(stops), "linee": len(routes), "corse_giorno": corse,
+                      "partenze_giorno": partenze,
                       "ore_fascia": WINDOW_HOURS, "corse_per_ora_fascia": f"{corse / WINDOW_HOURS:.2f}",
                       "orari_mancanti": missing_time, "feed_con_corse": flags_feed,
                       "possibile_doppio_conteggio": flags_feed > 1, "giorno": chosen.isoformat(),
@@ -559,22 +592,24 @@ def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, no
                                          "linee_non_bus_escluse", "duplicati_scartati")})
         meta["comuni_con_fermate"] = len(set(loc.values()))
     manifest = {
-        "schema_version": "0.5-bus-frequency-1", "status": STATUS,
+        "schema_version": "0.5-bus-frequency-2", "status": STATUS,
         "epah_indicator": "H28 (candidata, da confermare con il gruppo di lavoro): corse di autobus in un "
                           "giorno feriale tipo, per Comune",
         "label": LABEL,
         "definizione": {
             "giorno": chosen.isoformat(), "scelta_del_giorno": how, "giorni_scartati": skipped,
             "fascia_oraria": "06:00 incluso - 20:00 escluso", "ore_fascia": WINDOW_HOURS,
-            "corsa": "partenza da una fermata dentro il Comune (stop_times); l'ultima fermata di una corsa e "
-                     "le fermate senza salita (pickup_type=1) non contano; entrambi i sensi di marcia",
+            "corsa": "trip_id distinto su cui si può salire in almeno una fermata dentro il Comune nella fascia; "
+                     "più fermate della stessa corsa contano una volta; l'ultima fermata di una corsa e le fermate "
+                     "senza salita (pickup_type=1) non contano; entrambi i sensi di marcia",
+            "partenze": "partenze da ogni fermata del Comune (conteggio usato fino al 2026-12-14)",
             "linee": "route_id distinti con almeno una partenza nella fascia",
             "fermate_servite": "stop_id distinti con almeno una partenza nella fascia",
             "mezzi": "route_type autobus (3, 11, 200-299, 700-799, 800); altri mezzi esclusi",
             "assegnazione_fermate": "punto in poligono sui confini comunali (GeoJSON del bundle pilota)",
             "calendario": "calendar.txt più calendar_dates.txt (aggiunte e rimozioni); corse oltre le 24:00 "
                           "del giorno precedente incluse",
-            "duplicati": "stessa linea, senso, fermata e orario contati una sola volta",
+            "duplicati": "corse con stessa linea, senso, fermate e orari nel Comune contate una sola volta",
         },
         "feeds": feed_meta, "confini_sha256": _file_sha(boundaries), "coverage": f"{len(table)}/{len(names)}",
         "avvisi": warnings, "zero_meaning": (
@@ -583,11 +618,14 @@ def _fill(out_dir: Path, *, gtfs, day, boundaries, registry, opener, timeout, no
             "includere il contratto che serve il Comune (il feed regionale esclude il servizio urbano di Torino "
             "e alcuni contratti minori). Verificare la copertura con il gestore."),
         "esiti": {e: sum(1 for r in table if r["esito"] == e) for e in
-                  ("servizio_nel_feed", "fermate_senza_corse_nel_giorno", "nessuna_fermata_nel_feed")},
+                  ("servizio_nel_feed", "corse_senza_orario", "fermate_senza_corse_nel_giorno",
+                             "nessuna_fermata_nel_feed")},
         "limits": ["un solo giorno tipo: non rappresenta sabato, festivi né periodo non scolastico",
                    "calendario scolastico non codificato: vacanze approssimate",
-                   "conta le partenze, non la regolarità né la distanza dalle abitazioni né la popolazione servita",
+                   "conta le corse, non la regolarità né la distanza dalle abitazioni né la popolazione servita",
                    "fermate vicine al confine possono cadere nel Comune accanto (confini generalizzati)",
+                   "il feed elenca per molte corse solo alcune fermate: un autobus che attraversa il Comune senza una "
+                   "fermata elencata non è contato",
                    "orari non valorizzati nelle fermate intermedie non sono interpolati (colonna orari_mancanti)",
                    "più feed possono duplicare lo stesso servizio (possibile_doppio_conteggio)",
                    "il feed programmato non è il servizio effettuato"],
@@ -610,7 +648,10 @@ def default_out_dir(now: datetime | None = None, *, root: Path = ROOT) -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="epah fonti frequenza-bus", description=__doc__.splitlines()[0])
     parser.add_argument("--out-dir", type=Path)
-    parser.add_argument("--gtfs", type=Path, nargs="+", help="Feed GTFS (ZIP) già scaricati, uno o più (offline)")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--gtfs", type=Path, nargs="+", help="Feed GTFS (ZIP) già scaricati, uno o più (offline)")
+    source.add_argument("--run", type=Path, metavar="CARTELLA",
+                        help="Ricalcola sul feed regionale già scaricato in una cartella frequenza-bus-* (offline)")
     parser.add_argument("--giorno", type=date.fromisoformat, metavar="AAAA-MM-GG",
                         help="Giorno tipo (predefinito: primo mercoledì utile nella validità del feed)")
     parser.add_argument("--confini", type=Path,
@@ -618,7 +659,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     out_dir = args.out_dir or default_out_dir()
     try:
-        manifest = build(out_dir, gtfs=args.gtfs, day=args.giorno, boundaries=args.confini)
+        manifest = build(out_dir, gtfs=args.gtfs, run=args.run, day=args.giorno, boundaries=args.confini)
     except (ValueError, OSError, RuntimeError, KeyError, zipfile.BadZipFile) as exc:
         parser.exit(2, f"BLOCKED: {type(exc).__name__}: {exc}\n")
     print(f"BOZZA TECNICA - NON PUBBLICARE: {out_dir / TABLE}")

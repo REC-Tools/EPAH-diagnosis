@@ -291,7 +291,8 @@ uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --inst
 - `fermate-1km` riusa l'ultima cartella `fermate-*` completa: lanciare prima
   `epah fonti fermate`.
 - `frequenza-bus` usa i confini del bundle pilota (punto 2.1) o quelli indicati
-  con `--confini`.
+  con `--confini`. Conta le corse distinte, non le partenze da ogni fermata. Con
+  `--run work\fonti\frequenza-bus-<data-ora>` ricalcola sul feed già scaricato, senza rete.
 - `clima` richiede la maschera regionale ARPA NWIOI, da scaricare a mano (vedi
   [fonti online](v0_5_fonti_online.md)). Con `--installa` copia in `h03\` e `h04\`
   solo se **entrambe** le cartelle sono vuote.
