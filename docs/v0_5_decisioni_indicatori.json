@@ -614,6 +614,28 @@
         "Metodo di passaggio dalla griglia al Comune da confermare.",
         "Sono proiezioni climatiche, non osservazioni."
       ]
+    },
+    {
+      "indicatore": "istat-famiglie",
+      "decisione": "approvato",
+      "scelta": "solo famiglie di una persona, come contesto",
+      "voci_approvate": [
+        "H32_1"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-22",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "istat-famiglie-20261222-153259",
+        "tabella_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0"
+      },
+      "note": "Stesso indicatore, anno 2025 pubblicato da ISTAT; valori 2020-2024 invariati.",
+      "limiti_aperti": [
+        "Non indica l'età: non sono necessariamente anziani soli.",
+        "Con meno di 100 famiglie la percentuale è fragile."
+      ]
     }
   ]
 }
