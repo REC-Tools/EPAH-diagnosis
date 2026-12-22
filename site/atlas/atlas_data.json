@@ -642,8 +642,8 @@
       "name": "Corse di autobus all'ora in un giorno feriale (06:00-20:00)",
       "unit": "corse/ora",
       "family": "Servizi",
-      "description": "Indicatore da fonte aperta (epah fonti frequenza-bus), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia.",
-      "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261214-154012",
+      "description": "Indicatore da fonte aperta (epah fonti frequenza-bus), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: corse distinte all'ora 06:00-20:00 nel giorno feriale tipo; più fermate della stessa corsa nel Comune contano una volta; Comuni senza corse nel feed = dato mancante). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta.",
+      "source": "Regione Piemonte, Servizio programmato del TPL - GTFS Autobus (CSI Piemonte, dati.gov.it) · epah fonti frequenza-bus · anteprima frequenza-bus-20261222-160953",
       "available": true,
       "count": 26,
       "years": [
@@ -978,8 +978,8 @@
         "H28": {
           "value": 0.21,
           "year": "2026-01-07",
-          "detail": "3 partenze in 14 ore; 1 linee; 1 fermate servite su 11; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "3 corse in 14 ore (3 partenze dalle fermate); 1 linee; 1 fermate servite su 11; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -1137,10 +1137,10 @@
           "detail": "LAU 2024; popolazione nella fonte 588"
         },
         "H28": {
-          "value": 1.86,
+          "value": 0.93,
           "year": "2026-01-07",
-          "detail": "26 partenze in 14 ore; 1 linee; 2 fermate servite su 13; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "13 corse in 14 ore (26 partenze dalle fermate); 1 linee; 2 fermate servite su 13; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -1299,10 +1299,10 @@
           "detail": "LAU 2024; popolazione nella fonte 269"
         },
         "H28": {
-          "value": 0.57,
+          "value": 0.29,
           "year": "2026-01-07",
-          "detail": "8 partenze in 14 ore; 1 linee; 2 fermate servite su 24; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "4 corse in 14 ore (8 partenze dalle fermate); 1 linee; 2 fermate servite su 24; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -1463,10 +1463,10 @@
           "detail": "LAU 2024; popolazione nella fonte 9.789"
         },
         "H28": {
-          "value": 18.07,
+          "value": 7.07,
           "year": "2026-01-07",
-          "detail": "253 partenze in 14 ore; 9 linee; 13 fermate servite su 97; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "99 corse in 14 ore (253 partenze dalle fermate); 9 linee; 13 fermate servite su 97; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -1628,8 +1628,8 @@
         "H28": {
           "value": 0.86,
           "year": "2026-01-07",
-          "detail": "12 partenze in 14 ore; 2 linee; 2 fermate servite su 11; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "12 corse in 14 ore (12 partenze dalle fermate); 2 linee; 2 fermate servite su 11; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -1788,10 +1788,10 @@
           "detail": "LAU 2024; popolazione nella fonte 153"
         },
         "H28": {
-          "value": 0.57,
+          "value": 0.5,
           "year": "2026-01-07",
-          "detail": "8 partenze in 14 ore; 1 linee; 3 fermate servite su 47; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "7 corse in 14 ore (8 partenze dalle fermate); 1 linee; 3 fermate servite su 47; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -1953,8 +1953,8 @@
         "H28": {
           "value": 0.93,
           "year": "2026-01-07",
-          "detail": "13 partenze in 14 ore; 1 linee; 1 fermate servite su 23; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "13 corse in 14 ore (13 partenze dalle fermate); 1 linee; 1 fermate servite su 23; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -2113,10 +2113,10 @@
           "detail": "LAU 2024; popolazione nella fonte 246"
         },
         "H28": {
-          "value": 1.71,
+          "value": 1.43,
           "year": "2026-01-07",
-          "detail": "24 partenze in 14 ore; 2 linee; 2 fermate servite su 18; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "20 corse in 14 ore (24 partenze dalle fermate); 2 linee; 2 fermate servite su 18; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -2279,8 +2279,8 @@
         "H28": {
           "value": 1.14,
           "year": "2026-01-07",
-          "detail": "16 partenze in 14 ore; 2 linee; 1 fermate servite su 9; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "16 corse in 14 ore (16 partenze dalle fermate); 2 linee; 1 fermate servite su 9; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -2441,10 +2441,10 @@
           "detail": "LAU 2024; popolazione nella fonte 9.566"
         },
         "H28": {
-          "value": 13.14,
+          "value": 6.29,
           "year": "2026-01-07",
-          "detail": "184 partenze in 14 ore; 7 linee; 13 fermate servite su 101; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "88 corse in 14 ore (184 partenze dalle fermate); 7 linee; 13 fermate servite su 101; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -2604,8 +2604,8 @@
         "H28": {
           "value": 1.64,
           "year": "2026-01-07",
-          "detail": "23 partenze in 14 ore; 3 linee; 2 fermate servite su 48; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "23 corse in 14 ore (23 partenze dalle fermate); 3 linee; 2 fermate servite su 48; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -2765,10 +2765,10 @@
           "detail": "LAU 2024; popolazione nella fonte 270"
         },
         "H28": {
-          "value": 1.21,
+          "value": 0.57,
           "year": "2026-01-07",
-          "detail": "17 partenze in 14 ore; 2 linee; 3 fermate servite su 30; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "8 corse in 14 ore (17 partenze dalle fermate); 2 linee; 3 fermate servite su 30; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -2933,8 +2933,8 @@
         "H28": {
           "value": 0.43,
           "year": "2026-01-07",
-          "detail": "6 partenze in 14 ore; 1 linee; 1 fermate servite su 8; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "6 corse in 14 ore (6 partenze dalle fermate); 1 linee; 1 fermate servite su 8; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -3092,8 +3092,8 @@
         "H28": {
           "value": 1.07,
           "year": "2026-01-07",
-          "detail": "15 partenze in 14 ore; 3 linee; 1 fermate servite su 7; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "15 corse in 14 ore (15 partenze dalle fermate); 3 linee; 1 fermate servite su 7; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -3239,10 +3239,10 @@
           "detail": "LAU 2024; popolazione nella fonte 1.310"
         },
         "H28": {
-          "value": 6.5,
+          "value": 1.29,
           "year": "2026-01-07",
-          "detail": "91 partenze in 14 ore; 2 linee; 8 fermate servite su 66; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "18 corse in 14 ore (91 partenze dalle fermate); 2 linee; 8 fermate servite su 66; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -3400,10 +3400,10 @@
           "detail": "LAU 2024; popolazione nella fonte 106"
         },
         "H28": {
-          "value": 2.14,
+          "value": 0.71,
           "year": "2026-01-07",
-          "detail": "30 partenze in 14 ore; 1 linee; 3 fermate servite su 38; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "10 corse in 14 ore (30 partenze dalle fermate); 1 linee; 3 fermate servite su 38; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -3571,8 +3571,8 @@
         "H28": {
           "value": 0.57,
           "year": "2026-01-07",
-          "detail": "8 partenze in 14 ore; 2 linee; 1 fermate servite su 5; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "8 corse in 14 ore (8 partenze dalle fermate); 2 linee; 1 fermate servite su 5; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -3715,10 +3715,10 @@
           "detail": "LAU 2024; popolazione nella fonte 3.005"
         },
         "H28": {
-          "value": 11.36,
+          "value": 4.79,
           "year": "2026-01-07",
-          "detail": "159 partenze in 14 ore; 7 linee; 13 fermate servite su 92; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "67 corse in 14 ore (159 partenze dalle fermate); 7 linee; 13 fermate servite su 92; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -3878,8 +3878,8 @@
         "H28": {
           "value": 0.43,
           "year": "2026-01-07",
-          "detail": "6 partenze in 14 ore; 1 linee; 1 fermate servite su 15; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "6 corse in 14 ore (6 partenze dalle fermate); 1 linee; 1 fermate servite su 15; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -4039,8 +4039,8 @@
         "H28": {
           "value": 0.43,
           "year": "2026-01-07",
-          "detail": "6 partenze in 14 ore; 1 linee; 1 fermate servite su 6; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "6 corse in 14 ore (6 partenze dalle fermate); 1 linee; 1 fermate servite su 6; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -4372,8 +4372,8 @@
         "H28": {
           "value": 2.86,
           "year": "2026-01-07",
-          "detail": "40 partenze in 14 ore; 3 linee; 1 fermate servite su 23; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "40 corse in 14 ore (40 partenze dalle fermate); 3 linee; 1 fermate servite su 23; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -4531,10 +4531,10 @@
           "detail": "LAU 2024; popolazione nella fonte 310"
         },
         "H28": {
-          "value": 1.71,
+          "value": 0.43,
           "year": "2026-01-07",
-          "detail": "24 partenze in 14 ore; 1 linee; 4 fermate servite su 31; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "6 corse in 14 ore (24 partenze dalle fermate); 1 linee; 4 fermate servite su 31; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -4695,8 +4695,8 @@
         "H28": {
           "value": 0.29,
           "year": "2026-01-07",
-          "detail": "4 partenze in 14 ore; 1 linee; 1 fermate servite su 9; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "4 corse in 14 ore (4 partenze dalle fermate); 1 linee; 1 fermate servite su 9; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -4856,10 +4856,10 @@
           "detail": "LAU 2024; popolazione nella fonte 925"
         },
         "H28": {
-          "value": 2.93,
+          "value": 1.29,
           "year": "2026-01-07",
-          "detail": "41 partenze in 14 ore; 2 linee; 4 fermate servite su 36; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "18 corse in 14 ore (41 partenze dalle fermate); 2 linee; 4 fermate servite su 36; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -5019,8 +5019,8 @@
         "H28": {
           "value": 2.93,
           "year": "2026-01-07",
-          "detail": "41 partenze in 14 ore; 4 linee; 1 fermate servite su 31; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "41 corse in 14 ore (41 partenze dalle fermate); 4 linee; 1 fermate servite su 31; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Presente",
@@ -5180,8 +5180,8 @@
         "H28": {
           "value": 0.21,
           "year": "2026-01-07",
-          "detail": "3 partenze in 14 ore; 1 linee; 1 fermate servite su 34; giorno 2026-01-07",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia."
+          "detail": "3 corse in 14 ore (3 partenze dalle fermate); 1 linee; 1 fermate servite su 34; giorno 2026-01-07",
+          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Un solo giorno feriale tipo, orario programmato, entrambi i sensi di marcia. Un autobus con più fermate nel Comune conta una volta."
         },
         "H12": {
           "value": "Comune non in gas",
@@ -6823,7 +6823,7 @@
         ],
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
-        "median_unweighted_descriptive": 1.1749999999999998,
+        "median_unweighted_descriptive": 0.895,
         "municipalities_with_value": 26,
         "missing_municipalities": [
           "001212"

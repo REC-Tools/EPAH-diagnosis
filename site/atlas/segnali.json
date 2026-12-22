@@ -205,7 +205,7 @@
       "unita": "corse/ora",
       "verso": "lower",
       "fonte_verso": "registro dei versi",
-      "soglia": 0.57,
+      "soglia": 0.43,
       "comuni_con_valore": 26,
       "conta_con": null
     },
@@ -496,7 +496,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 1.86,
+          "valore": 0.93,
           "segnale": false
         },
         "H12": {
@@ -589,7 +589,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 0.57,
+          "valore": 0.29,
           "segnale": true
         },
         "H12": {
@@ -683,7 +683,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 18.07,
+          "valore": 7.07,
           "segnale": false
         },
         "H12": {
@@ -870,8 +870,8 @@
           "segnale": false
         },
         "H28": {
-          "valore": 0.57,
-          "segnale": true
+          "valore": 0.5,
+          "segnale": false
         },
         "H12": {
           "valore": "Comune non in gas",
@@ -894,7 +894,7 @@
           "segnale": false
         }
       },
-      "segnali": 6,
+      "segnali": 5,
       "con_dato": 20
     },
     {
@@ -1056,7 +1056,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 1.71,
+          "valore": 1.43,
           "segnale": false
         },
         "H12": {
@@ -1244,7 +1244,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 13.14,
+          "valore": 6.29,
           "segnale": false
         },
         "H12": {
@@ -1431,7 +1431,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 1.21,
+          "valore": 0.57,
           "segnale": false
         },
         "H12": {
@@ -1715,7 +1715,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 6.5,
+          "valore": 1.29,
           "segnale": false
         },
         "H12": {
@@ -1808,7 +1808,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 2.14,
+          "valore": 0.71,
           "segnale": false
         },
         "H12": {
@@ -1904,7 +1904,7 @@
         },
         "H28": {
           "valore": 0.57,
-          "segnale": true
+          "segnale": false
         },
         "H12": {
           "valore": "Presente",
@@ -1927,7 +1927,7 @@
           "segnale": false
         }
       },
-      "segnali": 2,
+      "segnali": 1,
       "con_dato": 20
     },
     {
@@ -1996,7 +1996,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 11.36,
+          "valore": 4.79,
           "segnale": false
         },
         "H12": {
@@ -2467,8 +2467,8 @@
           "segnale": false
         },
         "H28": {
-          "valore": 1.71,
-          "segnale": false
+          "valore": 0.43,
+          "segnale": true
         },
         "H12": {
           "valore": "Comune non in gas",
@@ -2491,7 +2491,7 @@
           "segnale": false
         }
       },
-      "segnali": 12,
+      "segnali": 13,
       "con_dato": 20
     },
     {
@@ -2654,7 +2654,7 @@
           "segnale": false
         },
         "H28": {
-          "valore": 2.93,
+          "valore": 1.29,
           "segnale": false
         },
         "H12": {

@@ -6,21 +6,21 @@
   "municipalities": 27,
   "indicator_slots": 32,
   "reference_atlas_sha256": {
-    "atlas_data.json": "9be71ffd0187e0d2bfcea6ec278964431910a309db23ed7cfc7419c962f2cf03",
-    "atlas_manifest.json": "540baaab5ff7ad85294926c8fc2d6b447540a87b1a4103719fd50bab8c4adbd8",
+    "atlas_data.json": "9eb6728ee8605c2fe3683afc2310cbb220db513313952d6a05d0d4e0d69a610b",
+    "atlas_manifest.json": "d6382e586c72971606e2d22149cd055b74cf4aaa3380b6d645e5139efc125bf0",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
-    "catalogo_editoriale.json": "7890f6ec594e0fefd2916bf16f5be4f1ca6a8caf1f4a1c4aa64fde8980d6eded",
-    "evidence_ledger.html": "db508d5dd3614441753448379df2b6217ee45fdfd8272460e378853589b9f543",
-    "evidence_ledger.json": "89f8cfded1ba29966b1afe9f6345d1dbaeb59cb541b9dadbf00a939d757d0139",
-    "indicator_review_template.csv": "8799ad5378f033c80820dfd8c58005209efc699725b5bc1f518f0b6886bb03fc",
+    "catalogo_editoriale.json": "93069796364afb1f1ec54b13db0c5b51acf0e442e682a281935c34088f15bb46",
+    "evidence_ledger.html": "f39d562c8bc728018535f586602f74b3a148190b6e9eab49e3581d3ebdea5161",
+    "evidence_ledger.json": "924329c08204f3092211501bbc8f750ff1594a762b0765ea99466b982ab2439f",
+    "indicator_review_template.csv": "c64d3f9cd5cf612f76778272f70a4bf4cc179d235e3a4f45099a5af34b269824",
     "metadata.json": "82c57c18bc2569794a237808c9d2861e75e1105b2bb669ef0fad3d2edc418e7c",
-    "observations.csv": "874f79baa78c092645e03501af881ac92a556b504736be61c5bbb19fb5890d1d",
-    "observations_manifest.json": "ff97409636caaded8bfa7716f8d342283aba02e9c0e5dc5813193e58270abb7a",
+    "observations.csv": "4d6b08860071988f648394108964349ae80831d1d99ef8b4a4af3224395ecd6d",
+    "observations_manifest.json": "d88745c18f28fd98ee07a23f0aa2a702f640a58e55338c03d99749d9f644d097",
     "README_REVIEW.txt": "0505cf5d9bd12cb7adbdcc634a466fe1828073f7b7cb4a7f905d65926cfd5b2e",
-    "review.html": "459a030b82f87ff46b592296a038e353c12e51bf73754c7ffd6948455ec53da8",
-    "review.pdf": "73d8d8967c8448ac66c0957a1054dcb69d0c94c1f3f493999a9f24372b7a6a98"
+    "review.html": "5a8ae2d7aaae1d6817a95aecb72d15244b44e97bb84375b766476376b71e02a5",
+    "review.pdf": "10052dd08282b3bbd6730307ddc52eb55bec313cf3c646471d36821bd0bbabe3"
   },
   "output_hash_scope": "local_run_before_site_preparation"
 }

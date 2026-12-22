@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e",
+  "registro_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2",
   "convalide": [
     {
       "ente": "Unione Montana Valli Orco e Soana",
@@ -34,11 +34,11 @@
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-14",
+        "data": "2026-12-22",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
         "origine": "comando",
-        "scelta": "corse all'ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante",
+        "scelta": "corse distinte all'ora 06:00-20:00 nel giorno feriale tipo; più fermate della stessa corsa nel Comune contano una volta; Comuni senza corse nel feed = dato mancante",
         "voci_approvate": [
           "H28"
         ],
@@ -46,28 +46,29 @@
         "limiti_aperti": [
           "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
           "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
-          "Conta le partenze programmate, non la distanza dalle abitazioni né la popolazione servita."
+          "Conta le corse programmate, non la distanza dalle abitazioni né la popolazione servita.",
+          "Per molte corse il feed elenca solo alcune fermate: un autobus che attraversa il Comune senza una fermata elencata non è contato."
         ],
         "dati_verificati": {
-          "cartella": "frequenza-bus-20261214-154012",
-          "tabella_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691"
+          "cartella": "frequenza-bus-20261222-160000",
+          "tabella_sha256": "5fa78582df276f2c169ba8dff2fb44c86642be9bf29f8d31bd891c35558b72ad"
         }
       },
       "anteprima": {
-        "cartella": "frequenza-bus-20261214-154012",
-        "creata_utc": "2026-12-14T14:40:26+00:00",
+        "cartella": "frequenza-bus-20261222-160953",
+        "creata_utc": "2026-12-22T15:09:55+00:00",
         "copertura": "27/27",
         "tabella": "frequenza_bus_per_comune.csv",
-        "tabella_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691"
+        "tabella_sha256": "5fa78582df276f2c169ba8dff2fb44c86642be9bf29f8d31bd891c35558b72ad"
       },
       "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=corse%20all%27ora%2006%3A00-20%3A00%20nel%20giorno%20feriale%20tipo%3B%20Comuni%20senza%20corse%20nel%20feed%20%3D%20dato%20mancante&items=H28&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20partenze%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita."
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=corse%20distinte%20all%27ora%2006%3A00-20%3A00%20nel%20giorno%20feriale%20tipo%3B%20pi%C3%B9%20fermate%20della%20stessa%20corsa%20nel%20Comune%20contano%20una%20volta%3B%20Comuni%20senza%20corse%20nel%20feed%20%3D%20dato%20mancante&items=H28&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20corse%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.%0APer%20molte%20corse%20il%20feed%20elenca%20solo%20alcune%20fermate%3A%20un%20autobus%20che%20attraversa%20il%20Comune%20senza%20una%20fermata%20elencata%20non%20%C3%A8%20contato.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20corse%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.%0APer%20molte%20corse%20il%20feed%20elenca%20solo%20alcune%20fermate%3A%20un%20autobus%20che%20attraversa%20il%20Comune%20senza%20una%20fermata%20elencata%20non%20%C3%A8%20contato.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20frequenza-bus%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Un%20solo%20giorno%20feriale%20tipo%3A%20non%20rappresenta%20sabato%2C%20festivi%20n%C3%A9%20periodo%20non%20scolastico.%0AIl%20feed%20regionale%20esclude%20alcuni%20contratti%3A%20%27nessuna%20fermata%27%20o%20%27fermate%20senza%20corse%27%20non%20dimostrano%20l%27assenza%20di%20servizio.%0AConta%20le%20corse%20programmate%2C%20non%20la%20distanza%20dalle%20abitazioni%20n%C3%A9%20la%20popolazione%20servita.%0APer%20molte%20corse%20il%20feed%20elenca%20solo%20alcune%20fermate%3A%20un%20autobus%20che%20attraversa%20il%20Comune%20senza%20una%20fermata%20elencata%20non%20%C3%A8%20contato."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva frequenza-bus --da \"Nome Cognome\" --scelta 'corse all''ora 06:00-20:00 nel giorno feriale tipo; Comuni senza corse nel feed = dato mancante' --voci H28",
+        "approva": "uv run --locked epah decisioni approva frequenza-bus --da \"Nome Cognome\" --scelta 'corse distinte all''ora 06:00-20:00 nel giorno feriale tipo; più fermate della stessa corsa nel Comune contano una volta; Comuni senza corse nel feed = dato mancante' --voci H28",
         "sospendi": "uv run --locked epah decisioni sospendi frequenza-bus --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi frequenza-bus --da \"Nome Cognome\""
       }
