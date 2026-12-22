@@ -43,7 +43,8 @@ Il nuovo atlante v0.4 conserva gli stessi dati e grafici, ma aggiunge ricerca an
 
 Nelle mappe tematiche dell'atlante una linea scura segna il confine di ciascun
 ente della candidatura EPAH (le cinque Unioni Montane e il Comune di Cuorgnè),
-con il nome scritto fuori dalla mappa e collegato da una linea. L'abbinamento
+con il nome scritto su due righe nello spazio libero più vicino e collegato da una linea breve.
+I nomi non coprono la mappa né si coprono fra loro, e tutte le mappe hanno la stessa dimensione. L'abbinamento
 Comune–ente viene da [`v0_6_comuni_unioni.json`](v0_6_comuni_unioni.json). È un
 riferimento amministrativo: non raggruppa i valori e non ordina gli enti. Con i
 codici fittizi dell'esempio sintetico le linee non compaiono.
