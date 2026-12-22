@@ -35,7 +35,7 @@ def test_prepare_copies_hub_adds_dashboard_banner_and_strips_paths(tmp_path):
     assert str(tmp_path) not in manifest and "work" in manifest
     # A second run replaces the previous site without asking.
     site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
-    assert (out / "index.html").read_text().count(site.BANNER_ID) == 1
+    assert site._banner_count((out / "index.html").read_text()) == 1
 
 
 def test_prepare_publishes_the_signals_csv_linked_from_the_page(tmp_path):
@@ -47,7 +47,11 @@ def test_prepare_publishes_the_signals_csv_linked_from_the_page(tmp_path):
     (run / "hub" / "atlas" / "atlas_data.json").write_text(json.dumps(snapshot), encoding="utf-8")
     out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
     page = (out / "atlas" / "segnali.html").read_text(encoding="utf-8")
-    assert 'href="segnali.csv"' in page and site.BANNER_ID in page
+    assert 'href="segnali.csv"' in page
+    # The print CSS names #epah-bozza: only the element itself counts as the bar.
+    assert site._banner_count(page) == 1
+    for html_page in out.rglob("*.html"):
+        assert site._banner_count(html_page.read_text(encoding="utf-8")) == 1, html_page
     raw = (out / "atlas" / "segnali.csv").read_bytes()
     assert raw.startswith(b"\xef\xbb\xbfcodice_istat;")  # BOM kept by the path rewriting
     assert str(tmp_path) not in raw.decode("utf-8-sig")
@@ -97,6 +101,167 @@ def test_hash_mismatch_leaves_prepared_site_intact(tmp_path, monkeypatch):
     assert (out / "index.html").read_bytes() == before
 
 
+@pytest.mark.parametrize("mention", [
+    "<style>#epah-bozza { display: none }</style>",
+    "<style>/* <div id='epah-bozza'> */</style>",
+    "<script>const bar = '<div id=\"epah-bozza\"></div>';</script>",
+    '<!-- <div id="epah-bozza"></div> -->',
+])
+def test_bar_is_added_when_the_id_is_only_mentioned(tmp_path, mention):
+    page = tmp_path / "pagina.html"
+    page.write_text(f"<html><head>{mention}</head><BODY class=x><p>x</p></BODY></html>", encoding="utf-8")
+    assert site._banner_count(page.read_text(encoding="utf-8")) == 0
+    site._add_banner(page, tmp_path)
+    text = page.read_text(encoding="utf-8")
+    assert site._banner_count(text) == 1
+    assert '<BODY class=x><style>' in text
+    assert f'</style><div id="{site.BANNER_ID}"' in text
+
+
+@pytest.mark.parametrize("content", [
+    '<html><body><div id="epah-bozza">barra</div></body></html>',
+    "<html><body><DIV ID='epah-bozza'>barra</DIV></body></html>",
+])
+def test_existing_bar_is_not_duplicated(tmp_path, content):
+    page = tmp_path / "pagina.html"
+    page.write_text(content, encoding="utf-8")
+    site._add_banner(page, tmp_path)
+    assert page.read_text(encoding="utf-8") == content
+
+
+def test_bar_is_prepended_to_a_page_without_body(tmp_path):
+    page = tmp_path / "pagina.html"
+    page.write_text("<p>solo testo</p>", encoding="utf-8")
+    site._add_banner(page, tmp_path)
+    text = page.read_text(encoding="utf-8")
+    assert text.startswith("<style>") and f'</style><div id="{site.BANNER_ID}"' in text
+    assert site._banner_count(text) == 1
+
+
+@pytest.mark.parametrize("content", [
+    "<html><head><style>#epah-bozza{}</style></head><body></body></html>",
+    '<html><body><div id="epah-bozza"></div><div id="epah-bozza"></div></body></html>',
+])
+def test_check_requires_exactly_one_bar_on_every_page(tmp_path, content):
+    (tmp_path / "atlas").mkdir()
+    (tmp_path / "index.html").write_text('<div id="epah-bozza">BOZZA TECNICA</div>', encoding="utf-8")
+    (tmp_path / "atlas" / "pagina.html").write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA") as error:
+        site._check(tmp_path)
+    assert "atlas/pagina.html" in str(error.value)
+
+
+@pytest.mark.parametrize("preview", [False, True])
+def test_missing_bar_blocks_and_leaves_prepared_site_intact(tmp_path, monkeypatch, preview):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    before = {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    monkeypatch.setattr(site, "_add_banner", lambda path, stage: None)
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA"):
+        site.prepare(run, out, repo_root=tmp_path, fonti_dir=None, preview=preview)
+    assert {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()} == before
+    assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
+
+
+def _site_pages(tmp_path, *names):
+    """Pages with every menu target present, each with the bar added."""
+    (tmp_path / "atlas").mkdir(exist_ok=True)
+    (tmp_path / "review").mkdir(exist_ok=True)
+    for name in ("index.html", "atlas/index.html", "comuni.html", "atlas/decisioni.html",
+                 "atlas/segnali.html", *names):
+        (tmp_path / name).write_text("<html><body><p>x</p></body></html>", encoding="utf-8")
+    for page in tmp_path.rglob("*.html"):
+        site._add_banner(page, tmp_path)
+
+
+def _bar(text: str) -> str:
+    start = text.index(f'<div id="{site.BANNER_ID}"')
+    return text[start:text.index("</div>", start) + len("</div>")]
+
+
+def test_bar_links_are_in_a_labelled_nav_without_nested_divs(tmp_path):
+    _site_pages(tmp_path)
+    text = (tmp_path / "index.html").read_text(encoding="utf-8")
+    bar = _bar(text)
+    assert bar.count("<div") == 1  # _add_welcome looks for the first </div>
+    assert site._banner_count(text) == 1
+    nav = re.search(r'<nav aria-label="Pagine del sito">(.*?)</nav>', bar)
+    assert nav and nav[1].count("<a ") == bar.count("<a ") == 5
+    assert "style=" not in bar
+
+
+@pytest.mark.parametrize("page, href", [
+    ("index.html", "index.html"),
+    ("atlas/index.html", "../atlas/index.html"),
+    ("comuni.html", "comuni.html"),
+    ("atlas/decisioni.html", "../atlas/decisioni.html"),
+    ("atlas/segnali.html", "../atlas/segnali.html"),
+    ("review/review.html", None),
+])
+def test_only_the_link_to_the_current_page_is_marked(tmp_path, page, href):
+    _site_pages(tmp_path, "review/review.html")
+    bar = _bar((tmp_path / page).read_text(encoding="utf-8"))
+    marked = re.findall(r'<a href="([^"]+)" aria-current="page">', bar)
+    assert marked == ([href] if href else [])
+    assert bar.count("aria-current") == len(marked)
+
+
+def test_bar_style_keeps_anchors_visible_and_menu_on_one_line_on_phones(tmp_path):
+    _site_pages(tmp_path)
+    text = (tmp_path / "index.html").read_text(encoding="utf-8")
+    css = re.search(r"<style>(.*?)</style>(?=<div id=)", text, re.DOTALL)[1]
+    wide, phone = css.split("@media (max-width:600px)")
+    # One rule for every width, not lower than the bar measured at 390 px (70.4 px).
+    assert int(re.search(r"html\{scroll-padding-top:(\d+)px\}", wide)[1]) >= 71
+    assert "scroll-padding-top" not in phone
+    # The host pages draw an amber focus outline, invisible on the amber bar.
+    # !important: the atlas has `:focus-visible{outline:...!important}`.
+    assert ("#epah-bozza a:focus-visible{outline:2px solid #083B4C!important;"
+            "outline-offset:0!important}") in wide
+    menu = re.search(r"#epah-bozza nav\{([^}]*)\}", phone)[1]
+    assert "flex-wrap:nowrap" in menu and "overflow-x:auto" in menu
+    assert "position:sticky;top:0;z-index:9999" in wide
+    # Segnali prints without links: no rule on the links may set `display`.
+    assert not re.search(r"#epah-bozza a[^{]*\{[^}]*display", css)
+
+
+_HIDDEN_FAKES = [
+    '<template><div id="epah-bozza">BOZZA TECNICA</div></template>',
+    '<div id="epah-bozza" hidden>BOZZA TECNICA</div>',
+]
+_EMPTY_FAKES = [
+    '<div id="epah-bozza"></div>',
+    '<div id="epah-bozza"><script>"BOZZA TECNICA"</script></div>',
+    '<br id="epah-bozza"><p>BOZZA TECNICA</p>',
+]
+
+
+@pytest.mark.parametrize("fake", _HIDDEN_FAKES + _EMPTY_FAKES)
+def test_check_rejects_a_fake_bar(tmp_path, fake):
+    (tmp_path / "pagina.html").write_text(f"<html><body>{fake}</body></html>", encoding="utf-8")
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA"):
+        site._check(tmp_path)
+
+
+@pytest.mark.parametrize("fake", _HIDDEN_FAKES)
+def test_prepare_adds_a_visible_bar_beside_a_hidden_one(tmp_path, fake):
+    run = _hub(tmp_path)
+    (run / "hub" / "nota.html").write_text(f"<html><body>{fake}</body></html>", encoding="utf-8")
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    page = (out / "nota.html").read_text(encoding="utf-8")
+    assert '<body><style>' in page and page.count("<nav aria-label") == 1
+    assert site._banner_count(page) == 1
+
+
+@pytest.mark.parametrize("fake", _EMPTY_FAKES)
+def test_prepare_blocks_on_a_bar_without_the_notice(tmp_path, fake):
+    run = _hub(tmp_path)
+    (run / "hub" / "nota.html").write_text(f"<html><body>{fake}</body></html>", encoding="utf-8")
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA"):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    assert not (tmp_path / "site").exists()
+
+
 def _welcome_block(home: str) -> str:
     start = home.index(f'id="{site.WELCOME_ID}"')
     return home[start:home.index("</section>", start)]
@@ -131,7 +296,7 @@ def test_home_welcome_is_bilingual_and_links_only_existing_pages(tmp_path):
     # Idempotent: a second preparation keeps one bar and one block.
     site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
     home = (out / "index.html").read_text()
-    assert home.count(site.BANNER_ID) == 1 and home.count(site.WELCOME_ID) == 1
+    assert site._banner_count(home) == 1 and home.count(site.WELCOME_ID) == 1
 
 
 def test_home_welcome_without_main_follows_bar_and_skips_missing_pages(tmp_path):
