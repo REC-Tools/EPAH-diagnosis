@@ -1,4 +1,4 @@
-"""``epah questionario modello|controlla|aggrega``."""
+"""``epah questionario modulo|modello|controlla|aggrega``."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,8 @@ from ..local_data_folder_v0_5 import DEFAULT_DIR, RESERVED, _check_location, _re
 from ..review_workflow_v0_4 import ROOT
 from .aggregate import aggregate
 from .check import check_file, format_report
+from .kobo import write_form
+from .schema import load_municipalities, load_schema
 from .template import write_template
 
 SUBFOLDER = "questionario"
@@ -43,16 +45,24 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(prog="epah questionario",
                                      description="Questionario famiglie: modello, controllo e conteggi aggregati")
     actions = parser.add_subparsers(dest="action", required=True)
+    form = actions.add_parser("modulo", help="Scrive il modulo Excel (XLSForm) da importare in KoboToolbox")
+    form.add_argument("--prova", action="store_true", help="Modulo di prova, con l'avviso di usare risposte inventate")
     model = actions.add_parser("modello", help="Scrive CSV vuoto e codebook in riservato/questionario/")
     check = actions.add_parser("controlla", help="Controlla un CSV esportato dal modulo (sola lettura)")
     agg = actions.add_parser("aggrega", help="Conteggi per Comune con soppressione delle celle piccole")
-    for sub in (model, check, agg):
+    for sub in (form, model, check, agg):
         sub.add_argument("--dir", type=Path, default=DEFAULT_DIR, help="Cartella dati (predefinita work/dati-reali)")
     for sub in (check, agg):
         sub.add_argument("file", type=Path, help="CSV dentro riservato/")
     check.add_argument("--json", action="store_true", help="Esito in JSON (senza valori delle celle)")
     args = parser.parse_args(argv)
     try:
+        if args.action == "modulo":
+            path = write_form(reserved_folder(args.dir, root=root), load_schema(), load_municipalities(),
+                              test=args.prova)
+            print(f"Modulo pronto: {path}")
+            print("In KoboToolbox (server UE): NEW, poi 'Upload an XLSForm'.")
+            return 0
         if args.action == "modello":
             folder = reserved_folder(args.dir, root=root)
             written = write_template(folder)

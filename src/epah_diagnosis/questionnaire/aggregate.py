@@ -150,6 +150,7 @@ def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
         "insufficient_municipalities": flagged,
         "suppression_rule": RULE,
         "input_sha256": result["sha256"],
+        "input_format": result["source"],
         "outputs": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in sorted(out.iterdir()) if p.name != "manifest.json"},
     }

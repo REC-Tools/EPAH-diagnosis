@@ -12,6 +12,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from . import kobo
 from .schema import columns, load_municipalities, load_schema
 
 MAX_BYTES = 20_000_000
@@ -179,8 +180,13 @@ def check_file(path: Path, *, schema: dict | None = None,
     except ValueError as exc:
         return {"status": "BLOCKED", "blocked": [], "errors": [str(exc)], "records": [],
                 "sha256": None, "n_rows": 0, "schema_version": schema["schema_version"]}
+    source = "generic"
+    if kobo.is_kobo(header):
+        municipalities = municipalities if municipalities is not None else load_municipalities()
+        header, rows = kobo.to_schema(header, rows, schema, municipalities)
+        source = "kobotoolbox"
     result = check_rows(header, rows, schema, municipalities)
-    result.update(sha256=digest, n_rows=sum(any(c.strip() for c in r) for r in rows), schema_version=schema["schema_version"],
+    result.update(source=source, sha256=digest, n_rows=sum(any(c.strip() for c in r) for r in rows), schema_version=schema["schema_version"],
                   status="OK" if not (result["blocked"] or result["errors"]) else "BLOCKED")
     return result
 
@@ -188,6 +194,8 @@ def check_file(path: Path, *, schema: dict | None = None,
 def format_report(result: dict, file_name: str) -> str:
     lines = [f"CONTROLLO QUESTIONARIO (schema v{result['schema_version']}) - {file_name}",
              f"Righe di risposta: {result['n_rows']}"]
+    if result.get("source") == "kobotoolbox":
+        lines.append("Formato: KoboToolbox (colonne di servizio ignorate).")
     lines += [f"BLOCKED (dati personali): {m}" for m in result["blocked"]]
     lines += [f"ERRORE: {m}" for m in result["errors"]]
     if result["status"] == "OK":

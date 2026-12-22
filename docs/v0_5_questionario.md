@@ -8,9 +8,8 @@ parte: qui c'è lo schema, il controllo dei dati esportati e i conteggi aggregat
 **Strumento del questionario:** KoboToolbox, sul server UE (`eu.kobotoolbox.org`), decisione del
 22 dicembre 2026. Sostituisce EUSurvey, scelto il 10 dicembre: dal 30 giugno 2026 chi non lavora
 in un'istituzione UE non può più [creare indagini su EUSurvey](https://github.com/EUSurvey/EUSURVEY/issues/605).
-Oggi `epah questionario controlla` accetta solo le colonne dello schema e la data di Google Forms:
-il supporto all'export di KoboToolbox, che aggiunge colonne di servizio, è in preparazione. Le
-indicazioni su Google Forms qui sotto descrivono il comportamento attuale del controllo.
+`epah questionario controlla` legge il CSV esportato da KoboToolbox così com'è; i file con le sole
+colonne dello schema, per esempio da Google Forms, restano accettati.
 
 > [!IMPORTANT]
 > I conteggi sono **descrittivi**: contano le risposte di un campione auto-selezionato.
@@ -32,36 +31,31 @@ lavoro prima di costruire il modulo.
 ## 2. Preparare il modulo e l'esportazione
 
 ```powershell
-uv run --locked epah questionario modello
+uv run --locked epah questionario modulo --prova
 ```
 
-Scrive in `work/dati-reali/riservato/questionario/` un CSV vuoto con le intestazioni e il
-codebook in Markdown (testi, codici ammessi, codici ISTAT). Non sovrascrive file esistenti.
+Scrive in `work/dati-reali/riservato/questionario/` il modulo Excel (XLSForm) da importare in
+KoboToolbox, con testi e codici presi dallo schema. Con `--prova` il titolo e la prima riga
+avvisano di usare risposte inventate; senza, è il modulo definitivo. Non sovrascrive file esistenti.
+`epah questionario modello` scrive invece un CSV vuoto e il codebook dei codici.
 
-Nel modulo:
+In KoboToolbox:
 
-1. usare per ogni domanda **i codici** del codebook come valori di esportazione (in KoboToolbox
-   sono i "nomi" delle opzioni). Google Forms esporta il **testo** delle opzioni, non un codice:
-   perciò in Google Forms il testo di ogni opzione deve essere uguale al codice (per esempio
-   `natural_gas` o `yes`). Il Comune non è un'opzione ma una risposta breve, vedi punto 3.
-   Se si preferisce mostrare le etichette italiane alle famiglie, la sostituzione etichetta→codice
-   va fatta in un foglio di calcolo prima di salvare il CSV. In ogni caso `controlla` blocca le
-   etichette sconosciute ("valore non ammesso"): un disallineamento non passa in silenzio;
-2. non raccogliere indirizzo e-mail né altri dati identificativi: in Google Forms non attivare
-   "Raccogli indirizzi email" né "Limita a 1 risposta"; in Microsoft Forms disattivare la raccolta
-   dell'identità e le risposte anonime con account. Google Forms aggiunge sempre la colonna della
-   data e ora di risposta (intestazione "Informazioni cronologiche" in italiano, "Timestamp" in
-   inglese): `controlla` la accetta, la ignora e non la copia in nessun conteggio;
-3. il Comune è una domanda a **risposta breve** (testo), non numerica, per non perdere gli zeri
-   iniziali del codice ISTAT a 6 cifre;
-4. generare un identificativo di risposta casuale (in Kobo `_uuid`). Google Forms non ne genera
-   uno: aggiungere nel foglio, prima di salvare il CSV, una colonna `response_id` con un codice
-   casuale per riga (per esempio con una formula di generazione casuale), mai con e-mail o nomi;
-5. rendere obbligatorio il consenso e far terminare il modulo se la risposta è "no";
-6. esportare in **CSV UTF-8** e salvarlo direttamente in `work/dati-reali/riservato/questionario/`.
+1. usare un account sul **server UE** (`eu.kobotoolbox.org`): i progetti non si spostano da un
+   server all'altro;
+2. **NEW → Upload an XLSForm**, poi controllare l'anteprima e pubblicare con **Deploy**. Non cambiare
+   testi e codici nel sito: vanno cambiati nello schema, rigenerando il modulo;
+3. per far rispondere senza account attivare **Allow submissions to this form without a username
+   and password**. Non aggiungere domande su nome, recapiti o dispositivo: il controllo le blocca;
+4. il consenso è obbligatorio e ha una sola risposta: chi non acconsente non può inviare;
+5. esportare da **DATA → Downloads** in **CSV** e salvare il file direttamente in
+   `work/dati-reali/riservato/questionario/`. Vanno bene sia le etichette (scelta predefinita) sia i
+   codici ("Question & choice names" o "XML values and headers").
 
-Qualunque altra colonna extra (per esempio "Punteggio" o "Commento") blocca il controllo: va
-eliminata dal foglio prima di salvare il CSV.
+Con altri strumenti le colonne devono chiamarsi come nel codebook e contenere i codici, più una
+colonna `response_id` con un codice casuale per riga, mai con e-mail o nomi. La colonna di data e ora
+di Google Forms ("Informazioni cronologiche" o "Timestamp") è accettata e ignorata. Ogni altra
+colonna blocca il controllo.
 
 ## 3. Controllare, poi aggregare
 
@@ -73,7 +67,8 @@ uv run --locked epah questionario aggrega  work\dati-reali\riservato\questionari
 `controlla` è di sola lettura e verifica: intestazioni e schema, valori ammessi, codici ISTAT,
 consenso "yes" in ogni riga, identificativi duplicati, colonne non previste. Una colonna che
 somiglia a nome, e-mail, telefono, indirizzo o codice fiscale, o una cella con forma di e-mail,
-telefono o codice fiscale, dà **BLOCKED**. I messaggi indicano riga e colonna, mai il contenuto
+telefono o codice fiscale, dà **BLOCKED**. Le colonne di servizio di KoboToolbox (identificativo, data,
+stato, versione, account) sono riconosciute e scartate; `_uuid` diventa `response_id`. I messaggi indicano riga e colonna, mai il contenuto
 delle celle. Con `--json` l'esito è leggibile da altri strumenti.
 
 `aggrega` ripete il controllo e, solo se è tutto a posto, scrive in
