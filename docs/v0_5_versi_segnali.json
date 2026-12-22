@@ -25,6 +25,8 @@
     "reddito_medio": {"verso": "lower", "nota": "reddito complessivo medio per contribuente: valori bassi = lato meno favorevole (decisione 2026-12-14)"},
     "quota_reddito_pensione": {"verso": "contesto", "nota": "quota del reddito da pensioni: struttura per età più che disagio (decisione 2026-12-14)"},
     "quota_80_piu": {"verso": "higher", "nota": "residenti con 80 anni e più: più sensibili al freddo e più ore in casa (decisione 2026-12-14)"},
-    "quota_affitto": {"verso": "higher", "nota": "famiglie in affitto 2021: chi è in affitto difficilmente può riqualificare la casa (decisione 2026-12-14)"}
+    "quota_affitto": {"verso": "higher", "nota": "famiglie in affitto 2021: chi è in affitto difficilmente può riqualificare la casa (decisione 2026-12-14)"},
+    "pensione_media": {"verso": "lower", "nota": "reddito medio da pensione: valori bassi = lato meno favorevole (proposta 2026-12-22, da confermare con l'approvazione)"},
+    "fuori_centro": {"verso": "contesto", "nota": "residenti in nuclei e case sparse: dice come è dispersa la popolazione, utile per raggiungere le famiglie (proposta 2026-12-22, da confermare con l'approvazione)"}
   }
 }
