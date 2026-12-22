@@ -155,7 +155,7 @@ def test_download_uses_known_url_and_user_agent(tmp_path):
 
 
 def test_download_too_large_or_html_is_refused(tmp_path):
-    with pytest.raises(RuntimeError, match="oltre"):
+    with pytest.raises(ValueError, match="oltre"):
         fonte.download("https://example.invalid/x.xlsx", opener=lambda r, timeout: _Response(b"x" * 300),
                        max_bytes=200)
     path = tmp_path / "EU-27-LAU-2024-NUTS-2024.xlsx"

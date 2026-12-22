@@ -33,6 +33,7 @@ import zipfile
 
 from .bus_stops_1km_v0_5 import point_in_rings
 from .directory_publication import staged_directory
+from .download import IncompleteDownload, read_all, save
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -62,6 +63,7 @@ DEFAULT_BOUNDARIES = Path("work/dati-reali/pilota/municipality_profile.geojson")
 WINDOW_START_S = 6 * 3600
 WINDOW_END_S = 20 * 3600          # exclusive
 WINDOW_HOURS = (WINDOW_END_S - WINDOW_START_S) // 3600
+MAX_API_BYTES = 20 * 1024 * 1024
 MAX_FEED_BYTES = 1024 * 1024 * 1024
 MAX_NESTED_BYTES = 1024 * 1024 * 1024
 REQUIRED = ("stops.txt", "routes.txt", "trips.txt", "stop_times.txt")
@@ -405,7 +407,7 @@ def resolve_regional_url(opener=urlopen, timeout: int = 60) -> str:
     """Find the current GTFS ZIP attachment through the smartdatanet OData API."""
     def get_json(url):
         with opener(Request(url, headers={"User-Agent": "EPAH-diagnosis/0.5"}), timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8"))
+            return json.loads(read_all(response, url, MAX_API_BYTES).decode("utf-8"))
     api = REGIONAL_FEED["api"]
     entities = get_json(api + "/DataEntities?$format=json")["d"]["results"]
     if len(entities) != 1:
@@ -419,7 +421,7 @@ def resolve_regional_url(opener=urlopen, timeout: int = 60) -> str:
 
 def download_regional(target: Path, opener=urlopen, timeout: int = 600,
                       attempts: int = 5, wait_s: float = 3.0, sleep=time.sleep) -> str:
-    """The attachment server sometimes answers an HTML 401 page with status 200: retry."""
+    """The attachment server sometimes answers an HTML 401 page with status 200, or drops: retry."""
     try:
         url = resolve_regional_url(opener)
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -429,8 +431,9 @@ def download_regional(target: Path, opener=urlopen, timeout: int = 600,
         try:
             download(url, target, opener, timeout)
             return url
-        except ValueError as exc:
-            if "non è uno ZIP" not in str(exc) or attempt == attempts:
+        except (ValueError, IncompleteDownload) as exc:
+            retry = isinstance(exc, IncompleteDownload) or "non è uno ZIP" in str(exc)
+            if not retry or attempt == attempts:
                 raise
             print(f"Risposta non valida dal server (tentativo {attempt}/{attempts}), riprovo…", flush=True)
             sleep(wait_s)
@@ -439,13 +442,8 @@ def download_regional(target: Path, opener=urlopen, timeout: int = 600,
 
 def download(url: str, target: Path, opener=urlopen, timeout: int = 600) -> None:
     request = Request(url, headers={"User-Agent": "EPAH-diagnosis/0.5"})
-    size = 0
-    with opener(request, timeout=timeout) as response, target.open("wb") as stream:
-        while chunk := response.read(1024 * 1024):
-            size += len(chunk)
-            if size > MAX_FEED_BYTES:
-                raise ValueError("Feed GTFS oltre il limite previsto")
-            stream.write(chunk)
+    with opener(request, timeout=timeout) as response:
+        save(response, target, url, MAX_FEED_BYTES)
     if not zipfile.is_zipfile(target):
         raise ValueError("Il download non è uno ZIP: controllare l'URL del feed")
 

@@ -29,6 +29,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
+from .download import save
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -227,8 +228,8 @@ def _pct(part, total):
 def _fetch(url: str, target: Path, accept: str, timeout: int, opener=urlopen) -> None:
     request = Request(url, headers={"Accept": accept, "User-Agent": "EPAH-diagnosis-H32/0.5"})
     try:
-        with opener(request, timeout=timeout) as response, target.open("wb") as stream:
-            shutil.copyfileobj(response, stream)
+        with opener(request, timeout=timeout) as response:
+            save(response, target, url, MAX_BYTES)
     except HTTPError as exc:
         raise RuntimeError(f"ISTAT HTTP {exc.code}: {exc.read(300).decode('utf-8', 'replace')}") from exc
     except (URLError, TimeoutError) as exc:
@@ -242,6 +243,7 @@ def _sha(path: Path) -> str:
 
 
 PREFIX = "istat-famiglie"
+MAX_BYTES = 200 * 1024 * 1024
 TABLE = "famiglie_per_comune.csv"
 # Preview items (same block as the `fonte_*` commands). H32_1 enters the atlas as context
 # (maintainer decision, 2026-12-14); H32_5 stays a Dashboard per Comune preview.

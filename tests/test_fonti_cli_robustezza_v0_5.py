@@ -104,14 +104,14 @@ def test_consumi_elettrici_interrupted_download_leaves_no_partial_file(tmp_path,
     monkeypatch.setattr(consumi, "build", functools.partial(consumi.build, opener=_cut_opener, cache=cache,
                                                             municipalities=TOWNS))
     err = _blocked(capsys, lambda: consumi.main(["--anno", "2024", "--out-dir", str(tmp_path / "out")]))
-    assert "download interrotto (IncompleteRead)" in err and "--file" in err
+    assert "connessione caduta dopo" in err and "--file" in err
     assert list(cache.iterdir()) == [] and not (tmp_path / "out").exists()
 
 
 def test_decessi_interrupted_download_is_blocked_and_cleaned(tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(decessi, "build", functools.partial(decessi.build, opener=_cut_opener, municipalities=TOWNS))
     err = _blocked(capsys, lambda: decessi.main(["--out-dir", str(tmp_path / "out")]))
-    assert "download interrotto (IncompleteRead)" in err and "--file" in err
+    assert "connessione caduta dopo" in err and "--file" in err
     assert list(tmp_path.iterdir()) == []  # no output folder and no hidden stage
 
 
@@ -119,7 +119,7 @@ def test_urbanizzazione_interrupted_download_is_blocked(tmp_path, capsys, monkey
     monkeypatch.setattr(urbanizzazione, "run", functools.partial(urbanizzazione.run, opener=_cut_at_once,
                                                                  municipalities=TOWNS))
     err = _blocked(capsys, lambda: urbanizzazione.main(["--anno", "2021", "--out-dir", str(tmp_path / "out")]))
-    assert "download interrotto (IncompleteRead)" in err and "--file" in err
+    assert "connessione caduta dopo" in err and "--file" in err
     assert not (tmp_path / "out").exists()
 
 
@@ -127,7 +127,7 @@ def test_tensione_abitativa_interrupted_download_is_blocked(tmp_path, capsys, mo
     monkeypatch.setattr(tensione, "build", functools.partial(tensione.build, opener=_cut_opener,
                                                              municipalities=TOWNS))
     err = _blocked(capsys, lambda: tensione.main(["--out-dir", str(tmp_path / "out")]))
-    assert "download interrotto (IncompleteRead)" in err and "--file-ata" in err
+    assert "connessione caduta dopo" in err and "--file-ata" in err
     assert not (tmp_path / "out").exists()
 
 

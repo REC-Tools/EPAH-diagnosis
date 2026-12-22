@@ -27,6 +27,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 from .directory_publication import staged_directory
+from .download import read_all
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -36,6 +37,7 @@ LAYER = "ms:FermateGomma"
 # 200 pages keep the same ceiling as before (200 000 features) for the whole region.
 PAGE = 1000
 MAX_PAGES = 200
+MAX_PAGE_BYTES = 200 * 1024 * 1024
 
 
 def _local(tag: str) -> str:
@@ -147,7 +149,7 @@ def _fill(out_dir: Path, *, pages: list[Path] | None, registry: Path, opener, ti
             print(f"Pagina {index + 1}: fermate gomma Regione Piemonte", flush=True)
             request = Request(url, headers={"User-Agent": "EPAH-diagnosis/0.5"})
             with opener(request, timeout=timeout) as response:
-                data = response.read()
+                data = read_all(response, url, MAX_PAGE_BYTES)
             (raw_dir / f"{index:04d}.gml").write_bytes(data)
             requests.append({"url": url, "sha256": _sha(data), "bytes": len(data)})
             batch = parse_page(data)

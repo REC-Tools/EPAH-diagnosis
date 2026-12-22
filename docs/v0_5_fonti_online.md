@@ -309,6 +309,14 @@ affitto difficilmente può riqualificare la casa). Restano le cinque riserve: 20
 senza tetto escluse, conteggi decimali da chiarire, sei residui senza correzione, non è una prevalenza
 di povertà energetica. I sei Comuni con residuo sono segnalati.
 
+## File scaricati a metà
+
+Se la connessione cade durante lo scarico, il comando si ferma con `BLOCKED` e la frase `file incompleto`,
+senza lasciare file a metà né cartelle in `work/fonti/`. Basta rilanciarlo, oppure scaricare il file a mano
+dove il comando lo permette. Il controllo confronta i byte ricevuti con quelli dichiarati dal server: se il
+server non li dichiara, si vedono solo gli errori della connessione. Per `consumi-elettrici` un file già
+scaricato ma guasto viene riscaricato da solo.
+
 ## Prossime fonti candidate
 
 Griglie climatiche ARPA per H03/H04. Ciascuna in

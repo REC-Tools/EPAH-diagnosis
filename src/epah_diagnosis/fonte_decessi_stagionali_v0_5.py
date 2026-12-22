@@ -39,6 +39,7 @@ import zipfile
 from urllib.request import Request, urlopen
 
 from .directory_publication import staged_directory
+from .download import save
 from .fonti_output_v0_5 import STATUS, default_out_dir, registry
 
 HELP = "decessi estate/inverno, somma dei 27 Comuni, ISTAT (online o --file)"
@@ -82,13 +83,8 @@ def _sha_file(path: Path) -> str:
 
 def download(url: str, target: Path, opener=urlopen, timeout: int = 600) -> None:
     request = Request(url, headers={"User-Agent": "EPAH-diagnosis/0.5"})
-    size = 0
-    with opener(request, timeout=timeout) as response, target.open("wb") as stream:
-        while chunk := response.read(CHUNK):
-            size += len(chunk)
-            if size > MAX_DOWNLOAD_BYTES:
-                raise ValueError("File ISTAT oltre il limite di 2 GB: controllare l'indirizzo")
-            stream.write(chunk)
+    with opener(request, timeout=timeout) as response:
+        save(response, target, url, MAX_DOWNLOAD_BYTES)
     if not zipfile.is_zipfile(target):
         raise ValueError("Il file scaricato non è uno ZIP: controllare l'indirizzo sulla pagina ISTAT "
                          f"{PAGE_URL} (cambia a ogni aggiornamento trimestrale) e usare --url o --file")
@@ -346,7 +342,7 @@ def main(argv: list[str] | None = None) -> int:
     except Blocked as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     except http.client.HTTPException as exc:
-        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica lo ZIP "
+        parser.exit(2, f"BLOCKED: download interrotto ({exc}): riprova, oppure scarica lo ZIP "
                        f"a mano da {PAGE_URL} e usa --file\n")
     except (ValueError, OSError, csv.Error, zipfile.BadZipFile) as exc:
         parser.exit(2, f"BLOCKED: {type(exc).__name__}: {exc}\n")

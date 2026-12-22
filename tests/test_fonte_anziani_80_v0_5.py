@@ -110,15 +110,10 @@ def test_unknown_header_is_blocked_by_main(tmp_path, capsys):
 def test_download_uses_injected_opener_and_is_discovered(tmp_path):
     payload = _zip(_csv(ALPETTE))
 
-    class Response:
-        def __enter__(self): return self
-        def __exit__(self, *args): return False
-        def read(self, limit=-1): return payload
-
     seen = []
     def opener(request, timeout):
         seen.append(request.full_url)
-        return Response()
+        return io.BytesIO(payload)
 
     manifest = fonte.run(tmp_path / "out", municipalities=TOWNS, opener=opener)
     assert seen == [fonte.POSAS_2026_URL] and manifest["origin"] == "download_istat"
