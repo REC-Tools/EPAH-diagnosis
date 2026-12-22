@@ -12,8 +12,11 @@ from itertools import product
 
 CELL_MIN = 5
 HIDDEN = "n.d."
-MAX_STATES = 1_000  # alternatives examined before a choice is considered unsafe
-MAX_NESTED = 100  # the same, when checking one of those alternatives
+# Alternatives examined before giving up, and the same when checking one of them. Lower values
+# are NOT safer: alternatives that give up are not published, so fewer remain for the reader
+# (with MAX_NESTED = 30 the tests find recoverable counts).
+MAX_STATES = 1_000
+MAX_NESTED = 100
 _SMALL = CELL_MIN - 1
 Shown = tuple[int | str, ...]  # one row of published cells: a count or HIDDEN
 
@@ -40,8 +43,6 @@ def _possible(cells: tuple[int, ...], total: int, ceiling: tuple[int, int]) -> t
                 found[i].add(CELL_MIN)
                 for values, more in zip(found[:i] + found[i + 1:], before):
                     values |= more
-        if total > _SMALL * len(cells) and all(len(values) > 1 for values in found):
-            break  # enough to decide; only larger totals would take long
     return tuple(map(frozenset, found))
 
 
@@ -49,8 +50,6 @@ def _possible(cells: tuple[int, ...], total: int, ceiling: tuple[int, int]) -> t
 def _is_safe(cells: tuple[int, ...], total: int, ceiling: tuple[int, int]) -> bool:
     if total < CELL_MIN:  # a small group, whatever its split
         return False
-    if len(cells) > 1 and total < _SMALL * len(cells):  # any small split is possible
-        return True
     return all(len(values) > 1 or CELL_MIN in values for values in _possible(cells, total, ceiling))
 
 
@@ -82,6 +81,7 @@ def step_is_possible(old: tuple[int, ...], new: tuple[int, ...], added: int, rem
 
 History = tuple[tuple[int, int, tuple[int, ...]], ...]  # (added, removed, counts) of each table
 
+
 def publish(history: History, published: tuple[Shown, ...], sensitive: bool) -> Shown | None:
     """What to show for the last table of one question, given the `published` ones before it.
 
@@ -97,6 +97,25 @@ def publish(history: History, published: tuple[Shown, ...], sensitive: bool) -> 
         if _series_is_safe(history, (*published, choice), sensitive, MAX_STATES):
             return choice
     return None
+
+
+@lru_cache(maxsize=200_000)
+def _mixed_step(old: tuple[int, ...], new: tuple[int, ...], added: int, removed: int) -> bool:
+    """True when old can lead to new without the added, or the withdrawn, answers all agreeing.
+
+    An answer withdrawn and one added with the same value leave no trace: try every such split.
+    """
+    lost = [max(0, a - b) for a, b in zip(old, new)]
+    gained = [max(0, b - a) for a, b in zip(old, new)]
+    room = [min(a, b) for a, b in zip(old, new)]
+
+    def place(i: int, left: int, extra: tuple[int, ...]) -> bool:
+        if i == len(room):
+            return not left and not (one_value(tuple(x + e for x, e in zip(lost, extra)))
+                                     or one_value(tuple(x + e for x, e in zip(gained, extra))))
+        return any(place(i + 1, left - e, (*extra, e)) for e in range(min(left, room[i]) + 1))
+
+    return place(0, removed - sum(lost), ())
 
 
 def _pinned(shown: tuple[Shown, ...], totals: list[int], links: list[tuple[int, int]]) -> bool:
@@ -142,7 +161,8 @@ def _series_is_safe(history: History, shown: tuple[Shown, ...], sensitive: bool,
     Starting from the real counts, answers are moved from one value to another, over any run
     of consecutive tables. Among the alternatives found, only those that would have been
     published identically count. They all reach each other, so they all lead to the same
-    decision: the decision itself tells the reader nothing more.
+    decision: a published update tells the reader nothing more than its tables. This does not
+    cover an update that waits: who knows that answers have arrived may learn from the wait.
     """
     links = [(added, removed) for added, removed, _ in history]
     start = tuple(counts for _, _, counts in history)
@@ -159,9 +179,8 @@ def _series_is_safe(history: History, shown: tuple[Shown, ...], sensitive: bool,
         """The answers added and withdrawn can lead from table t - 1 to table t."""
         if not 0 < t <= last:
             return True
-        change = tuple(b - a for a, b in zip(tables[t - 1], tables[t]))
         return (step_is_possible(tables[t - 1], tables[t], *links[t])
-                and not (sensitive and not links[t][1] and one_value(change)))
+                and (not sensitive or _mixed_step(tables[t - 1], tables[t], *links[t])))
 
     def same_output(tables) -> bool:
         """Enough to look at each table: whether it is then safe is the same for all alternatives."""

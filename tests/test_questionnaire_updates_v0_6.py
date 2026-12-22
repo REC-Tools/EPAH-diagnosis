@@ -90,6 +90,25 @@ def test_no_small_cell_is_recoverable_from_the_series(size, steps, sensitive):
         published = extended
 
 
+@pytest.mark.parametrize("total,added,removed", [(16, 0, 5), (15, 5, 5)])
+def test_no_small_cell_of_a_sensitive_question_is_recoverable_after_withdrawals(total, added, removed):
+    """The reader also knows that unanimous added or withdrawn answers make the update wait."""
+    def mixed(step):
+        return [group for group in tables(3, step) if not dis.one_value(group)]
+    groups, seen = defaultdict(list), set()
+    for before in tables(3, total):
+        first = dis.suppress(before)
+        for new, gone in product(mixed(added), mixed(removed)):
+            after = tuple(a + b - c for a, b, c in zip(before, new, gone))
+            if any(c > a for a, c in zip(before, gone)) or (before, after) in seen:
+                continue
+            seen.add((before, after))
+            last = dis.publish(((total, 0, before), (added, removed, after)), (first,), True)
+            if last:
+                groups[first, last].append(before + after)
+    assert groups and lone_small_cells(groups) == []
+
+
 def test_question_is_hidden_when_only_the_comparison_gives_a_count_away():
     before, after = (0, 5, 7), (0, 10, 7)
     first = dis.suppress(before)
@@ -313,7 +332,7 @@ def test_registry_of_another_schema_version_blocks(run):
     run(answers(40))
     run.registry.write_text(_set("schema_version", "0.2")(run.registry.read_text(encoding="utf-8")), encoding="utf-8")
     before = run.folders()
-    with pytest.raises(ValueError, match="versione"):
+    with pytest.raises(ValueError, match="versione.*Non cancellare il registro: chiedere assistenza"):
         run(answers(45))
     assert run.folders() == before
 
@@ -333,6 +352,26 @@ def test_counts_unknown_to_the_registry_block(run):
     (run.data / agg.AGGREGATE_DIR / "20270107-120000").mkdir()
     with pytest.raises(ValueError, match="20270107-120000"):
         run(answers(45))
+
+
+def test_leftovers_of_a_stopped_write_are_removed(run):
+    run(answers(40))
+    left = run.registry.with_name(".registro-abc.tmp")
+    left.write_text("{}", encoding="utf-8")
+    run(answers(45))
+    assert not left.exists() and run.registry.exists()
+
+
+def test_messages_say_what_to_do_and_to_keep_the_summary_private(run, capsys):
+    run(answers(40))
+    args = ["aggrega", str(run.data / "riservato" / "questionario" / "export.csv"), "--dir", str(run.data)]
+    assert qmain(args) == 0
+    out = capsys.readouterr().out
+    assert out.index("Controllo in corso") < out.index("Comuni aggiornati") < out.index("non inoltrarlo")
+    (run.data / agg.AGGREGATE_DIR / "Nuova cartella").mkdir()
+    with pytest.raises(SystemExit):
+        qmain(args)
+    assert "creata a mano, spostarla altrove" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("target", ["replace", "fsync"])

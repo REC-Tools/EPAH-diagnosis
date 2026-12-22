@@ -53,7 +53,7 @@ Comuni, graduatoria o punteggio va ricavato da qui.
   "{INSUFFICIENT}" e nessun conteggio per domanda.
 - manifest.json           : versione dello schema, regola di soppressione, impronta SHA-256 dell'input.
 
-Un Comune si aggiorna solo quando sono arrivate almeno {UPDATE_STEP} risposte nuove: fino ad allora è
+Un Comune si aggiorna al più ogni {UPDATE_STEP} risposte nuove; spesso ne servono di più. Fino ad allora è
 ripetuta la tabella precedente, e le risposte più recenti possono non essere ancora contate.
 
 I dati riga per riga restano in riservato/ e non vanno copiati qui.
@@ -120,10 +120,14 @@ def _update(entry: dict | None, records: list[dict], questions: list[dict]) -> t
         if any(q["sensitive"] and (one_value(new[q["id"]]) or one_value(gone[q["id"]])) for q in questions):
             return "waiting", {}, {}
     step = {"added": added, "removed": removed, "counts": counts}
-    shown = {q["id"]: publish(tuple((h["added"], h["removed"], h["counts"][q["id"]]) for h in [*history, step]),
-                              tuple(h["shown"][q["id"]] for h in history), q["sensitive"]) for q in questions}
-    if None in shown.values():
-        return "waiting", {}, {}
+    shown = {}
+    for q in questions:
+        qid = q["id"]
+        row = publish(tuple((h["added"], h["removed"], h["counts"][qid]) for h in [*history, step]),
+                      tuple(h["shown"][qid] for h in history), q["sensitive"])
+        if row is None:
+            return "waiting", {}, {}
+        shown[qid] = row
     history = [*history, {**step, "shown": shown}]
     return "updated", {"responses": sorted(current), "n": len(current), "history": history}, shown
 
@@ -183,18 +187,21 @@ def _read_registry(path: Path, base: Path, schema: dict) -> dict:
         raise ValueError(f"Il registro dei conteggi {path} è illeggibile. {advice}") from None
     if version != schema["schema_version"]:
         raise ValueError(f"Il registro dei conteggi {path} è di un'altra versione dello schema del questionario: "
-                         "i nuovi conteggi non sono confrontabili con quelli già pubblicati")
+                         "i nuovi conteggi non sono confrontabili con quelli già pubblicati. "
+                         "Non cancellare il registro: chiedere assistenza")
     unknown = [name for name in folders if name not in content["folders"]]
     if unknown:
         raise ValueError(f"Conteggi non presenti nel registro: {', '.join(unknown)}. Forse un'esecuzione si è "
                          "interrotta. Se non sono mai stati condivisi, cancellare quelle cartelle e ripetere; "
-                         "altrimenti non fare altri conteggi")
+                         "altrimenti non fare altri conteggi. Se è una cartella creata a mano, spostarla altrove")
     return content
 
 
 def _write_registry(path: Path, registry: dict) -> None:
     """Atomic replacement: an interruption leaves the previous registry intact."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    for left in path.parent.glob(".registro-*.tmp"):  # left by a run stopped halfway
+        left.unlink(missing_ok=True)
     handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=".registro-", suffix=".tmp")
     try:
         with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as stream:

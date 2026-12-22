@@ -81,6 +81,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             else:
                 _say(format_report(result, path.name))
             return 0 if result["status"] == "OK" else 2
+        print("Controllo in corso: può richiedere un minuto.", flush=True)
         done = aggregate(path, _resolve(args.dir, root))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
@@ -98,5 +99,6 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     if s["withdrawn"]:
         print("Tabella precedente ripetuta, perché alcune risposte già contate sono state ritirate, "
               f"modificate o non approvate: {', '.join(s['withdrawn'])}")
+    print("Questo riepilogo resta sul PC: non inoltrarlo.")
     print(f"Scritto in {done['folder']} (nessun dato riga per riga fuori da riservato/)")
     return 0

@@ -44,7 +44,7 @@ visibili come "non acquisito".
   domanda, campione, canale di reclutamento, copertura geografica, numero di
   eleggibili, contattati e rispondenti (documento metodologico v0.5).
 - **Già fissato:** lo strumento è KoboToolbox, sul server UE. I conteggi sono nascosti sotto 5 risposte
-  per cella e si aggiornano ogni 5 risposte nuove; un Comune con meno di 10 risposte risulta "campione
+  per cella e si aggiornano al più ogni 5 risposte (spesso ne servono di più); un Comune con meno di 10 risposte risulta "campione
   insufficiente" ([regole complete](v0_5_questionario.md)). Le risposte riga per riga restano in `riservato/`.
 - **Da decidere:** testi delle domande e fasce, da validare prima di costruire il modulo;
   unità, periodo, campione e canale di reclutamento.

@@ -542,8 +542,8 @@ uv run --locked epah questionario aggrega work\dati-reali\riservato\questionario
 - `aggrega` scrive solo conteggi, con le celle piccole soppresse, in
   `work\dati-reali\questionario-aggregato\`. Sono conteggi descrittivi, non stime di
   povertà energetica, e restano bozze da non pubblicare.
-- La tabella di un Comune compare da 10 risposte e poi cambia solo ogni 5 risposte nuove; altrimenti
-  `aggrega` ripete l'ultima. Non cancellare `riservato\questionario\registro_conteggi.json`: serve a questo.
+- La tabella di un Comune compare da 10 risposte e poi si aggiorna al più ogni 5 risposte;
+  spesso ne servono di più. Intanto `aggrega` ripete l'ultima. Non cancellare `riservato\questionario\registro_conteggi.json`: serve a questo.
 - Fra due conteggi resta visibile come ha risposto, nel complesso, un gruppo di almeno 5 famiglie. Per il
   minimo rischio fare un solo conteggio, a raccolta chiusa.
 - Il messaggio `Il file va tenuto in ...` indica che il CSV è fuori da `riservato\`:
