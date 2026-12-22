@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ..local_data_folder_v0_5 import DEFAULT_DIR, RESERVED, _check_location, _resolve
 from ..review_workflow_v0_4 import ROOT
-from .aggregate import aggregate
+from .aggregate import MUNICIPALITY_MIN, aggregate
 from .check import check_file, format_report
 from .kobo import write_form
 from .schema import load_municipalities, load_schema
@@ -84,9 +84,19 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
         done = aggregate(path, _resolve(args.dir, root))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
-    m = done["manifest"]
+    s = done["summary"]
     print("CONTEGGI DESCRITTIVI, NON STIME DI PREVALENZA - BOZZA TECNICA, NON PUBBLICARE")
-    print(f"Risposte: {m['n_responses']}; Comuni con campione insufficiente: "
-          f"{len(m['insufficient_municipalities'])}")
+    print(f"Risposte nel file: {s['responses']} (numero da non diffondere); già nei conteggi: "
+          f"{done['manifest']['n_responses']}")
+    print(f"Comuni aggiornati: {s['updated']}; invariati: {s['unchanged']}; "
+          f"sotto {MUNICIPALITY_MIN} risposte: {s['below']}")
+    if s["excluded"]:
+        print(f"Righe escluse perché non approvate o in sospeso in KoboToolbox: {s['excluded']}")
+    if s["waiting"]:
+        print("Tabella precedente ripetuta, perché la differenza rivelerebbe troppo. Si riprova con le "
+              f"prossime risposte: {', '.join(s['waiting'])}")
+    if s["withdrawn"]:
+        print("Tabella precedente ripetuta, perché alcune risposte già contate sono state ritirate, "
+              f"modificate o non approvate: {', '.join(s['withdrawn'])}")
     print(f"Scritto in {done['folder']} (nessun dato riga per riga fuori da riservato/)")
     return 0

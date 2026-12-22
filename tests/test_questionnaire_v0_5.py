@@ -14,6 +14,7 @@ from epah_diagnosis import workflow_cli as cli
 from epah_diagnosis.questionnaire import aggregate as agg
 from epah_diagnosis.questionnaire import check as chk
 from epah_diagnosis.questionnaire.cli import main as qmain
+from epah_diagnosis.questionnaire.disclosure import suppress
 from epah_diagnosis.questionnaire.schema import columns, load_municipalities, load_schema
 
 SCHEMA = load_schema()
@@ -159,12 +160,11 @@ def test_file_outside_riservato_is_refused(export, data, tmp_path, capsys):
 
 
 def test_suppression_rules():
-    assert agg.suppress({"a": 12, "b": 3, "c": 2}) == {"a": 12, "b": "<5", "c": "<5"}
-    # b + c = 3 would be read off the total: a small group must not be revealed
-    assert agg.suppress({"a": 12, "b": 3, "c": 0}) == {"a": "n.d.", "b": "<5", "c": "<5"}
-    one = agg.suppress({"yes": 9, "no": 3})
-    assert one == {"yes": "n.d.", "no": "<5"}  # 9 would reveal 3 via the total
-    assert agg.suppress({"a": 6, "b": 6}) == {"a": 6, "b": 6}
+    assert suppress((12, 3, 2)) == (12, "n.d.", "n.d.")
+    # the hidden cells add up to 3: a small group must not be revealed
+    assert suppress((12, 3, 0)) == ("n.d.", "n.d.", "n.d.")
+    assert suppress((9, 3)) == ("n.d.", "n.d.")  # 9 would reveal 3 via the total
+    assert suppress((6, 6)) == (6, 6)
 
 
 def test_aggregate_writes_outside_riservato_with_manifest(export, data):
@@ -173,7 +173,7 @@ def test_aggregate_writes_outside_riservato_with_manifest(export, data):
     out = done["folder"]
     assert out == data / "questionario-aggregato" / "20261203-100000"
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "0.1" and manifest["n_responses"] == 15
+    assert manifest["schema_version"] == "0.1" and manifest["n_responses"] == 12
     import hashlib
     assert manifest["input_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert manifest["suppression_rule"]["cell_min"] == 5
@@ -186,7 +186,7 @@ def test_aggregate_writes_outside_riservato_with_manifest(export, data):
     assert states[CODES[1]]["stato"] == "campione insufficiente"
     counts = list(csv.DictReader((out / "conteggi_per_comune.csv").open(encoding="utf-8")))
     assert {r["istat_code"] for r in counts} == {CODES[0]}  # insufficient sample: no counts
-    assert all(r["conteggio"] in {"<5", "n.d."} or int(r["conteggio"]) >= 5 for r in counts)
+    assert all(r["conteggio"] == "n.d." or int(r["conteggio"]) >= 5 for r in counts)
     assert all("prevalenza" in r["nota"] for r in counts)
     # no row-level data: no response id anywhere in the aggregate folder
     assert not any("r-0001" in p.read_text(encoding="utf-8") for p in out.iterdir())
@@ -219,7 +219,7 @@ def test_inventory_never_lists_reserved_contents(export, data):
     agg.aggregate(export[0], data)
     report = folder.inventory(data)
     blob = json.dumps(report, ensure_ascii=False) + folder.format_inventory(report)
-    assert report["reserved_files"] == 2
+    assert report["reserved_files"] == 3  # with the registry of the counts
     assert "cognome_mario_rossi" not in blob and "export.csv" not in blob
     assert "questionario-aggregato" not in report["unrecognised_entries"]
 

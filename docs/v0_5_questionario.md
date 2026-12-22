@@ -83,20 +83,47 @@ nuova a ogni esecuzione):
 | File | Contenuto |
 | --- | --- |
 | `conteggi_per_comune.csv` | conteggi per Comune, domanda e valore, con la nota "conteggio descrittivo, non stima di prevalenza" |
-| `campione_per_comune.csv` | risposte per Comune e stato |
-| `manifest.json` | versione dello schema, numero di risposte, regola di soppressione, SHA-256 dell'input e dei file prodotti |
+| `campione_per_comune.csv` | risposte contate per Comune (`<10` sotto soglia) e stato |
+| `manifest.json` | versione dello schema, numero di risposte contate nelle tabelle, regola di soppressione, SHA-256 dell'input e dei file prodotti |
 | `LEGGIMI.txt` | come leggere i file |
 
-Regole di soppressione:
+Celle nascoste, tutte con lo stesso simbolo `n.d.`:
 
-- cella con meno di 5 risposte (zero compreso): `<5`;
-- se in una domanda di un Comune è soppressa **una sola** cella, anche la cella visibile più
-  piccola diventa `n.d.`, altrimenti si ricaverebbe per differenza dal totale;
-- se le celle `<5` insieme sommano meno di 5 (la somma si ricava dal totale), o una di esse resta
-  ricavabile (per esempio due celle soppresse con somma 8 valgono per forza 4 ciascuna), diventano
-  `n.d.` altre celle, fino all'intera domanda;
-- Comune con meno di 10 risposte: `campione insufficiente` e nessun conteggio per domanda;
-- le celle vuote delle domande facoltative sono contate come `non_risposto`.
+- ogni cella con meno di 5 risposte, zero compreso;
+- poi le celle visibili più piccole, finché nessuna cella sotto 5 è ricavabile dal totale, dalle celle
+  visibili e dalla regola stessa, che è pubblica; se non basta, tutta la domanda;
+- tutta la domanda anche quando la tabella da sola andrebbe bene, ma il confronto con quelle precedenti
+  darebbe il valore esatto di una cella sotto 5.
+
+Un Comune con meno di 10 risposte ha `<10`, `campione insufficiente` e nessun conteggio per domanda: il
+numero vero non compare in nessun file aggregato. Le celle vuote delle domande facoltative sono contate
+come `non_risposto`.
+
+### Aggiornamento ogni 5 risposte
+
+Si può eseguire `aggrega` quando si vuole. La tabella di un Comune cambia solo quando sono arrivate
+**almeno 5 risposte nuove** rispetto all'ultima pubblicata; altrimenti è ripetuta identica. È ripetuta anche se:
+
+- alcune risposte già contate non ci sono più (ritirate, modificate o non approvate). Serve che le tolte siano
+  almeno 5, e le aggiunte nessuna o almeno 5: con una sola risposta ritirata il Comune resta fermo
+  all'ultima tabella;
+- le risposte nuove, o quelle tolte, sono tutte uguali in una domanda sensibile;
+- neppure nascondere un'intera domanda basta a proteggere le celle piccole.
+
+Il riepilogo a schermo dice quanti Comuni sono aggiornati, invariati o sotto soglia, e il numero vero di
+risposte: resta sul computer, non va diffuso.
+
+Lo stato è in `riservato/questionario/registro_conteggi.json`: impronte SHA-256 dei `response_id` già contati
+e tabelle pubblicate, con i conteggi esatti. **Non cancellarlo, non condividerlo, conservarne una copia
+in `riservato/`** e usare sempre la stessa cartella dati. Se manca, è illeggibile, è di un'altra versione dello schema
+o non conosce una cartella di conteggi già presente, `aggrega` si ferma senza scrivere nulla e dice che
+cosa fare. Gli export di prova non lo usano.
+
+> [!WARNING]
+> **Limite.** Fra due conteggi resta visibile come ha risposto, nel complesso, un gruppo di almeno
+> 5 famiglie. Chi conosce già le risposte di alcune di loro può ricavare quelle delle altre. Le domande
+> sono protette una per una, non nei loro legami (per esempio impianto "nessuno" e combustibile
+> "nessuno"). Per il minimo rischio fare **un solo conteggio, a raccolta chiusa**.
 
 Con `--dir` si usa una cartella dati diversa da `work/dati-reali`. I file da elaborare devono
 stare dentro `riservato/`: altrimenti i comandi si fermano.
