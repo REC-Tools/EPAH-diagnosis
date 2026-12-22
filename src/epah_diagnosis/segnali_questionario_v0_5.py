@@ -18,7 +18,11 @@ The agreed method is a reading aid, not a score:
   never weights or orders the signals. Since v0.6 a last column counts, for
   each Comune, its signals out of the used indicators with a value, only to
   keep track (maintainer decision, 2026-12-14): it is not a score and does not
-  change the order. Choosing the Comuni is a decision of the Unione Montana.
+  change the order. Choosing the Comuni is a decision of the Unione Montana;
+- two indicators with the same values and the same direction (today upper
+  secondary school and railway) keep their columns but count as one, and a value
+  that its source calls unstable (a share of very few cases) keeps its signal
+  with a visible warning (maintainer decisions, 2026-12-22).
 
 Indicators with a contextual or undefined direction are listed as not used.
 A missing value is written "dato mancante", never zero. Outputs stay
@@ -35,6 +39,7 @@ import html
 import io
 import json
 import os
+import re
 from pathlib import Path
 import statistics
 import tempfile
@@ -48,12 +53,15 @@ PAGE = "segnali.html"
 MANIFEST = "segnali.json"
 CSV_FILE = "segnali.csv"
 CSV_HEADER = ("codice_istat", "comune", "indicatore_id", "indicatore", "valore", "unita", "periodo", "segnale",
-              "criterio", "origine", "stato")
+              "criterio", "origine", "stato", "avvertenza")
 CSV_STATUS = f"bozza tecnica · {STATUS}"
 PRINT_COLUMNS = 7  # indicators per table on an A4 landscape sheet
 PRINT_NOTICE = ("BOZZA TECNICA · dati non validati scientificamente · i segnali non si sommano e non formano "
                 "una graduatoria · non misurano la povertà energetica delle famiglie")
 MISSING = "dato mancante"
+UNSTABLE = "⚠ pochi casi"
+# The previews write "Meno di 20 gruppi: quota molto instabile." and similar sentences.
+_FEW_CASES = re.compile(r"[^.:]*\bmeno di \d+[^.]*", re.IGNORECASE)
 CATALOG_PATH = Path(__file__).resolve().parents[2] / "config" / "indicators.json"
 VERSI_PATH = Path(__file__).resolve().parents[2] / "docs" / "v0_5_versi_segnali.json"
 VERSI_LABEL = "docs/v0_5_versi_segnali.json"
@@ -71,7 +79,8 @@ NOTE = ("Strumento di lettura per scegliere i Comuni da cui partire con il quest
 COUNT_HEAD = "Conteggio segnali"
 COUNT_NOTE = ("L'ultima colonna conta i segnali di ogni Comune sugli indicatori con un dato, solo per tenere "
               "traccia: non è un punteggio, non ordina i Comuni (la tabella resta per codice ISTAT) e un "
-              "conteggio basso con molti dati mancanti non vuol dire una situazione migliore.")
+              "conteggio basso con molti dati mancanti non vuol dire una situazione migliore. Due indicatori con "
+              "valori identici in tutti i Comuni contano una volta sola.")
 
 
 def directions(catalog_path: Path = CATALOG_PATH) -> dict[str, str]:
@@ -111,6 +120,19 @@ def _number(value) -> float | None:
     return float(value)
 
 
+def _cautions(payload: dict, iid: str) -> dict[str, str]:
+    """{code: note} for the values that the source flagged, in the words of the source."""
+    cells = ((str(m.get("code")), m.get("values", {}).get(iid)) for m in payload.get("municipalities", []))
+    return {code: str(cell["note"]).strip() for code, cell in cells
+            if isinstance(cell, dict) and cell.get("flag") is True and cell.get("note")}
+
+
+def few_cases(caution: str) -> str:
+    """The sentence of a caution that says the value rests on very few cases, or ''."""
+    found = _FEW_CASES.search(caution)
+    return found.group().strip() if found else ""
+
+
 def series(payload: dict) -> list[dict]:
     """All atlas indicators as {id, nome, unita, tipo, origine, valori: {code: value}}, in atlas order.
 
@@ -136,7 +158,8 @@ def series(payload: dict) -> list[dict]:
                   if ind.get("origin") == "fonte_aperta" else "atlante")
         out.append({"id": iid, "nome": str(ind.get("name") or iid),
                     "unita": "" if categorical else ind.get("unit") or "",
-                    "tipo": "categorical" if categorical else "numeric", "origine": origin, "valori": values})
+                    "tipo": "categorical" if categorical else "numeric", "origine": origin, "valori": values,
+                    "avvertenze": _cautions(payload, iid)})
     return out
 
 
@@ -167,7 +190,8 @@ def compute(payload: dict, catalog: dict[str, str], versi: dict | None = None) -
         if direction == "categoria":
             cats = [str(c) for c in entry.get("categorie", [])]
             used.append({**base, "unita": "", "verso": direction, "fonte_verso": where, "categorie": cats,
-                         "soglia": None, "comuni_con_valore": len(s["valori"]), "valori": s["valori"]})
+                         "soglia": None, "comuni_con_valore": len(s["valori"]), "valori": s["valori"],
+                         "avvertenze": s["avvertenze"]})
             continue
         numbers = [v for v in s["valori"].values() if isinstance(v, float)]
         if s["tipo"] != "numeric" or len(numbers) < 4:
@@ -179,7 +203,12 @@ def compute(payload: dict, catalog: dict[str, str], versi: dict | None = None) -
         quartiles = statistics.quantiles(numbers, n=4, method="inclusive")
         used.append({**base, "unita": s["unita"], "verso": direction, "fonte_verso": where,
                      "soglia": quartiles[2] if direction == "higher" else quartiles[0],
-                     "comuni_con_valore": len(numbers), "valori": s["valori"]})
+                     "comuni_con_valore": len(numbers), "valori": s["valori"], "avvertenze": s["avvertenze"]})
+    for index, ind in enumerate(used):
+        # Same values, unit and direction as an earlier column: one fact, one signal in the count.
+        ind["conta_con"] = next((other["id"] for other in used[:index] if ind["verso"] != "categoria" and all(
+            other[key] == ind[key] for key in ("valori", "unita", "verso"))), None)
+    once = {ind["id"] for ind in used if ind["conta_con"] is None}
     rows = []
     for m in municipalities:
         code, cells = str(m.get("code", "")), {}
@@ -192,11 +221,13 @@ def compute(payload: dict, catalog: dict[str, str], versi: dict | None = None) -
             else:
                 hit = value >= ind["soglia"] if ind["verso"] == "higher" else value <= ind["soglia"]
                 cells[ind["id"]] = {"valore": value, "segnale": hit}
+            if value is not None and code in ind["avvertenze"]:
+                cells[ind["id"]]["avvertenza"] = ind["avvertenze"][code]
         rows.append({"codice": code, "comune": str(m.get("name", "")), "celle": cells,
-                     "segnali": sum(1 for c in cells.values() if c["segnale"]),
-                     "con_dato": sum(1 for c in cells.values() if c["valore"] is not None)})
+                     "segnali": sum(1 for i, c in cells.items() if i in once and c["segnale"]),
+                     "con_dato": sum(1 for i, c in cells.items() if i in once and c["valore"] is not None)})
     for ind in used:
-        del ind["valori"]
+        del ind["valori"], ind["avvertenze"]
     return {"usati": used, "esclusi": excluded, "comuni": rows}
 
 
@@ -216,6 +247,32 @@ def _threshold(ind: dict) -> str:
         return "segnale se: " + ", ".join(ind["categorie"])
     sign = "≥" if ind["verso"] == "higher" else "≤"
     return f"soglia {sign} {_fmt(ind['soglia'])} {ind['unita']}".strip()
+
+
+def _head(ind: dict, names: dict[str, str]) -> str:
+    """Column heading: name, threshold and, for a repeated series, where it is counted."""
+    twin = f'<br><span class="meta">conta una volta sola con: {_e(names[ind["conta_con"]])}</span>' if ind["conta_con"] else ""
+    return f'<th scope="col">{_e(ind["nome"])}<br><span class="meta">{_e(_threshold(ind))}</span>{twin}</th>'
+
+
+def _warning(cell: dict) -> str:
+    return f'<br><span class="warn">{UNSTABLE}</span>' if few_cases(cell.get("avvertenza", "")) else ""
+
+
+def _names(result: dict) -> dict[str, str]:
+    return {ind["id"]: ind["nome"] for ind in result["usati"]}
+
+
+def _unstable_block(result: dict) -> str:
+    """Every value resting on few cases, with its Comune and the words of the source."""
+    items = []
+    for ind in result["usati"]:
+        towns = [f'{r["comune"]} ({few_cases(cell["avvertenza"])[:1].lower()}{few_cases(cell["avvertenza"])[1:]}'
+                 f'{"; dà un segnale" if cell["segnale"] else ""})'
+                 for r in result["comuni"] if few_cases((cell := r["celle"][ind["id"]]).get("avvertenza", ""))]
+        if towns:
+            items.append(f'<li>{_e(ind["nome"])}: {_e(", ".join(towns))}</li>')
+    return "".join(items) or "<li>nessuno</li>"
 
 
 def _safe_cell(text: object) -> str:
@@ -250,7 +307,8 @@ def csv_text(result: dict, payload: dict) -> str:
                 signal = "sì" if cell["segnale"] else "no"
             writer.writerow([_safe_cell(row["codice"]), _safe_cell(row["comune"]), _safe_cell(ind["id"]),
                              _safe_cell(ind["nome"]), value, _safe_cell(ind["unita"]), period, signal,
-                             _safe_cell(_threshold(ind)), _safe_cell(ind["origine"]), CSV_STATUS])
+                             _safe_cell(_threshold(ind)), _safe_cell(ind["origine"]), CSV_STATUS,
+                             _safe_cell(cell.get("avvertenza", ""))])
     return out.getvalue()
 
 
@@ -260,12 +318,11 @@ def _count(row: dict) -> str:
 
 def _print_tables(result: dict) -> str:
     """The same table split in blocks of columns that fit a sheet; the notice repeats with each header."""
-    used, tables = result["usati"], []
+    used, tables, names = result["usati"], [], _names(result)
     for start in range(0, len(used), PRINT_COLUMNS):
         block = used[start:start + PRINT_COLUMNS]
         last = start + PRINT_COLUMNS >= len(used)
-        head = "".join(f'<th scope="col">{_e(i["nome"])}<br><span class="meta">{_e(_threshold(i))}</span></th>'
-                       for i in block)
+        head = "".join(_head(i, names) for i in block)
         if last:
             head += f'<th scope="col" class="count">{COUNT_HEAD}<br><span class="meta">su indicatori con dato</span></th>'
         body = []
@@ -276,9 +333,9 @@ def _print_tables(result: dict) -> str:
                 if cell["valore"] is None:
                     tds.append(f'<td class="missing">{MISSING}</td>')
                 elif cell["segnale"]:
-                    tds.append(f'<td class="sig">● segnale {_e(_fmt(cell["valore"]))}</td>')
+                    tds.append(f'<td class="sig">● segnale {_e(_fmt(cell["valore"]))}{_warning(cell)}</td>')
                 else:
-                    tds.append(f'<td>{_e(_fmt(cell["valore"]))}</td>')
+                    tds.append(f'<td>{_e(_fmt(cell["valore"]))}{_warning(cell)}</td>')
             if last:
                 tds.append(f'<td class="count">{_e(_count(row))}</td>')
             body.append(f'<tr><th scope="row">{_e(row["comune"])} <span class="meta">{_e(row["codice"])}</span></th>'
@@ -302,10 +359,10 @@ def _missing_block(result: dict) -> str:
 
 
 @branded
-def render_page(result: dict, *, identical: list, links: dict[str, str], validations: list[dict] | None = None) -> str:
+def render_page(result: dict, *, links: dict[str, str], validations: list[dict] | None = None) -> str:
     used = result["usati"]
-    head = "".join(f'<th scope="col">{_e(i["nome"])}<br><span class="meta">{_e(_threshold(i))}</span></th>'
-                   for i in used)
+    names = _names(result)
+    head = "".join(_head(i, names) for i in used)
     head += f'<th scope="col" class="count">{COUNT_HEAD}<br><span class="meta">su indicatori con dato</span></th>'
     body = []
     for row in result["comuni"]:
@@ -316,26 +373,23 @@ def render_page(result: dict, *, identical: list, links: dict[str, str], validat
                 tds.append(f'<td class="missing">{MISSING}</td>')
             elif cell["segnale"]:
                 tds.append(f'<td class="sig"><span aria-hidden="true">●</span> segnale<br>'
-                           f'<span class="meta">{_e(_fmt(cell["valore"]))}</span></td>')
+                           f'<span class="meta">{_e(_fmt(cell["valore"]))}</span>{_warning(cell)}</td>')
             else:
-                tds.append(f'<td><span class="meta">{_e(_fmt(cell["valore"]))}</span></td>')
+                tds.append(f'<td><span class="meta">{_e(_fmt(cell["valore"]))}</span>{_warning(cell)}</td>')
         tds.append(f'<td class="count">{_e(_count(row))}</td>')
         body.append(f'<tr><th scope="row">{_e(row["comune"])}<br><span class="meta">{_e(row["codice"])}</span></th>'
                     + "".join(tds) + "</tr>")
     excluded = "".join(f"<li>{_e(i['nome'])}: {_e(i['motivo'])}</li>" for i in result["esclusi"])
-    same = "".join(f"<li>{_e(' e '.join(pair))}</li>" for pair in identical if isinstance(pair, list))
-    same_block = (f"<p class=\"meta\">Serie numericamente identiche nell'atlante (lo stesso segnale compare in "
-                  f"entrambe le colonne):</p><ul>{same}</ul>" if same else "")
     table = (f'<p class="screen-only"><a href="{CSV_FILE}" download>Scarica la tabella in CSV</a> '
              f'<span class="meta">(per Excel: una riga per Comune e indicatore, ordine per codice ISTAT, '
-             f'senza totali)</span></p><p class="meta">{_e(COUNT_NOTE)}</p><div class="wrap"><table><thead><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
+             f'senza totali)</span></p><p class="meta">{_e(COUNT_NOTE)}</p><div class="wrap" tabindex="0" role="region" aria-label="Tabella dei segnali, scorrevole"><table><thead><tr><th scope="col">Comune (codice ISTAT)</th>{head}</tr></thead>'
              f'<tbody>{"".join(body)}</tbody></table></div>{_print_tables(result)}' if used else
              '<p class="banner">Nessun indicatore ha un verso definito: nessun segnale.</p>')
     back = " · ".join(f'<a href="{_e(href)}">{_e(text)}</a>' for text, href in links.items())
     return (_TEMPLATE.replace("__NOTE__", _e(NOTE)).replace("__METHOD__", _e(METHOD))
             .replace("__TABLE__", table).replace("__EXCLUDED__", excluded or "<li>nessuno</li>")
             .replace("__MISSING__", _missing_block(result))
-            .replace("__SAME__", same_block).replace("__BACK__", back)
+            .replace("__UNSTABLE__", _unstable_block(result)).replace("__BACK__", back)
             .replace("__CONVALIDE__", convalide.html_block(validations or [])))
 
 
@@ -362,7 +416,7 @@ def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: st
     if comuni_href:
         links["Dashboard per Comune"] = comuni_href
     validations = convalide.load(validations_path)
-    page = render_page(result, identical=payload.get("identical_numeric_series") or [], links=links,
+    page = render_page(result, links=links,
                        validations=validations)
     manifest = {
         "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
@@ -401,8 +455,11 @@ _TEMPLATE = r"""<!doctype html>
 header{padding:24px 16px}header h1{margin:0;font-size:1.7rem}header p{margin:4px 0 0;opacity:.9}
 main{max-width:1200px;margin:0 auto;padding:16px}h2{font-size:1.25rem;margin:28px 0 6px}
 .banner{padding:12px 16px;margin:16px 0}.meta{font-size:.85rem;color:var(--muted)}
-.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.wrap{overflow:auto;max-height:85vh;background:#fff;border:1px solid var(--line);border-radius:10px}
 table{width:100%;font-size:.9rem}th,td{padding:6px 8px;text-align:left;vertical-align:top}
+.wrap table{border-collapse:separate;border-spacing:0}.wrap thead th{position:sticky;top:0;z-index:2;background:#fff;min-width:7.5rem;border-bottom:2px solid var(--line)}
+.wrap th:first-child{position:sticky;left:0;z-index:1;background:#fff;border-right:2px solid var(--line)}.wrap thead th:first-child{z-index:3}
+.warn{font-size:.8rem;font-weight:600;white-space:nowrap}
 td.sig{background:var(--pale);font-weight:600}td.missing{color:var(--muted);font-style:italic}
 th.count,td.count{border-left:2px solid var(--line);white-space:nowrap}
 footer{max-width:1200px;margin:0 auto;padding:16px;font-size:.9rem}
@@ -414,7 +471,7 @@ header{padding:0 0 4px}header h1{font-size:15pt}main{max-width:none;padding:0}h2
 .banner{margin:6px 0;padding:6px 10px}.wrap,.screen-only,footer{display:none}.print-only{display:block}
 .print-table{width:100%;table-layout:fixed;font-size:7.5pt;line-height:1.25;break-before:page}
 .print-table th,.print-table td{padding:1.5px 4px;border:1px solid #999;overflow-wrap:break-word}
-.print-table col.town{width:23%}.print-table .meta{font-size:7pt}.print-table th.notice{text-align:left;font-size:8pt}
+.print-table col.town{width:20%}.print-table .count{white-space:normal}.print-table .meta,.print-table .warn{font-size:7pt}.print-table th.notice{text-align:left;font-size:8pt}
 thead{display:table-header-group}tr,li{break-inside:avoid}
 #epah-bozza{position:static!important}#epah-bozza a{display:none}
 }
@@ -430,7 +487,9 @@ __TABLE__
 <section id="non-coperto"><h2>Cosa non è coperto</h2>
 <h3>Indicatori non usati</h3><ul>__EXCLUDED__</ul>
 <h3>Indicatori usati con dati mancanti</h3><ul>__MISSING__</ul></section>
-__SAME__
+<section id="pochi-casi"><h2>Valori che poggiano su pochi casi</h2>
+<p>Restano in tabella con l'avviso "⚠ pochi casi": con così pochi casi basta uno in più o in meno per cambiare
+molto la percentuale, e un segnale può dipendere da questo.</p><ul>__UNSTABLE__</ul></section>
 </main>
 <footer>__BACK__</footer>
 </body></html>

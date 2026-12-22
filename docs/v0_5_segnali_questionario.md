@@ -27,6 +27,12 @@ questionario alle famiglie (Task 4 del piano di lavoro).
   Dalla v0.6 l'ultima colonna riporta, per ogni Comune, il conteggio dei segnali sugli
   indicatori con un dato ("3 su 18"), solo per tenere traccia (decisione del manutentore,
   14/12/2026): non ordina i Comuni e la tabella resta per codice ISTAT.
+- **Serie identiche** (decisione del manutentore, 22/12/2026): due indicatori con gli stessi valori in tutti
+  i Comuni, la stessa unità e lo stesso verso restano in due colonne ma contano **una volta sola**. Oggi vale
+  per scuola superiore e ferrovia; l'intestazione della seconda colonna lo dice.
+- **Pochi casi** (decisione del manutentore, 22/12/2026): un valore che la fonte segnala come basato su pochi
+  casi (per esempio meno di 20 gruppi termici o meno di 100 contribuenti) resta in tabella, conta come gli
+  altri e porta l'avviso "⚠ pochi casi". Un riquadro elenca tutti questi valori e dice quali danno un segnale.
 - Gli indicatori di contesto o senza verso sono elencati come non usati.
   Un valore mancante è scritto "dato mancante", mai zero.
 
@@ -38,7 +44,8 @@ questionario alle famiglie (Task 4 del piano di lavoro).
   in ordine di codice ISTAT, senza totali né conteggi. Separatore `;`, virgola decimale,
   UTF-8 con BOM per Excel su Windows. Valori non arrotondati; "dato mancante" dove non c'è il
   valore, mai zero; i testi che inizierebbero una formula sono preceduti da un apostrofo.
-  La colonna `stato` ripete che si tratta di una bozza tecnica.
+  La colonna `stato` ripete che si tratta di una bozza tecnica; `avvertenza` riporta per intero la nota
+  della fonte sui valori segnalati, compresi quelli che non riguardano il numero di casi.
 - Il riquadro "Cosa non è coperto" elenca gli indicatori non usati, con il motivo, e i Comuni
   senza valore per ciascun indicatore usato.
 
@@ -53,8 +60,8 @@ territorio, non misurano la povertà energetica delle famiglie. Lo stato resta
 - Gli indicatori delle fonti aperte entrano solo dopo una nuova run (`epah aggiorna` o
   `epah outputs run`), che li mette nell'atlante quando decisione e anteprima sono coerenti
   ([dettagli](v0_5_atlante_integrativi.md)).
-- Serie numericamente identiche nell'atlante (scuola superiore e ferrovia) mostrano
-  lo stesso segnale in due colonne: la pagina lo dichiara.
+- L'avviso "⚠ pochi casi" dipende dalla nota scritta dalla fonte ("meno di …"): una fonte che non la scrive
+  non riceve l'avviso.
 
 ## Convalide degli enti
 
