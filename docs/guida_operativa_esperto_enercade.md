@@ -539,7 +539,8 @@ uv run --locked epah questionario aggrega work\dati-reali\riservato\questionario
 - `modulo` scrive il modulo da importare in KoboToolbox; `modello` il CSV vuoto e il codebook.
   Tutti in `riservato\questionario\`.
 - `controlla` non modifica nulla; se risponde `BLOCKED`, correggere l'esportazione.
-- `aggrega` scrive solo conteggi, con le celle piccole soppresse, in
+- `aggrega` si usa **una volta sola, a raccolta chiusa**, e si ferma se il conteggio esiste già.
+  Scrive solo conteggi, con le celle piccole nascoste, in
   `work\dati-reali\questionario-aggregato\`. Sono conteggi descrittivi, non stime di
   povertà energetica, e restano bozze da non pubblicare.
 - Il messaggio `Il file va tenuto in ...` indica che il CSV è fuori da `riservato\`:

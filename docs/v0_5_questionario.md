@@ -77,26 +77,29 @@ conteggi finiscono in una cartella `PROVA-…`, con `test_data: true` nel manife
 delle celle. Con `--json` l'esito è leggibile da altri strumenti.
 
 `aggrega` ripete il controllo e, solo se è tutto a posto, scrive in
-`work/dati-reali/questionario-aggregato/AAAAMMGG-HHMMSS/` (fuori da `riservato/`, una cartella
-nuova a ogni esecuzione):
+`work/dati-reali/questionario-aggregato/AAAAMMGG-HHMMSS/` (fuori da `riservato/`):
 
 | File | Contenuto |
 | --- | --- |
 | `conteggi_per_comune.csv` | conteggi per Comune, domanda e valore, con la nota "conteggio descrittivo, non stima di prevalenza" |
-| `campione_per_comune.csv` | risposte per Comune e stato |
-| `manifest.json` | versione dello schema, numero di risposte, regola di soppressione, SHA-256 dell'input e dei file prodotti |
+| `campione_per_comune.csv` | risposte per Comune (`<10` sotto soglia) e stato |
+| `manifest.json` | versione dello schema, risposte contate nelle tabelle, regola di soppressione, SHA-256 dell'input e dei file prodotti |
 | `LEGGIMI.txt` | come leggere i file |
 
-Regole di soppressione:
+**Un solo conteggio, a raccolta chiusa.** `aggrega` si ferma se esiste già un conteggio vero: dal confronto
+fra due conteggi successivi si ricaverebbero le risposte di una famiglia. Durante la raccolta il numero di
+risposte si vede in KoboToolbox. Se il conteggio va rifatto e **non è mai stato condiviso**, cancellarne la
+cartella e ripetere. I conteggi di prova si possono ripetere.
 
-- cella con meno di 5 risposte (zero compreso): `<5`;
-- se in una domanda di un Comune è soppressa **una sola** cella, anche la cella visibile più
-  piccola diventa `n.d.`, altrimenti si ricaverebbe per differenza dal totale;
-- se le celle `<5` insieme sommano meno di 5 (la somma si ricava dal totale), o una di esse resta
-  ricavabile (per esempio due celle soppresse con somma 8 valgono per forza 4 ciascuna), diventano
-  `n.d.` altre celle, fino all'intera domanda;
-- Comune con meno di 10 risposte: `campione insufficiente` e nessun conteggio per domanda;
-- le celle vuote delle domande facoltative sono contate come `non_risposto`.
+Celle nascoste, tutte con lo stesso simbolo `n.d.`:
+
+- ogni cella con meno di 5 risposte, zero compreso;
+- poi le celle visibili più piccole, finché nessuna cella sotto 5 è ricavabile dal totale, dalle celle
+  visibili e dalla regola stessa, che è pubblica; se non basta, tutta la domanda.
+
+Un Comune con meno di 10 risposte ha `<10`, `campione insufficiente` e nessun conteggio per domanda: il
+numero vero non compare nei file. Le celle vuote delle domande facoltative sono contate come `non_risposto`.
+Ogni domanda è protetta da sola, non nei legami con le altre.
 
 Con `--dir` si usa una cartella dati diversa da `work/dati-reali`. I file da elaborare devono
 stare dentro `riservato/`: altrimenti i comandi si fermano.
