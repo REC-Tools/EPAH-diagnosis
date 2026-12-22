@@ -18,7 +18,7 @@ uv run --locked epah fonti istat-famiglie
 | --- | --- |
 | Fonte | ISTAT, Censimento permanente, dataflow `DF_DCSS_FAMIGLIE_TV_1` (SDMX) |
 | Richieste | Due: struttura del dataflow e dati dei 27 Comuni; nessun nuovo tentativo automatico |
-| Anno | L'ultimo con tutti i 27 Comuni presenti |
+| Anno | L'ultimo con tutti i 27 Comuni presenti: 2025 dal 22/12/2026 (prima 2024). Quando ISTAT pubblica un anno nuovo la tabella cambia e l'atlante lascia fuori l'indicatore finché il manutentore non lo approva di nuovo con `epah decisioni approva` |
 | Tabella | `famiglie_per_comune.csv`: famiglie totali, di 1 componente, di 5 o più, quote %, `denominatore_piccolo` sotto 100 famiglie |
 | Riconoscimento delle categorie | Dalle etichette italiane ufficiali ("Totale", "1 componente", "6 componenti e più"…). Se sono ambigue o c'è un'altra dimensione che varia, il comando si ferma, conserva gli originali e scrive `codebook.json` con `mapping_needed` |
 
