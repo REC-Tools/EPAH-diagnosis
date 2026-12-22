@@ -36,7 +36,9 @@ uv run --locked epah questionario modulo --prova
 
 Scrive in `work/dati-reali/riservato/questionario/` il modulo Excel (XLSForm) da importare in
 KoboToolbox, con testi e codici presi dallo schema. Con `--prova` il titolo e la prima riga
-avvisano di usare risposte inventate; senza, è il modulo definitivo. Non sovrascrive file esistenti.
+avvisano di usare risposte inventate. Senza `--prova` manca l'avviso: non usarlo con le famiglie
+finché il gruppo di lavoro non ha validato i testi e il titolare del trattamento non ha fornito
+l'informativa (art. 13 GDPR), da mostrare prima del consenso. Non sovrascrive file esistenti.
 `epah questionario modello` scrive invece un CSV vuoto e il codebook dei codici.
 
 In KoboToolbox:
@@ -44,7 +46,8 @@ In KoboToolbox:
 1. usare un account sul **server UE** (`eu.kobotoolbox.org`): i progetti non si spostano da un
    server all'altro;
 2. **NEW → Upload an XLSForm**, poi controllare l'anteprima e pubblicare con **Deploy**. Non cambiare
-   testi e codici nel sito: vanno cambiati nello schema, rigenerando il modulo;
+   testi e codici nel sito: vanno cambiati nello schema, rigenerando il modulo. Per la raccolta vera
+   creare un **progetto nuovo**, senza riusare quello di prova: l'export unisce tutte le versioni;
 3. per far rispondere senza account attivare **Allow submissions to this form without a username
    and password**. Non aggiungere domande su nome, recapiti o dispositivo: il controllo le blocca;
 4. il consenso è obbligatorio e ha una sola risposta: chi non acconsente non può inviare;
@@ -68,7 +71,9 @@ uv run --locked epah questionario aggrega  work\dati-reali\riservato\questionari
 consenso "yes" in ogni riga, identificativi duplicati, colonne non previste. Una colonna che
 somiglia a nome, e-mail, telefono, indirizzo o codice fiscale, o una cella con forma di e-mail,
 telefono o codice fiscale, dà **BLOCKED**. Le colonne di servizio di KoboToolbox (identificativo, data,
-stato, versione, account) sono riconosciute e scartate; `_uuid` diventa `response_id`. I messaggi indicano riga e colonna, mai il contenuto
+stato, versione, account) sono riconosciute e scartate; `_uuid` diventa `response_id`. Le risposte segnate in KoboToolbox come non approvate o in sospeso
+(*Not approved*, *On hold*) sono escluse e contate. Un export del modulo di prova è segnalato: i suoi
+conteggi finiscono in una cartella `PROVA-…`, con `test_data: true` nel manifest. I messaggi indicano riga e colonna, mai il contenuto
 delle celle. Con `--json` l'esito è leggibile da altri strumenti.
 
 `aggrega` ripete il controllo e, solo se è tutto a posto, scrive in

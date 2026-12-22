@@ -15,8 +15,13 @@ TEST_NOTE = "PROVA: inserire solo risposte inventate."
 TEST_NOTE_NAME = "avviso_prova"
 GROUP_PREFIX = "sez_"
 ID_COLUMN = "_uuid"
+STATUS_COLUMN = "_validation_status"
+# Label or uid, depending on the export format; "on hold" is not approved either.
+EXCLUDED_STATUS = frozenset({"not approved", "on hold", "validation_status_not_approved",
+                             "validation_status_on_hold"})
 # Columns added by KoboToolbox: dropped here, never kept in records nor echoed.
-# Columns that hold personal data when the form collects them (username, phonenumber,
+# _submitted_by may hold an account name: it is counted (see ``notes``), never shown.
+# Columns that exist only if the form collects personal data (username, phonenumber,
 # deviceid, ...) are left out on purpose: the check must keep reporting them.
 SERVICE_COLUMNS = frozenset({
     "_id", "_uuid", "_submission_time", "_validation_status", "_notes", "_status", "_submitted_by",
@@ -27,6 +32,21 @@ SERVICE_COLUMNS = frozenset({
 
 def is_kobo(header: list[str]) -> bool:
     return ID_COLUMN in header and "_submission_time" in header
+
+
+def is_incomplete(header: list[str]) -> bool:
+    """A KoboToolbox export without the columns that identify and date the responses."""
+    return not is_kobo(header) and "__version__" in header and "_id" in header
+
+
+def notes(header: list[str], rows: list[list[str]]) -> dict:
+    """Facts lost once the service columns are dropped; counts only, never values."""
+    def column(name):
+        i = header.index(name) if name in header else None
+        return [r[i].strip() for r in rows if len(r) == len(header)] if i is not None else []
+    return {"test_form": any(h.rpartition("/")[2] == TEST_NOTE_NAME or _squash(h) == TEST_NOTE for h in header),
+            "excluded_rows": sum(v.lower() in EXCLUDED_STATUS for v in column(STATUS_COLUMN)),
+            "rows_with_account": sum(bool(v) for v in column("_submitted_by"))}
 
 
 def question_text(question: dict) -> str:
@@ -49,6 +69,8 @@ def to_schema(header: list[str], rows: list[list[str]], schema: dict,
     """Return header and rows with the schema names and codes; row order is unchanged."""
     questions = {q["id"]: q for q in schema["questions"] if q["type"] != "id"}
     by_text = {_squash(question_text(q)): qid for qid, q in questions.items()}
+    titles = {s["title_it"] for s in schema["sections"]} | {"Comune"}
+    status = header.index(STATUS_COLUMN) if STATUS_COLUMN in header else None
     names: list[str | None] = []
     for name in header:
         prefix, _, last = name.rpartition("/")
@@ -59,14 +81,19 @@ def to_schema(header: list[str], rows: list[list[str]], schema: dict,
         elif last in questions and (not prefix or prefix.startswith(GROUP_PREFIX)):
             names.append(last)
         else:
-            names.append(by_text.get(_squash(name), name))
+            title, _, text = name.partition("/")
+            names.append(by_text.get(_squash(text if title in titles else name), name))
     codes = {qid: {_squash(label): code for code, label in _choices(q, municipalities)}
              for qid, q in questions.items()}
     kept = [i for i, name in enumerate(names) if name is not None]
 
     def convert(cells: list[str]) -> list[str]:
         if len(cells) != len(header):
-            return cells  # reported by the check as a row with the wrong number of cells
+            # Reported by the check as a row with the wrong number of cells: keep it wrong
+            # also when a cut row happens to be as long as the kept columns.
+            return [*cells, ""] if len(cells) == len(kept) else cells
+        if status is not None and cells[status].strip().lower() in EXCLUDED_STATUS:
+            return [""] * len(kept)  # blank row: skipped by the check, row numbers unchanged
         return [codes.get(names[i], {}).get(_squash(cells[i]), cells[i]) for i in kept]
 
     return [names[i] for i in kept], [convert(cells) for cells in rows]

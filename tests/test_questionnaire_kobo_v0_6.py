@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 
 from epah_diagnosis import local_data_folder_v0_5 as folder
 from epah_diagnosis.questionnaire import kobo
-from epah_diagnosis.questionnaire.check import check_file
+from epah_diagnosis.questionnaire.check import check_file, format_report
 from epah_diagnosis.questionnaire.cli import main as qmain
 from epah_diagnosis.questionnaire.schema import columns, load_municipalities, load_schema
 
@@ -43,22 +43,26 @@ def label(question: dict, code: str) -> str:
         v["label_it"] for v in question["values"] if v["value"] == code)
 
 
-def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict | None = None):
-    extra = extra or {}
+def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict | None = None,
+           test: bool = True, status: dict[int, str] | None = None):
+    extra, status = extra or {}, status or {}
+    titles = {s["id"]: s["title_it"] for s in SCHEMA["sections"]}
     def name(q):
-        if labels:
-            return kobo.question_text(q)
         group = "comune" if q["type"] == "municipality" else q["section"]
+        if labels:
+            return (f"{titles.get(group, 'Comune')}/" if groups else "") + kobo.question_text(q)
         return f"{kobo.GROUP_PREFIX}{group}/{q['id']}" if groups else q["id"]
     note = kobo.TEST_NOTE if labels else kobo.TEST_NOTE_NAME
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, delimiter=";", quoting=csv.QUOTE_ALL)
-        writer.writerow([note, *map(name, QUESTIONS), *SERVICE, *extra])
+        writer.writerow([*([note] if test else []), *map(name, QUESTIONS), *SERVICE, *extra])
         for i in range(n):
             row = answers(i)
-            writer.writerow(["", *(label(q, row[q["id"]]) if labels else row[q["id"]] for q in QUESTIONS),
-                             *service(i), *extra.values()])
+            tail = service(i)
+            tail[SERVICE.index("_validation_status")] = status.get(i, "")
+            writer.writerow([*([""] if test else []), *(label(q, row[q["id"]]) if labels else row[q["id"]] for q in QUESTIONS),
+                             *tail, *extra.values()])
     return path
 
 
@@ -69,7 +73,8 @@ def data(tmp_path):
     return target
 
 
-@pytest.mark.parametrize("options", [{"labels": True}, {"labels": False}, {"labels": False, "groups": True}])
+@pytest.mark.parametrize("options", [
+    {"labels": True}, {"labels": False}, {"labels": True, "groups": True}, {"labels": False, "groups": True}])
 def test_export_with_texts_or_codes_gives_the_schema_records(tmp_path, options):
     result = check_file(export(tmp_path / "kobo.csv", **options))
     assert (result["status"], result["errors"], result["blocked"]) == ("OK", [], [])
@@ -103,6 +108,45 @@ def test_account_name_of_the_sender_is_never_kept_or_shown(tmp_path):
                                                              '"submitted_via_web";"account_di_prova"'), encoding="utf-8")
     result = check_file(path)
     assert result["status"] == "OK" and "account_di_prova" not in json.dumps(result)
+    report = format_report(result, path.name)
+    assert "1 risposte inviate con un account" in report and "account_di_prova" not in report
+
+
+@pytest.mark.parametrize("value", ["Not approved", "On hold", "validation_status_not_approved",
+                                   "validation_status_on_hold"])
+def test_responses_not_approved_in_kobo_are_left_out_and_counted(tmp_path, value):
+    result = check_file(export(tmp_path / "kobo.csv", labels=True, n=4, status={1: value, 2: "Approved"}))
+    assert result["status"] == "OK" and (result["n_rows"], result["excluded_rows"]) == (3, 1)
+    assert [r["response_id"] for r in result["records"]] == [service(i)[1] for i in (0, 2, 3)]
+    assert "escluse" in format_report(result, "kobo.csv") and ": 1." in format_report(result, "kobo.csv")
+    alone = check_file(export(tmp_path / "solo.csv", labels=True, n=1, status={0: value}))
+    assert alone["status"] == "BLOCKED" and "nessuna risposta utilizzabile" in alone["errors"][0]
+
+
+def test_row_cut_to_the_number_of_kept_columns_is_reported(tmp_path):
+    path = export(tmp_path / "kobo.csv", labels=False, n=2, test=False)
+    lines = path.read_text(encoding="utf-8").splitlines()
+    lines[1] = ";".join(lines[1].split(";")[:len(columns(SCHEMA))])
+    path.write_text("\n".join(lines), encoding="utf-8")
+    result = check_file(path)
+    assert result["errors"] == ["numero di celle diverso dall'intestazione · righe 2"]
+
+
+@pytest.mark.parametrize("missing", ["_uuid", "_submission_time"])
+def test_partial_kobo_export_asks_for_all_the_columns(tmp_path, missing):
+    path = export(tmp_path / "kobo.csv", labels=True, n=1)
+    path.write_text(path.read_text(encoding="utf-8").replace(f'"{missing}"', '"altro"'), encoding="utf-8")
+    result = check_file(path)
+    assert result["status"] == "BLOCKED" and len(result["errors"]) == 1
+    assert "export di KoboToolbox incompleto" in result["errors"][0]
+
+
+def test_texts_identify_one_question_and_one_code():
+    texts = [kobo.question_text(q) for q in QUESTIONS]
+    assert len(set(texts)) == len(texts)
+    for question in QUESTIONS:
+        codes, labels = zip(*kobo._choices(question, TOWNS))
+        assert len(set(labels)) == len(labels) and not set(codes) & set(labels)
 
 
 def test_other_exports_are_not_treated_as_kobo():
@@ -115,7 +159,9 @@ def test_check_and_aggregate_from_the_command_line(data, capsys):
     assert "KoboToolbox" in capsys.readouterr().out
     assert qmain(["aggrega", str(path), "--dir", str(data)]) == 0
     manifest = next((data / "questionario-aggregato").glob("*/manifest.json"))
-    assert json.loads(manifest.read_text(encoding="utf-8"))["input_format"] == "kobotoolbox"
+    content = json.loads(manifest.read_text(encoding="utf-8"))
+    assert content["input_format"] == "kobotoolbox" and content["excluded_not_approved"] == 0
+    assert content["test_data"] is True and manifest.parent.name.startswith("PROVA-")
     out = "".join(p.read_text(encoding="utf-8") for p in manifest.parent.iterdir())
     assert service(0)[1] not in out
 
@@ -145,8 +191,18 @@ def test_form_matches_the_schema_and_is_not_overwritten(data, capsys):
     assert stop.value.code == 2 and "esiste già" in capsys.readouterr().err
 
 
-def test_final_form_has_no_test_note(data):
-    path = kobo.write_form(data / "riservato" / "questionario", SCHEMA, TOWNS)
+def test_counts_of_the_real_form_are_not_marked_as_a_test(data):
+    path = export(data / "riservato" / "questionario" / "kobo.csv", labels=True, test=False)
+    assert qmain(["aggrega", str(path), "--dir", str(data)]) == 0
+    manifest = next((data / "questionario-aggregato").glob("*/manifest.json"))
+    assert json.loads(manifest.read_text(encoding="utf-8"))["test_data"] is False
+    assert not manifest.parent.name.startswith("PROVA")
+
+
+def test_final_form_has_no_test_note_and_warns_about_the_notice(data, capsys):
+    assert qmain(["modulo", "--dir", str(data)]) == 0
+    assert "informativa" in capsys.readouterr().out
+    path = data / "riservato" / "questionario" / kobo.FORM_NAME
     book = load_workbook(path)
     assert "note" not in [r[0] for r in book["survey"].iter_rows(min_row=2, values_only=True)]
     assert "PROVA" not in str(book["settings"]["A2"].value)

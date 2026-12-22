@@ -62,6 +62,9 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                               test=args.prova)
             print(f"Modulo pronto: {path}")
             print("In KoboToolbox (server UE): NEW, poi 'Upload an XLSForm'.")
+            if not args.prova:
+                print("ATTENZIONE: non usarlo con le famiglie finché i testi non sono validati e il titolare "
+                      "del trattamento non ha fornito l'informativa, da mostrare prima del consenso.")
             return 0
         if args.action == "modello":
             folder = reserved_folder(args.dir, root=root)

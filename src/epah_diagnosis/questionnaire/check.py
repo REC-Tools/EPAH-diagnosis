@@ -180,13 +180,22 @@ def check_file(path: Path, *, schema: dict | None = None,
     except ValueError as exc:
         return {"status": "BLOCKED", "blocked": [], "errors": [str(exc)], "records": [],
                 "sha256": None, "n_rows": 0, "schema_version": schema["schema_version"]}
-    source = "generic"
+    if kobo.is_incomplete(header):
+        return {"status": "BLOCKED", "blocked": [], "records": [], "sha256": digest, "n_rows": 0,
+                "errors": ["export di KoboToolbox incompleto: riesportare con tutte le colonne, "
+                           "comprese _uuid e _submission_time"],
+                "schema_version": schema["schema_version"]}
+    source, extra = "generic", {}
     if kobo.is_kobo(header):
         municipalities = municipalities if municipalities is not None else load_municipalities()
+        extra = kobo.notes(header, rows)
         header, rows = kobo.to_schema(header, rows, schema, municipalities)
         source = "kobotoolbox"
     result = check_rows(header, rows, schema, municipalities)
-    result.update(source=source, sha256=digest, n_rows=sum(any(c.strip() for c in r) for r in rows), schema_version=schema["schema_version"],
+    n_rows = sum(any(c.strip() for c in r) for r in rows)
+    if extra.get("excluded_rows") and not n_rows:
+        result["errors"].append("nessuna risposta utilizzabile: tutte non approvate o in sospeso in KoboToolbox")
+    result.update(extra, source=source, sha256=digest, n_rows=n_rows, schema_version=schema["schema_version"],
                   status="OK" if not (result["blocked"] or result["errors"]) else "BLOCKED")
     return result
 
@@ -196,11 +205,18 @@ def format_report(result: dict, file_name: str) -> str:
              f"Righe di risposta: {result['n_rows']}"]
     if result.get("source") == "kobotoolbox":
         lines.append("Formato: KoboToolbox (colonne di servizio ignorate).")
+        if result["test_form"]:
+            lines.append("ATTENZIONE: export del modulo di PROVA, risposte inventate: non usarlo come dato reale.")
+        if result["excluded_rows"]:
+            lines.append(f"Righe escluse perché non approvate o in sospeso in KoboToolbox: {result['excluded_rows']}.")
+        if result["rows_with_account"]:
+            lines.append(f"ATTENZIONE: {result['rows_with_account']} risposte inviate con un account: "
+                         "il nome utente resta nel CSV, attivare l'invio senza account.")
     lines += [f"BLOCKED (dati personali): {m}" for m in result["blocked"]]
     lines += [f"ERRORE: {m}" for m in result["errors"]]
     if result["status"] == "OK":
         lines.append("OK: file conforme allo schema, consenso presente in tutte le righe, nessun "
-                     "identificativo duplicato, nessuna colonna personale.")
+                     "identificativo duplicato, nessuna colonna personale fra le risposte.")
     else:
         lines.append("BLOCKED: file NON utilizzabile. Correggere l'esportazione e ripetere il controllo. "
                      "Nessun valore delle celle è mostrato qui, per tutela dei dati.")

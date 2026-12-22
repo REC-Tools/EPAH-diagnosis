@@ -129,6 +129,8 @@ def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
     if base.resolve().is_relative_to((data_dir / RESERVED).resolve()):
         raise ValueError("La destinazione non può stare dentro riservato/")
     stamp = (now or datetime.now()).strftime("%Y%m%d-%H%M%S")
+    if result.get("test_form"):
+        stamp = f"PROVA-{stamp}"
     out, suffix = base / stamp, 1
     while out.exists():
         suffix += 1
@@ -151,6 +153,8 @@ def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
         "suppression_rule": RULE,
         "input_sha256": result["sha256"],
         "input_format": result["source"],
+        "test_data": result.get("test_form", False),
+        "excluded_not_approved": result.get("excluded_rows", 0),
         "outputs": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in sorted(out.iterdir()) if p.name != "manifest.json"},
     }
