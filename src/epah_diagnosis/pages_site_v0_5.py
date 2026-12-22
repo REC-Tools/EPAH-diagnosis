@@ -24,6 +24,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from .directory_publication import _rename_with_retry, publish_directory
+from .local_runs_v0_5 import SUCCESS, is_synthetic, read_receipt
 from .provenance import sha256_file
 
 MARKER = ".epah-site.json"
@@ -298,6 +299,17 @@ def _binary_has_local_path(path: Path) -> bool:
     return any(LOCAL_PATH.search(form.decode("latin-1")) for form in (raw, raw.replace(b"\x00", b"")))
 
 
+def _refuse_unusable(run_dir: Path) -> dict:
+    """Receipt of the run; only successful runs on real data can reach the public site."""
+    receipt = read_receipt(run_dir)
+    if receipt.get("status") not in SUCCESS:
+        raise ValueError(f"La run {run_dir.name} non è riuscita (stato: {receipt.get('status') or 'illeggibile'}): "
+                         "il sito pubblica solo run riuscite. Vedere 'epah runs elenco'")
+    if is_synthetic(run_dir):
+        raise ValueError(f"La run {run_dir.name} contiene dati di prova: non può andare nel sito")
+    return receipt
+
+
 def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path | None,
             preview: bool = False) -> Path | dict:
     """Build the site in a staging folder, check it and publish it as `site_dir`.
@@ -312,7 +324,7 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
         raise FileNotFoundError(f"La run {run_dir} non contiene hub/index.html")
     if not preview and site_dir.exists() and not (site_dir / MARKER).is_file():
         raise FileExistsError(f"{site_dir} esiste ma non è un sito EPAH; scegliere un'altra cartella")
-    run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    run = _refuse_unusable(run_dir)
     roots = sorted({str(repo_root.resolve()), str(repo_root), str(run_dir.resolve().parents[2])},
                    key=len, reverse=True)
 

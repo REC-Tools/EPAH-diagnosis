@@ -473,6 +473,8 @@ Messaggi `BLOCKED` tipici:
 | `Percorso locale rimasto in ...; sito non preparato` | Non pubblicare. Segnalare il file. |
 | `Percorso locale nel file ... (per esempio nei metadati del PDF)` | Rigenerare il file senza il percorso del PC; se non si sa come, segnalare. |
 | `Copia di riserva di una preparazione interrotta: ...` | Seguire il messaggio: se `site\` è a posto cancellare la copia a mano, altrimenti rinominarla in `site`. |
+| `La run ... non è riuscita ...` | Il sito accetta solo run riuscite. Togliere `--run-dir`, oppure rilanciare `epah outputs run`. |
+| `La run ... contiene dati di prova ...` | Non pubblicare. Togliere `--run-dir`: il comando sceglie da solo l'ultima run con dati veri. |
 | `La run ... non contiene hub/index.html` | La run non è completa. Usarne un'altra. |
 | `... esiste ma non è un sito EPAH; scegliere un'altra cartella` | Usare `--out-dir` con un nome diverso, oppure chiedere al manutentore. |
 | `Nessuna run riuscita in ...` | Lanciare prima `epah outputs run`. |
@@ -506,7 +508,8 @@ uv run --locked epah runs pulisci
 ```
 
 - `elenco` mostra per ogni run stato, dimensione, indicatori presenti, se c'è
-  `comuni.html`, e il passo in cui una run fallita si è fermata. Segna l'ultima riuscita.
+  `comuni.html`, e il passo in cui una run fallita si è fermata. Segna l'ultima riuscita: conta la data, non il nome della
+  cartella, e le run con dati di prova sono escluse.
 - `pulisci --prova` mostra cosa sposterebbe, senza farlo. Usarlo sempre prima.
 - `pulisci` sposta **solo** le run con stato `failed` in `work\runs\_da_cancellare\`.
   Nessun file viene cancellato. La cartella `_da_cancellare` si svuota a mano,

@@ -124,7 +124,8 @@ def test_cli_blocks_publishable_snapshot(tmp_path, capsys):
 def _run(root, name, status):
     run = root / "work" / "runs" / name
     (run / "hub" / "atlas").mkdir(parents=True)
-    (run / "hub" / "atlas" / "atlas_data.json").write_text(json.dumps(_snapshot()), encoding="utf-8")
+    snapshot = {**_snapshot(), "synthetic_fixture": False}  # stands for a run on real data
+    (run / "hub" / "atlas" / "atlas_data.json").write_text(json.dumps(snapshot), encoding="utf-8")
     (run / "run.json").write_text(json.dumps({"status": status}), encoding="utf-8")
     return run
 

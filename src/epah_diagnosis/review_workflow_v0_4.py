@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass, fields, replace
+from datetime import datetime
 import hashlib
 import json
 import os
@@ -189,6 +190,7 @@ def run(inputs: ReviewInputs, out_dir: Path, *, root: Path = ROOT,
     (target / "logs").mkdir()
     (target / "qa").mkdir()
     receipt = {"schema_version": "0.4-output-run-1", "status": "running",
+               "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
                "scientific_approval": False, "publication_allowed": False,
                "plan": plan, "steps": []}
     receipt_path = target / "run.json"

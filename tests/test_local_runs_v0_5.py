@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -105,3 +107,41 @@ def test_cli_list_and_clean(base, capsys):
     assert "Niente è stato cancellato" in capsys.readouterr().out
     assert cli.main(["runs", "pulisci", "--dir", str(base)]) == 0
     assert "Nessuna run fallita" in capsys.readouterr().out
+
+
+def _dated(path: Path, year: int) -> Path:
+    stamp = datetime(year, 1, 1, 12).timestamp()
+    os.utime(path / "run.json", (stamp, stamp))
+    return path
+
+
+def test_the_most_recent_run_wins_whatever_its_name(tmp_path):
+    ok = "technical_review_ready"
+    _dated(_run(tmp_path, "prova-vecchia", ok), 2025)  # no created_at, no date in the name
+    _run(tmp_path, "20261203-100000", ok)
+    assert runs.latest_successful(tmp_path).name == "20261203-100000"
+    _run(tmp_path, "a-mano", ok, created_at="2026-12-22T18:00:00+01:00")
+    assert [r["name"] for r in runs.inventory(tmp_path)] == ["a-mano", "20261203-100000", "prova-vecchia"]
+    # the recorded date counts, not the date of a copied or edited file
+    _dated(_run(tmp_path, "zz-copiata", ok, created_at="2026-11-01T10:00:00+01:00"), 2027)
+    assert runs.latest_successful(tmp_path).name == "a-mano"
+
+
+def test_test_data_are_labelled_and_never_the_latest(tmp_path):
+    _run(tmp_path, "20261203-100000", "technical_review_ready")
+    trial = _run(tmp_path, "20261204-100000", "technical_review_ready")
+    (trial / "hub" / "atlas").mkdir(parents=True)
+    (trial / "hub" / "atlas" / "atlas_data.json").write_text('{"synthetic_fixture": true}', encoding="utf-8")
+    assert runs.latest_successful(tmp_path).name == "20261203-100000"
+    items = runs.inventory(tmp_path)
+    assert [(r["synthetic"], r["latest_successful"]) for r in items] == [(True, False), (False, True)]
+    assert "dati di prova" in runs.format_inventory(items, tmp_path)
+
+
+@pytest.mark.parametrize("content", ["[]", "null", "{", '{"status": ["x"]}',
+                                     '{"status": "failed", "indicators_available": 1, "created_at": 5}'])
+def test_damaged_receipts_do_not_stop_the_list(tmp_path, content):
+    (_run(tmp_path, "20261204-100000", None) / "run.json").write_text(content, encoding="utf-8")
+    _run(tmp_path, "20261203-100000", "technical_review_ready")
+    assert runs.latest_successful(tmp_path).name == "20261203-100000"
+    assert "20261204-100000" in runs.format_inventory(runs.inventory(tmp_path), tmp_path)

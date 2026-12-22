@@ -56,13 +56,25 @@ def main() -> int:
         "status": "technical_review_incomplete", "scientific_approval": False,
         "publication_allowed": False, "plan": {"destination": str(run.resolve())}}), encoding="utf-8")
 
-    epah("runs", "elenco", contains=RUN_NAME)
+    # Test data are listed as such and never chosen or accepted for the site.
+    site = work / "smoke-site"
+    epah("runs", "elenco", contains="dati di prova")
+    epah("dashboard", "comuni", "--senza-anteprime", expect=2, contains="Nessuna run riuscita")
+    epah("sito", "prepara", "--run-dir", str(run), "--senza-anteprime", "--out-dir", str(site),
+         expect=2, contains="dati di prova")
+    # From here on the same run stands for one on real data: its marker is removed in this checkout only.
+    for name in ("atlas_data.json", "atlas_manifest.json"):
+        path = run / "hub" / "atlas" / name
+        atlas = json.loads(path.read_text(encoding="utf-8"))
+        atlas.pop("synthetic_fixture", None)
+        path.write_text(json.dumps(atlas, ensure_ascii=False), encoding="utf-8")
+
+    epah("runs", "elenco", contains=f"{RUN_NAME}  da completare")
     epah("dashboard", "comuni", "--senza-anteprime")
     epah("dashboard", "comuni", "--senza-anteprime")
     for name in ("comuni.html", "comuni-2.html"):
         if not (run / name).is_file():
             raise SystemExit(f"FAIL: {name} non creato")
-    site = work / "smoke-site"
     epah("sito", "prepara", "--senza-anteprime", "--out-dir", str(site), contains="Sito pronto")
     epah("sito", "prepara", "--senza-anteprime", "--out-dir", str(site), contains="Sito pronto")
     for path in site.rglob("*"):

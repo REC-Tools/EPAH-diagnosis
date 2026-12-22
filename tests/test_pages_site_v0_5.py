@@ -40,7 +40,7 @@ def test_prepare_copies_hub_adds_dashboard_banner_and_strips_paths(tmp_path):
 
 def test_prepare_publishes_the_signals_csv_linked_from_the_page(tmp_path):
     run = _hub(tmp_path)
-    snapshot = _snapshot(6)  # APE_A has a reading direction in the register, so the table exists
+    snapshot = {**_snapshot(6), "synthetic_fixture": False}  # APE_A has a reading direction in the register, so the table exists
     snapshot["indicators"][0]["id"] = "APE_A"
     for town in snapshot["municipalities"]:
         town["values"] = {"APE_A": v for v in town["values"].values()}
@@ -465,3 +465,26 @@ def test_cli_reports_blocked_without_runs(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(review, "ROOT", tmp_path)
     assert cli.main(["sito", "prepara"]) == 2
     assert "BLOCKED" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("content", ['{"status": "failed"}', '{"status": "running"}', "[]"])
+@pytest.mark.parametrize("preview", [False, True])
+def test_a_run_that_did_not_succeed_never_reaches_the_site(tmp_path, content, preview):
+    run = _hub(tmp_path)
+    (run / "run.json").write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match="non è riuscita"):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None, preview=preview)
+    assert not (tmp_path / "site").exists()
+
+
+@pytest.mark.parametrize("name", ["atlas_data.json", "atlas_manifest.json"])
+def test_test_data_never_reach_the_site(tmp_path, monkeypatch, capsys, name):
+    import epah_diagnosis.review_workflow_v0_4 as review
+    run = _hub(tmp_path)
+    monkeypatch.setattr(review, "ROOT", tmp_path)
+    path = run / "hub" / "atlas" / name
+    path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), "synthetic_fixture": True}),
+                    encoding="utf-8")
+    assert site.main(["prepara", "--run-dir", str(run), "--senza-anteprime"]) == 2
+    assert "dati di prova" in capsys.readouterr().err
+    assert not (tmp_path / "site").exists()

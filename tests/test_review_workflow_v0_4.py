@@ -1,6 +1,7 @@
 """Synthetic orchestration regressions; no territorial approval is exercised."""
 from dataclasses import replace
 from functools import partial
+from datetime import datetime
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -94,6 +95,7 @@ def test_review_with_absences_cannot_be_reported_as_complete(tmp_path):
     receipt = run(inputs, target, root=root, allow_incomplete=True,
                   runner=successful_runner(target, incomplete=True))
     assert receipt["status"] == "technical_review_incomplete"
+    assert datetime.fromisoformat(receipt["created_at"]).tzinfo is not None
     assert receipt["complete_snapshot"] is receipt["scientific_approval"] is False
     assert len(receipt["artifacts_sha256"]) == 5
 
