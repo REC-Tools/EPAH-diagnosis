@@ -24,7 +24,9 @@
     "reddito_medio",
     "quota_reddito_pensione",
     "quota_80_piu",
-    "quota_affitto"
+    "quota_affitto",
+    "pensione_media",
+    "fuori_centro"
   ],
   "non_acquisiti": [
     {

@@ -654,8 +654,8 @@
       "name": "Reddito complessivo medio per contribuente",
       "unit": "€ per contribuente",
       "family": "Economia",
-      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito complessivo dichiarato diviso per i contribuenti che lo dichiarano. Non misura la povertà energetica; nei Comuni piccoli pochi redditi alti spostano la media.",
-      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito complessivo dichiarato diviso per i contribuenti che lo dichiarano. Non misura la povertà energetica; nei Comuni piccoli pochi redditi alti spostano la media.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
       "available": true,
       "years": [
         "2024"
@@ -677,8 +677,8 @@
       "name": "Quota del reddito complessivo da pensioni",
       "unit": "% del reddito complessivo",
       "family": "Economia",
-      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da pensione sul reddito complessivo dichiarato. Descrive soprattutto la struttura per età (si sovrappone alla quota 65+): non misura la povertà energetica.",
-      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da pensione sul reddito complessivo dichiarato. Descrive soprattutto la struttura per età (si sovrappone alla quota 65+): non misura la povertà energetica.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
       "available": true,
       "years": [
         "2024"
@@ -736,6 +736,52 @@
         "operational_meaning": "Famiglie in affitto (2021) (% delle famiglie (2021)); indicatore da fonte aperta, gruppo Abitazione.",
         "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti affitto'. Non sommare agli altri indicatori.",
         "epah_dimension": "Abitazione",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "pensione_media",
+      "name": "Reddito medio da pensione",
+      "unit": "€ all'anno per pensionato",
+      "family": "Economia",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da pensione dichiarato diviso per i contribuenti che lo dichiarano, euro lordi all'anno. Non misura la povertà energetica; le pensioni esenti non compaiono.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
+      "available": true,
+      "years": [
+        "2024"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Reddito medio da pensione (€ all'anno per pensionato); indicatore da fonte aperta, gruppo Economia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti redditi-mef'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Economia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "fuori_centro",
+      "name": "Residenti fuori dai centri abitati",
+      "unit": "% dei residenti (censimento 2021)",
+      "family": "Territorio",
+      "description": "Indicatore da fonte aperta (epah fonti localita), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: quota di residenti in nuclei abitati, case sparse e località produttive, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Residenti in nuclei abitati, case sparse e località produttive. Descrive quanto è dispersa la popolazione: non misura la povertà energetica.",
+      "source": "ISTAT, Basi territoriali 2021, sezioni di censimento Piemonte (R01_21.zip) · epah fonti localita · anteprima localita-20261222-165324",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti localita)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Residenti fuori dai centri abitati (% dei residenti (censimento 2021)); indicatore da fonte aperta, gruppo Territorio.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti localita'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Territorio",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false

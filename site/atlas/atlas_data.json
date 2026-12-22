@@ -754,8 +754,8 @@
       "name": "Reddito complessivo medio per contribuente",
       "unit": "€ per contribuente",
       "family": "Economia",
-      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito complessivo dichiarato diviso per i contribuenti che lo dichiarano. Non misura la povertà energetica; nei Comuni piccoli pochi redditi alti spostano la media.",
-      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito complessivo dichiarato diviso per i contribuenti che lo dichiarano. Non misura la povertà energetica; nei Comuni piccoli pochi redditi alti spostano la media.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
       "available": true,
       "count": 27,
       "years": [
@@ -781,8 +781,8 @@
       "name": "Quota del reddito complessivo da pensioni",
       "unit": "% del reddito complessivo",
       "family": "Economia",
-      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da pensione sul reddito complessivo dichiarato. Descrive soprattutto la struttura per età (si sovrappone alla quota 65+): non misura la povertà energetica.",
-      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da pensione sul reddito complessivo dichiarato. Descrive soprattutto la struttura per età (si sovrappone alla quota 65+): non misura la povertà energetica.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
       "available": true,
       "count": 27,
       "years": [
@@ -852,6 +852,60 @@
         "operational_meaning": "Famiglie in affitto (2021) (% delle famiglie (2021)); indicatore da fonte aperta, gruppo Abitazione.",
         "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti affitto'. Non sommare agli altri indicatori.",
         "epah_dimension": "Abitazione",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "pensione_media",
+      "name": "Reddito medio da pensione",
+      "unit": "€ all'anno per pensionato",
+      "family": "Economia",
+      "description": "Indicatore da fonte aperta (epah fonti redditi-mef), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da pensione dichiarato diviso per i contribuenti che lo dichiarano, euro lordi all'anno. Non misura la povertà energetica; le pensioni esenti non compaiono.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2024"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti redditi-mef",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Reddito medio da pensione (€ all'anno per pensionato); indicatore da fonte aperta, gruppo Economia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti redditi-mef'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Economia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "fuori_centro",
+      "name": "Residenti fuori dai centri abitati",
+      "unit": "% dei residenti (censimento 2021)",
+      "family": "Territorio",
+      "description": "Indicatore da fonte aperta (epah fonti localita), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: quota di residenti in nuclei abitati, case sparse e località produttive, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Residenti in nuclei abitati, case sparse e località produttive. Descrive quanto è dispersa la popolazione: non misura la povertà energetica.",
+      "source": "ISTAT, Basi territoriali 2021, sezioni di censimento Piemonte (R01_21.zip) · epah fonti localita · anteprima localita-20261222-165324",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2021"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti localita",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti localita)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Residenti fuori dai centri abitati (% dei residenti (censimento 2021)); indicatore da fonte aperta, gruppo Territorio.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti localita'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Territorio",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
@@ -1017,6 +1071,16 @@
           "value": 13.136027272727272,
           "year": "2021",
           "detail": "18,784519 famiglie in affitto su 143 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 23176.82,
+          "year": "2024",
+          "detail": "2.132.267 € su 92 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 17.5,
+          "year": "2021",
+          "detail": "42 su 240 residenti: 32 in nuclei, 10 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -1179,6 +1243,16 @@
           "value": 19.164205821917808,
           "year": "2021",
           "detail": "55,959481 famiglie in affitto su 292 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 21870.68,
+          "year": "2024",
+          "detail": "3.455.567 € su 158 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 60.30927835051546,
+          "year": "2021",
+          "detail": "351 su 582 residenti: 262 in nuclei, 89 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -1341,6 +1415,16 @@
           "value": 10.435722297297298,
           "year": "2021",
           "detail": "15,444869 famiglie in affitto su 148 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 23058.21,
+          "year": "2024",
+          "detail": "2.167.472 € su 94 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 56.993006993006986,
+          "year": "2021",
+          "detail": "163 su 286 residenti: 99 in nuclei, 64 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -1504,6 +1588,16 @@
           "value": 23.675316971338297,
           "year": "2021",
           "detail": "1049,053295 famiglie in affitto su 4431 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 23069.91,
+          "year": "2024",
+          "detail": "62.957.786 € su 2.729 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 16.503352243424445,
+          "year": "2021",
+          "detail": "1600 su 9695 residenti: 789 in nuclei, 801 in case sparse, 10 in località produttive"
         }
       }
     },
@@ -1668,6 +1762,16 @@
           "value": 12.274315510204081,
           "year": "2021",
           "detail": "30,072073 famiglie in affitto su 245 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 21180.12,
+          "year": "2024",
+          "detail": "3.092.298 € su 146 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 54.3640897755611,
+          "year": "2021",
+          "detail": "218 su 401 residenti: 52 in nuclei, 166 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -1831,6 +1935,16 @@
           "value": 6.710147572815534,
           "year": "2021",
           "detail": "6,911452 famiglie in affitto su 103 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 24330.35,
+          "year": "2024",
+          "detail": "1.265.178 € su 52 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 25.157232704402517,
+          "year": "2021",
+          "detail": "40 su 159 residenti: 15 in nuclei, 25 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -1993,6 +2107,16 @@
           "value": 17.169822123893805,
           "year": "2021",
           "detail": "19,401899 famiglie in affitto su 113 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 22611.94,
+          "year": "2024",
+          "detail": "1.424.552 € su 63 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 58.87445887445888,
+          "year": "2021",
+          "detail": "136 su 231 residenti: 83 in nuclei, 53 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -2155,6 +2279,16 @@
           "value": 14.821593220338983,
           "year": "2021",
           "detail": "17,48948 famiglie in affitto su 118 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 22581.61,
+          "year": "2024",
+          "detail": "1.625.876 € su 72 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 52.916666666666664,
+          "year": "2021",
+          "detail": "127 su 240 residenti: 50 in nuclei, 77 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -2321,6 +2455,16 @@
           "detail": "27,773435 famiglie in affitto su 157 (censimento 2021)",
           "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.",
           "flag": true
+        },
+        "pensione_media": {
+          "value": 23547.82,
+          "year": "2024",
+          "detail": "2.166.399 € su 92 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 19.230769230769234,
+          "year": "2021",
+          "detail": "60 su 312 residenti: 7 in nuclei, 53 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -2482,6 +2626,16 @@
           "value": 22.380205238309355,
           "year": "2021",
           "detail": "995,471529 famiglie in affitto su 4448 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 22951.52,
+          "year": "2024",
+          "detail": "63.277.329 € su 2.757 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 9.042609712039102,
+          "year": "2021",
+          "detail": "851 su 9411 residenti: 509 in nuclei, 342 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -2645,6 +2799,16 @@
           "detail": "195,31017 famiglie in affitto su 1486 (censimento 2021)",
           "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.",
           "flag": true
+        },
+        "pensione_media": {
+          "value": 23205.69,
+          "year": "2024",
+          "detail": "23.414.538 € su 1.009 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 4.736842105263158,
+          "year": "2021",
+          "detail": "153 su 3230 residenti: 99 in nuclei, 54 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -2807,6 +2971,16 @@
           "value": 9.868461486486487,
           "year": "2021",
           "detail": "14,605323 famiglie in affitto su 148 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 18749.2,
+          "year": "2024",
+          "detail": "1.818.672 € su 97 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 35.483870967741936,
+          "year": "2021",
+          "detail": "99 su 279 residenti: 60 in nuclei, 39 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -2982,6 +3156,20 @@
           "detail": "3,904356 famiglie in affitto su 27 (censimento 2021)",
           "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.",
           "flag": true
+        },
+        "pensione_media": {
+          "value": 18575.44,
+          "year": "2024",
+          "detail": "334.358 € su 18 contribuenti con reddito da pensione",
+          "note": "meno di 50 pensionati: valore instabile",
+          "flag": true
+        },
+        "fuori_centro": {
+          "value": 78.57142857142857,
+          "year": "2021",
+          "detail": "33 su 42 residenti: 25 in nuclei, 8 in case sparse, 0 in località produttive",
+          "note": "meno di 100 residenti: la quota cambia molto con poche persone",
+          "flag": true
         }
       }
     },
@@ -3131,6 +3319,16 @@
           "value": 10.692255172413793,
           "year": "2021",
           "detail": "24,806032 famiglie in affitto su 232 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 23582.71,
+          "year": "2024",
+          "detail": "3.537.407 € su 150 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 6.320541760722348,
+          "year": "2021",
+          "detail": "28 su 443 residenti: 13 in nuclei, 15 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -3280,6 +3478,16 @@
           "value": 11.197547928176794,
           "year": "2021",
           "detail": "81,070247 famiglie in affitto su 724 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 22285.31,
+          "year": "2024",
+          "detail": "12.234.634 € su 549 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 22.92755787901419,
+          "year": "2021",
+          "detail": "307 su 1339 residenti: 230 in nuclei, 77 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -3449,6 +3657,18 @@
           "value": 8.075390909090908,
           "year": "2021",
           "detail": "6,218051 famiglie in affitto su 77 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 21206.56,
+          "year": "2024",
+          "detail": "954.295 € su 45 contribuenti con reddito da pensione",
+          "note": "meno di 50 pensionati: valore instabile",
+          "flag": true
+        },
+        "fuori_centro": {
+          "value": 47.66355140186916,
+          "year": "2021",
+          "detail": "51 su 107 residenti: 32 in nuclei, 19 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -3610,6 +3830,16 @@
           "value": 11.307784894259818,
           "year": "2021",
           "detail": "37,428768 famiglie in affitto su 331 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 24079.76,
+          "year": "2024",
+          "detail": "5.128.989 € su 213 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 30.851063829787233,
+          "year": "2021",
+          "detail": "232 su 752 residenti: 166 in nuclei, 66 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -3756,6 +3986,16 @@
           "value": 16.652346301188903,
           "year": "2021",
           "detail": "252,116523 famiglie in affitto su 1514 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 22709.11,
+          "year": "2024",
+          "detail": "22.754.532 € su 1.002 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 10.528020732102366,
+          "year": "2021",
+          "detail": "325 su 3087 residenti: 199 in nuclei, 126 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -3917,6 +4157,16 @@
           "value": 11.480353693181819,
           "year": "2021",
           "detail": "40,410845 famiglie in affitto su 352 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 21202.62,
+          "year": "2024",
+          "detail": "4.961.412 € su 234 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 64.18732782369146,
+          "year": "2021",
+          "detail": "466 su 726 residenti: 245 in nuclei, 221 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -4079,6 +4329,16 @@
           "value": 10.120044782608694,
           "year": "2021",
           "detail": "23,276103 famiglie in affitto su 230 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 22811.24,
+          "year": "2024",
+          "detail": "3.512.931 € su 154 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 48.90829694323144,
+          "year": "2021",
+          "detail": "224 su 458 residenti: 127 in nuclei, 97 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -4248,6 +4508,20 @@
           "detail": "4,015985 famiglie in affitto su 44 (censimento 2021)",
           "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.",
           "flag": true
+        },
+        "pensione_media": {
+          "value": 18287.77,
+          "year": "2024",
+          "detail": "475.482 € su 26 contribuenti con reddito da pensione",
+          "note": "meno di 50 pensionati: valore instabile",
+          "flag": true
+        },
+        "fuori_centro": {
+          "value": 34.69387755102041,
+          "year": "2021",
+          "detail": "17 su 49 residenti: 15 in nuclei, 2 in case sparse, 0 in località produttive",
+          "note": "meno di 100 residenti: la quota cambia molto con poche persone",
+          "flag": true
         }
       }
     },
@@ -4411,6 +4685,16 @@
           "value": 13.834176245551602,
           "year": "2021",
           "detail": "155,496141 famiglie in affitto su 1124 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 23704.25,
+          "year": "2024",
+          "detail": "17.304.105 € su 730 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 16.626602564102562,
+          "year": "2021",
+          "detail": "415 su 2496 residenti: 135 in nuclei, 250 in case sparse, 30 in località produttive"
         }
       }
     },
@@ -4573,6 +4857,16 @@
           "value": 12.57685340909091,
           "year": "2021",
           "detail": "22,135262 famiglie in affitto su 176 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 16845.38,
+          "year": "2024",
+          "detail": "2.156.208 € su 128 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 51.19453924914675,
+          "year": "2021",
+          "detail": "150 su 293 residenti: 135 in nuclei, 15 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -4736,6 +5030,16 @@
           "detail": "24,098368 famiglie in affitto su 169 (censimento 2021)",
           "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.",
           "flag": true
+        },
+        "pensione_media": {
+          "value": 22764.86,
+          "year": "2024",
+          "detail": "2.094.367 € su 92 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 64.24581005586593,
+          "year": "2021",
+          "detail": "230 su 358 residenti: 187 in nuclei, 43 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -4897,6 +5201,16 @@
           "value": 14.200657387580302,
           "year": "2021",
           "detail": "66,31707 famiglie in affitto su 467 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 20963.71,
+          "year": "2024",
+          "detail": "7.169.589 € su 342 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 23.49137931034483,
+          "year": "2021",
+          "detail": "218 su 928 residenti: 185 in nuclei, 33 in case sparse, 0 in località produttive"
         }
       }
     },
@@ -5058,6 +5372,16 @@
           "value": 16.512563130173064,
           "year": "2021",
           "detail": "219,451964 famiglie in affitto su 1329 (censimento 2021)"
+        },
+        "pensione_media": {
+          "value": 23100.61,
+          "year": "2024",
+          "detail": "20.536.445 € su 889 contribuenti con reddito da pensione"
+        },
+        "fuori_centro": {
+          "value": 18.15736381977135,
+          "year": "2021",
+          "detail": "540 su 2974 residenti: 347 in nuclei, 159 in case sparse, 34 in località produttive"
         }
       }
     },
@@ -5229,6 +5553,20 @@
           "detail": "10,148799 famiglie in affitto su 65 (censimento 2021)",
           "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.",
           "flag": true
+        },
+        "pensione_media": {
+          "value": 16623.18,
+          "year": "2024",
+          "detail": "648.304 € su 39 contribuenti con reddito da pensione",
+          "note": "meno di 50 pensionati: valore instabile",
+          "flag": true
+        },
+        "fuori_centro": {
+          "value": 26.666666666666668,
+          "year": "2021",
+          "detail": "24 su 90 residenti: 21 in nuclei, 3 in case sparse, 0 in località produttive",
+          "note": "meno di 100 residenti: la quota cambia molto con poche persone",
+          "flag": true
         }
       }
     }
@@ -5277,12 +5615,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5291,12 +5631,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5305,12 +5647,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5319,12 +5663,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5333,12 +5679,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5347,12 +5695,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5361,12 +5711,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5375,12 +5727,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5389,12 +5743,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5403,12 +5759,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5417,12 +5775,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5431,12 +5791,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5445,12 +5807,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5459,12 +5823,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5473,12 +5839,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5487,12 +5855,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5501,12 +5871,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5515,12 +5887,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5529,12 +5903,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5543,12 +5919,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5557,12 +5935,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5571,12 +5951,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5585,12 +5967,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5599,12 +5983,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5613,12 +5999,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5627,12 +6015,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5641,12 +6031,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5655,12 +6047,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5669,12 +6063,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5683,12 +6079,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5697,12 +6095,14 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ]
       },
@@ -5711,12 +6111,46 @@
           "001134",
           "001073",
           "001224",
+          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "pensione_media": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "fuori_centro": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
           "001288"
         ]
       }
@@ -7131,6 +7565,92 @@
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
         "median_unweighted_descriptive": 13.14334925975774,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "pensione_media": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 22709.11,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "fuori_centro": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 30.851063829787233,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

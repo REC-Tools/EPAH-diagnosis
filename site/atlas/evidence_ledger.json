@@ -3,9 +3,9 @@
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
-  "atlas_data_sha256": "9eb6728ee8605c2fe3683afc2310cbb220db513313952d6a05d0d4e0d69a610b",
+  "atlas_data_sha256": "71c76b4dc0c13be65c28e72a30e9026f1201f441e17e65e49637fd8a4b71119f",
   "municipalities": 27,
-  "indicator_slots": 32,
+  "indicator_slots": 34,
   "indicators": [
     {
       "indicator_id": "population_65_plus",
@@ -4761,7 +4761,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5079,7 +5079,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5397,7 +5397,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5715,7 +5715,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6031,7 +6031,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6343,7 +6343,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6655,7 +6655,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6967,7 +6967,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7288,7 +7288,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7605,7 +7605,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7923,7 +7923,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8240,7 +8240,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8525,7 +8525,7 @@
       "role": "indicatore_da_fonte_aperta",
       "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
       "editorial_absence_reason": null,
-      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
       "reference_periods": [
         "2024"
       ],
@@ -8534,32 +8534,33 @@
       "missing_count": 0,
       "missing_reasons": {},
       "declared_input_evidence": {
-        "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
-        "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+        "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
+        "manifest_sha256": "5651681d7e73d06b5b990c8c37446ba5af1adf71618cfa31f240e6235f896e54",
         "evidence_level": "technical_open_source_approved_unreviewed",
-        "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+        "input_location": "work/fonti/redditi-mef-20261222-165325/redditi_mef_per_comune.csv",
         "command": "epah fonti redditi-mef",
         "values_from": "colonne della tabella",
         "decision": {
           "decisione": "approvato",
-          "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+          "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
           "voci_approvate": [
             "reddito_medio",
-            "quota_reddito_pensione"
+            "quota_reddito_pensione",
+            "pensione_media"
           ],
           "atlante": true,
           "ruolo": "manutentore",
-          "data": "2026-12-14",
+          "data": "2026-12-22",
           "origine": "comando",
           "limiti_aperti": [
-            "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
             "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
-            "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+            "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+            "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
           ]
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8844,7 +8845,7 @@
       "role": "indicatore_da_fonte_aperta",
       "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
       "editorial_absence_reason": null,
-      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261214-154042",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
       "reference_periods": [
         "2024"
       ],
@@ -8853,32 +8854,33 @@
       "missing_count": 0,
       "missing_reasons": {},
       "declared_input_evidence": {
-        "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
-        "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+        "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
+        "manifest_sha256": "5651681d7e73d06b5b990c8c37446ba5af1adf71618cfa31f240e6235f896e54",
         "evidence_level": "technical_open_source_approved_unreviewed",
-        "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+        "input_location": "work/fonti/redditi-mef-20261222-165325/redditi_mef_per_comune.csv",
         "command": "epah fonti redditi-mef",
         "values_from": "colonne della tabella",
         "decision": {
           "decisione": "approvato",
-          "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+          "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
           "voci_approvate": [
             "reddito_medio",
-            "quota_reddito_pensione"
+            "quota_reddito_pensione",
+            "pensione_media"
           ],
           "atlante": true,
           "ruolo": "manutentore",
-          "data": "2026-12-14",
+          "data": "2026-12-22",
           "origine": "comando",
           "limiti_aperti": [
-            "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
             "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
-            "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+            "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+            "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
           ]
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9196,7 +9198,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9516,7 +9518,645 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2021",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
+    },
+    {
+      "indicator_id": "pensione_media",
+      "title": "Reddito medio da pensione",
+      "unit": "€ all'anno per pensionato",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti redditi-mef)",
+      "editorial_absence_reason": null,
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti redditi-mef · anteprima redditi-mef-20261222-165325",
+      "reference_periods": [
+        "2024"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
+        "manifest_sha256": "5651681d7e73d06b5b990c8c37446ba5af1adf71618cfa31f240e6235f896e54",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/redditi-mef-20261222-165325/redditi_mef_per_comune.csv",
+        "command": "epah fonti redditi-mef",
+        "values_from": "colonne della tabella",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
+          "voci_approvate": [
+            "reddito_medio",
+            "quota_reddito_pensione",
+            "pensione_media"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-22",
+          "origine": "comando",
+          "limiti_aperti": [
+            "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+            "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+            "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      },
+      "locally_verified_candidate_receipt": null,
+      "original_artifact": null,
+      "original_artifact_absence_reason": "not_inspected_by_ledger; consult declared input evidence",
+      "observations": [
+        {
+          "municipality_code": "001007",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001029",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001052",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001066",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001067",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001073",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001079",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001084",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001091",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001098",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001107",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001108",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001121",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001133",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001134",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001165",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001187",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001199",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001206",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001207",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001212",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001216",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001224",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001238",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001267",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001287",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        },
+        {
+          "municipality_code": "001288",
+          "reference_period": "2024",
+          "presence": "observed",
+          "missing_reason": null,
+          "numerator": null,
+          "denominator": null,
+          "universe": null,
+          "counts_absence_reason": "not_preserved_in_verified_input"
+        }
+      ]
+    },
+    {
+      "indicator_id": "fuori_centro",
+      "title": "Residenti fuori dai centri abitati",
+      "unit": "% dei residenti (censimento 2021)",
+      "role": "indicatore_da_fonte_aperta",
+      "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti localita)",
+      "editorial_absence_reason": null,
+      "source": "ISTAT, Basi territoriali 2021, sezioni di censimento Piemonte (R01_21.zip) · epah fonti localita · anteprima localita-20261222-165324",
+      "reference_periods": [
+        "2021"
+      ],
+      "evidence_status": "technical_open_source_approved_unreviewed",
+      "present_count": 27,
+      "missing_count": 0,
+      "missing_reasons": {},
+      "declared_input_evidence": {
+        "preview_sha256": "04cc7c5666a2f609b6be5b7ef39dcfc0fe7bf8fbbd5877abb12214457520653f",
+        "manifest_sha256": "f2576757b2c39779e882761e926089e010fa5e1a660aa522e7e742d5b1097f77",
+        "evidence_level": "technical_open_source_approved_unreviewed",
+        "input_location": "work/fonti/localita-20261222-165324/localita_per_comune.csv",
+        "command": "epah fonti localita",
+        "values_from": "colonne della tabella",
+        "decision": {
+          "decisione": "approvato",
+          "scelta": "quota di residenti in nuclei abitati, case sparse e località produttive, come contesto",
+          "voci_approvate": [
+            "fuori_centro"
+          ],
+          "atlante": true,
+          "ruolo": "manutentore",
+          "data": "2026-12-22",
+          "origine": "comando",
+          "limiti_aperti": [
+            "Censimento 2021, non aggiornato ogni anno.",
+            "Dice dove vivono i residenti, non se hanno difficoltà con l'energia.",
+            "Si sovrappone in parte a H27 (residenti oltre 1 km da una fermata)."
+          ]
+        },
+        "decision_fingerprint": "coincide",
+        "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9872,7 +10512,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "CIT01": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9897,7 +10537,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "CIT02": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9922,7 +10562,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "CIT03": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9947,7 +10587,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "ondate_calore": {
       "preview_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
@@ -9972,7 +10612,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "ATA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -9993,7 +10633,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "ADA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -10014,7 +10654,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "degurba": {
       "preview_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
@@ -10035,7 +10675,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "H28": {
       "preview_sha256": "5fa78582df276f2c169ba8dff2fb44c86642be9bf29f8d31bd891c35558b72ad",
@@ -10063,7 +10703,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "H12": {
       "preview_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737",
@@ -10089,7 +10729,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "H27": {
       "preview_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3",
@@ -10116,7 +10756,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "H32_1": {
       "preview_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0",
@@ -10142,63 +10782,65 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "reddito_medio": {
-      "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
-      "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+      "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
+      "manifest_sha256": "5651681d7e73d06b5b990c8c37446ba5af1adf71618cfa31f240e6235f896e54",
       "evidence_level": "technical_open_source_approved_unreviewed",
-      "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+      "input_location": "work/fonti/redditi-mef-20261222-165325/redditi_mef_per_comune.csv",
       "command": "epah fonti redditi-mef",
       "values_from": "colonne della tabella",
       "decision": {
         "decisione": "approvato",
-        "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+        "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
         "voci_approvate": [
           "reddito_medio",
-          "quota_reddito_pensione"
+          "quota_reddito_pensione",
+          "pensione_media"
         ],
         "atlante": true,
         "ruolo": "manutentore",
-        "data": "2026-12-14",
+        "data": "2026-12-22",
         "origine": "comando",
         "limiti_aperti": [
-          "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
           "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
-          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+          "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
         ]
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "quota_reddito_pensione": {
-      "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
-      "manifest_sha256": "3c6ed091e1d5259a19ece6f43a5e55b6f7a9351096c9147a6506832f3514d66f",
+      "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
+      "manifest_sha256": "5651681d7e73d06b5b990c8c37446ba5af1adf71618cfa31f240e6235f896e54",
       "evidence_level": "technical_open_source_approved_unreviewed",
-      "input_location": "work/fonti/redditi-mef-20261214-154042/redditi_mef_per_comune.csv",
+      "input_location": "work/fonti/redditi-mef-20261222-165325/redditi_mef_per_comune.csv",
       "command": "epah fonti redditi-mef",
       "values_from": "colonne della tabella",
       "decision": {
         "decisione": "approvato",
-        "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+        "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
         "voci_approvate": [
           "reddito_medio",
-          "quota_reddito_pensione"
+          "quota_reddito_pensione",
+          "pensione_media"
         ],
         "atlante": true,
         "ruolo": "manutentore",
-        "data": "2026-12-14",
+        "data": "2026-12-22",
         "origine": "comando",
         "limiti_aperti": [
-          "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
           "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
-          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+          "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
         ]
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "quota_80_piu": {
       "preview_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d",
@@ -10225,7 +10867,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     },
     "quota_affitto": {
       "preview_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6",
@@ -10254,7 +10896,63 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2"
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+    },
+    "pensione_media": {
+      "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
+      "manifest_sha256": "5651681d7e73d06b5b990c8c37446ba5af1adf71618cfa31f240e6235f896e54",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/redditi-mef-20261222-165325/redditi_mef_per_comune.csv",
+      "command": "epah fonti redditi-mef",
+      "values_from": "colonne della tabella",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
+        "voci_approvate": [
+          "reddito_medio",
+          "quota_reddito_pensione",
+          "pensione_media"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-22",
+        "origine": "comando",
+        "limiti_aperti": [
+          "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
+          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+          "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+    },
+    "fuori_centro": {
+      "preview_sha256": "04cc7c5666a2f609b6be5b7ef39dcfc0fe7bf8fbbd5877abb12214457520653f",
+      "manifest_sha256": "f2576757b2c39779e882761e926089e010fa5e1a660aa522e7e742d5b1097f77",
+      "evidence_level": "technical_open_source_approved_unreviewed",
+      "input_location": "work/fonti/localita-20261222-165324/localita_per_comune.csv",
+      "command": "epah fonti localita",
+      "values_from": "colonne della tabella",
+      "decision": {
+        "decisione": "approvato",
+        "scelta": "quota di residenti in nuclei abitati, case sparse e località produttive, come contesto",
+        "voci_approvate": [
+          "fuori_centro"
+        ],
+        "atlante": true,
+        "ruolo": "manutentore",
+        "data": "2026-12-22",
+        "origine": "comando",
+        "limiti_aperti": [
+          "Censimento 2021, non aggiornato ogni anno.",
+          "Dice dove vivono i residenti, non se hanno difficoltà con l'energia.",
+          "Si sovrappone in parte a H27 (residenti oltre 1 km da una fermata)."
+        ]
+      },
+      "decision_fingerprint": "coincide",
+      "decisions_register": "docs/v0_5_decisioni_indicatori.json",
+      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
     }
   },
   "limitations": [

@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 864,
+  "observations": 918,
   "municipalities": 27,
   "indicators": [
     {
@@ -257,6 +257,22 @@
     },
     {
       "indicator_id": "quota_affitto",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
+      ]
+    },
+    {
+      "indicator_id": "pensione_media",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
+      "indicator_id": "fuori_centro",
       "available": true,
       "municipalities": 27,
       "reference_periods": [

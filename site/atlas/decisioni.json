@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "11fa94134274cb87e411c28c3ce2fbc94536a588937fdef1d4c2c88de188bae2",
+  "registro_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b",
   "convalide": [
     {
       "ente": "Unione Montana Valli Orco e Soana",
@@ -447,6 +447,50 @@
       }
     },
     {
+      "indicatore": "localita",
+      "descrizione": "residenti fuori dai centri abitati: nuclei e case sparse (ISTAT, censimento 2021, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-22",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "quota di residenti in nuclei abitati, case sparse e località produttive, come contesto",
+        "voci_approvate": [
+          "fuori_centro"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Censimento 2021, non aggiornato ogni anno.",
+          "Dice dove vivono i residenti, non se hanno difficoltà con l'energia.",
+          "Si sovrappone in parte a H27 (residenti oltre 1 km da una fermata)."
+        ],
+        "dati_verificati": {
+          "cartella": "localita-20261222-170000",
+          "tabella_sha256": "04cc7c5666a2f609b6be5b7ef39dcfc0fe7bf8fbbd5877abb12214457520653f"
+        }
+      },
+      "anteprima": {
+        "cartella": "localita-20261222-165324",
+        "creata_utc": "2026-12-22T15:53:24+00:00",
+        "copertura": "27/27",
+        "tabella": "localita_per_comune.csv",
+        "tabella_sha256": "04cc7c5666a2f609b6be5b7ef39dcfc0fe7bf8fbbd5877abb12214457520653f"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20localita%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=quota%20di%20residenti%20in%20nuclei%20abitati%2C%20case%20sparse%20e%20localit%C3%A0%20produttive%2C%20come%20contesto&items=fuori_centro&limits=Censimento%202021%2C%20non%20aggiornato%20ogni%20anno.%0ADice%20dove%20vivono%20i%20residenti%2C%20non%20se%20hanno%20difficolt%C3%A0%20con%20l%27energia.%0ASi%20sovrappone%20in%20parte%20a%20H27%20%28residenti%20oltre%201%20km%20da%20una%20fermata%29.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20localita%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Censimento%202021%2C%20non%20aggiornato%20ogni%20anno.%0ADice%20dove%20vivono%20i%20residenti%2C%20non%20se%20hanno%20difficolt%C3%A0%20con%20l%27energia.%0ASi%20sovrappone%20in%20parte%20a%20H27%20%28residenti%20oltre%201%20km%20da%20una%20fermata%29.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20localita%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Censimento%202021%2C%20non%20aggiornato%20ogni%20anno.%0ADice%20dove%20vivono%20i%20residenti%2C%20non%20se%20hanno%20difficolt%C3%A0%20con%20l%27energia.%0ASi%20sovrappone%20in%20parte%20a%20H27%20%28residenti%20oltre%201%20km%20da%20una%20fermata%29."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva localita --da \"Nome Cognome\" --scelta 'quota di residenti in nuclei abitati, case sparse e località produttive, come contesto' --voci fuori_centro",
+        "sospendi": "uv run --locked epah decisioni sospendi localita --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi localita --da \"Nome Cognome\""
+      }
+    },
+    {
       "indicatore": "ondate-calore-freddo",
       "descrizione": "giorni di ondata di calore e di freddo per Comune (proiezioni Copernicus C3S, --file)",
       "comando_presente": true,
@@ -519,45 +563,46 @@
     },
     {
       "indicatore": "redditi-mef",
-      "descrizione": "reddito medio e quota da pensioni per Comune (MEF IRPEF, online)",
+      "descrizione": "reddito medio, quota da pensioni e pensione media per Comune (MEF IRPEF, online)",
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-14",
+        "data": "2026-12-22",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
         "origine": "comando",
-        "scelta": "reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)",
+        "scelta": "reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)",
         "voci_approvate": [
           "reddito_medio",
-          "quota_reddito_pensione"
+          "quota_reddito_pensione",
+          "pensione_media"
         ],
         "atlante": true,
         "limiti_aperti": [
-          "Nomi esatti delle colonne del file comunale MEF non ancora verificati su un file reale.",
           "Solo redditi dichiarati: esclusi i redditi sotto soglia e le pensioni esenti.",
-          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+."
+          "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
+          "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
         ],
         "dati_verificati": {
-          "cartella": "redditi-mef-20261214-154042",
-          "tabella_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c"
+          "cartella": "redditi-mef-20261222-170000",
+          "tabella_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6"
         }
       },
       "anteprima": {
-        "cartella": "redditi-mef-20261214-154042",
-        "creata_utc": "2026-12-14T14:40:42+00:00",
+        "cartella": "redditi-mef-20261222-165325",
+        "creata_utc": "2026-12-22T15:53:25+00:00",
         "copertura": "27/27",
         "tabella": "redditi_mef_per_comune.csv",
-        "tabella_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c"
+        "tabella_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6"
       },
       "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=reddito%20complessivo%20medio%20per%20contribuente%20%28verso%20lower%29%20e%20quota%20del%20reddito%20da%20pensioni%20%28contesto%29&items=reddito_medio%20quota_reddito_pensione&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Nomi%20esatti%20delle%20colonne%20del%20file%20comunale%20MEF%20non%20ancora%20verificati%20su%20un%20file%20reale.%0ASolo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B."
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=reddito%20complessivo%20medio%20per%20contribuente%20%28verso%20lower%29%2C%20quota%20del%20reddito%20da%20pensioni%20%28contesto%29%20e%20reddito%20medio%20da%20pensione%20%28verso%20lower%29&items=reddito_medio%20quota_reddito_pensione%20pensione_media&limits=Solo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.%0AImporti%20lordi%3B%20la%20pensione%20media%20non%20dice%20se%20la%20persona%20vive%20sola%20o%20ha%20altri%20redditi.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Solo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.%0AImporti%20lordi%3B%20la%20pensione%20media%20non%20dice%20se%20la%20persona%20vive%20sola%20o%20ha%20altri%20redditi.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20redditi-mef%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Solo%20redditi%20dichiarati%3A%20esclusi%20i%20redditi%20sotto%20soglia%20e%20le%20pensioni%20esenti.%0AIl%20reddito%20medio%20si%20sovrappone%20a%20income_vulnerability%3B%20la%20quota%20da%20pensioni%20alla%20quota%2065%2B.%0AImporti%20lordi%3B%20la%20pensione%20media%20non%20dice%20se%20la%20persona%20vive%20sola%20o%20ha%20altri%20redditi."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva redditi-mef --da \"Nome Cognome\" --scelta 'reddito complessivo medio per contribuente (verso lower) e quota del reddito da pensioni (contesto)' --voci reddito_medio quota_reddito_pensione",
+        "approva": "uv run --locked epah decisioni approva redditi-mef --da \"Nome Cognome\" --scelta 'reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)' --voci reddito_medio quota_reddito_pensione pensione_media",
         "sospendi": "uv run --locked epah decisioni sospendi redditi-mef --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi redditi-mef --da \"Nome Cognome\""
       }
@@ -864,6 +909,20 @@
       {
         "id": "quota_affitto",
         "name": "Famiglie in affitto (2021)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "pensione_media",
+        "name": "Reddito medio da pensione",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "fuori_centro",
+        "name": "Residenti fuori dai centri abitati",
         "available": true,
         "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"

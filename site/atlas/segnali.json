@@ -266,6 +266,17 @@
       "soglia": 16.063050026624992,
       "comuni_con_valore": 27,
       "conta_con": null
+    },
+    {
+      "id": "pensione_media",
+      "nome": "Reddito medio da pensione",
+      "origine": "fonte aperta: redditi-mef",
+      "unita": "€ all'anno per pensionato",
+      "verso": "lower",
+      "fonte_verso": "registro dei versi",
+      "soglia": 21191.37,
+      "comuni_con_valore": 27,
+      "conta_con": null
     }
   ],
   "esclusi": [
@@ -333,6 +344,12 @@
       "id": "quota_reddito_pensione",
       "nome": "Quota del reddito complessivo da pensioni",
       "origine": "fonte aperta: redditi-mef",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "fuori_centro",
+      "nome": "Residenti fuori dai centri abitati",
+      "origine": "fonte aperta: localita",
       "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
     }
   ],
@@ -425,10 +442,14 @@
         "quota_affitto": {
           "valore": 13.136027272727272,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 23176.82,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001029",
@@ -518,10 +539,14 @@
         "quota_affitto": {
           "valore": 19.164205821917808,
           "segnale": true
+        },
+        "pensione_media": {
+          "valore": 21870.68,
+          "segnale": false
         }
       },
       "segnali": 4,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001052",
@@ -611,10 +636,14 @@
         "quota_affitto": {
           "valore": 10.435722297297298,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 23058.21,
+          "segnale": false
         }
       },
       "segnali": 5,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001066",
@@ -705,10 +734,14 @@
         "quota_affitto": {
           "valore": 23.675316971338297,
           "segnale": true
+        },
+        "pensione_media": {
+          "valore": 23069.91,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001067",
@@ -799,10 +832,14 @@
         "quota_affitto": {
           "valore": 12.274315510204081,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 21180.12,
+          "segnale": true
         }
       },
-      "segnali": 8,
-      "con_dato": 20
+      "segnali": 9,
+      "con_dato": 21
     },
     {
       "codice": "001073",
@@ -892,10 +929,14 @@
         "quota_affitto": {
           "valore": 6.710147572815534,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 24330.35,
+          "segnale": false
         }
       },
       "segnali": 5,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001079",
@@ -985,10 +1026,14 @@
         "quota_affitto": {
           "valore": 17.169822123893805,
           "segnale": true
+        },
+        "pensione_media": {
+          "valore": 22611.94,
+          "segnale": false
         }
       },
       "segnali": 8,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001084",
@@ -1078,10 +1123,14 @@
         "quota_affitto": {
           "valore": 14.821593220338983,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 22581.61,
+          "segnale": false
         }
       },
       "segnali": 4,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001091",
@@ -1173,10 +1222,14 @@
           "valore": 17.690085987261146,
           "segnale": true,
           "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
+        },
+        "pensione_media": {
+          "valore": 23547.82,
+          "segnale": false
         }
       },
       "segnali": 6,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001098",
@@ -1266,10 +1319,14 @@
         "quota_affitto": {
           "valore": 22.380205238309355,
           "segnale": true
+        },
+        "pensione_media": {
+          "valore": 22951.52,
+          "segnale": false
         }
       },
       "segnali": 2,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001107",
@@ -1360,10 +1417,14 @@
           "valore": 13.14334925975774,
           "segnale": false,
           "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
+        },
+        "pensione_media": {
+          "valore": 23205.69,
+          "segnale": false
         }
       },
       "segnali": 2,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001108",
@@ -1453,10 +1514,14 @@
         "quota_affitto": {
           "valore": 9.868461486486487,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 18749.2,
+          "segnale": true
         }
       },
-      "segnali": 7,
-      "con_dato": 20
+      "segnali": 8,
+      "con_dato": 21
     },
     {
       "codice": "001121",
@@ -1551,10 +1616,15 @@
           "valore": 14.460577777777777,
           "segnale": false,
           "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
+        },
+        "pensione_media": {
+          "valore": 18575.44,
+          "segnale": true,
+          "avvertenza": "meno di 50 pensionati: valore instabile"
         }
       },
-      "segnali": 15,
-      "con_dato": 20
+      "segnali": 16,
+      "con_dato": 21
     },
     {
       "codice": "001133",
@@ -1644,10 +1714,14 @@
         "quota_affitto": {
           "valore": 10.692255172413793,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 23582.71,
+          "segnale": false
         }
       },
       "segnali": 2,
-      "con_dato": 18
+      "con_dato": 19
     },
     {
       "codice": "001134",
@@ -1737,10 +1811,14 @@
         "quota_affitto": {
           "valore": 11.197547928176794,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 22285.31,
+          "segnale": false
         }
       },
       "segnali": 2,
-      "con_dato": 18
+      "con_dato": 19
     },
     {
       "codice": "001165",
@@ -1832,10 +1910,15 @@
         "quota_affitto": {
           "valore": 8.075390909090908,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 21206.56,
+          "segnale": false,
+          "avvertenza": "meno di 50 pensionati: valore instabile"
         }
       },
       "segnali": 12,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001187",
@@ -1925,10 +2008,14 @@
         "quota_affitto": {
           "valore": 11.307784894259818,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 24079.76,
+          "segnale": false
         }
       },
       "segnali": 1,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001199",
@@ -2018,10 +2105,14 @@
         "quota_affitto": {
           "valore": 16.652346301188903,
           "segnale": true
+        },
+        "pensione_media": {
+          "valore": 22709.11,
+          "segnale": false
         }
       },
       "segnali": 1,
-      "con_dato": 17
+      "con_dato": 18
     },
     {
       "codice": "001206",
@@ -2111,10 +2202,14 @@
         "quota_affitto": {
           "valore": 11.480353693181819,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 21202.62,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001207",
@@ -2204,10 +2299,14 @@
         "quota_affitto": {
           "valore": 10.120044782608694,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 22811.24,
+          "segnale": false
         }
       },
       "segnali": 7,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001212",
@@ -2302,10 +2401,15 @@
           "valore": 9.127238636363636,
           "segnale": false,
           "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
+        },
+        "pensione_media": {
+          "valore": 18287.77,
+          "segnale": true,
+          "avvertenza": "meno di 50 pensionati: valore instabile"
         }
       },
-      "segnali": 12,
-      "con_dato": 19
+      "segnali": 13,
+      "con_dato": 20
     },
     {
       "codice": "001216",
@@ -2396,10 +2500,14 @@
         "quota_affitto": {
           "valore": 13.834176245551602,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 23704.25,
+          "segnale": false
         }
       },
       "segnali": 0,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001224",
@@ -2489,10 +2597,14 @@
         "quota_affitto": {
           "valore": 12.57685340909091,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 16845.38,
+          "segnale": true
         }
       },
-      "segnali": 13,
-      "con_dato": 20
+      "segnali": 14,
+      "con_dato": 21
     },
     {
       "codice": "001238",
@@ -2583,10 +2695,14 @@
           "valore": 14.259389349112425,
           "segnale": false,
           "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
+        },
+        "pensione_media": {
+          "valore": 22764.86,
+          "segnale": false
         }
       },
       "segnali": 1,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001267",
@@ -2676,10 +2792,14 @@
         "quota_affitto": {
           "valore": 14.200657387580302,
           "segnale": false
+        },
+        "pensione_media": {
+          "valore": 20963.71,
+          "segnale": true
         }
       },
-      "segnali": 3,
-      "con_dato": 20
+      "segnali": 4,
+      "con_dato": 21
     },
     {
       "codice": "001287",
@@ -2769,10 +2889,14 @@
         "quota_affitto": {
           "valore": 16.512563130173064,
           "segnale": true
+        },
+        "pensione_media": {
+          "valore": 23100.61,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 20
+      "con_dato": 21
     },
     {
       "codice": "001288",
@@ -2865,10 +2989,15 @@
           "valore": 15.613536923076923,
           "segnale": false,
           "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
+        },
+        "pensione_media": {
+          "valore": 16623.18,
+          "segnale": true,
+          "avvertenza": "meno di 50 pensionati: valore instabile"
         }
       },
-      "segnali": 11,
-      "con_dato": 20
+      "segnali": 12,
+      "con_dato": 21
     }
   ]
 }
