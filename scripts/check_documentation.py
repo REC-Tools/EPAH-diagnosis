@@ -1,4 +1,4 @@
-"""Offline checks for links and script references in current operational docs.
+"""Offline checks for links, script references and the declared software version.
 
 Only local Markdown destinations are checked; network URLs and heading anchors
 are intentionally outside scope. No project files are changed by this check.
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +39,7 @@ DOCUMENTS = (
     ROOT / "docs/v0_3_h03_nwioi_netcdf_extraction.md",
     *sorted((ROOT / "docs").glob("v0_4_*.md")),
     *sorted((ROOT / "docs").glob("v0_5_*.md")),
+    *sorted((ROOT / "docs").glob("v0_6_*.md")),
 )
 # Detect specific superseded release assertions in CURRENT documentation only.
 # Dated archive/review material is intentionally excluded from this check.
@@ -62,6 +64,25 @@ STALE_RELEASE_CLAIMS = (
 )
 
 
+# Pages whose sentences on the current software version must match pyproject.toml.
+VERSION_DOCUMENTS = CURRENT_STATUS_DOCUMENTS | {ROOT / "docs/v0_4_architecture.md"}
+SOFTWARE_VERSION = tomllib.loads(
+    (ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+# "software stabile è vX.Y.Z" and "Percorso corrente: software vX.Y.Z", bold or not.
+# Sentences about a past release ("la v0.2.0 è stata pubblicata") do not match.
+VERSION_CLAIMS = (
+    re.compile(r"\bsoftware\s+(?:stabile|corrente)\s+(?:è|e['’])\s+\**v(\d+\.\d+\.\d+)", re.I),
+    re.compile(r"\b(?:percorso|riferimento|stato)\s+corrente:\**\s+(?:software\s+)?\**"
+               r"v(\d+\.\d+\.\d+)", re.I),
+)
+
+
+def wrong_version_claims(contents: str, version: str) -> list[str]:
+    return [f"declares v{found} as the current software, pyproject.toml has v{version}"
+            for pattern in VERSION_CLAIMS for found in pattern.findall(contents)
+            if found != version]
+
+
 def stale_release_claims(contents: str) -> list[str]:
     return [f"outdated current-release assertion: {pattern.pattern}"
             for pattern in STALE_RELEASE_CLAIMS if pattern.search(contents)]
@@ -83,6 +104,9 @@ def problems_for_document(path: Path) -> list[str]:
     if path in CURRENT_STATUS_DOCUMENTS:
         errors.extend(f"{path.relative_to(ROOT)}: {message}"
                       for message in stale_release_claims(contents))
+    if path in VERSION_DOCUMENTS:
+        errors.extend(f"{path.relative_to(ROOT)}: {message}"
+                      for message in wrong_version_claims(contents, SOFTWARE_VERSION))
     for match in MARKDOWN_LINK.finditer(contents):
         dest = match.group(1).split()[0].split("#", 1)[0]
         if not dest or dest.startswith(("https://", "http://", "mailto:", "#")):
