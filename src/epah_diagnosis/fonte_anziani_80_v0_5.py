@@ -20,11 +20,11 @@ import http.client
 import io
 from pathlib import Path
 import re
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 import zipfile
 
 from . import fonti_output_v0_5 as out
+from .download import fetch
 from .istat_posas import POSAS_2026_URL, _detect_header, _pick_column
 
 HELP = "residenti con 80 anni e più per Comune (ISTAT POSAS, online)"
@@ -148,19 +148,8 @@ def preview_values(found: dict[str, dict], municipalities: dict[str, str], year:
 
 
 def download(url: str, *, timeout: int = 180, opener=urlopen, max_bytes: int = MAX_BYTES) -> bytes:
-    request = Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with opener(request, timeout=timeout) as response:
-            data = response.read(max_bytes + 1)
-    except HTTPError as exc:
-        raise RuntimeError(f"ISTAT HTTP {exc.code} per {url}") from exc
-    except (URLError, TimeoutError) as exc:
-        raise RuntimeError(f"Errore di rete verso ISTAT: {exc}") from exc
-    if len(data) > max_bytes:
-        raise RuntimeError(f"File oltre {max_bytes // (1024 * 1024)} MB: scaricamento interrotto")
-    if len(data) < 100:
-        raise RuntimeError(f"Risposta vuota da {url}")
-    return data
+    return fetch(url, source="ISTAT", headers={"User-Agent": USER_AGENT},
+                 max_bytes=max_bytes, timeout=timeout, opener=opener)
 
 
 def year_from_name(name: str) -> str | None:
@@ -213,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         manifest = run(out_dir, file=args.file, year=args.anno, url=args.url, timeout=args.timeout)
     except http.client.HTTPException as exc:
-        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica il file "
+        parser.exit(2, f"BLOCKED: download interrotto ({exc}): riprova, oppure scarica il file "
                        f"a mano da {PAGE} e usa --file\n")
     except (ValueError, OSError, RuntimeError, csv.Error, zipfile.BadZipFile) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")

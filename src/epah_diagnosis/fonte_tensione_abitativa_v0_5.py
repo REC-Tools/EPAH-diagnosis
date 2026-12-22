@@ -30,6 +30,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 from . import fonti_output_v0_5 as out
+from .download import read_all
 
 HELP = "Comuni ad alta tensione abitativa (CIPE 2003) e classi di disagio abitativo (DGR 2019), Regione Piemonte (online)"
 PREFIX = "tensione-abitativa"
@@ -307,14 +308,8 @@ def fetch(url: str, opener=urlopen, timeout: int = 60) -> bytes:
     if not url.startswith("https://"):
         raise Blocked(f"Indirizzo non https: {url}")
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    chunks, size = [], 0
     with opener(request, timeout=timeout) as response:
-        while chunk := response.read(1024 * 1024):
-            size += len(chunk)
-            if size > MAX_BYTES:
-                raise Blocked(f"{url}: file oltre {MAX_BYTES // (1024 * 1024)} MB, non è l'elenco atteso")
-            chunks.append(chunk)
-    return b"".join(chunks)
+        return read_all(response, url, MAX_BYTES)
 
 
 def resolve_urls(opener=urlopen, timeout: int = 60) -> dict[str, str]:
@@ -407,7 +402,7 @@ def main(argv: list[str] | None = None) -> int:
         manifest = build(out_dir, ata_file=args.file_ata, ada_file=args.file_ada,
                          ata_url=args.url_ata, ada_url=args.url_ada)
     except http.client.HTTPException as exc:
-        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica gli "
+        parser.exit(2, f"BLOCKED: download interrotto ({exc}): riprova, oppure scarica gli "
                        f"elenchi a mano da {PAGE_URL} e usa --file-ata / --file-ada\n")
     except (ValueError, OSError, csv.Error) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")

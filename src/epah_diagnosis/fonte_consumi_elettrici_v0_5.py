@@ -35,6 +35,7 @@ from urllib.request import Request, urlopen
 import zipfile
 
 from . import fonti_output_v0_5 as out
+from .download import save
 from .review_workflow_v0_4 import ROOT
 
 HELP = "consumo elettrico domestico medio provincia di Torino / Italia (ARERA, contesto) (online)"
@@ -352,30 +353,18 @@ def read_file(path: Path, acc: Accumulator, url: str | None = None) -> None:
 
 
 def download(url: str, target: Path, *, opener=urlopen, timeout: int = 300) -> Path:
-    """Stream ``url`` to ``target`` (kept as a cache), refusing anything above MAX_BYTES."""
-    if target.is_file() and target.stat().st_size > 0:
+    """Stream ``url`` to ``target`` (kept as a cache); a damaged cached file is downloaded again."""
+    if zipfile.is_zipfile(target):
         print(f"Già scaricato: {target}", flush=True)
         return target
+    if target.is_file():
+        print(f"File già scaricato ma guasto, lo riscarico: {target}", flush=True)
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".parziale")
     print(f"Scarico {url}", flush=True)
     request = Request(url, headers={"User-Agent": "EPAH-diagnosis/0.5"})
     with opener(request, timeout=timeout) as response:
-        declared = (getattr(response, "headers", None) or {}).get("Content-Length")
-        if declared and int(declared) > MAX_BYTES:
-            raise Blocked(f"{url}: file dichiarato di {int(declared)} byte, oltre il limite di {MAX_BYTES}")
-        size = 0
-        try:
-            with partial.open("wb") as stream:
-                for chunk in iter(lambda: response.read(1 << 20), b""):
-                    size += len(chunk)
-                    if size > MAX_BYTES:
-                        raise Blocked(f"{url}: scaricamento oltre {MAX_BYTES} byte, interrotto")
-                    stream.write(chunk)
-        except BaseException:
-            # Interrupted download (IncompleteRead, network error, Ctrl+C): no half file left behind.
-            partial.unlink(missing_ok=True)
-            raise
+        save(response, partial, url, MAX_BYTES)
     partial.replace(target)
     return target
 
@@ -511,7 +500,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         manifest = build(out_dir, files=args.file, year=args.anno)
     except http.client.HTTPException as exc:
-        parser.exit(2, f"BLOCKED: download interrotto ({type(exc).__name__}): riprova, oppure scarica gli ZIP "
+        parser.exit(2, f"BLOCKED: download interrotto ({exc}): riprova, oppure scarica gli ZIP "
                        f"a mano da {PAGE} e usa --file\n")
     except (Blocked, ValueError, OSError, zipfile.BadZipFile) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")

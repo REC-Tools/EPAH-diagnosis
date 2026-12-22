@@ -35,6 +35,7 @@ import zipfile
 from urllib.request import Request, urlopen
 
 from .directory_publication import staged_directory
+from .download import save
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -448,10 +449,8 @@ def _fill(out_dir: Path, *, stops_run, pages, archive, registry, assume_srs, ope
         archive = out_dir / "R01_21.zip"
         print("Download ISTAT basi territoriali 2021, sezioni Piemonte (può richiedere alcuni minuti)", flush=True)
         request = Request(SECTIONS_URL, headers={"User-Agent": "EPAH-diagnosis/0.5"})
-        with opener(request, timeout=timeout) as response, archive.open("wb") as stream:
-            shutil.copyfileobj(response, stream)
-        if archive.stat().st_size > MAX_ZIP_BYTES:
-            raise ValueError("ZIP ISTAT oltre il limite previsto")
+        with opener(request, timeout=timeout) as response:
+            save(response, archive, SECTIONS_URL, MAX_ZIP_BYTES)
         origin = SECTIONS_URL
     with tempfile.TemporaryDirectory() as scratch:
         shp = extract_shapefile(archive, Path(scratch))

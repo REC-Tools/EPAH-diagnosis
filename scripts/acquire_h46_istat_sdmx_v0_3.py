@@ -39,6 +39,10 @@ H50_DIMENSION_ORDER = (
 TARGET_YEAR = "2024"
 STATUS = "technical_draft_do_not_publish"
 ROOT = Path(__file__).resolve().parents[1]
+MAX_BYTES = 200 * 1024 * 1024
+sys.path.insert(0, str(ROOT / "src"))
+
+from epah_diagnosis.download import save  # noqa: E402
 
 
 def sha256(path: Path) -> str:
@@ -124,11 +128,11 @@ def parse_metadata(raw: bytes) -> tuple[list[str], dict[str, dict[str, str]]]:
 def fetch_one(url: str, target: Path, accept: str, timeout: int) -> None:
     req = Request(url, headers={"Accept": accept, "User-Agent": "EPAH-diagnosis-H46/0.3"})
     try:
-        with urlopen(req, timeout=timeout) as response, target.open("wb") as stream:
+        with urlopen(req, timeout=timeout) as response:
             status = response.getcode()
             if status != 200:
                 raise RuntimeError(f"Unexpected HTTP status {status} from {url}")
-            shutil.copyfileobj(response, stream)
+            save(response, target, url, MAX_BYTES)
     except HTTPError as exc:
         message = exc.read(500).decode("utf-8", errors="replace")
         raise RuntimeError(f"ISTAT HTTP {exc.code} at {url}: {message}") from exc

@@ -25,6 +25,7 @@ from openpyxl import load_workbook
 
 from .ape_fg_bridge_v0_5 import _prepare_module, install
 from .directory_publication import staged_directory
+from .download import save
 from .istat_section_source_review_v0_5 import _identifier
 from .review_workflow_v0_4 import ROOT
 
@@ -114,10 +115,8 @@ def _fill(out_dir: Path, *, archive: Path | None, workbook: Path | None, registr
             archive = out_dir / "Dati_regionali_2023.zip"
             print("Download ISTAT dati per sezione 2023 (ZIP regionale, può richiedere alcuni minuti)", flush=True)
             request = Request(ZIP_URL, headers={"User-Agent": "EPAH-diagnosis/0.5"})
-            with opener(request, timeout=timeout) as response, archive.open("wb") as stream:
-                shutil.copyfileobj(response, stream)
-            if archive.stat().st_size > MAX_ZIP_BYTES:
-                raise ValueError("ZIP ISTAT oltre il limite previsto")
+            with opener(request, timeout=timeout) as response:
+                save(response, archive, ZIP_URL, MAX_ZIP_BYTES)
             origin = ZIP_URL
         workbook = extract_piemonte(archive, out_dir)
     names = _registry(registry)
