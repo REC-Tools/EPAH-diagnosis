@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 from .review_workflow_v0_4 import ROOT
@@ -32,32 +33,77 @@ def _size(path: Path) -> int:
     return sum(p.stat().st_size for p in path.rglob("*") if p.is_file() and not p.is_symlink())
 
 
+def read_receipt(path: Path) -> dict:
+    """``run.json`` of a run; {} when missing, damaged or not an object."""
+    try:
+        receipt = json.loads((path / "run.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return receipt if isinstance(receipt, dict) else {}
+
+
+def is_synthetic(path: Path) -> bool:
+    """True when the atlas of the run declares made-up towns and values."""
+    for name in ("atlas_data.json", "atlas_manifest.json"):
+        try:
+            atlas = json.loads((path / "hub" / "atlas" / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(atlas, dict) and atlas.get("synthetic_fixture") is True:
+            return True
+    return False
+
+
+def _created(path: Path, receipt: dict) -> float:
+    """When the run started: its receipt, else the date in its name, else the file date."""
+    try:
+        return datetime.fromisoformat(receipt["created_at"]).timestamp()
+    except (KeyError, TypeError, ValueError, OSError, OverflowError):
+        pass
+    try:
+        return datetime.strptime(path.name[:15], "%Y%m%d-%H%M%S").timestamp()
+    except (ValueError, OSError, OverflowError):
+        pass
+    receipt_path = path / "run.json"
+    return (receipt_path if receipt_path.is_file() else path).stat().st_mtime
+
+
+def newest_first(base: Path) -> list[tuple[Path, dict]]:
+    """Runs in `base` with their receipts, by date and not by name; the trash is not a run."""
+    if not base.is_dir():
+        return []
+    runs = [(path, read_receipt(path)) for path in base.iterdir()
+            if path.is_dir() and path.name != TRASH and not path.is_symlink()]
+    return sorted(runs, key=lambda run: (_created(*run), run[0].name), reverse=True)
+
+
+def latest_successful(base: Path) -> Path | None:
+    """Most recent successful run on real data."""
+    return next((path for path, receipt in newest_first(base)
+                 if receipt.get("status") in SUCCESS and not is_synthetic(path)), None)
+
+
 def inventory(runs_dir: Path | None = None, *, root: Path = ROOT) -> list[dict]:
     """Read-only list of runs, newest first; the trash folder is not a run."""
     base = _runs_dir(runs_dir, root)
-    if not base.is_dir():
-        return []
     result = []
-    for path in sorted((p for p in base.iterdir() if p.is_dir() and p.name != TRASH
-                        and not p.is_symlink()), reverse=True):
-        try:
-            receipt = json.loads((path / "run.json").read_text(encoding="utf-8"))
-            status = receipt.get("status") if isinstance(receipt, dict) else None
-        except (OSError, ValueError):
-            receipt, status = {}, None
+    for path, receipt in newest_first(base):
+        status = receipt.get("status")
+        status = status if isinstance(status, str) else None
+        available, pending = (value if isinstance(value, list) else [] for value in (
+            receipt.get("indicators_available"), receipt.get("indicators_pending")))
         result.append({
             "name": path.name, "path": str(path), "status": status,
             "label": _LABEL.get(status, str(status)),
-            "failed_step": receipt.get("failed_step") if isinstance(receipt, dict) else None,
-            "indicators_available": len(receipt.get("indicators_available") or [])
-            if isinstance(receipt, dict) else 0,
-            "indicators_pending": len(receipt.get("indicators_pending") or [])
-            if isinstance(receipt, dict) else 0,
+            "failed_step": receipt.get("failed_step"),
+            "indicators_available": len(available),
+            "indicators_pending": len(pending),
+            "synthetic": is_synthetic(path),
             "hub": (path / "hub" / "index.html").is_file(),
             "comuni": (path / "comuni.html").is_file(),
             "bytes": _size(path),
         })
-    latest = next((r for r in result if r["status"] in SUCCESS), None)
+    latest = next((r for r in result if r["status"] in SUCCESS and not r["synthetic"]), None)
     for run in result:
         run["latest_successful"] = run is latest
     return result
@@ -95,6 +141,8 @@ def format_inventory(runs: list[dict], base: Path) -> str:
     lines = [f"RUN LOCALI in {base} (dalla più recente)", ""]
     for r in runs:
         extra = []
+        if r["synthetic"]:
+            extra.append("dati di prova")
         if r["status"] in SUCCESS:
             extra.append(f"{r['indicators_available']} indicatori")
             if r.get("indicators_pending"):

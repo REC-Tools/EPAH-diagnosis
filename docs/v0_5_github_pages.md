@@ -40,7 +40,8 @@ git push
 `epah sito prepara` sostituisce la cartella `site/` con l'ultima run riuscita,
 ricrea `comuni.html` con le anteprime delle fonti online di `work/fonti/`
 e la pagina `atlas/integrativi.html` ("Indicatori da fonti aperte") con gli indicatori approvati per l'atlante,
-toglie i percorsi del PC (`C:\Users\...`) e si ferma se trova file della
+toglie i percorsi del PC (`C:\Users\...`), rifiuta le run fallite o con dati di prova
+(anche se indicate con `--run-dir`) e si ferma se trova file della
 cartella `riservato/` o percorsi locali rimasti. Il push su `main` di file in
 `site/` avvia il workflow: dopo un paio di minuti il sito è su
 `https://rec-tools.github.io/EPAH-diagnosis/`.

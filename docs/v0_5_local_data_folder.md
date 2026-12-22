@@ -72,7 +72,8 @@ uv run --locked epah runs pulisci
 
 `elenco` mostra per ogni run stato, dimensione, indicatori presenti, se c'è
 `comuni.html` e, per quelle fallite, il passo in cui si sono fermate; segna
-l'ultima riuscita. Lo stato è una parola sola: «completa», «da completare» (con
+l'ultima riuscita (conta la data in cui è stata lanciata, non il nome della cartella; le run con
+dati di prova sono escluse). Lo stato è una parola sola: «completa», «da completare» (con
 accanto quanti indicatori sono in attesa di dati), «fallita», «in corso o
 interrotta», «illeggibile»; se manca `comuni.html` la riga indica il comando
 per crearlo. `pulisci` sposta **solo** le run fallite in

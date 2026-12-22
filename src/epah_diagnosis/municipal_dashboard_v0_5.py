@@ -140,24 +140,15 @@ def without_atlas_items(previews: dict | None, payload: dict) -> dict | None:
     return {**previews, "by_code": by_code, "sources": sources} if by_code else None
 
 
-_SUCCESS = ("technical_review_incomplete", "technical_review_ready")
-
-
 def run_targets(run_dir: Path | None = None, *, root: Path | None = None) -> tuple[Path, Path, Path]:
-    """Atlas, sheets and default page path for a run; latest successful one if omitted."""
+    """Atlas, sheets and default page path for a run; latest successful one on real data if omitted."""
+    from .local_runs_v0_5 import latest_successful
+
     root = root or Path(__file__).resolve().parents[2]
     if run_dir is None:
         runs = root / "work" / "runs"
-        candidates = sorted((p for p in runs.iterdir() if p.is_dir()), reverse=True) if runs.is_dir() else []
-        for candidate in candidates:
-            try:
-                status = json.loads((candidate / "run.json").read_text(encoding="utf-8")).get("status")
-            except (OSError, ValueError):
-                continue
-            if status in _SUCCESS:
-                run_dir = candidate
-                break
-        else:
+        run_dir = latest_successful(runs)
+        if run_dir is None:
             raise FileNotFoundError(
                 f"Nessuna run riuscita in {runs}. Lanciare prima "
                 "'epah outputs run --data-dir work/dati-reali --allow-incomplete'")
