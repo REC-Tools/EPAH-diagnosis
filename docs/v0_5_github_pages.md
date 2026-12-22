@@ -12,6 +12,7 @@ quando esiste la [pagina degli indicatori da fonti aperte](v0_5_atlante_integrat
 `atlas/decisioni.html` ([decisioni sugli indicatori](v0_5_decisioni_indicatori.md#dal-sito-pagina-decisioni))
 e "Segnali per il questionario" quando esiste la pagina `atlas/segnali.html`
 ([segnali per scegliere i Comuni del questionario](v0_5_segnali_questionario.md)).
+La preparazione si blocca se una pagina non ha la barra, o ne ha più di una.
 
 ## Impostazione (una volta)
 1. Su GitHub: Settings → Pages → **Build and deployment → Source: GitHub Actions**.

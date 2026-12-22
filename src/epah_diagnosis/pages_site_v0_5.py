@@ -20,6 +20,7 @@ import shutil
 import sys
 import tempfile
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 from .directory_publication import _rename_with_retry, publish_directory
@@ -55,9 +56,27 @@ def _banner(prefix: str, decisioni: bool = False, segnali: bool = False) -> str:
     )
 
 
+class _BannerCounter(HTMLParser):
+    """Count start tags with the bar id; comments, <style> and <script> are not tags."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.count = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.count += ("id", BANNER_ID) in attrs
+
+
+def _banner_count(text: str) -> int:
+    counter = _BannerCounter()
+    counter.feed(text)
+    counter.close()
+    return counter.count
+
+
 def _add_banner(path: Path, site: Path) -> None:
     text = path.read_text(encoding="utf-8")
-    if BANNER_ID in text:
+    if _banner_count(text) > 0:
         return
     depth = len(path.relative_to(site).parts) - 1
     banner = _banner("../" * depth, (site / "atlas" / "decisioni.html").is_file(),
@@ -189,6 +208,12 @@ def _check(site: Path) -> None:
         if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
             if LOCAL_PATH.search(path.read_text(encoding="utf-8", errors="replace")):
                 raise ValueError(f"Percorso locale rimasto in {path.relative_to(site)}; sito non preparato")
+        if path.is_file() and path.suffix.lower() == ".html":
+            count = _banner_count(path.read_text(encoding="utf-8", errors="replace"))
+            if count != 1:
+                raise ValueError(
+                    f"La pagina {path.relative_to(site).as_posix()} deve avere una sola barra BOZZA TECNICA "
+                    f"(trovate: {count}); sito non preparato")
         if path.is_file() and path.suffix.lower() in BINARY_SCAN_SUFFIXES and _binary_has_local_path(path):
             raise ValueError(
                 f"Percorso locale nel file {path.relative_to(site)} (per esempio nei metadati del PDF); "

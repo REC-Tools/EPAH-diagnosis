@@ -47,7 +47,11 @@ def test_prepare_publishes_the_signals_csv_linked_from_the_page(tmp_path):
     (run / "hub" / "atlas" / "atlas_data.json").write_text(json.dumps(snapshot), encoding="utf-8")
     out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
     page = (out / "atlas" / "segnali.html").read_text(encoding="utf-8")
-    assert 'href="segnali.csv"' in page and site.BANNER_ID in page
+    assert 'href="segnali.csv"' in page
+    # The print CSS names #epah-bozza: only the element itself counts as the bar.
+    assert site._banner_count(page) == 1
+    for html_page in out.rglob("*.html"):
+        assert site._banner_count(html_page.read_text(encoding="utf-8")) == 1, html_page
     raw = (out / "atlas" / "segnali.csv").read_bytes()
     assert raw.startswith(b"\xef\xbb\xbfcodice_istat;")  # BOM kept by the path rewriting
     assert str(tmp_path) not in raw.decode("utf-8-sig")
@@ -95,6 +99,66 @@ def test_hash_mismatch_leaves_prepared_site_intact(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Hash dei file preparati"):
         site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
     assert (out / "index.html").read_bytes() == before
+
+
+@pytest.mark.parametrize("mention", [
+    "<style>#epah-bozza { display: none }</style>",
+    "<style>/* <div id='epah-bozza'> */</style>",
+    "<script>const bar = '<div id=\"epah-bozza\"></div>';</script>",
+    '<!-- <div id="epah-bozza"></div> -->',
+])
+def test_bar_is_added_when_the_id_is_only_mentioned(tmp_path, mention):
+    page = tmp_path / "pagina.html"
+    page.write_text(f"<html><head>{mention}</head><BODY class=x><p>x</p></BODY></html>", encoding="utf-8")
+    assert site._banner_count(page.read_text(encoding="utf-8")) == 0
+    site._add_banner(page, tmp_path)
+    text = page.read_text(encoding="utf-8")
+    assert site._banner_count(text) == 1
+    assert f'<BODY class=x><div id="{site.BANNER_ID}"' in text
+
+
+@pytest.mark.parametrize("content", [
+    '<html><body><div id="epah-bozza">barra</div></body></html>',
+    "<html><body><DIV ID='epah-bozza'>barra</DIV></body></html>",
+])
+def test_existing_bar_is_not_duplicated(tmp_path, content):
+    page = tmp_path / "pagina.html"
+    page.write_text(content, encoding="utf-8")
+    site._add_banner(page, tmp_path)
+    assert page.read_text(encoding="utf-8") == content
+
+
+def test_bar_is_prepended_to_a_page_without_body(tmp_path):
+    page = tmp_path / "pagina.html"
+    page.write_text("<p>solo testo</p>", encoding="utf-8")
+    site._add_banner(page, tmp_path)
+    text = page.read_text(encoding="utf-8")
+    assert text.startswith(f'<div id="{site.BANNER_ID}"') and site._banner_count(text) == 1
+
+
+@pytest.mark.parametrize("content", [
+    "<html><head><style>#epah-bozza{}</style></head><body></body></html>",
+    '<html><body><div id="epah-bozza"></div><div id="epah-bozza"></div></body></html>',
+])
+def test_check_requires_exactly_one_bar_on_every_page(tmp_path, content):
+    (tmp_path / "atlas").mkdir()
+    (tmp_path / "index.html").write_text('<div id="epah-bozza"></div>', encoding="utf-8")
+    (tmp_path / "atlas" / "pagina.html").write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA") as error:
+        site._check(tmp_path)
+    assert "atlas/pagina.html" in str(error.value)
+
+
+@pytest.mark.parametrize("preview", [False, True])
+def test_missing_bar_blocks_and_leaves_prepared_site_intact(tmp_path, monkeypatch, preview):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    before = {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    monkeypatch.setattr(site, "_add_banner", lambda path, stage: None)
+    with pytest.raises(ValueError, match="barra BOZZA TECNICA"):
+        site.prepare(run, out, repo_root=tmp_path, fonti_dir=None, preview=preview)
+    assert {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()} == before
+    assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
 
 
 def _welcome_block(home: str) -> str:
