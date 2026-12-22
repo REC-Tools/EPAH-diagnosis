@@ -526,19 +526,18 @@ uv run --locked epah runs pulisci
 
 ### 9.1 Questionario famiglie
 
-Lo strumento scelto per il questionario è **EUSurvey**. Attenzione:
-`epah questionario controlla` oggi riconosce solo l'export di **Google Forms**; il
-supporto all'export EUSurvey non c'è ancora. Prima di elaborare un export EUSurvey,
-controllare lo stato in [questionario famiglie](v0_5_questionario.md) e chiedere al
-manutentore. Non adattare a mano i dati fuori da `riservato\`.
+Lo strumento scelto per il questionario è **KoboToolbox**, sul server UE. Passaggi e impostazioni
+sono in [questionario famiglie](v0_5_questionario.md). Salvare il CSV esportato in `riservato\`,
+senza modificarlo.
 
 ```powershell
-uv run --locked epah questionario modello
+uv run --locked epah questionario modulo --prova
 uv run --locked epah questionario controlla work\dati-reali\riservato\questionario\export.csv
 uv run --locked epah questionario aggrega work\dati-reali\riservato\questionario\export.csv
 ```
 
-- `modello` scrive il CSV vuoto e il codebook in `riservato\questionario\`.
+- `modulo` scrive il modulo da importare in KoboToolbox; `modello` il CSV vuoto e il codebook.
+  Tutti in `riservato\questionario\`.
 - `controlla` non modifica nulla; se risponde `BLOCKED`, correggere l'esportazione.
 - `aggrega` scrive solo conteggi, con le celle piccole soppresse, in
   `work\dati-reali\questionario-aggregato\`. Sono conteggi descrittivi, non stime di

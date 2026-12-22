@@ -40,7 +40,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah aggiorna [--con-fonti]           tutto in un comando: inventario, run, dashboard, site/
   epah dati init                       crea work/dati-reali/ (una volta)
   epah dati inventario                 fonti presenti, lacune e problemi
-  epah questionario modello           modello CSV e codebook in riservato/questionario/
+  epah questionario modulo --prova     modulo da importare in KoboToolbox ('modello': CSV vuoto e codebook)
   epah questionario controlla FILE     controlla l'esportazione del modulo; poi 'aggrega FILE'
   epah fonti istat-famiglie            famiglie per numero di componenti (ISTAT, online)
   epah fonti gas                       rete e consumo gas per Comune (Regione Piemonte, online)

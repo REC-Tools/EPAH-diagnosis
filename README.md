@@ -58,7 +58,7 @@ uv run --locked epah dashboard comuni
 
 Ogni run va in una cartella nuova con la data e le precedenti restano. `epah runs elenco` le mostra tutte.
 
-Per raccogliere in locale i dati di un questionario alle famiglie (modello, controllo, conteggi con soppressione delle celle piccole): `uv run --locked epah questionario modello` ([guida](docs/v0_5_questionario.md)). Strumento del questionario: **EUSurvey** (dati nell'UE), decisione del 10 dicembre 2026 al posto di Google Forms. Oggi `epah questionario controlla` riconosce ancora l'export di Google Forms; il supporto all'export EUSurvey è in preparazione.
+Per raccogliere in locale i dati di un questionario alle famiglie (modulo, controllo, conteggi con soppressione delle celle piccole): `uv run --locked epah questionario modulo --prova` ([guida](docs/v0_5_questionario.md)). Strumento del questionario: **KoboToolbox**, server UE, decisione del 22 dicembre 2026 al posto di EUSurvey, che dal 30 giugno 2026 non permette più agli utenti esterni alle istituzioni UE di creare indagini. `modulo` scrive il file da importare, `epah questionario controlla` ne legge l'export CSV.
 
 Per mettere online le dashboard (bozza tecnica) su GitHub Pages: `uv run --locked epah sito prepara`, poi commit e push della cartella `site/` ([istruzioni](docs/v0_5_github_pages.md)).
 
