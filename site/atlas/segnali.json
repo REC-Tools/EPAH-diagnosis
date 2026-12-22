@@ -6,7 +6,7 @@
   "no_ranking": true,
   "no_composite_score": true,
   "no_signal_count": false,
-  "conteggio_segnali": "L'ultima colonna conta i segnali di ogni Comune sugli indicatori con un dato, solo per tenere traccia: non è un punteggio, non ordina i Comuni (la tabella resta per codice ISTAT) e un conteggio basso con molti dati mancanti non vuol dire una situazione migliore.",
+  "conteggio_segnali": "L'ultima colonna conta i segnali di ogni Comune sugli indicatori con un dato, solo per tenere traccia: non è un punteggio, non ordina i Comuni (la tabella resta per codice ISTAT) e un conteggio basso con molti dati mancanti non vuol dire una situazione migliore. Due indicatori con valori identici in tutti i Comuni contano una volta sola.",
   "page": "segnali.html",
   "csv": "segnali.csv",
   "nota": "Strumento di lettura per scegliere i Comuni da cui partire con il questionario. I segnali non si pesano, non formano un punteggio e non formano una graduatoria: la scelta dei Comuni spetta all'Unione Montana. Gli indicatori descrivono il territorio, non misurano la povertà energetica delle famiglie.",
@@ -38,7 +38,8 @@
       "verso": "higher",
       "fonte_verso": "catalogo",
       "soglia": 33.275000000000006,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "income_vulnerability",
@@ -48,7 +49,8 @@
       "verso": "higher",
       "fonte_verso": "catalogo",
       "soglia": 31.985,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "old_building_stock",
@@ -58,7 +60,8 @@
       "verso": "higher",
       "fonte_verso": "catalogo",
       "soglia": 94.93,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "dea_accessibility",
@@ -68,7 +71,8 @@
       "verso": "higher",
       "fonte_verso": "catalogo",
       "soglia": 45.5,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "upper_secondary_accessibility",
@@ -78,7 +82,8 @@
       "verso": "higher",
       "fonte_verso": "catalogo",
       "soglia": 30.5,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "rail_accessibility",
@@ -88,7 +93,8 @@
       "verso": "higher",
       "fonte_verso": "catalogo",
       "soglia": 30.5,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": "upper_secondary_accessibility"
     },
     {
       "id": "H50",
@@ -98,7 +104,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 4.8,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "H46",
@@ -108,7 +115,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 7.959999999999999,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "H05",
@@ -118,7 +126,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 80.6,
-      "comuni_con_valore": 25
+      "comuni_con_valore": 25,
+      "conta_con": null
     },
     {
       "id": "APE_A",
@@ -128,7 +137,8 @@
       "verso": "lower",
       "fonte_verso": "registro dei versi",
       "soglia": 3.1963470319634704,
-      "comuni_con_valore": 25
+      "comuni_con_valore": 25,
+      "conta_con": null
     },
     {
       "id": "CIT01",
@@ -138,7 +148,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 85.50575657894737,
-      "comuni_con_valore": 26
+      "comuni_con_valore": 26,
+      "conta_con": null
     },
     {
       "id": "CIT02",
@@ -148,7 +159,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 12.555478502080444,
-      "comuni_con_valore": 26
+      "comuni_con_valore": 26,
+      "conta_con": null
     },
     {
       "id": "CIT03",
@@ -158,7 +170,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 39.640957446808514,
-      "comuni_con_valore": 26
+      "comuni_con_valore": 26,
+      "conta_con": null
     },
     {
       "id": "ondate_calore",
@@ -168,7 +181,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 13.909,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "ATA",
@@ -181,7 +195,8 @@
         "Sì (nell'elenco ATA)"
       ],
       "soglia": null,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "H28",
@@ -191,7 +206,8 @@
       "verso": "lower",
       "fonte_verso": "registro dei versi",
       "soglia": 0.57,
-      "comuni_con_valore": 26
+      "comuni_con_valore": 26,
+      "conta_con": null
     },
     {
       "id": "H12",
@@ -204,7 +220,8 @@
         "Comune non in gas"
       ],
       "soglia": null,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "H27",
@@ -214,7 +231,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 8.45,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "reddito_medio",
@@ -224,7 +242,8 @@
       "verso": "lower",
       "fonte_verso": "registro dei versi",
       "soglia": 22894.33,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "quota_80_piu",
@@ -234,7 +253,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 11.499521009823995,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     },
     {
       "id": "quota_affitto",
@@ -244,7 +264,8 @@
       "verso": "higher",
       "fonte_verso": "registro dei versi",
       "soglia": 16.063050026624992,
-      "comuni_con_valore": 27
+      "comuni_con_valore": 27,
+      "conta_con": null
     }
   ],
   "esclusi": [
@@ -370,7 +391,8 @@
         },
         "CIT03": {
           "valore": 38.56382978723404,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.536,
@@ -406,7 +428,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001029",
@@ -462,7 +484,8 @@
         },
         "CIT03": {
           "valore": 28.830645161290324,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 13.909,
@@ -498,7 +521,7 @@
         }
       },
       "segnali": 4,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001052",
@@ -554,7 +577,8 @@
         },
         "CIT03": {
           "valore": 12.676056338028168,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.536,
@@ -590,7 +614,7 @@
         }
       },
       "segnali": 5,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001066",
@@ -634,7 +658,8 @@
         },
         "APE_A": {
           "valore": 9.81516889738687,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "2 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
         "CIT01": {
           "valore": 20.28094820017559,
@@ -646,7 +671,8 @@
         },
         "CIT03": {
           "valore": 28.367944621938236,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 13.909,
@@ -682,7 +708,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001067",
@@ -726,7 +752,8 @@
         },
         "APE_A": {
           "valore": 6.2015503875969,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "1 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
         "CIT01": {
           "valore": 83.60655737704919,
@@ -738,7 +765,8 @@
         },
         "CIT03": {
           "valore": 13.77551020408163,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 13.909,
@@ -774,7 +802,7 @@
         }
       },
       "segnali": 8,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001073",
@@ -830,7 +858,8 @@
         },
         "CIT03": {
           "valore": 26.582278481012654,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 8.018,
@@ -865,8 +894,8 @@
           "segnale": false
         }
       },
-      "segnali": 7,
-      "con_dato": 21
+      "segnali": 6,
+      "con_dato": 20
     },
     {
       "codice": "001079",
@@ -922,7 +951,8 @@
         },
         "CIT03": {
           "valore": 38.139534883720934,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 13.909,
@@ -958,7 +988,7 @@
         }
       },
       "segnali": 8,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001084",
@@ -1014,7 +1044,8 @@
         },
         "CIT03": {
           "valore": 41.0,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 13.909,
@@ -1050,7 +1081,7 @@
         }
       },
       "segnali": 4,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001091",
@@ -1094,7 +1125,8 @@
         },
         "APE_A": {
           "valore": 7.894736842105263,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "1 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
         "CIT01": {
           "valore": 80.0,
@@ -1106,7 +1138,8 @@
         },
         "CIT03": {
           "valore": 27.27272727272727,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 13.909,
@@ -1138,11 +1171,12 @@
         },
         "quota_affitto": {
           "valore": 17.690085987261146,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
         }
       },
       "segnali": 6,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001098",
@@ -1198,7 +1232,8 @@
         },
         "CIT03": {
           "valore": 25.668330560177484,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.536,
@@ -1234,7 +1269,7 @@
         }
       },
       "segnali": 2,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001107",
@@ -1290,7 +1325,8 @@
         },
         "CIT03": {
           "valore": 31.763590391908973,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.795,
@@ -1322,11 +1358,12 @@
         },
         "quota_affitto": {
           "valore": 13.14334925975774,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
         }
       },
       "segnali": 2,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001108",
@@ -1382,7 +1419,8 @@
         },
         "CIT03": {
           "valore": 44.747899159663866,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 14.389,
@@ -1417,8 +1455,8 @@
           "segnale": false
         }
       },
-      "segnali": 8,
-      "con_dato": 21
+      "segnali": 7,
+      "con_dato": 20
     },
     {
       "codice": "001121",
@@ -1466,15 +1504,18 @@
         },
         "CIT01": {
           "valore": 66.66666666666666,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 20 gruppi: quota molto instabile."
         },
         "CIT02": {
           "valore": 33.33333333333333,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 20 gruppi: quota molto instabile."
         },
         "CIT03": {
           "valore": 100.0,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 20 gruppi."
         },
         "ondate_calore": {
           "valore": 14.389,
@@ -1498,19 +1539,22 @@
         },
         "reddito_medio": {
           "valore": 22213.5,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "meno di 100 contribuenti: valore instabile"
         },
         "quota_80_piu": {
           "valore": 15.909090909090908,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "meno di 100 residenti: la quota cambia molto con poche persone"
         },
         "quota_affitto": {
           "valore": 14.460577777777777,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
         }
       },
-      "segnali": 16,
-      "con_dato": 21
+      "segnali": 15,
+      "con_dato": 20
     },
     {
       "codice": "001133",
@@ -1566,7 +1610,8 @@
         },
         "CIT03": {
           "valore": 31.944444444444443,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.795,
@@ -1602,7 +1647,7 @@
         }
       },
       "segnali": 2,
-      "con_dato": 19
+      "con_dato": 18
     },
     {
       "codice": "001134",
@@ -1658,7 +1703,8 @@
         },
         "CIT03": {
           "valore": 21.88679245283019,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 9.471,
@@ -1694,7 +1740,7 @@
         }
       },
       "segnali": 2,
-      "con_dato": 19
+      "con_dato": 18
     },
     {
       "codice": "001165",
@@ -1750,7 +1796,8 @@
         },
         "CIT03": {
           "valore": 42.68292682926829,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 7.541,
@@ -1774,19 +1821,21 @@
         },
         "reddito_medio": {
           "valore": 21621.4,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "meno di 100 contribuenti: valore instabile"
         },
         "quota_80_piu": {
           "valore": 15.463917525773196,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "meno di 100 residenti: la quota cambia molto con poche persone"
         },
         "quota_affitto": {
           "valore": 8.075390909090908,
           "segnale": false
         }
       },
-      "segnali": 13,
-      "con_dato": 21
+      "segnali": 12,
+      "con_dato": 20
     },
     {
       "codice": "001187",
@@ -1842,7 +1891,8 @@
         },
         "CIT03": {
           "valore": 34.935064935064936,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.536,
@@ -1878,7 +1928,7 @@
         }
       },
       "segnali": 2,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001199",
@@ -1922,7 +1972,8 @@
         },
         "APE_A": {
           "valore": 4.317789291882556,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "3 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
         "CIT01": {
           "valore": null,
@@ -1970,7 +2021,7 @@
         }
       },
       "segnali": 1,
-      "con_dato": 18
+      "con_dato": 17
     },
     {
       "codice": "001206",
@@ -2026,7 +2077,8 @@
         },
         "CIT03": {
           "valore": 40.0,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.536,
@@ -2062,7 +2114,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001207",
@@ -2118,7 +2170,8 @@
         },
         "CIT03": {
           "valore": 44.84536082474227,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 10.681,
@@ -2154,7 +2207,7 @@
         }
       },
       "segnali": 7,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001212",
@@ -2202,15 +2255,18 @@
         },
         "CIT01": {
           "valore": 50.0,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 20 gruppi: quota molto instabile."
         },
         "CIT02": {
           "valore": 33.33333333333333,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 20 gruppi: quota molto instabile."
         },
         "CIT03": {
           "valore": 33.33333333333333,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 20 gruppi."
         },
         "ondate_calore": {
           "valore": 10.681,
@@ -2234,19 +2290,22 @@
         },
         "reddito_medio": {
           "valore": 17270.9,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "meno di 100 contribuenti: valore instabile"
         },
         "quota_80_piu": {
           "valore": 23.25581395348837,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "meno di 100 residenti: la quota cambia molto con poche persone"
         },
         "quota_affitto": {
           "valore": 9.127238636363636,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
         }
       },
-      "segnali": 13,
-      "con_dato": 20
+      "segnali": 12,
+      "con_dato": 19
     },
     {
       "codice": "001216",
@@ -2290,7 +2349,8 @@
         },
         "APE_A": {
           "valore": 6.58682634730539,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "4 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
         "CIT01": {
           "valore": 15.781487101669194,
@@ -2302,7 +2362,8 @@
         },
         "CIT03": {
           "valore": 23.204419889502763,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.795,
@@ -2338,7 +2399,7 @@
         }
       },
       "segnali": 0,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001224",
@@ -2394,7 +2455,8 @@
         },
         "CIT03": {
           "valore": 37.17948717948718,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.096,
@@ -2429,8 +2491,8 @@
           "segnale": false
         }
       },
-      "segnali": 13,
-      "con_dato": 21
+      "segnali": 12,
+      "con_dato": 20
     },
     {
       "codice": "001238",
@@ -2486,7 +2548,8 @@
         },
         "CIT03": {
           "valore": 29.92125984251969,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 12.536,
@@ -2518,11 +2581,12 @@
         },
         "quota_affitto": {
           "valore": 14.259389349112425,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
         }
       },
       "segnali": 1,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001267",
@@ -2578,7 +2642,8 @@
         },
         "CIT03": {
           "valore": 17.911877394636015,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 10.681,
@@ -2614,7 +2679,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001287",
@@ -2670,7 +2735,8 @@
         },
         "CIT03": {
           "valore": 22.196598443355434,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 13.909,
@@ -2706,7 +2772,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 20
     },
     {
       "codice": "001288",
@@ -2762,7 +2828,8 @@
         },
         "CIT03": {
           "valore": 40.44117647058824,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Classe di installazione a cavallo dei 20 anni: valore minimo."
         },
         "ondate_calore": {
           "valore": 9.842,
@@ -2786,19 +2853,22 @@
         },
         "reddito_medio": {
           "valore": 33400.02,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "meno di 100 contribuenti: valore instabile"
         },
         "quota_80_piu": {
           "valore": 13.636363636363635,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "meno di 100 residenti: la quota cambia molto con poche persone"
         },
         "quota_affitto": {
           "valore": 15.613536923076923,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
         }
       },
-      "segnali": 12,
-      "con_dato": 21
+      "segnali": 11,
+      "con_dato": 20
     }
   ]
 }

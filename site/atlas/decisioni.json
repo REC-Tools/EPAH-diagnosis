@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144",
+  "registro_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e",
   "convalide": [
     {
       "ente": "Unione Montana Valli Orco e Soana",
@@ -165,7 +165,7 @@
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-14",
+        "data": "2026-12-22",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
         "origine": "comando",
@@ -179,16 +179,16 @@
           "Con meno di 100 famiglie la percentuale è fragile."
         ],
         "dati_verificati": {
-          "cartella": "istat-famiglie-20261214-154029",
-          "tabella_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9"
+          "cartella": "istat-famiglie-20261222-153259",
+          "tabella_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0"
         }
       },
       "anteprima": {
-        "cartella": "istat-famiglie-20261214-154029",
+        "cartella": "istat-famiglie-20261222-153259",
         "creata_utc": null,
         "copertura": "27/27",
         "tabella": "famiglie_per_comune.csv",
-        "tabella_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9"
+        "tabella_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0"
       },
       "impronta": "uguale",
       "modulo_github": {
@@ -581,8 +581,8 @@
         }
       },
       "anteprima": {
-        "cartella": "tensione-abitativa-20261207-151626",
-        "creata_utc": "2026-12-07T14:16:32+00:00",
+        "cartella": "tensione-abitativa-20261222-153313",
+        "creata_utc": "2026-12-22T14:33:22+00:00",
         "copertura": "27/27",
         "tabella": "tensione_abitativa_per_comune.csv",
         "tabella_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534"

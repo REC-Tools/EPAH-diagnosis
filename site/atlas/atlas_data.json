@@ -551,7 +551,7 @@
       "unit": "categoria",
       "family": "Abitazione",
       "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classificazione amministrativa regionale: descrive in parte l'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), perché nei Comuni ATA valgono regole specifiche su canone concordato e agevolazioni; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
-      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261222-153313",
       "available": true,
       "count": 27,
       "years": [
@@ -581,7 +581,7 @@
       "unit": "categoria",
       "family": "Abitazione",
       "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classe come scritta nella fonte regionale: descrive il contesto abitativo legato all'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), non lo misura; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
-      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261222-153313",
       "available": true,
       "count": 27,
       "years": [
@@ -727,12 +727,12 @@
       "name": "Famiglie di una sola persona",
       "unit": "% delle famiglie",
       "family": "Demografia",
-      "description": "Indicatore da fonte aperta (epah fonti istat-famiglie), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: solo famiglie di una persona, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Non indica l'età: non sono necessariamente anziani soli.",
-      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261214-154029",
+      "description": "Indicatore da fonte aperta (epah fonti istat-famiglie), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: solo famiglie di una persona, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Non indica l'età: non sono necessariamente anziani soli.",
+      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261222-153259",
       "available": true,
       "count": 27,
       "years": [
-        "2024"
+        "2025"
       ],
       "evidence": "technical_open_source_approved_unreviewed",
       "origin": "fonte_aperta",
@@ -993,9 +993,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 61.9,
-          "year": "2024",
-          "detail": "96 su 155 famiglie",
+          "value": 63.2,
+          "year": "2025",
+          "detail": "98 su 155 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -1155,9 +1155,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 47.1,
-          "year": "2024",
-          "detail": "139 su 295 famiglie",
+          "value": 48.3,
+          "year": "2025",
+          "detail": "145 su 300 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -1317,9 +1317,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 48.6,
-          "year": "2024",
-          "detail": "67 su 138 famiglie",
+          "value": 48.9,
+          "year": "2025",
+          "detail": "68 su 139 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -1480,9 +1480,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 38.6,
-          "year": "2024",
-          "detail": "1741 su 4515 famiglie",
+          "value": 38.7,
+          "year": "2025",
+          "detail": "1750 su 4525 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -1644,9 +1644,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 60.0,
-          "year": "2024",
-          "detail": "150 su 250 famiglie",
+          "value": 59.7,
+          "year": "2025",
+          "detail": "154 su 258 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -1806,9 +1806,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 66.0,
-          "year": "2024",
-          "detail": "64 su 97 famiglie",
+          "value": 70.2,
+          "year": "2025",
+          "detail": "66 su 94 famiglie",
           "note": "Meno di 100 famiglie: percentuale fragile. Non indica l'età: non sono necessariamente anziani soli.",
           "flag": true
         },
@@ -1969,9 +1969,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 48.2,
-          "year": "2024",
-          "detail": "55 su 114 famiglie",
+          "value": 42.0,
+          "year": "2025",
+          "detail": "47 su 112 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -2131,9 +2131,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 50.0,
-          "year": "2024",
-          "detail": "58 su 116 famiglie",
+          "value": 54.2,
+          "year": "2025",
+          "detail": "65 su 120 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -2295,9 +2295,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 45.1,
-          "year": "2024",
-          "detail": "74 su 164 famiglie",
+          "value": 43.8,
+          "year": "2025",
+          "detail": "74 su 169 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -2458,9 +2458,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 42.3,
-          "year": "2024",
-          "detail": "1909 su 4508 famiglie",
+          "value": 43.1,
+          "year": "2025",
+          "detail": "1959 su 4540 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -2619,9 +2619,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 39.1,
-          "year": "2024",
-          "detail": "576 su 1475 famiglie",
+          "value": 39.6,
+          "year": "2025",
+          "detail": "581 su 1466 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -2783,9 +2783,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 54.1,
-          "year": "2024",
-          "detail": "79 su 146 famiglie",
+          "value": 53.4,
+          "year": "2025",
+          "detail": "78 su 146 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -2949,9 +2949,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 65.5,
-          "year": "2024",
-          "detail": "19 su 29 famiglie",
+          "value": 70.0,
+          "year": "2025",
+          "detail": "21 su 30 famiglie",
           "note": "Meno di 100 famiglie: percentuale fragile. Non indica l'età: non sono necessariamente anziani soli.",
           "flag": true
         },
@@ -3107,9 +3107,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 46.4,
-          "year": "2024",
-          "detail": "111 su 239 famiglie",
+          "value": 45.3,
+          "year": "2025",
+          "detail": "110 su 243 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -3256,9 +3256,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 51.2,
-          "year": "2024",
-          "detail": "361 su 705 famiglie",
+          "value": 52.5,
+          "year": "2025",
+          "detail": "376 su 716 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -3418,9 +3418,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 72.6,
-          "year": "2024",
-          "detail": "53 su 73 famiglie",
+          "value": 74.0,
+          "year": "2025",
+          "detail": "54 su 73 famiglie",
           "note": "Meno di 100 famiglie: percentuale fragile. Non indica l'età: non sono necessariamente anziani soli.",
           "flag": true
         },
@@ -3586,9 +3586,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 33.2,
-          "year": "2024",
-          "detail": "109 su 328 famiglie",
+          "value": 34.0,
+          "year": "2025",
+          "detail": "113 su 332 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -3732,9 +3732,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 44.6,
-          "year": "2024",
-          "detail": "676 su 1514 famiglie",
+          "value": 44.1,
+          "year": "2025",
+          "detail": "667 su 1513 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -3893,9 +3893,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 40.4,
-          "year": "2024",
-          "detail": "137 su 339 famiglie",
+          "value": 40.7,
+          "year": "2025",
+          "detail": "138 su 339 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -4055,9 +4055,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 46.3,
-          "year": "2024",
-          "detail": "107 su 231 famiglie",
+          "value": 45.8,
+          "year": "2025",
+          "detail": "104 su 227 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -4215,9 +4215,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 90.5,
-          "year": "2024",
-          "detail": "38 su 42 famiglie",
+          "value": 89.7,
+          "year": "2025",
+          "detail": "35 su 39 famiglie",
           "note": "Meno di 100 famiglie: percentuale fragile. Non indica l'età: non sono necessariamente anziani soli.",
           "flag": true
         },
@@ -4387,9 +4387,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 35.3,
-          "year": "2024",
-          "detail": "398 su 1126 famiglie",
+          "value": 35.4,
+          "year": "2025",
+          "detail": "392 su 1107 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -4549,9 +4549,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 66.3,
-          "year": "2024",
-          "detail": "112 su 169 famiglie",
+          "value": 68.0,
+          "year": "2025",
+          "detail": "119 su 175 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -4710,9 +4710,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 35.5,
-          "year": "2024",
-          "detail": "60 su 169 famiglie",
+          "value": 35.7,
+          "year": "2025",
+          "detail": "60 su 168 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -4873,9 +4873,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 46.7,
-          "year": "2024",
-          "detail": "213 su 456 famiglie",
+          "value": 45.6,
+          "year": "2025",
+          "detail": "206 su 452 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -5034,9 +5034,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 36.1,
-          "year": "2024",
-          "detail": "481 su 1334 famiglie",
+          "value": 36.8,
+          "year": "2025",
+          "detail": "493 su 1339 famiglie",
           "note": "Non indica l'età: non sono necessariamente anziani soli."
         },
         "reddito_medio": {
@@ -5196,9 +5196,9 @@
           "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "H32_1": {
-          "value": 76.2,
-          "year": "2024",
-          "detail": "48 su 63 famiglie",
+          "value": 73.0,
+          "year": "2025",
+          "detail": "46 su 63 famiglie",
           "note": "Meno di 100 famiglie: percentuale fragile. Non indica l'età: non sono necessariamente anziani soli.",
           "flag": true
         },
@@ -5277,14 +5277,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5293,14 +5291,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5309,14 +5305,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5325,14 +5319,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5341,14 +5333,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5357,14 +5347,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5373,14 +5361,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5389,14 +5375,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5405,14 +5389,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5421,14 +5403,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5437,14 +5417,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5453,14 +5431,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5469,14 +5445,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5485,14 +5459,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5501,14 +5473,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5517,14 +5487,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5533,14 +5501,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5549,14 +5515,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5565,14 +5529,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5581,14 +5543,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5597,14 +5557,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5613,14 +5571,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5629,14 +5585,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5645,14 +5599,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5661,14 +5613,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5677,14 +5627,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5693,14 +5641,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5709,14 +5655,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5725,14 +5669,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5741,14 +5683,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5757,14 +5697,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       },
@@ -5773,14 +5711,12 @@
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ],
         "svg": [
           "001134",
           "001073",
           "001224",
-          "001165",
           "001288"
         ]
       }
@@ -7022,7 +6958,7 @@
         ],
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
-        "median_unweighted_descriptive": 47.1,
+        "median_unweighted_descriptive": 45.8,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

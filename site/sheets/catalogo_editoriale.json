@@ -494,7 +494,7 @@
       "unit": "categoria",
       "family": "Abitazione",
       "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classificazione amministrativa regionale: descrive in parte l'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), perché nei Comuni ATA valgono regole specifiche su canone concordato e agevolazioni; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
-      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261222-153313",
       "available": true,
       "years": [
         "2003"
@@ -517,7 +517,7 @@
       "unit": "categoria",
       "family": "Abitazione",
       "description": "Indicatore da fonte aperta (epah fonti tensione-abitativa), approvato per l'atlante dal manutentore il 2026-12-07. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Classe come scritta nella fonte regionale: descrive il contesto abitativo legato all'indicatore EPAH \"Existing rent regulation\" (Handbook 1, tab. 5), non lo misura; non misura la povertà energetica né il livello degli affitti. Livello comunale. Verificare se l'elenco è stato aggiornato dopo l'atto.",
-      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261222-153313",
       "available": true,
       "years": [
         "2019"
@@ -631,11 +631,11 @@
       "name": "Famiglie di una sola persona",
       "unit": "% delle famiglie",
       "family": "Demografia",
-      "description": "Indicatore da fonte aperta (epah fonti istat-famiglie), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: solo famiglie di una persona, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Non indica l'età: non sono necessariamente anziani soli.",
-      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261214-154029",
+      "description": "Indicatore da fonte aperta (epah fonti istat-famiglie), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: solo famiglie di una persona, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Non indica l'età: non sono necessariamente anziani soli.",
+      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261222-153259",
       "available": true,
       "years": [
-        "2024"
+        "2025"
       ],
       "editorial": {
         "role": "indicatore_da_fonte_aperta",

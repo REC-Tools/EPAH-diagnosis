@@ -3,7 +3,7 @@
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
-  "atlas_data_sha256": "77fcbda3e73611ce016b177c91965e4f710909b4d7a202c4ef60cba22bd99e4a",
+  "atlas_data_sha256": "9be71ffd0187e0d2bfcea6ec278964431910a309db23ed7cfc7419c962f2cf03",
   "municipalities": 27,
   "indicator_slots": 32,
   "indicators": [
@@ -4771,7 +4771,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5089,7 +5089,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5407,7 +5407,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5725,7 +5725,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6041,7 +6041,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6326,7 +6326,7 @@
       "role": "indicatore_da_fonte_aperta",
       "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti tensione-abitativa)",
       "editorial_absence_reason": null,
-      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261222-153313",
       "reference_periods": [
         "2003"
       ],
@@ -6336,9 +6336,9 @@
       "missing_reasons": {},
       "declared_input_evidence": {
         "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
-        "manifest_sha256": "11897160e25403ad3bffeeb888c152f828580d29952f7134ec27458d601807fc",
+        "manifest_sha256": "2928b339057ae651c389c549d0da75fb048c8c68d0415be3900907d267c80e39",
         "evidence_level": "technical_open_source_approved_unreviewed",
-        "input_location": "work/fonti/tensione-abitativa-20261207-151626/tensione_abitativa_per_comune.csv",
+        "input_location": "work/fonti/tensione-abitativa-20261222-153313/tensione_abitativa_per_comune.csv",
         "command": "epah fonti tensione-abitativa",
         "values_from": "colonne della tabella",
         "decision": {
@@ -6353,7 +6353,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6638,7 +6638,7 @@
       "role": "indicatore_da_fonte_aperta",
       "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti tensione-abitativa)",
       "editorial_absence_reason": null,
-      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261207-151626",
+      "source": "Regione Piemonte, Classificazione dei comuni piemontesi - edilizia sociale (elenchi ATA e ADA) · epah fonti tensione-abitativa · anteprima tensione-abitativa-20261222-153313",
       "reference_periods": [
         "2019"
       ],
@@ -6648,9 +6648,9 @@
       "missing_reasons": {},
       "declared_input_evidence": {
         "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
-        "manifest_sha256": "11897160e25403ad3bffeeb888c152f828580d29952f7134ec27458d601807fc",
+        "manifest_sha256": "2928b339057ae651c389c549d0da75fb048c8c68d0415be3900907d267c80e39",
         "evidence_level": "technical_open_source_approved_unreviewed",
-        "input_location": "work/fonti/tensione-abitativa-20261207-151626/tensione_abitativa_per_comune.csv",
+        "input_location": "work/fonti/tensione-abitativa-20261222-153313/tensione_abitativa_per_comune.csv",
         "command": "epah fonti tensione-abitativa",
         "values_from": "valore mostrato",
         "decision": {
@@ -6665,7 +6665,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6977,7 +6977,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7297,7 +7297,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7614,7 +7614,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7932,7 +7932,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8217,19 +8217,19 @@
       "role": "indicatore_da_fonte_aperta",
       "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti istat-famiglie)",
       "editorial_absence_reason": null,
-      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261214-154029",
+      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261222-153259",
       "reference_periods": [
-        "2024"
+        "2025"
       ],
       "evidence_status": "technical_open_source_approved_unreviewed",
       "present_count": 27,
       "missing_count": 0,
       "missing_reasons": {},
       "declared_input_evidence": {
-        "preview_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9",
-        "manifest_sha256": "d94c54e05e671d51b096c7b682a46fe896793d3f6bbc551a7e6ee52f811da72a",
+        "preview_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0",
+        "manifest_sha256": "a4d9882c8b3210cea8ba86cf0406106391c5bc0469cc6c279f8f42a004ccfa95",
         "evidence_level": "technical_open_source_approved_unreviewed",
-        "input_location": "work/fonti/istat-famiglie-20261214-154029/famiglie_per_comune.csv",
+        "input_location": "work/fonti/istat-famiglie-20261222-153259/famiglie_per_comune.csv",
         "command": "epah fonti istat-famiglie",
         "values_from": "valore mostrato",
         "decision": {
@@ -8240,7 +8240,7 @@
           ],
           "atlante": true,
           "ruolo": "manutentore",
-          "data": "2026-12-14",
+          "data": "2026-12-22",
           "origine": "comando",
           "limiti_aperti": [
             "Non indica l'età: non sono necessariamente anziani soli.",
@@ -8249,7 +8249,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8257,7 +8257,7 @@
       "observations": [
         {
           "municipality_code": "001007",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8267,7 +8267,7 @@
         },
         {
           "municipality_code": "001029",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8277,7 +8277,7 @@
         },
         {
           "municipality_code": "001052",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8287,7 +8287,7 @@
         },
         {
           "municipality_code": "001066",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8297,7 +8297,7 @@
         },
         {
           "municipality_code": "001067",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8307,7 +8307,7 @@
         },
         {
           "municipality_code": "001073",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8317,7 +8317,7 @@
         },
         {
           "municipality_code": "001079",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8327,7 +8327,7 @@
         },
         {
           "municipality_code": "001084",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8337,7 +8337,7 @@
         },
         {
           "municipality_code": "001091",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8347,7 +8347,7 @@
         },
         {
           "municipality_code": "001098",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8357,7 +8357,7 @@
         },
         {
           "municipality_code": "001107",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8367,7 +8367,7 @@
         },
         {
           "municipality_code": "001108",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8377,7 +8377,7 @@
         },
         {
           "municipality_code": "001121",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8387,7 +8387,7 @@
         },
         {
           "municipality_code": "001133",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8397,7 +8397,7 @@
         },
         {
           "municipality_code": "001134",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8407,7 +8407,7 @@
         },
         {
           "municipality_code": "001165",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8417,7 +8417,7 @@
         },
         {
           "municipality_code": "001187",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8427,7 +8427,7 @@
         },
         {
           "municipality_code": "001199",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8437,7 +8437,7 @@
         },
         {
           "municipality_code": "001206",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8447,7 +8447,7 @@
         },
         {
           "municipality_code": "001207",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8457,7 +8457,7 @@
         },
         {
           "municipality_code": "001212",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8467,7 +8467,7 @@
         },
         {
           "municipality_code": "001216",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8477,7 +8477,7 @@
         },
         {
           "municipality_code": "001224",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8487,7 +8487,7 @@
         },
         {
           "municipality_code": "001238",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8497,7 +8497,7 @@
         },
         {
           "municipality_code": "001267",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8507,7 +8507,7 @@
         },
         {
           "municipality_code": "001287",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8517,7 +8517,7 @@
         },
         {
           "municipality_code": "001288",
-          "reference_period": "2024",
+          "reference_period": "2025",
           "presence": "observed",
           "missing_reason": null,
           "numerator": null,
@@ -8568,7 +8568,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8887,7 +8887,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9205,7 +9205,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9525,7 +9525,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+        "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9881,7 +9881,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "CIT01": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9906,7 +9906,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "CIT02": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9931,7 +9931,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "CIT03": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -9956,7 +9956,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "ondate_calore": {
       "preview_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
@@ -9981,13 +9981,13 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "ATA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
-      "manifest_sha256": "11897160e25403ad3bffeeb888c152f828580d29952f7134ec27458d601807fc",
+      "manifest_sha256": "2928b339057ae651c389c549d0da75fb048c8c68d0415be3900907d267c80e39",
       "evidence_level": "technical_open_source_approved_unreviewed",
-      "input_location": "work/fonti/tensione-abitativa-20261207-151626/tensione_abitativa_per_comune.csv",
+      "input_location": "work/fonti/tensione-abitativa-20261222-153313/tensione_abitativa_per_comune.csv",
       "command": "epah fonti tensione-abitativa",
       "values_from": "colonne della tabella",
       "decision": {
@@ -10002,13 +10002,13 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "ADA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
-      "manifest_sha256": "11897160e25403ad3bffeeb888c152f828580d29952f7134ec27458d601807fc",
+      "manifest_sha256": "2928b339057ae651c389c549d0da75fb048c8c68d0415be3900907d267c80e39",
       "evidence_level": "technical_open_source_approved_unreviewed",
-      "input_location": "work/fonti/tensione-abitativa-20261207-151626/tensione_abitativa_per_comune.csv",
+      "input_location": "work/fonti/tensione-abitativa-20261222-153313/tensione_abitativa_per_comune.csv",
       "command": "epah fonti tensione-abitativa",
       "values_from": "valore mostrato",
       "decision": {
@@ -10023,7 +10023,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "degurba": {
       "preview_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
@@ -10044,7 +10044,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "H28": {
       "preview_sha256": "ad486760efbd9f6e5480085d122f9db607c52ca6d92fe3e08c9780ee0830d691",
@@ -10071,7 +10071,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "H12": {
       "preview_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737",
@@ -10097,7 +10097,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "H27": {
       "preview_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3",
@@ -10124,13 +10124,13 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "H32_1": {
-      "preview_sha256": "46f35a0e72066cb5f6f053d5ad051483d617c00ad1e1025304fa616c1cf12cb9",
-      "manifest_sha256": "d94c54e05e671d51b096c7b682a46fe896793d3f6bbc551a7e6ee52f811da72a",
+      "preview_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0",
+      "manifest_sha256": "a4d9882c8b3210cea8ba86cf0406106391c5bc0469cc6c279f8f42a004ccfa95",
       "evidence_level": "technical_open_source_approved_unreviewed",
-      "input_location": "work/fonti/istat-famiglie-20261214-154029/famiglie_per_comune.csv",
+      "input_location": "work/fonti/istat-famiglie-20261222-153259/famiglie_per_comune.csv",
       "command": "epah fonti istat-famiglie",
       "values_from": "valore mostrato",
       "decision": {
@@ -10141,7 +10141,7 @@
         ],
         "atlante": true,
         "ruolo": "manutentore",
-        "data": "2026-12-14",
+        "data": "2026-12-22",
         "origine": "comando",
         "limiti_aperti": [
           "Non indica l'età: non sono necessariamente anziani soli.",
@@ -10150,7 +10150,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "reddito_medio": {
       "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
@@ -10178,7 +10178,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "quota_reddito_pensione": {
       "preview_sha256": "0206075ffc0ec8e280b9865046c225975a9917f7081f39dbb528a855c690379c",
@@ -10206,7 +10206,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "quota_80_piu": {
       "preview_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d",
@@ -10233,7 +10233,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     },
     "quota_affitto": {
       "preview_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6",
@@ -10262,7 +10262,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "8906d6a089eaeb320aa31d90b5339d31b1461b3a0869669e250c85754d284144"
+      "decisions_register_sha256": "82e52a2d02ebc522a8c0e6e561ccd7d2d0a354013cfc40d0d8f241e7e618357e"
     }
   },
   "limitations": [
