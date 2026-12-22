@@ -21,9 +21,20 @@ La preparazione si blocca se una pagina non ha la barra, o ne ha più di una.
 ## Aggiornare il sito
 ```
 uv run --locked epah outputs run --data-dir work/dati-reali --allow-incomplete
+uv run --locked epah sito prepara --solo-controllo
+```
+Solo se il controllo riesce:
+```
 uv run --locked epah sito prepara
+```
+Solo se è riuscito:
+```
 git add site
-git commit -m "sito: aggiorna"
+git status
+git commit -m "sito: aggiorna" -- site
+```
+Infine, da solo:
+```
 git push
 ```
 `epah sito prepara` sostituisce la cartella `site/` con l'ultima run riuscita,

@@ -35,9 +35,9 @@ con poche persone e la voce è segnalata. Nessuna graduatoria, nessun punteggio.
 
 ## Stato e passi successivi
 
-- Il comando è un'anteprima: **non** è nell'atlante né in `config/`.
-- Prima dell'uso servono una esecuzione sul file reale sul PC del manutentore
-  (il formato è stato ricostruito dal lettore POSAS esistente, non verificato in
-  rete da chi ha scritto il comando) e la decisione dell'Unione Montana
-  (`epah decisioni approva anziani-80`, verso di lettura proposto `higher`),
-  poi i passi di [Aggiungere un indicatore all'atlante](v0_6_aggiungere_indicatore.md).
+- L'indicatore `quota_80_piu` è approvato e nell'atlante dal 14 dicembre 2026, con
+  verso `higher` ([decisioni](v0_5_decisioni_indicatori.md),
+  [registro dell'atlante](../config/atlas_indicators.json)). Il comando è stato provato
+  lo stesso giorno sul file reale: copertura 27/27.
+- Il comando da solo produce un'anteprima: il valore entra nell'atlante con la run
+  successiva ([regole](v0_5_atlante_integrativi.md)).

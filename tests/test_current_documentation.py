@@ -88,6 +88,16 @@ def test_declared_software_version_must_match_pyproject() -> None:
         "**Riferimento corrente: software v0.3.0** (invariati).",
         "**Stato corrente: v0.4.0 software stabile (solo sorgenti).**",
         "Il software\nstabile è v0.4.0.",
+        "Il software stabile è la v0.4.0.",
+        "Il software stabile è la versione v0.4.0.",
+        "Software stabile: v0.4.0.",
+        "Software stabile v0.4.0; questo incremento prepara la v0.5.",
+        "Il software stabile resta v0.3.0.",
+        "Il **software stabile** è v0.4.0.",
+        "Il software stabile è `v0.4.0`.",
+        "Il software stabile è 0.4.0.",
+        "**Percorso corrente**: software v0.4.0",
+        "Il software è alla versione v0.4.0 (solo sorgenti).",
     )
     for snippet in wrong:
         assert checker.wrong_version_claims(snippet, "0.5.0"), snippet
@@ -104,6 +114,8 @@ def test_historical_version_sentences_are_not_reported() -> None:
         "Il software v0.2.0 genera manifest e controlli di integrità.",
         "La v0.2.0 è **stabile come software**, non come diagnosi approvata.",
         "I workflow di release v0.2.0–v0.5.0 sono stati rimossi.",
+        "Ridurre il debito senza rompere la v0.2.0 (software stabile), il pilota v0.1.",
+        "Il software v0.4.0 è distribuito separatamente come soli sorgenti.",
     ):
         assert checker.wrong_version_claims(snippet, "0.5.0") == [], snippet
 
@@ -112,6 +124,7 @@ def test_version_check_runs_on_status_documents_and_architecture(tmp_path, monke
     checker = load_checker()
     architecture = ROOT / "docs/v0_4_architecture.md"
     assert architecture in checker.VERSION_DOCUMENTS
+    assert ROOT / "docs/nota_decisioni_gruppo_di_lavoro.md" in checker.VERSION_DOCUMENTS
     assert checker.CURRENT_STATUS_DOCUMENTS <= checker.VERSION_DOCUMENTS
     assert checker.VERSION_DOCUMENTS <= set(checker.DOCUMENTS)
 

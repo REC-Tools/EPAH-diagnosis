@@ -30,6 +30,7 @@ DOCUMENTS = (
     ROOT / "docs/provenance.md",
     ROOT / "docs/automated_technical_pipeline.md",
     ROOT / "docs/ci_workflows.md",
+    ROOT / "docs/nota_decisioni_gruppo_di_lavoro.md",
     ROOT / "docs/releases/v0.2.0.md",
     ROOT / "docs/releases/v0.3.0.md",
     ROOT / "docs/releases/v0.4.0.md",
@@ -65,15 +66,20 @@ STALE_RELEASE_CLAIMS = (
 
 
 # Pages whose sentences on the current software version must match pyproject.toml.
-VERSION_DOCUMENTS = CURRENT_STATUS_DOCUMENTS | {ROOT / "docs/v0_4_architecture.md"}
+VERSION_DOCUMENTS = CURRENT_STATUS_DOCUMENTS | {
+    ROOT / "docs/v0_4_architecture.md",
+    ROOT / "docs/nota_decisioni_gruppo_di_lavoro.md",
+}
 SOFTWARE_VERSION = tomllib.loads(
     (ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 # "software stabile è vX.Y.Z" and "Percorso corrente: software vX.Y.Z", bold or not.
 # Sentences about a past release ("la v0.2.0 è stata pubblicata") do not match.
 VERSION_CLAIMS = (
-    re.compile(r"\bsoftware\s+(?:stabile|corrente)\s+(?:è|e['’])\s+\**v(\d+\.\d+\.\d+)", re.I),
-    re.compile(r"\b(?:percorso|riferimento|stato)\s+corrente:\**\s+(?:software\s+)?\**"
-               r"v(\d+\.\d+\.\d+)", re.I),
+    re.compile(r"\bsoftware\s+(?:stabile|corrente)[*:]*\s+(?:(?:è|e['’]|resta|rimane)[*:]*\s+)?"
+               r"(?:la\s+)?(?:versione\s+)?[*`]*v?(\d+\.\d+\.\d+)", re.I),
+    re.compile(r"\bsoftware\s+è\s+alla\s+versione\s+[*`]*v?(\d+\.\d+\.\d+)", re.I),
+    re.compile(r"\b(?:percorso|riferimento|stato)\s+corrente[*:]+\s+(?:software\s+)?[*`]*"
+               r"v?(\d+\.\d+\.\d+)", re.I),
 )
 
 
