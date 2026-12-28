@@ -247,6 +247,11 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     payload["no_composite_score"] = True
     v3.check_source_crs(geometry)
     v3.check_geojson(geometry, {name: code for code, name in registry.items()}, enriched=True)
+    from epah_diagnosis import map_boundaries_v0_6
+    geometry = map_boundaries_v0_6.for_drawing(geometry)  # drawing only: values never depend on it
+    if "source_url" in geometry:
+        payload["map_boundaries"] = {key: geometry[key] for key in (
+            "source", "source_url", "simplification_tolerance_m")}
     labels = select_map_labels(geometry)
     payload["map_label_policy"] = {
         "method": "top_5_projected_geographic_polygon_area_EPSG32632",

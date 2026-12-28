@@ -33,6 +33,7 @@ MAX_LABELS = 5
 FIGURE = (8.4, 5.5)                 # inches; everything below is placed on this sheet
 MAP_AREA = (.03, .15, .84, .76)     # same map size and position for every indicator
 BAR_AREA = (.895, .28, .017, .48)
+ENTE_LINE = "#8A2A5B"             # plum: distinct from every blue of the scale, light or dark
 _LAYOUTS: dict = {}                 # last layout of the outside names
 
 
@@ -231,7 +232,7 @@ def _land_points(geography: dict, transform: Transformer, step: float) -> np.nda
 
 
 def _draw_enti(fig, ax, geography: dict, transform: Transformer, enti: dict[str, str]) -> list[str]:
-    """Dark outline per ente and its name in the free space next to it, with a short leader line.
+    """Plum outline per ente, edged in white, and its name in the free space next to it, with a short leader line.
 
     Purely administrative: the outline neither groups values nor ranks enti.
     """
@@ -239,8 +240,9 @@ def _draw_enti(fig, ax, geography: dict, transform: Transformer, enti: dict[str,
     boundaries = _ente_boundaries(geography, transform, enti)
     if not boundaries:
         return []
-    for edges in boundaries.values():
-        ax.add_collection(LineCollection(edges, colors=brand.INK, linewidths=1.1, zorder=6,
+    every_edge = sorted({edge for edges in boundaries.values() for edge in edges})
+    for color, width, order in (("#FFFFFF", 2.8, 5), (ENTE_LINE, 1.3, 6)):
+        ax.add_collection(LineCollection(every_edge, colors=color, linewidths=width, zorder=order,
                                          capstyle="round", joinstyle="round"))
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
@@ -374,7 +376,7 @@ def render_thematic_map(geography: dict, metric, values: dict,
             f"{metric.source}  |  Copertura: {len(values)}/27  |  "
             + ("colori = categorie, non priorità" if categorical and categories else "valori assoluti"),
             "Nomi sulla mappa: fino a 5 Comuni con poligoni più estesi; tutti i 27 sono nella tabella.",
-            ("Linee scure: confini degli enti della candidatura. " if drawn_enti else "")
+            ("Linee color prugna: confini degli enti della candidatura. " if drawn_enti else "")
             + "NON indica priorità. BOZZA TECNICA."]
         notes = [line for note in notes for line in textwrap.wrap(note, 150)]
         fig.text(MAP_AREA[0], .012 + .024 * len(notes), "\n".join(notes), fontsize=6.5, color=brand.MUTED, va="top", linespacing=1.45)

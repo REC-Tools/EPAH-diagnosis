@@ -60,3 +60,22 @@ The file is checked as a valid ZIP containing shapefile data (including
 CRC verification); the existing 27-municipality filtering and WGS84/CRS84
 export remain unchanged. An incomplete transfer is never published to
 `data/geography/municipalities_2026.geojson`.
+
+## Boundaries drawn on the atlas maps
+
+The generalized boundaries are up to about 430 m away from the detailed ones,
+which shows on the small municipalities. The atlas maps are therefore drawn with
+`src/epah_diagnosis/assets/confini_mappe_2026.geojson`: the detailed ISTAT 2026
+boundaries, simplified (60 m tolerance, at most about 115 m away). Shared borders
+are simplified together, so no gap or overlap appears. It is used only for
+drawing: no indicator, area or distance is computed on it, and the bundle keeps
+the generalized version. Geographies that are not the 27 municipalities
+(synthetic examples) are drawn as they are.
+
+To rebuild it, download the detailed archive from
+https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip
+and run:
+
+```powershell
+uv run --locked --with "shapely==2.1.2" python scripts/build_map_boundaries_v0_6.py --source-zip "$env:USERPROFILE\Downloads\Limiti01012026.zip"
+```
