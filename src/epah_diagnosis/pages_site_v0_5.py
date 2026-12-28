@@ -33,6 +33,12 @@ SITE_MANIFEST = "site-manifest.json"
 RUN_MANIFESTS = ("manifest.json", "atlas/atlas_manifest.json", "review/manifest.json",
                  "review/observations_manifest.json", "sheets/manifest.json")
 BACKUP_SUFFIX = ".precedente"
+# One command per line: Windows PowerShell 5.1 does not accept `&&`, and with `;` the
+# next command runs even when the previous one fails. Shared with `epah aggiorna`.
+PUBLISH_HINT = """Per pubblicare il sito, un comando alla volta:
+  git add site
+  git commit -m "sito: aggiorna"
+  git push"""
 TEXT_SUFFIXES = {".html", ".json", ".txt", ".csv", ".md", ".svg", ".geojson", ".js", ".css", ".xml"}
 # Files that cannot be rewritten safely: a leftover local path blocks the site.
 BINARY_SCAN_SUFFIXES = {".pdf"}
@@ -510,11 +516,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Questa cartella non è site/: GitHub Pages non la pubblica. "
               "Per pubblicare, rilanciare senza --out-dir.")
         return 0
-    # One command per line: Windows PowerShell 5.1 does not accept `&&`.
-    print("Per pubblicarlo, un comando alla volta:")
-    print("  git add site")
-    print("  git commit -m \"sito: aggiorna\"")
-    print("  git push")
+    print(PUBLISH_HINT)
     return 0
 
 

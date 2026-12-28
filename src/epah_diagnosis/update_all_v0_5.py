@@ -89,8 +89,8 @@ def run(cli_main, *, data_dir: Path, with_sources: bool, with_site: bool,
     for note in not_requested:
         print(f"Saltata per scelta: {note}", file=out)
     if with_site:
-        print("Per pubblicare il sito: git add site; git commit -m \"sito: aggiorna\"; git push",
-              file=out)
+        from .pages_site_v0_5 import PUBLISH_HINT
+        print(PUBLISH_HINT, file=out)
     return 0
 
 
