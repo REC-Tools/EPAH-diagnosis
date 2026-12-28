@@ -24,6 +24,8 @@ spec.loader.exec_module(guard)
     ("id_RSSMRAULA01H501U", "codice fiscale"),
     ("IT60X0542811101000000123456", "IBAN"), ("IT60 X054 2811 1010 0000 0123 456", "IBAN"),
     ("mario@posta.it", "indirizzo e-mail"), ("+39 333 1234567", "numero di telefono"),
+    ("0039 06 12345678", "numero di telefono"), ("tel.0039 333 1234567", "numero di telefono"),
+    ("2.+39 333 1234567", "numero di telefono"),
     ("sk-" + "ant-api03-" + "a" * 30, "chiave di accesso"),
     ("-----BEGIN " + "RSA PRIVATE KEY-----", "chiave di accesso"),
 ])
@@ -34,6 +36,7 @@ def test_private_content_is_recognised(text, kind):
 @pytest.mark.parametrize("text", [
     "protocollo@atc.torino.it", "nome@example.org", "001003;333.123;2024", "a" * 64,
     "550e8400-e29b-41d4-a716-446655440000", "responsabilmente",
+    "L 362.003906 276.159656 \nL 324.003977 197.665535",  # coordinates of a map
     '<img src="data:image/png;base64,/RSSMRA80A01H501U/">',
 ])
 def test_ordinary_content_is_accepted(text):
