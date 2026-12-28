@@ -6,21 +6,21 @@
   "municipalities": 27,
   "indicator_slots": 34,
   "reference_atlas_sha256": {
-    "atlas_data.json": "71c76b4dc0c13be65c28e72a30e9026f1201f441e17e65e49637fd8a4b71119f",
-    "atlas_manifest.json": "1f53415da8ee1fec0de6e8c2be9844b7cc18f8f6056e1d5959682a77e570c779",
+    "atlas_data.json": "68bdc7df6fc49b6200f6df13d058c18702be6d68150f5483978df9202faf44b7",
+    "atlas_manifest.json": "a65239db4f6647f7a2253bbca9ffcd5a9d52ef24b9f71f08a891e163b90f331e",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
-    "catalogo_editoriale.json": "1c6ebc51bfe9cb0f39422325b805b19bb30ef1d4ad57df5e81beb171c620da92",
-    "evidence_ledger.html": "4360288e8a7fe7b9908482295d5c4acad34928d534695f2941449eacdcdb31ec",
-    "evidence_ledger.json": "b15eda98948a87643d9cca76305a8f68f37dbd7f20200bebbe84ebedb8e783bf",
-    "indicator_review_template.csv": "f79eecea753fb8c38afd798cb831932dbde1f5d5c1b7eafd3532c052a7d788c5",
+    "catalogo_editoriale.json": "5ae1ac3cb14a1c6bd15f818b15fa7cf212a5a4cf4ce67848c919fc0d9c89c903",
+    "evidence_ledger.html": "625b984783d5ca369487ba314c34c000599f5a6295318564443e50a6f2e76d3d",
+    "evidence_ledger.json": "7e9d6a92f9152dc8d20540909a05920e7e53fb724f4ac37dd4dd7c26f5cd3619",
+    "indicator_review_template.csv": "518e1ace7c818e6e02fdc8f0488dcc208a1b489dcb32a04ea832ef3e26a1e8dd",
     "metadata.json": "623e95ec5e06568fd977882f05ee57233f29356ff8b0b1fd9c6c9919ad921a28",
-    "observations.csv": "e8cdfdb6411fec93e8b7779b78e95929c9505de3e0431b563c8563b268f1234f",
-    "observations_manifest.json": "79ea16e7754d075693187e786eb93642326216096e8ecb0055d7daf6b6a82e3b",
+    "observations.csv": "cf65ab2fb6f47d29cfc3fea7c5fbdf7da247bb0e6d486ec683a403a3f5ae3ff9",
+    "observations_manifest.json": "58b1e772b85dedbcad581a16be45f82ff8f3ada68a3c0933310a85953499b812",
     "README_REVIEW.txt": "0505cf5d9bd12cb7adbdcc634a466fe1828073f7b7cb4a7f905d65926cfd5b2e",
-    "review.html": "6d11c4a282bee73950f0e2e13b354ad033d4c46f6fc344e590a743f91fa6f9e3",
-    "review.pdf": "b6e0a01cbb4534cdbc589d0988d4e9757a4bd7c30cb8e2b22d51c19b1b192c2e"
+    "review.html": "a6b7e4dc2c12d5420db11d22ecc979c88d88c30dabcfdab435cd5a312bbb7b54",
+    "review.pdf": "81045a1641aad0f8c11989ecb90b0e29eacce426339261cea0b7530f329a6653"
   },
   "output_hash_scope": "local_run_before_site_preparation"
 }

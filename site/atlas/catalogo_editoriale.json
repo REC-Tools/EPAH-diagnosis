@@ -217,7 +217,7 @@
       "name": "Residenti 0–11 anni",
       "unit": "%",
       "family": "Demografia",
-      "description": "Proxy demografico; stima provvisoria ISTAT 2026. Richiede l'artefatto QA aggiornato.",
+      "description": "Proxy demografico; popolazione ISTAT al 1° gennaio 2026. Richiede l'artefatto QA aggiornato.",
       "source": "ISTAT POSAS 2026 · anteprima tecnica",
       "available": true,
       "years": [
@@ -225,10 +225,10 @@
       ],
       "editorial": {
         "role": "proxy_demografico_candidato",
-        "population_reference": "Residenti nella popolazione ISTAT POSAS provvisoria 2026",
+        "population_reference": "Residenti nella popolazione ISTAT POSAS al 1° gennaio 2026",
         "short_population_reference": "Residenti (POSAS)",
         "operational_meaning": "Quota di residenti da 0 a 11 anni sul totale della popolazione residente.",
-        "interpretation_limit": "La natura provvisoria dei dati e la metodologia devono essere documentate.",
+        "interpretation_limit": "La versione del file ISTAT usato e la metodologia devono essere documentate.",
         "epah_dimension": "socio_economica",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
@@ -700,8 +700,8 @@
       "name": "Residenti con 80 anni e più",
       "unit": "% dei residenti",
       "family": "Demografia",
-      "description": "Indicatore da fonte aperta (epah fonti anziani-80), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: quota di residenti con 80 anni e più (ISTAT POSAS), verso higher). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: non misura la povertà energetica e si sovrappone alla quota 65+. L'anno più recente è una stima provvisoria ISTAT.",
-      "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261214-151122",
+      "description": "Indicatore da fonte aperta (epah fonti anziani-80), approvato per l'atlante dal manutentore il 2026-12-28. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: non misura la povertà energetica e si sovrappone alla quota 65+. ISTAT può rivedere l'anno più recente.",
+      "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261228-180125",
       "available": true,
       "years": [
         "2026"

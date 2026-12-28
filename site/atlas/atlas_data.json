@@ -240,7 +240,7 @@
       "name": "Residenti 0–11 anni",
       "unit": "%",
       "family": "Demografia",
-      "description": "Proxy demografico; stima provvisoria ISTAT 2026. Richiede l'artefatto QA aggiornato.",
+      "description": "Proxy demografico; popolazione ISTAT al 1° gennaio 2026. Richiede l'artefatto QA aggiornato.",
       "source": "ISTAT POSAS 2026 · anteprima tecnica",
       "available": true,
       "count": 27,
@@ -250,10 +250,10 @@
       "evidence": "technical_v0_3_candidate",
       "editorial": {
         "role": "proxy_demografico_candidato",
-        "population_reference": "Residenti nella popolazione ISTAT POSAS provvisoria 2026",
+        "population_reference": "Residenti nella popolazione ISTAT POSAS al 1° gennaio 2026",
         "short_population_reference": "Residenti (POSAS)",
         "operational_meaning": "Quota di residenti da 0 a 11 anni sul totale della popolazione residente.",
-        "interpretation_limit": "La natura provvisoria dei dati e la metodologia devono essere documentate.",
+        "interpretation_limit": "La versione del file ISTAT usato e la metodologia devono essere documentate.",
         "epah_dimension": "socio_economica",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
@@ -808,8 +808,8 @@
       "name": "Residenti con 80 anni e più",
       "unit": "% dei residenti",
       "family": "Demografia",
-      "description": "Indicatore da fonte aperta (epah fonti anziani-80), approvato per l'atlante dal manutentore il 2026-12-14 (scelta: quota di residenti con 80 anni e più (ISTAT POSAS), verso higher). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: non misura la povertà energetica e si sovrappone alla quota 65+. L'anno più recente è una stima provvisoria ISTAT.",
-      "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261214-151122",
+      "description": "Indicatore da fonte aperta (epah fonti anziani-80), approvato per l'atlante dal manutentore il 2026-12-28. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: non misura la povertà energetica e si sovrappone alla quota 65+. ISTAT può rivedere l'anno più recente.",
+      "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261228-180125",
       "available": true,
       "count": 27,
       "years": [
@@ -918,7 +918,7 @@
       "name": "Alpette",
       "values": {
         "population_65_plus": {
-          "value": 37.02,
+          "value": 37.29,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -954,7 +954,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 5.53,
+          "value": 2.97,
           "year": "2026-01-01"
         },
         "H50": {
@@ -1063,9 +1063,9 @@
           "detail": "2.132.267 € su 4.510.894 €"
         },
         "quota_80_piu": {
-          "value": 10.638297872340425,
+          "value": 9.745762711864407,
           "year": "2026",
-          "detail": "25 su 235 residenti al 1° gennaio 2026"
+          "detail": "23 su 236 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 13.136027272727272,
@@ -1089,7 +1089,7 @@
       "name": "Borgiallo",
       "values": {
         "population_65_plus": {
-          "value": 26.75,
+          "value": 26.15,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -1125,7 +1125,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 9.54,
+          "value": 10.09,
           "year": "2026-01-01"
         },
         "H50": {
@@ -1235,9 +1235,9 @@
           "detail": "3.455.567 € su 10.559.272 €"
         },
         "quota_80_piu": {
-          "value": 8.17717206132879,
+          "value": 8.205128205128204,
           "year": "2026",
-          "detail": "48 su 587 residenti al 1° gennaio 2026"
+          "detail": "48 su 585 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 19.164205821917808,
@@ -1261,7 +1261,7 @@
       "name": "Canischio",
       "values": {
         "population_65_plus": {
-          "value": 33.46,
+          "value": 32.71,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -1407,9 +1407,9 @@
           "detail": "2.167.472 € su 5.187.767 €"
         },
         "quota_80_piu": {
-          "value": 9.293680297397769,
+          "value": 7.434944237918216,
           "year": "2026",
-          "detail": "25 su 269 residenti al 1° gennaio 2026"
+          "detail": "20 su 269 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 10.435722297297298,
@@ -1433,7 +1433,7 @@
       "name": "Castellamonte",
       "values": {
         "population_65_plus": {
-          "value": 26.22,
+          "value": 26.35,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -1469,7 +1469,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 9.03,
+          "value": 8.66,
           "year": "2026-01-01"
         },
         "H50": {
@@ -1580,9 +1580,9 @@
           "detail": "62.957.786 € su 183.407.135 €"
         },
         "quota_80_piu": {
-          "value": 7.8361622116068705,
+          "value": 7.7596741344195515,
           "year": "2026",
-          "detail": "771 su 9.839 residenti al 1° gennaio 2026"
+          "detail": "762 su 9.820 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 23.675316971338297,
@@ -1606,7 +1606,7 @@
       "name": "Castelnuovo Nigra",
       "values": {
         "population_65_plus": {
-          "value": 33.81,
+          "value": 35.25,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -1642,7 +1642,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 5.52,
+          "value": 5.76,
           "year": "2026-01-01"
         },
         "H50": {
@@ -1754,9 +1754,9 @@
           "detail": "3.092.298 € su 6.882.039 €"
         },
         "quota_80_piu": {
-          "value": 10.311750599520384,
+          "value": 10.551558752997602,
           "year": "2026",
-          "detail": "43 su 417 residenti al 1° gennaio 2026"
+          "detail": "44 su 417 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 12.274315510204081,
@@ -1780,7 +1780,7 @@
       "name": "Ceresole Reale",
       "values": {
         "population_65_plus": {
-          "value": 33.09,
+          "value": 34.53,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -1816,7 +1816,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 5.76,
+          "value": 4.32,
           "year": "2026-01-01"
         },
         "H50": {
@@ -1927,9 +1927,9 @@
           "detail": "1.265.178 € su 4.026.235 €"
         },
         "quota_80_piu": {
-          "value": 11.510791366906476,
+          "value": 12.23021582733813,
           "year": "2026",
-          "detail": "16 su 139 residenti al 1° gennaio 2026"
+          "detail": "17 su 139 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 6.710147572815534,
@@ -1953,7 +1953,7 @@
       "name": "Chiesanuova",
       "values": {
         "population_65_plus": {
-          "value": 25.33,
+          "value": 27.27,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -1989,7 +1989,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 10.48,
+          "value": 10.39,
           "year": "2026-01-01"
         },
         "H50": {
@@ -2099,9 +2099,9 @@
           "detail": "1.424.552 € su 3.490.845 €"
         },
         "quota_80_piu": {
-          "value": 5.240174672489083,
+          "value": 6.0606060606060606,
           "year": "2026",
-          "detail": "12 su 229 residenti al 1° gennaio 2026"
+          "detail": "14 su 231 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 17.169822123893805,
@@ -2125,7 +2125,7 @@
       "name": "Cintano",
       "values": {
         "population_65_plus": {
-          "value": 29.33,
+          "value": 31.56,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -2161,7 +2161,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 9.33,
+          "value": 8.0,
           "year": "2026-01-01"
         },
         "H50": {
@@ -2297,7 +2297,7 @@
       "name": "Colleretto Castelnuovo",
       "values": {
         "population_65_plus": {
-          "value": 26.27,
+          "value": 27.38,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -2333,7 +2333,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 7.63,
+          "value": 8.65,
           "year": "2026-01-01"
         },
         "H50": {
@@ -2445,9 +2445,9 @@
           "detail": "2.166.399 € su 5.317.794 €"
         },
         "quota_80_piu": {
-          "value": 7.627118644067797,
+          "value": 8.069164265129682,
           "year": "2026",
-          "detail": "27 su 354 residenti al 1° gennaio 2026"
+          "detail": "28 su 347 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 17.690085987261146,
@@ -2473,7 +2473,7 @@
       "name": "Cuorgnè",
       "values": {
         "population_65_plus": {
-          "value": 27.51,
+          "value": 27.8,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -2509,7 +2509,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 8.39,
+          "value": 8.31,
           "year": "2026-01-01"
         },
         "H50": {
@@ -2618,9 +2618,9 @@
           "detail": "63.277.329 € su 174.743.951 €"
         },
         "quota_80_piu": {
-          "value": 8.277971106190025,
+          "value": 8.428390367553867,
           "year": "2026",
-          "detail": "785 su 9.483 residenti al 1° gennaio 2026"
+          "detail": "798 su 9.468 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 22.380205238309355,
@@ -2644,7 +2644,7 @@
       "name": "Forno Canavese",
       "values": {
         "population_65_plus": {
-          "value": 30.08,
+          "value": 30.25,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -2680,7 +2680,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 7.39,
+          "value": 7.38,
           "year": "2026-01-01"
         },
         "H50": {
@@ -2789,9 +2789,9 @@
           "detail": "23.414.538 € su 60.402.017 €"
         },
         "quota_80_piu": {
-          "value": 9.549492385786802,
+          "value": 9.485787288406259,
           "year": "2026",
-          "detail": "301 su 3.152 residenti al 1° gennaio 2026"
+          "detail": "297 su 3.131 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 13.14334925975774,
@@ -2817,7 +2817,7 @@
       "name": "Frassinetto",
       "values": {
         "population_65_plus": {
-          "value": 32.35,
+          "value": 31.62,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -2853,7 +2853,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 6.62,
+          "value": 6.99,
           "year": "2026-01-01"
         },
         "H50": {
@@ -2963,9 +2963,9 @@
           "detail": "1.818.672 € su 4.733.734 €"
         },
         "quota_80_piu": {
-          "value": 9.926470588235293,
+          "value": 9.191176470588236,
           "year": "2026",
-          "detail": "27 su 272 residenti al 1° gennaio 2026"
+          "detail": "25 su 272 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 9.868461486486487,
@@ -2989,7 +2989,7 @@
       "name": "Ingria",
       "values": {
         "population_65_plus": {
-          "value": 43.18,
+          "value": 45.45,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -3178,7 +3178,7 @@
       "name": "Levone",
       "values": {
         "population_65_plus": {
-          "value": 30.04,
+          "value": 29.08,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -3214,7 +3214,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 9.03,
+          "value": 10.46,
           "year": "2026-01-01"
         },
         "H50": {
@@ -3311,9 +3311,9 @@
           "detail": "3.537.407 € su 9.250.952 €"
         },
         "quota_80_piu": {
-          "value": 9.453781512605042,
+          "value": 9.623430962343097,
           "year": "2026",
-          "detail": "45 su 476 residenti al 1° gennaio 2026"
+          "detail": "46 su 478 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 10.692255172413793,
@@ -3337,7 +3337,7 @@
       "name": "Locana",
       "values": {
         "population_65_plus": {
-          "value": 37.58,
+          "value": 37.88,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -3373,7 +3373,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 4.77,
+          "value": 4.83,
           "year": "2026-01-01"
         },
         "H50": {
@@ -3470,9 +3470,9 @@
           "detail": "12.234.634 € su 26.561.769 €"
         },
         "quota_80_piu": {
-          "value": 12.1875,
+          "value": 12.470771628994544,
           "year": "2026",
-          "detail": "156 su 1.280 residenti al 1° gennaio 2026"
+          "detail": "160 su 1.283 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 11.197547928176794,
@@ -3496,7 +3496,7 @@
       "name": "Noasca",
       "values": {
         "population_65_plus": {
-          "value": 42.27,
+          "value": 44.33,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -3647,9 +3647,9 @@
           "flag": true
         },
         "quota_80_piu": {
-          "value": 15.463917525773196,
+          "value": 13.402061855670103,
           "year": "2026",
-          "detail": "15 su 97 residenti al 1° gennaio 2026",
+          "detail": "13 su 97 residenti al 1° gennaio 2026",
           "note": "meno di 100 residenti: la quota cambia molto con poche persone",
           "flag": true
         },
@@ -3677,7 +3677,7 @@
       "name": "Pertusio",
       "values": {
         "population_65_plus": {
-          "value": 26.61,
+          "value": 25.5,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -3713,7 +3713,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 8.06,
+          "value": 7.92,
           "year": "2026-01-01"
         },
         "H50": {
@@ -3822,9 +3822,9 @@
           "detail": "5.128.989 € su 14.914.057 €"
         },
         "quota_80_piu": {
-          "value": 7.123655913978495,
+          "value": 6.7114093959731544,
           "year": "2026",
-          "detail": "53 su 744 residenti al 1° gennaio 2026"
+          "detail": "50 su 745 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 11.307784894259818,
@@ -3848,7 +3848,7 @@
       "name": "Pont Canavese",
       "values": {
         "population_65_plus": {
-          "value": 30.66,
+          "value": 30.88,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -3884,7 +3884,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 7.13,
+          "value": 7.36,
           "year": "2026-01-01"
         },
         "H50": {
@@ -3978,9 +3978,9 @@
           "detail": "22.754.532 € su 54.190.355 €"
         },
         "quota_80_piu": {
-          "value": 9.181305933046072,
+          "value": 9.343936381709742,
           "year": "2026",
-          "detail": "277 su 3.017 residenti al 1° gennaio 2026"
+          "detail": "282 su 3.018 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 16.652346301188903,
@@ -4004,7 +4004,7 @@
       "name": "Prascorsano",
       "values": {
         "population_65_plus": {
-          "value": 31.63,
+          "value": 31.49,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -4040,7 +4040,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 7.29,
+          "value": 6.71,
           "year": "2026-01-01"
         },
         "H50": {
@@ -4149,9 +4149,9 @@
           "detail": "4.961.412 € su 13.221.191 €"
         },
         "quota_80_piu": {
-          "value": 10.204081632653061,
+          "value": 9.912536443148689,
           "year": "2026",
-          "detail": "70 su 686 residenti al 1° gennaio 2026"
+          "detail": "68 su 686 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 11.480353693181819,
@@ -4175,7 +4175,7 @@
       "name": "Pratiglione",
       "values": {
         "population_65_plus": {
-          "value": 32.21,
+          "value": 31.91,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -4211,7 +4211,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 7.88,
+          "value": 7.42,
           "year": "2026-01-01"
         },
         "H50": {
@@ -4321,9 +4321,9 @@
           "detail": "3.512.931 € su 8.634.799 €"
         },
         "quota_80_piu": {
-          "value": 8.558558558558559,
+          "value": 8.539325842696629,
           "year": "2026",
-          "detail": "38 su 444 residenti al 1° gennaio 2026"
+          "detail": "38 su 445 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 10.120044782608694,
@@ -4347,7 +4347,7 @@
       "name": "Ribordone",
       "values": {
         "population_65_plus": {
-          "value": 53.49,
+          "value": 48.84,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -4496,9 +4496,9 @@
           "flag": true
         },
         "quota_80_piu": {
-          "value": 23.25581395348837,
+          "value": 20.930232558139537,
           "year": "2026",
-          "detail": "10 su 43 residenti al 1° gennaio 2026",
+          "detail": "9 su 43 residenti al 1° gennaio 2026",
           "note": "meno di 100 residenti: la quota cambia molto con poche persone",
           "flag": true
         },
@@ -4530,7 +4530,7 @@
       "name": "Rivara",
       "values": {
         "population_65_plus": {
-          "value": 28.21,
+          "value": 27.79,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -4566,7 +4566,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 8.14,
+          "value": 8.51,
           "year": "2026-01-01"
         },
         "H50": {
@@ -4677,9 +4677,9 @@
           "detail": "17.304.105 € su 50.414.974 €"
         },
         "quota_80_piu": {
-          "value": 8.508880627839735,
+          "value": 8.05119735755574,
           "year": "2026",
-          "detail": "206 su 2.421 residenti al 1° gennaio 2026"
+          "detail": "195 su 2.422 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 13.834176245551602,
@@ -4703,7 +4703,7 @@
       "name": "Ronco Canavese",
       "values": {
         "population_65_plus": {
-          "value": 28.98,
+          "value": 31.69,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -4739,7 +4739,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 13.05,
+          "value": 12.3,
           "year": "2026-01-01"
         },
         "H50": {
@@ -4849,9 +4849,9 @@
           "detail": "2.156.208 € su 4.565.210 €"
         },
         "quota_80_piu": {
-          "value": 11.488250652741515,
+          "value": 12.568306010928962,
           "year": "2026",
-          "detail": "44 su 383 residenti al 1° gennaio 2026"
+          "detail": "46 su 366 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 12.57685340909091,
@@ -4875,7 +4875,7 @@
       "name": "San Colombano Belmonte",
       "values": {
         "population_65_plus": {
-          "value": 22.84,
+          "value": 23.12,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -5048,7 +5048,7 @@
       "name": "Sparone",
       "values": {
         "population_65_plus": {
-          "value": 30.12,
+          "value": 31.42,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -5084,7 +5084,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 8.53,
+          "value": 8.3,
           "year": "2026-01-01"
         },
         "H50": {
@@ -5193,9 +5193,9 @@
           "detail": "7.169.589 € su 16.612.917 €"
         },
         "quota_80_piu": {
-          "value": 11.627906976744185,
+          "value": 12.942477876106196,
           "year": "2026",
-          "detail": "105 su 903 residenti al 1° gennaio 2026"
+          "detail": "117 su 904 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 14.200657387580302,
@@ -5219,7 +5219,7 @@
       "name": "Valperga",
       "values": {
         "population_65_plus": {
-          "value": 27.44,
+          "value": 27.86,
           "year": "2026"
         },
         "income_vulnerability": {
@@ -5255,7 +5255,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 9.3,
+          "value": 9.24,
           "year": "2026-01-01"
         },
         "H50": {
@@ -5364,9 +5364,9 @@
           "detail": "20.536.445 € su 63.643.257 €"
         },
         "quota_80_piu": {
-          "value": 8.431306684581793,
+          "value": 8.400537634408602,
           "year": "2026",
-          "detail": "251 su 2.977 residenti al 1° gennaio 2026"
+          "detail": "250 su 2.976 residenti al 1° gennaio 2026"
         },
         "quota_affitto": {
           "value": 16.512563130173064,
@@ -5426,7 +5426,7 @@
           "year": "2020"
         },
         "H47": {
-          "value": 6.82,
+          "value": 5.68,
           "year": "2026-01-01"
         },
         "H50": {
@@ -5541,9 +5541,9 @@
           "flag": true
         },
         "quota_80_piu": {
-          "value": 13.636363636363635,
+          "value": 12.5,
           "year": "2026",
-          "detail": "12 su 88 residenti al 1° gennaio 2026",
+          "detail": "11 su 88 residenti al 1° gennaio 2026",
           "note": "meno di 100 residenti: la quota cambia molto con poche persone",
           "flag": true
         },
@@ -5581,6 +5581,11 @@
   ],
   "editorial_catalog_version": "0.4-editorial-crosswalk-1",
   "schema_version": "0.4-technical-atlas",
+  "map_boundaries": {
+    "source": "ISTAT, Confini delle unità amministrative a fini statistici, 1 gennaio 2026, versione dettagliata",
+    "source_url": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip",
+    "simplification_tolerance_m": 60
+  },
   "map_label_policy": {
     "method": "top_5_projected_geographic_polygon_area_EPSG32632",
     "max_labels": 5,
@@ -6195,7 +6200,7 @@
         ],
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
-        "median_unweighted_descriptive": 30.08,
+        "median_unweighted_descriptive": 31.42,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,
@@ -6589,7 +6594,7 @@
         ],
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
-        "median_unweighted_descriptive": 7.39,
+        "median_unweighted_descriptive": 7.38,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,
@@ -7521,7 +7526,7 @@
         ],
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
-        "median_unweighted_descriptive": 9.453781512605042,
+        "median_unweighted_descriptive": 9.343936381709742,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

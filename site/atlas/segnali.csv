@@ -1,5 +1,5 @@
 ﻿codice_istat;comune;indicatore_id;indicatore;valore;unita;periodo;segnale;criterio;origine;stato;avvertenza
-001007;Alpette;population_65_plus;Residenti con 65 anni e più;37,02;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001007;Alpette;population_65_plus;Residenti con 65 anni e più;37,29;%;2026;sì;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,06;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;old_building_stock;Edifici residenziali precedenti al 1981;84,79;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;dea_accessibility;Tempo stradale verso DEA I/II;42;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -18,10 +18,10 @@
 001007;Alpette;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;H27;Residenti oltre 1 km da una fermata autobus;0;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;reddito_medio;Reddito complessivo medio per contribuente;24122,43;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001007;Alpette;quota_80_piu;Residenti con 80 anni e più;10,638297872340425;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001007;Alpette;quota_80_piu;Residenti con 80 anni e più;9,745762711864407;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;quota_affitto;Famiglie in affitto (2021);13,136027272727272;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;pensione_media;Reddito medio da pensione;23176,82;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001029;Borgiallo;population_65_plus;Residenti con 65 anni e più;26,75;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001029;Borgiallo;population_65_plus;Residenti con 65 anni e più;26,15;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;income_vulnerability;Contribuenti con reddito fino a 15.000 €;30,21;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;old_building_stock;Edifici residenziali precedenti al 1981;87,28;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;dea_accessibility;Tempo stradale verso DEA I/II;32;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -40,10 +40,10 @@
 001029;Borgiallo;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;H27;Residenti oltre 1 km da una fermata autobus;0;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;reddito_medio;Reddito complessivo medio per contribuente;24728,97;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001029;Borgiallo;quota_80_piu;Residenti con 80 anni e più;8,17717206132879;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001029;Borgiallo;quota_80_piu;Residenti con 80 anni e più;8,205128205128204;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;quota_affitto;Famiglie in affitto (2021);19,164205821917808;% delle famiglie (2021);2021;sì;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;pensione_media;Reddito medio da pensione;21870,68;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001052;Canischio;population_65_plus;Residenti con 65 anni e più;33,46;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001052;Canischio;population_65_plus;Residenti con 65 anni e più;32,71;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;income_vulnerability;Contribuenti con reddito fino a 15.000 €;24,04;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;old_building_stock;Edifici residenziali precedenti al 1981;91,21;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;dea_accessibility;Tempo stradale verso DEA I/II;35;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -62,10 +62,10 @@
 001052;Canischio;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;H27;Residenti oltre 1 km da una fermata autobus;19,9;% dei residenti (censimento 2021);2021;sì;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;reddito_medio;Reddito complessivo medio per contribuente;25183,33;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001052;Canischio;quota_80_piu;Residenti con 80 anni e più;9,293680297397769;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001052;Canischio;quota_80_piu;Residenti con 80 anni e più;7,434944237918216;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;quota_affitto;Famiglie in affitto (2021);10,435722297297298;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;pensione_media;Reddito medio da pensione;23058,21;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001066;Castellamonte;population_65_plus;Residenti con 65 anni e più;26,22;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001066;Castellamonte;population_65_plus;Residenti con 65 anni e più;26,35;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;income_vulnerability;Contribuenti con reddito fino a 15.000 €;27,46;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;old_building_stock;Edifici residenziali precedenti al 1981;87,48;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;dea_accessibility;Tempo stradale verso DEA I/II;24;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -84,10 +84,10 @@
 001066;Castellamonte;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;H27;Residenti oltre 1 km da una fermata autobus;1,7;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;reddito_medio;Reddito complessivo medio per contribuente;25831,99;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001066;Castellamonte;quota_80_piu;Residenti con 80 anni e più;7,8361622116068705;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001066;Castellamonte;quota_80_piu;Residenti con 80 anni e più;7,7596741344195515;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;quota_affitto;Famiglie in affitto (2021);23,675316971338297;% delle famiglie (2021);2021;sì;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;pensione_media;Reddito medio da pensione;23069,91;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001067;Castelnuovo Nigra;population_65_plus;Residenti con 65 anni e più;33,81;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001067;Castelnuovo Nigra;population_65_plus;Residenti con 65 anni e più;35,25;%;2026;sì;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;income_vulnerability;Contribuenti con reddito fino a 15.000 €;33,75;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;old_building_stock;Edifici residenziali precedenti al 1981;95,88;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;dea_accessibility;Tempo stradale verso DEA I/II;35;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -106,10 +106,10 @@
 001067;Castelnuovo Nigra;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;H27;Residenti oltre 1 km da una fermata autobus;23,9;% dei residenti (censimento 2021);2021;sì;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;reddito_medio;Reddito complessivo medio per contribuente;21847,74;€ per contribuente;2024;sì;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001067;Castelnuovo Nigra;quota_80_piu;Residenti con 80 anni e più;10,311750599520384;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001067;Castelnuovo Nigra;quota_80_piu;Residenti con 80 anni e più;10,551558752997602;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;quota_affitto;Famiglie in affitto (2021);12,274315510204081;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;pensione_media;Reddito medio da pensione;21180,12;€ all'anno per pensionato;2024;sì;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001073;Ceresole Reale;population_65_plus;Residenti con 65 anni e più;33,09;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001073;Ceresole Reale;population_65_plus;Residenti con 65 anni e più;34,53;%;2026;sì;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;income_vulnerability;Contribuenti con reddito fino a 15.000 €;29,32;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;old_building_stock;Edifici residenziali precedenti al 1981;77,04;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;dea_accessibility;Tempo stradale verso DEA I/II;71;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -128,10 +128,10 @@
 001073;Ceresole Reale;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;H27;Residenti oltre 1 km da una fermata autobus;8,2;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;reddito_medio;Reddito complessivo medio per contribuente;31211,12;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001073;Ceresole Reale;quota_80_piu;Residenti con 80 anni e più;11,510791366906476;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001073;Ceresole Reale;quota_80_piu;Residenti con 80 anni e più;12,23021582733813;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;quota_affitto;Famiglie in affitto (2021);6,710147572815534;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;pensione_media;Reddito medio da pensione;24330,35;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001079;Chiesanuova;population_65_plus;Residenti con 65 anni e più;25,33;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001079;Chiesanuova;population_65_plus;Residenti con 65 anni e più;27,27;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;income_vulnerability;Contribuenti con reddito fino a 15.000 €;35,26;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;old_building_stock;Edifici residenziali precedenti al 1981;82,19;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;dea_accessibility;Tempo stradale verso DEA I/II;37;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -150,10 +150,10 @@
 001079;Chiesanuova;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;H27;Residenti oltre 1 km da una fermata autobus;1,3;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;reddito_medio;Reddito complessivo medio per contribuente;22667,82;€ per contribuente;2024;sì;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001079;Chiesanuova;quota_80_piu;Residenti con 80 anni e più;5,240174672489083;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001079;Chiesanuova;quota_80_piu;Residenti con 80 anni e più;6,0606060606060606;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;quota_affitto;Famiglie in affitto (2021);17,169822123893805;% delle famiglie (2021);2021;sì;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;pensione_media;Reddito medio da pensione;22611,94;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001084;Cintano;population_65_plus;Residenti con 65 anni e più;29,33;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001084;Cintano;population_65_plus;Residenti con 65 anni e più;31,56;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;income_vulnerability;Contribuenti con reddito fino a 15.000 €;29,76;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;old_building_stock;Edifici residenziali precedenti al 1981;84,29;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;dea_accessibility;Tempo stradale verso DEA I/II;33;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -172,10 +172,10 @@
 001084;Cintano;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;H27;Residenti oltre 1 km da una fermata autobus;7,9;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;reddito_medio;Reddito complessivo medio per contribuente;26364,18;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001084;Cintano;quota_80_piu;Residenti con 80 anni e più;8,444444444444445;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001084;Cintano;quota_80_piu;Residenti con 80 anni e più;8,444444444444445;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;quota_affitto;Famiglie in affitto (2021);14,821593220338983;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;pensione_media;Reddito medio da pensione;22581,61;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001091;Colleretto Castelnuovo;population_65_plus;Residenti con 65 anni e più;26,27;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001091;Colleretto Castelnuovo;population_65_plus;Residenti con 65 anni e più;27,38;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,63;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;old_building_stock;Edifici residenziali precedenti al 1981;90,99;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;dea_accessibility;Tempo stradale verso DEA I/II;33;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -194,10 +194,10 @@
 001091;Colleretto Castelnuovo;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;H27;Residenti oltre 1 km da una fermata autobus;8,7;% dei residenti (censimento 2021);2021;sì;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;reddito_medio;Reddito complessivo medio per contribuente;23120,84;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001091;Colleretto Castelnuovo;quota_80_piu;Residenti con 80 anni e più;7,627118644067797;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001091;Colleretto Castelnuovo;quota_80_piu;Residenti con 80 anni e più;8,069164265129682;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;quota_affitto;Famiglie in affitto (2021);17,690085987261146;% delle famiglie (2021);2021;sì;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.
 001091;Colleretto Castelnuovo;pensione_media;Reddito medio da pensione;23547,82;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001098;Cuorgnè;population_65_plus;Residenti con 65 anni e più;27,51;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001098;Cuorgnè;population_65_plus;Residenti con 65 anni e più;27,8;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,82;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;old_building_stock;Edifici residenziali precedenti al 1981;87,03;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;dea_accessibility;Tempo stradale verso DEA I/II;30;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -216,10 +216,10 @@
 001098;Cuorgnè;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;H27;Residenti oltre 1 km da una fermata autobus;0;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;reddito_medio;Reddito complessivo medio per contribuente;25573,53;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001098;Cuorgnè;quota_80_piu;Residenti con 80 anni e più;8,277971106190025;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001098;Cuorgnè;quota_80_piu;Residenti con 80 anni e più;8,428390367553867;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;quota_affitto;Famiglie in affitto (2021);22,380205238309355;% delle famiglie (2021);2021;sì;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;pensione_media;Reddito medio da pensione;22951,52;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001107;Forno Canavese;population_65_plus;Residenti con 65 anni e più;30,08;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001107;Forno Canavese;population_65_plus;Residenti con 65 anni e più;30,25;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,98;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;old_building_stock;Edifici residenziali precedenti al 1981;92,08;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;dea_accessibility;Tempo stradale verso DEA I/II;27;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -238,10 +238,10 @@
 001107;Forno Canavese;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;H27;Residenti oltre 1 km da una fermata autobus;0,8;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;reddito_medio;Reddito complessivo medio per contribuente;26457,3;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001107;Forno Canavese;quota_80_piu;Residenti con 80 anni e più;9,549492385786802;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001107;Forno Canavese;quota_80_piu;Residenti con 80 anni e più;9,485787288406259;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;quota_affitto;Famiglie in affitto (2021);13,14334925975774;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.
 001107;Forno Canavese;pensione_media;Reddito medio da pensione;23205,69;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001108;Frassinetto;population_65_plus;Residenti con 65 anni e più;32,35;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001108;Frassinetto;population_65_plus;Residenti con 65 anni e più;31,62;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;income_vulnerability;Contribuenti con reddito fino a 15.000 €;36,41;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;old_building_stock;Edifici residenziali precedenti al 1981;93,98;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;dea_accessibility;Tempo stradale verso DEA I/II;47;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -260,10 +260,10 @@
 001108;Frassinetto;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;H27;Residenti oltre 1 km da una fermata autobus;0;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;reddito_medio;Reddito complessivo medio per contribuente;22224,1;€ per contribuente;2024;sì;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001108;Frassinetto;quota_80_piu;Residenti con 80 anni e più;9,926470588235293;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001108;Frassinetto;quota_80_piu;Residenti con 80 anni e più;9,191176470588236;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;quota_affitto;Famiglie in affitto (2021);9,868461486486487;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;pensione_media;Reddito medio da pensione;18749,2;€ all'anno per pensionato;2024;sì;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001121;Ingria;population_65_plus;Residenti con 65 anni e più;43,18;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001121;Ingria;population_65_plus;Residenti con 65 anni e più;45,45;%;2026;sì;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001121;Ingria;income_vulnerability;Contribuenti con reddito fino a 15.000 €;18,75;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001121;Ingria;old_building_stock;Edifici residenziali precedenti al 1981;99,23;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001121;Ingria;dea_accessibility;Tempo stradale verso DEA I/II;50;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -282,10 +282,10 @@
 001121;Ingria;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001121;Ingria;H27;Residenti oltre 1 km da una fermata autobus;33,3;% dei residenti (censimento 2021);2021;sì;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001121;Ingria;reddito_medio;Reddito complessivo medio per contribuente;22213,5;€ per contribuente;2024;sì;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 100 contribuenti: valore instabile
-001121;Ingria;quota_80_piu;Residenti con 80 anni e più;15,909090909090908;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
+001121;Ingria;quota_80_piu;Residenti con 80 anni e più;15,909090909090908;% dei residenti;2026;sì;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
 001121;Ingria;quota_affitto;Famiglie in affitto (2021);14,460577777777777;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.
 001121;Ingria;pensione_media;Reddito medio da pensione;18575,44;€ all'anno per pensionato;2024;sì;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 50 pensionati: valore instabile
-001133;Levone;population_65_plus;Residenti con 65 anni e più;30,04;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001133;Levone;population_65_plus;Residenti con 65 anni e più;29,08;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,17;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;old_building_stock;Edifici residenziali precedenti al 1981;96,28;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;dea_accessibility;Tempo stradale verso DEA I/II;18;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -304,10 +304,10 @@
 001133;Levone;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;H27;Residenti oltre 1 km da una fermata autobus;0;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;reddito_medio;Reddito complessivo medio per contribuente;26059,02;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001133;Levone;quota_80_piu;Residenti con 80 anni e più;9,453781512605042;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001133;Levone;quota_80_piu;Residenti con 80 anni e più;9,623430962343097;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;quota_affitto;Famiglie in affitto (2021);10,692255172413793;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;pensione_media;Reddito medio da pensione;23582,71;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001134;Locana;population_65_plus;Residenti con 65 anni e più;37,58;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001134;Locana;population_65_plus;Residenti con 65 anni e più;37,88;%;2026;sì;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,56;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;old_building_stock;Edifici residenziali precedenti al 1981;82,59;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;dea_accessibility;Tempo stradale verso DEA I/II;44;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -326,10 +326,10 @@
 001134;Locana;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;H27;Residenti oltre 1 km da una fermata autobus;6,8;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;reddito_medio;Reddito complessivo medio per contribuente;24323,96;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001134;Locana;quota_80_piu;Residenti con 80 anni e più;12,1875;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001134;Locana;quota_80_piu;Residenti con 80 anni e più;12,470771628994544;% dei residenti;2026;sì;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;quota_affitto;Famiglie in affitto (2021);11,197547928176794;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;pensione_media;Reddito medio da pensione;22285,31;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001165;Noasca;population_65_plus;Residenti con 65 anni e più;42,27;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001165;Noasca;population_65_plus;Residenti con 65 anni e più;44,33;%;2026;sì;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;income_vulnerability;Contribuenti con reddito fino a 15.000 €;36,26;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;old_building_stock;Edifici residenziali precedenti al 1981;96,34;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;dea_accessibility;Tempo stradale verso DEA I/II;60;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -348,10 +348,10 @@
 001165;Noasca;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;H27;Residenti oltre 1 km da una fermata autobus;3,7;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;reddito_medio;Reddito complessivo medio per contribuente;21621,4;€ per contribuente;2024;sì;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 100 contribuenti: valore instabile
-001165;Noasca;quota_80_piu;Residenti con 80 anni e più;15,463917525773196;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
+001165;Noasca;quota_80_piu;Residenti con 80 anni e più;13,402061855670103;% dei residenti;2026;sì;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
 001165;Noasca;quota_affitto;Famiglie in affitto (2021);8,075390909090908;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;pensione_media;Reddito medio da pensione;21206,56;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 50 pensionati: valore instabile
-001187;Pertusio;population_65_plus;Residenti con 65 anni e più;26,61;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001187;Pertusio;population_65_plus;Residenti con 65 anni e più;25,5;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,67;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;old_building_stock;Edifici residenziali precedenti al 1981;99,45;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;dea_accessibility;Tempo stradale verso DEA I/II;23;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -370,10 +370,10 @@
 001187;Pertusio;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;H27;Residenti oltre 1 km da una fermata autobus;7,6;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;reddito_medio;Reddito complessivo medio per contribuente;27265,19;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001187;Pertusio;quota_80_piu;Residenti con 80 anni e più;7,123655913978495;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001187;Pertusio;quota_80_piu;Residenti con 80 anni e più;6,7114093959731544;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;quota_affitto;Famiglie in affitto (2021);11,307784894259818;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;pensione_media;Reddito medio da pensione;24079,76;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001199;Pont Canavese;population_65_plus;Residenti con 65 anni e più;30,66;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001199;Pont Canavese;population_65_plus;Residenti con 65 anni e più;30,88;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;24,98;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;old_building_stock;Edifici residenziali precedenti al 1981;92,09;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;dea_accessibility;Tempo stradale verso DEA I/II;35;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -392,10 +392,10 @@
 001199;Pont Canavese;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;H27;Residenti oltre 1 km da una fermata autobus;0,3;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;reddito_medio;Reddito complessivo medio per contribuente;24432,08;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001199;Pont Canavese;quota_80_piu;Residenti con 80 anni e più;9,181305933046072;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001199;Pont Canavese;quota_80_piu;Residenti con 80 anni e più;9,343936381709742;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;quota_affitto;Famiglie in affitto (2021);16,652346301188903;% delle famiglie (2021);2021;sì;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;pensione_media;Reddito medio da pensione;22709,11;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001206;Prascorsano;population_65_plus;Residenti con 65 anni e più;31,63;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001206;Prascorsano;population_65_plus;Residenti con 65 anni e più;31,49;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,94;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;old_building_stock;Edifici residenziali precedenti al 1981;84,55;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;dea_accessibility;Tempo stradale verso DEA I/II;29;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -414,10 +414,10 @@
 001206;Prascorsano;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;H27;Residenti oltre 1 km da una fermata autobus;18,3;% dei residenti (censimento 2021);2021;sì;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;reddito_medio;Reddito complessivo medio per contribuente;24992,8;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001206;Prascorsano;quota_80_piu;Residenti con 80 anni e più;10,204081632653061;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001206;Prascorsano;quota_80_piu;Residenti con 80 anni e più;9,912536443148689;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;quota_affitto;Famiglie in affitto (2021);11,480353693181819;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;pensione_media;Reddito medio da pensione;21202,62;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001207;Pratiglione;population_65_plus;Residenti con 65 anni e più;32,21;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001207;Pratiglione;population_65_plus;Residenti con 65 anni e più;31,91;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,96;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;old_building_stock;Edifici residenziali precedenti al 1981;82,14;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;dea_accessibility;Tempo stradale verso DEA I/II;29;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -436,10 +436,10 @@
 001207;Pratiglione;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;H27;Residenti oltre 1 km da una fermata autobus;5,2;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;reddito_medio;Reddito complessivo medio per contribuente;26008,43;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001207;Pratiglione;quota_80_piu;Residenti con 80 anni e più;8,558558558558559;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001207;Pratiglione;quota_80_piu;Residenti con 80 anni e più;8,539325842696629;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;quota_affitto;Famiglie in affitto (2021);10,120044782608694;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;pensione_media;Reddito medio da pensione;22811,24;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001212;Ribordone;population_65_plus;Residenti con 65 anni e più;53,49;%;2026;sì;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001212;Ribordone;population_65_plus;Residenti con 65 anni e più;48,84;%;2026;sì;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001212;Ribordone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;41,46;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001212;Ribordone;old_building_stock;Edifici residenziali precedenti al 1981;96,31;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001212;Ribordone;dea_accessibility;Tempo stradale verso DEA I/II;48;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -458,10 +458,10 @@
 001212;Ribordone;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001212;Ribordone;H27;Residenti oltre 1 km da una fermata autobus;0;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001212;Ribordone;reddito_medio;Reddito complessivo medio per contribuente;17270,9;€ per contribuente;2024;sì;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 100 contribuenti: valore instabile
-001212;Ribordone;quota_80_piu;Residenti con 80 anni e più;23,25581395348837;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
+001212;Ribordone;quota_80_piu;Residenti con 80 anni e più;20,930232558139537;% dei residenti;2026;sì;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
 001212;Ribordone;quota_affitto;Famiglie in affitto (2021);9,127238636363636;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.
 001212;Ribordone;pensione_media;Reddito medio da pensione;18287,77;€ all'anno per pensionato;2024;sì;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 50 pensionati: valore instabile
-001216;Rivara;population_65_plus;Residenti con 65 anni e più;28,21;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001216;Rivara;population_65_plus;Residenti con 65 anni e più;27,79;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;income_vulnerability;Contribuenti con reddito fino a 15.000 €;25,47;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;old_building_stock;Edifici residenziali precedenti al 1981;80,95;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;dea_accessibility;Tempo stradale verso DEA I/II;22;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -480,10 +480,10 @@
 001216;Rivara;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;H27;Residenti oltre 1 km da una fermata autobus;7,6;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;reddito_medio;Reddito complessivo medio per contribuente;28291,23;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001216;Rivara;quota_80_piu;Residenti con 80 anni e più;8,508880627839735;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001216;Rivara;quota_80_piu;Residenti con 80 anni e più;8,05119735755574;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;quota_affitto;Famiglie in affitto (2021);13,834176245551602;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;pensione_media;Reddito medio da pensione;23704,25;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001224;Ronco Canavese;population_65_plus;Residenti con 65 anni e più;28,98;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001224;Ronco Canavese;population_65_plus;Residenti con 65 anni e più;31,69;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;income_vulnerability;Contribuenti con reddito fino a 15.000 €;43,56;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;old_building_stock;Edifici residenziali precedenti al 1981;99,63;%;2011;sì;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;dea_accessibility;Tempo stradale verso DEA I/II;55;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -502,10 +502,10 @@
 001224;Ronco Canavese;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;H27;Residenti oltre 1 km da una fermata autobus;22,9;% dei residenti (censimento 2021);2021;sì;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;reddito_medio;Reddito complessivo medio per contribuente;17694,61;€ per contribuente;2024;sì;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001224;Ronco Canavese;quota_80_piu;Residenti con 80 anni e più;11,488250652741515;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001224;Ronco Canavese;quota_80_piu;Residenti con 80 anni e più;12,568306010928962;% dei residenti;2026;sì;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;quota_affitto;Famiglie in affitto (2021);12,57685340909091;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;pensione_media;Reddito medio da pensione;16845,38;€ all'anno per pensionato;2024;sì;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001238;San Colombano Belmonte;population_65_plus;Residenti con 65 anni e più;22,84;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001238;San Colombano Belmonte;population_65_plus;Residenti con 65 anni e più;23,12;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;income_vulnerability;Contribuenti con reddito fino a 15.000 €;30,22;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;old_building_stock;Edifici residenziali precedenti al 1981;76,73;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;dea_accessibility;Tempo stradale verso DEA I/II;33;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -524,10 +524,10 @@
 001238;San Colombano Belmonte;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;H27;Residenti oltre 1 km da una fermata autobus;0;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;reddito_medio;Reddito complessivo medio per contribuente;25773,93;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001238;San Colombano Belmonte;quota_80_piu;Residenti con 80 anni e più;6,128133704735376;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001238;San Colombano Belmonte;quota_80_piu;Residenti con 80 anni e più;6,128133704735376;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;quota_affitto;Famiglie in affitto (2021);14,259389349112425;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.
 001238;San Colombano Belmonte;pensione_media;Reddito medio da pensione;22764,86;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001267;Sparone;population_65_plus;Residenti con 65 anni e più;30,12;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001267;Sparone;population_65_plus;Residenti con 65 anni e più;31,42;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;income_vulnerability;Contribuenti con reddito fino a 15.000 €;28,77;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;old_building_stock;Edifici residenziali precedenti al 1981;77,71;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;dea_accessibility;Tempo stradale verso DEA I/II;37;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -546,10 +546,10 @@
 001267;Sparone;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;H27;Residenti oltre 1 km da una fermata autobus;1;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;reddito_medio;Reddito complessivo medio per contribuente;23202,4;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001267;Sparone;quota_80_piu;Residenti con 80 anni e più;11,627906976744185;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001267;Sparone;quota_80_piu;Residenti con 80 anni e più;12,942477876106196;% dei residenti;2026;sì;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;quota_affitto;Famiglie in affitto (2021);14,200657387580302;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;pensione_media;Reddito medio da pensione;20963,71;€ all'anno per pensionato;2024;sì;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001287;Valperga;population_65_plus;Residenti con 65 anni e più;27,44;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001287;Valperga;population_65_plus;Residenti con 65 anni e più;27,86;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;income_vulnerability;Contribuenti con reddito fino a 15.000 €;26,49;%;2024;no;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;old_building_stock;Edifici residenziali precedenti al 1981;92,02;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;dea_accessibility;Tempo stradale verso DEA I/II;25;min;2021;no;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -568,10 +568,10 @@
 001287;Valperga;H12;Rete gas nel Comune (fonte regionale);Presente;;2020;no;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;H27;Residenti oltre 1 km da una fermata autobus;11,5;% dei residenti (censimento 2021);2021;sì;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;reddito_medio;Reddito complessivo medio per contribuente;28823,94;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001287;Valperga;quota_80_piu;Residenti con 80 anni e più;8,431306684581793;% dei residenti;2026;no;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
+001287;Valperga;quota_80_piu;Residenti con 80 anni e più;8,400537634408602;% dei residenti;2026;no;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;quota_affitto;Famiglie in affitto (2021);16,512563130173064;% delle famiglie (2021);2021;sì;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;pensione_media;Reddito medio da pensione;23100,61;€ all'anno per pensionato;2024;no;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;
-001288;Valprato Soana;population_65_plus;Residenti con 65 anni e più;28,41;%;2026;no;soglia ≥ 33,28 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001288;Valprato Soana;population_65_plus;Residenti con 65 anni e più;28,41;%;2026;no;soglia ≥ 33,62 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;income_vulnerability;Contribuenti con reddito fino a 15.000 €;37,93;%;2024;sì;soglia ≥ 31,98 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;old_building_stock;Edifici residenziali precedenti al 1981;90,25;%;2011;no;soglia ≥ 94,93 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;dea_accessibility;Tempo stradale verso DEA I/II;59;min;2021;sì;soglia ≥ 45,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
@@ -590,6 +590,6 @@
 001288;Valprato Soana;H12;Rete gas nel Comune (fonte regionale);Comune non in gas;;2020;sì;segnale se: Comune non in gas;fonte aperta: gas;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;H27;Residenti oltre 1 km da una fermata autobus;2,2;% dei residenti (censimento 2021);2021;no;soglia ≥ 8,45 % dei residenti (censimento 2021);fonte aperta: fermate-1km;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;reddito_medio;Reddito complessivo medio per contribuente;33400,02;€ per contribuente;2024;no;soglia ≤ 22894,33 € per contribuente;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 100 contribuenti: valore instabile
-001288;Valprato Soana;quota_80_piu;Residenti con 80 anni e più;13,636363636363635;% dei residenti;2026;sì;soglia ≥ 11,5 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
+001288;Valprato Soana;quota_80_piu;Residenti con 80 anni e più;12,5;% dei residenti;2026;sì;soglia ≥ 12,35 % dei residenti;fonte aperta: anziani-80;bozza tecnica · technical_draft_do_not_publish;meno di 100 residenti: la quota cambia molto con poche persone
 001288;Valprato Soana;quota_affitto;Famiglie in affitto (2021);15,613536923076923;% delle famiglie (2021);2021;no;soglia ≥ 16,06 % delle famiglie (2021);fonte aperta: affitto;bozza tecnica · technical_draft_do_not_publish;Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.
 001288;Valprato Soana;pensione_media;Reddito medio da pensione;16623,18;€ all'anno per pensionato;2024;sì;soglia ≤ 21191,37 € all'anno per pensionato;fonte aperta: redditi-mef;bozza tecnica · technical_draft_do_not_publish;meno di 50 pensionati: valore instabile

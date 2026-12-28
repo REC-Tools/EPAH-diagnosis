@@ -37,7 +37,7 @@
       "unita": "%",
       "verso": "higher",
       "fonte_verso": "catalogo",
-      "soglia": 33.275000000000006,
+      "soglia": 33.620000000000005,
       "comuni_con_valore": 27,
       "conta_con": null
     },
@@ -252,7 +252,7 @@
       "unita": "% dei residenti",
       "verso": "higher",
       "fonte_verso": "registro dei versi",
-      "soglia": 11.499521009823995,
+      "soglia": 12.350493728166338,
       "comuni_con_valore": 27,
       "conta_con": null
     },
@@ -359,7 +359,7 @@
       "comune": "Alpette",
       "celle": {
         "population_65_plus": {
-          "valore": 37.02,
+          "valore": 37.29,
           "segnale": true
         },
         "income_vulnerability": {
@@ -436,7 +436,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 10.638297872340425,
+          "valore": 9.745762711864407,
           "segnale": false
         },
         "quota_affitto": {
@@ -456,7 +456,7 @@
       "comune": "Borgiallo",
       "celle": {
         "population_65_plus": {
-          "valore": 26.75,
+          "valore": 26.15,
           "segnale": false
         },
         "income_vulnerability": {
@@ -533,7 +533,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 8.17717206132879,
+          "valore": 8.205128205128204,
           "segnale": false
         },
         "quota_affitto": {
@@ -553,8 +553,8 @@
       "comune": "Canischio",
       "celle": {
         "population_65_plus": {
-          "valore": 33.46,
-          "segnale": true
+          "valore": 32.71,
+          "segnale": false
         },
         "income_vulnerability": {
           "valore": 24.04,
@@ -630,7 +630,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 9.293680297397769,
+          "valore": 7.434944237918216,
           "segnale": false
         },
         "quota_affitto": {
@@ -642,7 +642,7 @@
           "segnale": false
         }
       },
-      "segnali": 5,
+      "segnali": 4,
       "con_dato": 21
     },
     {
@@ -650,7 +650,7 @@
       "comune": "Castellamonte",
       "celle": {
         "population_65_plus": {
-          "valore": 26.22,
+          "valore": 26.35,
           "segnale": false
         },
         "income_vulnerability": {
@@ -728,7 +728,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 7.8361622116068705,
+          "valore": 7.7596741344195515,
           "segnale": false
         },
         "quota_affitto": {
@@ -748,7 +748,7 @@
       "comune": "Castelnuovo Nigra",
       "celle": {
         "population_65_plus": {
-          "valore": 33.81,
+          "valore": 35.25,
           "segnale": true
         },
         "income_vulnerability": {
@@ -826,7 +826,7 @@
           "segnale": true
         },
         "quota_80_piu": {
-          "valore": 10.311750599520384,
+          "valore": 10.551558752997602,
           "segnale": false
         },
         "quota_affitto": {
@@ -846,8 +846,8 @@
       "comune": "Ceresole Reale",
       "celle": {
         "population_65_plus": {
-          "valore": 33.09,
-          "segnale": false
+          "valore": 34.53,
+          "segnale": true
         },
         "income_vulnerability": {
           "valore": 29.32,
@@ -923,8 +923,8 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 11.510791366906476,
-          "segnale": true
+          "valore": 12.23021582733813,
+          "segnale": false
         },
         "quota_affitto": {
           "valore": 6.710147572815534,
@@ -943,7 +943,7 @@
       "comune": "Chiesanuova",
       "celle": {
         "population_65_plus": {
-          "valore": 25.33,
+          "valore": 27.27,
           "segnale": false
         },
         "income_vulnerability": {
@@ -1020,7 +1020,7 @@
           "segnale": true
         },
         "quota_80_piu": {
-          "valore": 5.240174672489083,
+          "valore": 6.0606060606060606,
           "segnale": false
         },
         "quota_affitto": {
@@ -1040,7 +1040,7 @@
       "comune": "Cintano",
       "celle": {
         "population_65_plus": {
-          "valore": 29.33,
+          "valore": 31.56,
           "segnale": false
         },
         "income_vulnerability": {
@@ -1137,7 +1137,7 @@
       "comune": "Colleretto Castelnuovo",
       "celle": {
         "population_65_plus": {
-          "valore": 26.27,
+          "valore": 27.38,
           "segnale": false
         },
         "income_vulnerability": {
@@ -1215,7 +1215,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 7.627118644067797,
+          "valore": 8.069164265129682,
           "segnale": false
         },
         "quota_affitto": {
@@ -1236,7 +1236,7 @@
       "comune": "Cuorgnè",
       "celle": {
         "population_65_plus": {
-          "valore": 27.51,
+          "valore": 27.8,
           "segnale": false
         },
         "income_vulnerability": {
@@ -1313,7 +1313,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 8.277971106190025,
+          "valore": 8.428390367553867,
           "segnale": false
         },
         "quota_affitto": {
@@ -1333,7 +1333,7 @@
       "comune": "Forno Canavese",
       "celle": {
         "population_65_plus": {
-          "valore": 30.08,
+          "valore": 30.25,
           "segnale": false
         },
         "income_vulnerability": {
@@ -1410,7 +1410,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 9.549492385786802,
+          "valore": 9.485787288406259,
           "segnale": false
         },
         "quota_affitto": {
@@ -1431,7 +1431,7 @@
       "comune": "Frassinetto",
       "celle": {
         "population_65_plus": {
-          "valore": 32.35,
+          "valore": 31.62,
           "segnale": false
         },
         "income_vulnerability": {
@@ -1508,7 +1508,7 @@
           "segnale": true
         },
         "quota_80_piu": {
-          "valore": 9.926470588235293,
+          "valore": 9.191176470588236,
           "segnale": false
         },
         "quota_affitto": {
@@ -1528,7 +1528,7 @@
       "comune": "Ingria",
       "celle": {
         "population_65_plus": {
-          "valore": 43.18,
+          "valore": 45.45,
           "segnale": true
         },
         "income_vulnerability": {
@@ -1631,7 +1631,7 @@
       "comune": "Levone",
       "celle": {
         "population_65_plus": {
-          "valore": 30.04,
+          "valore": 29.08,
           "segnale": false
         },
         "income_vulnerability": {
@@ -1708,7 +1708,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 9.453781512605042,
+          "valore": 9.623430962343097,
           "segnale": false
         },
         "quota_affitto": {
@@ -1728,7 +1728,7 @@
       "comune": "Locana",
       "celle": {
         "population_65_plus": {
-          "valore": 37.58,
+          "valore": 37.88,
           "segnale": true
         },
         "income_vulnerability": {
@@ -1805,7 +1805,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 12.1875,
+          "valore": 12.470771628994544,
           "segnale": true
         },
         "quota_affitto": {
@@ -1825,7 +1825,7 @@
       "comune": "Noasca",
       "celle": {
         "population_65_plus": {
-          "valore": 42.27,
+          "valore": 44.33,
           "segnale": true
         },
         "income_vulnerability": {
@@ -1903,7 +1903,7 @@
           "avvertenza": "meno di 100 contribuenti: valore instabile"
         },
         "quota_80_piu": {
-          "valore": 15.463917525773196,
+          "valore": 13.402061855670103,
           "segnale": true,
           "avvertenza": "meno di 100 residenti: la quota cambia molto con poche persone"
         },
@@ -1925,7 +1925,7 @@
       "comune": "Pertusio",
       "celle": {
         "population_65_plus": {
-          "valore": 26.61,
+          "valore": 25.5,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2002,7 +2002,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 7.123655913978495,
+          "valore": 6.7114093959731544,
           "segnale": false
         },
         "quota_affitto": {
@@ -2022,7 +2022,7 @@
       "comune": "Pont Canavese",
       "celle": {
         "population_65_plus": {
-          "valore": 30.66,
+          "valore": 30.88,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2099,7 +2099,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 9.181305933046072,
+          "valore": 9.343936381709742,
           "segnale": false
         },
         "quota_affitto": {
@@ -2119,7 +2119,7 @@
       "comune": "Prascorsano",
       "celle": {
         "population_65_plus": {
-          "valore": 31.63,
+          "valore": 31.49,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2196,7 +2196,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 10.204081632653061,
+          "valore": 9.912536443148689,
           "segnale": false
         },
         "quota_affitto": {
@@ -2216,7 +2216,7 @@
       "comune": "Pratiglione",
       "celle": {
         "population_65_plus": {
-          "valore": 32.21,
+          "valore": 31.91,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2293,7 +2293,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 8.558558558558559,
+          "valore": 8.539325842696629,
           "segnale": false
         },
         "quota_affitto": {
@@ -2313,7 +2313,7 @@
       "comune": "Ribordone",
       "celle": {
         "population_65_plus": {
-          "valore": 53.49,
+          "valore": 48.84,
           "segnale": true
         },
         "income_vulnerability": {
@@ -2393,7 +2393,7 @@
           "avvertenza": "meno di 100 contribuenti: valore instabile"
         },
         "quota_80_piu": {
-          "valore": 23.25581395348837,
+          "valore": 20.930232558139537,
           "segnale": true,
           "avvertenza": "meno di 100 residenti: la quota cambia molto con poche persone"
         },
@@ -2416,7 +2416,7 @@
       "comune": "Rivara",
       "celle": {
         "population_65_plus": {
-          "valore": 28.21,
+          "valore": 27.79,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2494,7 +2494,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 8.508880627839735,
+          "valore": 8.05119735755574,
           "segnale": false
         },
         "quota_affitto": {
@@ -2514,7 +2514,7 @@
       "comune": "Ronco Canavese",
       "celle": {
         "population_65_plus": {
-          "valore": 28.98,
+          "valore": 31.69,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2591,8 +2591,8 @@
           "segnale": true
         },
         "quota_80_piu": {
-          "valore": 11.488250652741515,
-          "segnale": false
+          "valore": 12.568306010928962,
+          "segnale": true
         },
         "quota_affitto": {
           "valore": 12.57685340909091,
@@ -2603,7 +2603,7 @@
           "segnale": true
         }
       },
-      "segnali": 14,
+      "segnali": 15,
       "con_dato": 21
     },
     {
@@ -2611,7 +2611,7 @@
       "comune": "San Colombano Belmonte",
       "celle": {
         "population_65_plus": {
-          "valore": 22.84,
+          "valore": 23.12,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2709,7 +2709,7 @@
       "comune": "Sparone",
       "celle": {
         "population_65_plus": {
-          "valore": 30.12,
+          "valore": 31.42,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2786,7 +2786,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 11.627906976744185,
+          "valore": 12.942477876106196,
           "segnale": true
         },
         "quota_affitto": {
@@ -2806,7 +2806,7 @@
       "comune": "Valperga",
       "celle": {
         "population_65_plus": {
-          "valore": 27.44,
+          "valore": 27.86,
           "segnale": false
         },
         "income_vulnerability": {
@@ -2883,7 +2883,7 @@
           "segnale": false
         },
         "quota_80_piu": {
-          "valore": 8.431306684581793,
+          "valore": 8.400537634408602,
           "segnale": false
         },
         "quota_affitto": {
@@ -2981,7 +2981,7 @@
           "avvertenza": "meno di 100 contribuenti: valore instabile"
         },
         "quota_80_piu": {
-          "valore": 13.636363636363635,
+          "valore": 12.5,
           "segnale": true,
           "avvertenza": "meno di 100 residenti: la quota cambia molto con poche persone"
         },

@@ -3,7 +3,7 @@
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
-  "atlas_data_sha256": "71c76b4dc0c13be65c28e72a30e9026f1201f441e17e65e49637fd8a4b71119f",
+  "atlas_data_sha256": "68bdc7df6fc49b6200f6df13d058c18702be6d68150f5483978df9202faf44b7",
   "municipalities": 27,
   "indicator_slots": 34,
   "indicators": [
@@ -2640,7 +2640,7 @@
       "title": "Residenti 0–11 anni",
       "unit": "%",
       "role": "proxy_demografico_candidato",
-      "population_reference": "Residenti nella popolazione ISTAT POSAS provvisoria 2026",
+      "population_reference": "Residenti nella popolazione ISTAT POSAS al 1° gennaio 2026",
       "editorial_absence_reason": null,
       "source": "ISTAT POSAS 2026 · anteprima tecnica",
       "reference_periods": [
@@ -2651,14 +2651,14 @@
       "missing_count": 0,
       "missing_reasons": {},
       "declared_input_evidence": {
-        "preview_sha256": "9835e85ad2a15846a4979cf6d661f0e8dd8d1940327dd35e3a90bff64d095d7d",
-        "input_artifact_sha256": "2df897803c59bcda741f4d45a195f03c14318050e5a7b0ecaeafb2bdf41def78",
-        "original_source_zip_sha256": "910639e5f7b1bb8256637eee824655ba76fb8459670c9559fea1ac0922667eac",
+        "preview_sha256": "6ccb654b6c0aff2874bc38442ec0f381c94b451a4c73beb872f39f7b467e2bb6",
+        "input_artifact_sha256": "2c92f3ce9ced953c4ad2d7899610175ea2f00bb4f4548819755c231148ddb36b",
+        "original_source_zip_sha256": "398fb24dda25871cfdc328d25294ecfe4d7fe94ee293431c67c52dfdb085c697",
         "evidence_level": "independently_reproduced_technical_only",
         "input_location": "work\\dati-reali\\h47\\posas-2026-h47-technical-review.zip"
       },
       "locally_verified_candidate_receipt": {
-        "preview_sha256": "9835e85ad2a15846a4979cf6d661f0e8dd8d1940327dd35e3a90bff64d095d7d",
+        "preview_sha256": "6ccb654b6c0aff2874bc38442ec0f381c94b451a4c73beb872f39f7b467e2bb6",
         "integrity_status": "technical_preview_bound_to_atlas_not_source_approval",
         "independent_reproduction_receipt_checked": true
       },
@@ -2670,8 +2670,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "13",
-          "denominator": "235",
+          "numerator": "7",
+          "denominator": "236",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2680,8 +2680,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "56",
-          "denominator": "587",
+          "numerator": "59",
+          "denominator": "585",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2700,8 +2700,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "888",
-          "denominator": "9839",
+          "numerator": "850",
+          "denominator": "9820",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2710,7 +2710,7 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "23",
+          "numerator": "24",
           "denominator": "417",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
@@ -2720,7 +2720,7 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "8",
+          "numerator": "6",
           "denominator": "139",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
@@ -2731,7 +2731,7 @@
           "presence": "observed",
           "missing_reason": null,
           "numerator": "24",
-          "denominator": "229",
+          "denominator": "231",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2740,7 +2740,7 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "21",
+          "numerator": "18",
           "denominator": "225",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
@@ -2750,8 +2750,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "27",
-          "denominator": "354",
+          "numerator": "30",
+          "denominator": "347",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2760,8 +2760,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "796",
-          "denominator": "9483",
+          "numerator": "787",
+          "denominator": "9468",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2770,8 +2770,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "233",
-          "denominator": "3152",
+          "numerator": "231",
+          "denominator": "3131",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2780,7 +2780,7 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "18",
+          "numerator": "19",
           "denominator": "272",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
@@ -2800,8 +2800,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "43",
-          "denominator": "476",
+          "numerator": "50",
+          "denominator": "478",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2810,8 +2810,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "61",
-          "denominator": "1280",
+          "numerator": "62",
+          "denominator": "1283",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2830,8 +2830,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "60",
-          "denominator": "744",
+          "numerator": "59",
+          "denominator": "745",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2840,8 +2840,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "215",
-          "denominator": "3017",
+          "numerator": "222",
+          "denominator": "3018",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2850,7 +2850,7 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "50",
+          "numerator": "46",
           "denominator": "686",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
@@ -2860,8 +2860,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "35",
-          "denominator": "444",
+          "numerator": "33",
+          "denominator": "445",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2880,8 +2880,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "197",
-          "denominator": "2421",
+          "numerator": "206",
+          "denominator": "2422",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2890,8 +2890,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "50",
-          "denominator": "383",
+          "numerator": "45",
+          "denominator": "366",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2910,8 +2910,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "77",
-          "denominator": "903",
+          "numerator": "75",
+          "denominator": "904",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2920,8 +2920,8 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "277",
-          "denominator": "2977",
+          "numerator": "275",
+          "denominator": "2976",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
         },
@@ -2930,7 +2930,7 @@
           "reference_period": "2026-01-01",
           "presence": "observed",
           "missing_reason": null,
-          "numerator": "6",
+          "numerator": "5",
           "denominator": "88",
           "universe": "resident_population_provisional_2026",
           "counts_absence_reason": null
@@ -4771,7 +4771,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5089,7 +5089,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5407,7 +5407,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5725,7 +5725,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6041,7 +6041,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6353,7 +6353,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6665,7 +6665,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6977,7 +6977,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7298,7 +7298,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7615,7 +7615,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7933,7 +7933,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8250,7 +8250,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8570,7 +8570,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8890,7 +8890,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9175,7 +9175,7 @@
       "role": "indicatore_da_fonte_aperta",
       "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti anziani-80)",
       "editorial_absence_reason": null,
-      "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261214-151122",
+      "source": "ISTAT, popolazione residente per età (POSAS), 2026 · epah fonti anziani-80 · anteprima anziani-80-20261228-180125",
       "reference_periods": [
         "2026"
       ],
@@ -9184,31 +9184,28 @@
       "missing_count": 0,
       "missing_reasons": {},
       "declared_input_evidence": {
-        "preview_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d",
-        "manifest_sha256": "46a74154b3dd54c32bcd01fe7e88cf34d80baa71c6cada922c8fb22fefca648c",
+        "preview_sha256": "cac3c6440644268bab3bb0f6234a5df35e80db68024e37d9102dda445abff92c",
+        "manifest_sha256": "c05e1fb420c904e5e0f95f071155749a57e2e329e5680e0347f599df37560d99",
         "evidence_level": "technical_open_source_approved_unreviewed",
-        "input_location": "work/fonti/anziani-80-20261214-151122/anziani_80_per_comune.csv",
+        "input_location": "work/fonti/anziani-80-20261228-180125/anziani_80_per_comune.csv",
         "command": "epah fonti anziani-80",
         "values_from": "colonne della tabella",
         "decision": {
           "decisione": "approvato",
-          "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
-          "voci_approvate": [
-            "quota_80_piu"
-          ],
+          "scelta": "",
+          "voci_approvate": [],
           "atlante": true,
           "ruolo": "manutentore",
-          "data": "2026-12-14",
+          "data": "2026-12-28",
           "origine": "comando",
           "limiti_aperti": [
             "Forte sovrapposizione con la quota 65+.",
-            "POSAS 2026 è una stima provvisoria ISTAT.",
             "Descrittore demografico: non misura la povertà energetica."
           ]
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9528,7 +9525,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9848,7 +9845,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -10166,7 +10163,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+        "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -10447,15 +10444,15 @@
   ],
   "declared_input_evidence": {
     "pilot": {
-      "release_manifest_sha256": "48c0330f5f136e1d2adc5cece73202c61b06ac46b4e437b5626ecd139eb561d4",
-      "bundle_profile_sha256": "a91f254646cddad65064f3ab1adbabff33ebf73afc1a04cbfe4d67d4b75c8fb1",
-      "geometry_sha256": "9a7513d5456421489ccecf32eb7bf018ff9ffe7e75ae2f8d36eb30957ad9a223",
+      "release_manifest_sha256": "28910c743c9effb9682b94463159e93f3fba859ac3fc08f480d00cf4bf603280",
+      "bundle_profile_sha256": "c2398114f27fdb758e33a7b7191d1b6b41132744de5bf769f1e6490689e15da8",
+      "geometry_sha256": "b0f4b55227564ff3a86f433375471642c14e730b1e0bfe69c32f04551d11c1ea",
       "source_scope": "technical_pilot_v0.1_snapshot_9_indicators"
     },
     "H47": {
-      "preview_sha256": "9835e85ad2a15846a4979cf6d661f0e8dd8d1940327dd35e3a90bff64d095d7d",
-      "input_artifact_sha256": "2df897803c59bcda741f4d45a195f03c14318050e5a7b0ecaeafb2bdf41def78",
-      "original_source_zip_sha256": "910639e5f7b1bb8256637eee824655ba76fb8459670c9559fea1ac0922667eac",
+      "preview_sha256": "6ccb654b6c0aff2874bc38442ec0f381c94b451a4c73beb872f39f7b467e2bb6",
+      "input_artifact_sha256": "2c92f3ce9ced953c4ad2d7899610175ea2f00bb4f4548819755c231148ddb36b",
+      "original_source_zip_sha256": "398fb24dda25871cfdc328d25294ecfe4d7fe94ee293431c67c52dfdb085c697",
       "evidence_level": "independently_reproduced_technical_only",
       "input_location": "work\\dati-reali\\h47\\posas-2026-h47-technical-review.zip"
     },
@@ -10522,7 +10519,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "CIT01": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -10547,7 +10544,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "CIT02": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -10572,7 +10569,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "CIT03": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -10597,7 +10594,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "ondate_calore": {
       "preview_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
@@ -10622,7 +10619,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "ATA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -10643,7 +10640,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "ADA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -10664,7 +10661,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "degurba": {
       "preview_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
@@ -10685,7 +10682,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "H28": {
       "preview_sha256": "5fa78582df276f2c169ba8dff2fb44c86642be9bf29f8d31bd891c35558b72ad",
@@ -10713,7 +10710,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "H12": {
       "preview_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737",
@@ -10739,7 +10736,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "H27": {
       "preview_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3",
@@ -10766,7 +10763,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "H32_1": {
       "preview_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0",
@@ -10792,7 +10789,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "reddito_medio": {
       "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
@@ -10821,7 +10818,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "quota_reddito_pensione": {
       "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
@@ -10850,34 +10847,31 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "quota_80_piu": {
-      "preview_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d",
-      "manifest_sha256": "46a74154b3dd54c32bcd01fe7e88cf34d80baa71c6cada922c8fb22fefca648c",
+      "preview_sha256": "cac3c6440644268bab3bb0f6234a5df35e80db68024e37d9102dda445abff92c",
+      "manifest_sha256": "c05e1fb420c904e5e0f95f071155749a57e2e329e5680e0347f599df37560d99",
       "evidence_level": "technical_open_source_approved_unreviewed",
-      "input_location": "work/fonti/anziani-80-20261214-151122/anziani_80_per_comune.csv",
+      "input_location": "work/fonti/anziani-80-20261228-180125/anziani_80_per_comune.csv",
       "command": "epah fonti anziani-80",
       "values_from": "colonne della tabella",
       "decision": {
         "decisione": "approvato",
-        "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
-        "voci_approvate": [
-          "quota_80_piu"
-        ],
+        "scelta": "",
+        "voci_approvate": [],
         "atlante": true,
         "ruolo": "manutentore",
-        "data": "2026-12-14",
+        "data": "2026-12-28",
         "origine": "comando",
         "limiti_aperti": [
           "Forte sovrapposizione con la quota 65+.",
-          "POSAS 2026 è una stima provvisoria ISTAT.",
           "Descrittore demografico: non misura la povertà energetica."
         ]
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "quota_affitto": {
       "preview_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6",
@@ -10906,7 +10900,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "pensione_media": {
       "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
@@ -10935,7 +10929,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     },
     "fuori_centro": {
       "preview_sha256": "04cc7c5666a2f609b6be5b7ef39dcfc0fe7bf8fbbd5877abb12214457520653f",
@@ -10962,7 +10956,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b"
+      "decisions_register_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610"
     }
   },
   "limitations": [

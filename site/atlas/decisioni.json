@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "427acd1e29d90bded7071c58a325d02ac7bf3ad7b1d53fad81903b16fce9d39b",
+  "registro_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610",
   "convalide": [
     {
       "ente": "Unione Montana Valli Orco e Soana",
@@ -255,40 +255,37 @@
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-14",
-        "approvato_da": "Tommaso Ferrucci",
+        "data": "2026-12-28",
+        "approvato_da": "Nome Cognome",
         "ruolo": "manutentore",
         "origine": "comando",
-        "scelta": "quota di residenti con 80 anni e più (ISTAT POSAS), verso higher",
-        "voci_approvate": [
-          "quota_80_piu"
-        ],
+        "scelta": "",
+        "voci_approvate": [],
         "atlante": true,
         "limiti_aperti": [
           "Forte sovrapposizione con la quota 65+.",
-          "POSAS 2026 è una stima provvisoria ISTAT.",
           "Descrittore demografico: non misura la povertà energetica."
         ],
         "dati_verificati": {
-          "cartella": "anziani-80-20261214-151122",
-          "tabella_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d"
+          "cartella": "anziani-80-20261228-180125",
+          "tabella_sha256": "cac3c6440644268bab3bb0f6234a5df35e80db68024e37d9102dda445abff92c"
         }
       },
       "anteprima": {
-        "cartella": "anziani-80-20261214-151122",
-        "creata_utc": "2026-12-14T14:11:26+00:00",
+        "cartella": "anziani-80-20261228-180125",
+        "creata_utc": "2026-12-28T17:01:38+00:00",
         "copertura": "27/27",
         "tabella": "anziani_80_per_comune.csv",
-        "tabella_sha256": "e8150f51858e3c32cc9ffa24c05523f6ecc4cd65ea737ba9c5efe35086d7679d"
+        "tabella_sha256": "cac3c6440644268bab3bb0f6234a5df35e80db68024e37d9102dda445abff92c"
       },
       "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=quota%20di%20residenti%20con%2080%20anni%20e%20pi%C3%B9%20%28ISTAT%20POSAS%29%2C%20verso%20higher&items=quota_80_piu&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0APOSAS%202026%20%C3%A8%20una%20stima%20provvisoria%20ISTAT.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica."
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20anziani-80%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Forte%20sovrapposizione%20con%20la%20quota%2065%2B.%0ADescrittore%20demografico%3A%20non%20misura%20la%20povert%C3%A0%20energetica."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva anziani-80 --da \"Nome Cognome\" --scelta 'quota di residenti con 80 anni e più (ISTAT POSAS), verso higher' --voci quota_80_piu",
+        "approva": "uv run --locked epah decisioni approva anziani-80 --da \"Nome Cognome\"",
         "sospendi": "uv run --locked epah decisioni sospendi anziani-80 --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi anziani-80 --da \"Nome Cognome\""
       }
