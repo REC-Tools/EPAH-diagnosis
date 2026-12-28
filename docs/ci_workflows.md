@@ -12,7 +12,6 @@ territoriali; le release sono **solo software**.
 | `protected-data-guard.yml` | Eventi della PR | Che le modifiche a `data/` e `config/` protetti abbiano dichiarazione ed evidenze; usa la versione del controllo presente sul ramo base |
 | `windows-reviewed-csv.yml` | PR e push su `main` | Che gli hash dei CSV originali non cambino con un checkout su Windows |
 | `windows-daily-commands.yml` | PR e push su `main` che toccano il codice | Che i comandi quotidiani funzionino su Windows: `dati`, `aggiorna`, `examples`, `runs`, `dashboard comuni` e `sito prepara` ripetuti due volte, sui dati sintetici (`scripts/smoke_daily_commands.py`) |
-| `v0_3_posas_2026_source_qa.yml` | PR che toccano i file della fonte POSAS/H47 | Riproduzione e audit della fonte H47 |
 
 Il guard dei dati legge il commit di testa della PR e non il riferimento di
 merge: GitHub cancella quest'ultimo al merge, e un controllo partito pochi
@@ -23,7 +22,7 @@ senza motivo. Esecuzioni ripetute sulla stessa PR sostituiscono le precedenti.
 
 | Workflow | Quando | Esito atteso |
 | --- | --- | --- |
-| `source-monitor.yml` | Ogni lunedì e a mano | Se una fonte esterna registrata cambia, commenta o apre la issue "[Source monitor] External data source needs attention" e il run risulta **fallito di proposito** come avviso |
+| `source-monitor.yml` | Ogni lunedì e a mano | Se una fonte esterna registrata cambia (per la popolazione ISTAT anche se cambia il contenuto del file), commenta o apre la issue "[Source monitor] External data source needs attention" e il run risulta **fallito di proposito** come avviso |
 | `daily-review.yml` | Dal lunedì al sabato alle 06:30 UTC e a mano | Un revisore automatico (modello di IA) legge il codice: revisione leggera delle ultime 24 ore nei giorni feriali, revisione lunga con i test il sabato. Può aprire una issue con etichetta `daily-review`; non modifica file e non apre PR |
 | `update-mef-income.yml` | 30 aprile e a mano | Propone una PR in bozza con i redditi MEF aggiornati |
 | `update-population-65plus.yml` | 15 aprile e a mano | Propone una PR in bozza con la popolazione 65+ aggiornata |
@@ -38,6 +37,8 @@ I workflow di release v0.2.0–v0.5.0 (`v02-stable-software.yml` …
 `v05-stable-software.yml`, `v02-technical-prerelease.yml`), i gate
 `scripts/check_v0_*_release.py` e i relativi test sono stati rimossi a dicembre
 2026: le release erano già pubblicate e restano su GitHub e nella storia git.
+Anche `v0_3_posas_2026_source_qa.yml` è stato rimosso (28 dicembre 2026): lo ZIP di H47 si
+crea sul PC con `epah fonti residenti-0-11` ([revisione dei dati](v0_6_revisione_posas_2026.md)).
 Per la prossima versione si userà un workflow di release generico con la
 versione come parametro.
 

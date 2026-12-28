@@ -229,7 +229,7 @@ def write_outputs(out_dir: Path, results: list[dict[str, object]], input_path: P
         "checks": ["unique_istat_codes", "name_code_match", "complete_ages_0_to_100_inclusive",
                    "age_100_plus_group_checked", "unique_age_rows",
                    "total_999_equals_age_sum", "sex_totals_if_available", "nonzero_denominator"],
-        "limitations": "2026 POSAS is provisional/estimated; proxy, not household energy poverty. Local ZIP provenance and scientific review still needed.",
+        "limitations": "ISTAT can republish POSAS 2026; proxy, not household energy poverty. Local ZIP provenance and scientific review still needed.",
     }
     qa_path = out_dir / "qa.json"
     qa_path.write_text(json.dumps(qa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

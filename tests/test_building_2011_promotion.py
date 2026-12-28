@@ -82,7 +82,10 @@ def test_staged_matrix_changes_only_27_building_rows_and_legacy_baseline_untouch
     preserved = [(old, new) for old, new in zip(baseline, matrix[:81])
                  if old["indicator_id"] != "old_building_stock"]
     assert len(preserved) == 54
-    assert all(old == new for old, new in preserved)
+    revised = {"value", "limitations", "notes"}  # 65+ updated to the ISTAT file of 17 December 2026
+    for old, new in preserved:
+        changed = {key for key in old if old[key] != new[key]}
+        assert changed <= (revised if old["indicator_id"] == "population_65_plus" else set())
     assert Counter(r["status"] for r in matrix) == {"Dato validato": 162, "Da verificare": 81}
     records = {(r["municipality"], r["indicator_id"]): r for r in matrix}
     data = rows(DATA)

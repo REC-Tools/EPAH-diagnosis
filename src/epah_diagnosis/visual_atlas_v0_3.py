@@ -65,7 +65,7 @@ BASE = (
     Metric("snai_classification", "Classe SNAI 2020", "categoria", "snai_year", "snai_class", "categorical", "Territorio", "Classificazione istituzionale A–F, NON punteggio numerico.", "SNAI 2020 · pilota v0.1"),
 )
 EXTRA = (
-    Metric("H47", "Residenti 0–11 anni", "%", "reference_date", "share_0_11_pct", "numeric", "Demografia", "Proxy demografico; stima provvisoria ISTAT 2026. Richiede l'artefatto QA aggiornato.", "ISTAT POSAS 2026 · anteprima tecnica"),
+    Metric("H47", "Residenti 0–11 anni", "%", "reference_date", "share_0_11_pct", "numeric", "Demografia", "Proxy demografico; popolazione ISTAT al 1° gennaio 2026. Richiede l'artefatto QA aggiornato.", "ISTAT POSAS 2026 · anteprima tecnica"),
     Metric("H50", "Adulti 25–64 senza licenza media", "%", "reference_year", "share_below_lower_secondary_25_64_pct", "numeric", "Economia", "Senza titolo o sola elementare; NON include licenza media. Mapping ISTAT ancora da approvare.", "ISTAT Censimento 2024 · anteprima tecnica"),
     Metric("H46", "Disoccupati sulle forze di lavoro 15+", "%", "reference_year", "unemployment_rate_15_plus_pct", "numeric", "Economia", "Denominatore: occupati + disoccupati; inattivi esclusi. Stime ISTAT decimali, non arrotondate. Revisione scientifica del mapping pendente.", "ISTAT Censimento 2024 · anteprima tecnica"),
     Metric("H03", "HDD climatici stimati 2025", "°C·giorno", "reference_year", "hdd_eurostat_estimated_c_days", "numeric", "Clima", "Griglia ARPA 2025, Eurostat 15/18; approssimazione Tmin/Tmax; NON GG normativi.", "ARPA NWIOI 2025 · anteprima tecnica"),

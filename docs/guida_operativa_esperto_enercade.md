@@ -102,26 +102,19 @@ nella cartella `pilota\` e rilanciare l'inventario.
 
 ### 2.2 Mettere lo ZIP di H47
 
-H47 (residenti 0-11 anni) viene dall'artefatto del workflow GitHub
-*v0.3 ISTAT POSAS 2026 official source QA*, con nome
-`posas-2026-h47-technical-review`. La procedura è descritta in
-[visual atlas v0.3](v0_3_visual_atlas.md) e nell'[audit H47](v0_3_h47_source_reproduction_audit.md).
-
-1. Aprire la pagina **Actions** del repository su GitHub e scegliere l'ultima
-   esecuzione riuscita del workflow *v0.3 ISTAT POSAS 2026 official source QA*.
-   Serve un account GitHub con accesso al repository.
-2. Scaricare l'artefatto `posas-2026-h47-technical-review`.
-3. Verificare che lo ZIP contenga il file `h47_independent_reproduction_audit.json`
-   con schema `2.0` e `sex_totals_verified` uguale a `true`. Un artefatto senza
-   questa ricevuta **non basta**.
-4. Mettere **un solo** file `.zip` in `work\dati-reali\h47\`, senza altri file.
+H47 (residenti 0-11 anni) si crea sul PC dal file ISTAT della popolazione:
 
 ```powershell
-Copy-Item "$HOME\Downloads\posas-2026-h47-technical-review.zip" work\dati-reali\h47\
+uv run --locked epah fonti residenti-0-11 --installa
 ```
 
-- Se l'artefatto è scaduto, rilanciare il workflow da GitHub Actions. Non
-  modificare a mano l'hash ufficiale ISTAT.
+Il comando controlla il file ISTAT, ricalcola i 27 Comuni due volte in modo indipendente
+e copia lo ZIP in `work\dati-reali\h47\`. Se la cartella contiene già uno ZIP si ferma:
+spostare prima quello vecchio in un'altra cartella di `work\`.
+
+- `BLOCKED ... il file ISTAT non è quello verificato`: ISTAT ha ripubblicato il file.
+  Avvisare il manutentore, non modificare a mano l'impronta
+  ([revisione dei dati](v0_6_revisione_posas_2026.md)).
 - In `h47\` può esserci un solo ZIP. Con due file o con file diversi, lo stato
   diventa `!!` (vedi sotto).
 

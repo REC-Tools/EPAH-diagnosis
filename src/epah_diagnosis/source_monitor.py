@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import http.client
 import json
 import re
 import urllib.error
@@ -9,6 +11,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .download import chunks
 from .https_open import urlopen
 
 
@@ -16,6 +19,7 @@ DEFAULT_TIMEOUT = 25
 # A source the CI cannot reach (e.g. a site that blocks foreign servers) is
 # checked by hand; the last manual check must be newer than this.
 MANUAL_CHECK_MAX_AGE_DAYS = 365
+MAX_CONTENT_BYTES = 100 * 1024 * 1024
 
 
 @dataclass
@@ -49,6 +53,16 @@ def _probe_url(url: str, timeout: int = DEFAULT_TIMEOUT) -> tuple[bool, int | No
         return False, exc.code
     except (urllib.error.URLError, TimeoutError):
         return False, None
+
+
+def _content_sha256(url: str, timeout: int = 180) -> str:
+    """SHA-256 of the whole file: some providers republish it at the same address."""
+    request = urllib.request.Request(url, headers={"User-Agent": "EPAH-diagnosis-source-monitor/1.0"})
+    digest = hashlib.sha256()
+    with urlopen(request, timeout=timeout) as response:
+        for chunk in chunks(response, url, MAX_CONTENT_BYTES):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _read_text(url: str, timeout: int = DEFAULT_TIMEOUT) -> str:
@@ -148,6 +162,18 @@ def check_source(source: dict[str, Any], today: date | None = None) -> CheckResu
     if not current_ok:
         status = "error"
         signals.append("current source is not reachable")
+
+    if current_ok and "content_sha256" in checks:
+        try:
+            changed = _content_sha256(source["data_url"]) != source["sha256"]
+        except (OSError, ValueError, http.client.HTTPException) as exc:
+            status = "error"
+            signals.append(f"file content could not be checked ({type(exc).__name__})")
+        else:
+            if changed:
+                status = "update_available"
+                signals.append("il file è cambiato rispetto a quello verificato: confrontare i valori "
+                               "e aggiornare sha256 in config/sources.json")
 
     if next_found:
         status = "update_available"

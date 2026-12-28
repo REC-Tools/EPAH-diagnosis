@@ -103,8 +103,7 @@ def write_indicator_file(selected, gc_share: float, piemonte_share: float, italy
                     "source_url": SOURCE_URL,
                     "quality": "Fonte ufficiale ISTAT; dato comunale disponibile per singola età.",
                     "limitations": (
-                        "La popolazione al 1 gennaio 2026 per età e sesso è una stima ISTAT "
-                        "coerente con le risultanze censuarie e il bilancio provvisorio 2025. "
+                        "Popolazione ISTAT al 1 gennaio 2026 per età e sesso; ISTAT può ripubblicarla. "
                         "La classe relativa è descrittiva e non costituisce un indice di povertà energetica."
                     ),
                 }
@@ -168,7 +167,7 @@ def update_verification_matrix(selected) -> None:
         row["source_url"] = SOURCE_PAGE
         row["value"] = f"{item.share_65_plus:.2f}"
         row["quality"] = "Fonte ufficiale ISTAT POSAS; calcolo replicabile da dati per singola età"
-        row["limitations"] = "Dato 1 gennaio 2026 stimato/provvisorio; indicatore proxy di vulnerabilità"
+        row["limitations"] = "Dato al 1 gennaio 2026, file ISTAT ripubblicato il 17 dicembre 2026; indicatore proxy di vulnerabilità"
         row["notes"] = (
             f"Residenti 65+: {item.population_65_plus}; "
             f"residenti totali: {item.population_total}"
@@ -179,7 +178,7 @@ def update_verification_matrix(selected) -> None:
         raise ValueError(f"Expected to update 27 verification rows, updated {updated}")
 
     with MATRIX_FILE.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

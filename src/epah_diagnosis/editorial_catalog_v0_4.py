@@ -86,9 +86,9 @@ CATALOG = {
         "Non è un punteggio energetico, una probabilità o una misura di trasporto pubblico.",
         "contesto_territoriale"),
     "H47": _entry(
-        "proxy_demografico_candidato", "Residenti nella popolazione ISTAT POSAS provvisoria 2026", "Residenti (POSAS)",
+        "proxy_demografico_candidato", "Residenti nella popolazione ISTAT POSAS al 1° gennaio 2026", "Residenti (POSAS)",
         "Quota di residenti da 0 a 11 anni sul totale della popolazione residente.",
-        "La natura provvisoria dei dati e la metodologia devono essere documentate.",
+        "La versione del file ISTAT usato e la metodologia devono essere documentate.",
         "socio_economica"),
     "H50": _entry(
         "proxy_istruzione_candidato", "Residenti di 25–64 anni, inclusi i casi con titolo non noto nella definizione dell'anteprima", "Residenti 25–64",

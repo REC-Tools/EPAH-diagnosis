@@ -83,7 +83,7 @@ def test_exact_outputs_and_matrix_correspond_by_municipality():
             assert ref["status"] == "Dato validato"
 
 
-def test_54_original_demography_and_income_rows_unmodified_and_release_gate_blocked():
+def test_54_original_rows_keep_identity_and_release_gate_blocked():
     matrix = csv_rows(MATRIX)
     baseline = csv_rows(BASEN)
     assert len(baseline) == 81
@@ -93,7 +93,10 @@ def test_54_original_demography_and_income_rows_unmodified_and_release_gate_bloc
     preserved = [(old, new) for old, new in zip(baseline, matrix[:81])
                  if old["indicator_id"] != "old_building_stock"]
     assert len(preserved) == 54
-    assert all(old == new for old, new in preserved)
+    revised = {"value", "limitations", "notes"}  # 65+ updated to the ISTAT file of 17 December 2026
+    for old, new in preserved:
+        changed = {key for key in old if old[key] != new[key]}
+        assert changed <= (revised if old["indicator_id"] == "population_65_plus" else set())
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
     from check_v0_1_readiness import evaluate

@@ -78,7 +78,7 @@ Gli ID `H..` sono riferimenti interni all'inventario dell'EPAH Handbook, non cod
 
 | ID | Candidato | Documenti | Stato dei dati |
 | --- | --- | --- | --- |
-| H47 | Residenti 0–11 anni | [Pipeline](v0_3_population_0_11_candidate.md) · [Audit di riproduzione ISTAT](v0_3_h47_source_reproduction_audit.md) | Anteprima reale 27/27, riprodotta in modo indipendente |
+| H47 | Residenti 0–11 anni | [Pipeline](v0_3_population_0_11_candidate.md) · [Audit di riproduzione ISTAT](v0_3_h47_source_reproduction_audit.md) · [Revisione dicembre 2026](v0_6_revisione_posas_2026.md) | Anteprima reale 27/27, riprodotta in modo indipendente |
 | H50 | Adulti 25–64 senza licenza media | [Pipeline, normalizzazione e audit](v0_3_h50_education_candidate.md) | Anteprima reale 27/27, audit PASS |
 | H46 | Disoccupazione 15+ | [Definizione e contratto](v0_3_h46_unemployment_candidate.md) · [Acquisizione, normalizzazione e audit](v0_3_h46_official_normalization_and_independent_audit.md) | Anteprima reale 27/27, audit PASS |
 | H03 | HDD climatici annui 2025 | [Calcolo](v0_3_h03_annual_hdd_candidate.md) · [Estrazione NetCDF ARPA](v0_3_h03_nwioi_netcdf_extraction.md) | Solo pipeline |

@@ -12,9 +12,11 @@
       "expected_release_window": "Q1-Q2",
       "next_url_template": "https://demo.istat.it/data/posas/POSAS_{year}_it_Comuni.zip",
       "content_type": "zip",
+      "sha256": "398fb24dda25871cfdc328d25294ecfe4d7fe94ee293431c67c52dfdb085c697",
       "checks": [
         "reachable",
-        "next_version_probe"
+        "next_version_probe",
+        "content_sha256"
       ],
       "used_by": [
         "population_65_plus"

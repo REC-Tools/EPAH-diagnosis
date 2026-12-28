@@ -23,7 +23,7 @@ Dataset 2026:
 
 1 gennaio 2026.
 
-ISTAT specifica che la popolazione per età e sesso al 1° gennaio 2026 è una **stima** coerente con le risultanze censuarie e il bilancio provvisorio 2025.
+I valori vengono dal file ISTAT pubblicato il 17 dicembre 2026, che sostituisce la **stima** usata fino a novembre e non è più indicato come stima ([revisione di dicembre 2026](v0_6_revisione_posas_2026.md)).
 
 ## Unità territoriale
 
@@ -41,5 +41,5 @@ Deve essere combinato con indicatori economici, abitativi ed energetici. Nei ter
 - sommare tutte le età da 65 in poi;
 - verificare che `0-64 + 65+ = popolazione totale`;
 - conservare codice ISTAT del Comune;
-- registrare anno, fonte e carattere provvisorio/stimato del dato;
+- registrare anno, fonte e versione del file ISTAT;
 - fallire esplicitamente se uno dei 27 Comuni non è presente nel dataset.

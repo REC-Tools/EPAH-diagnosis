@@ -118,7 +118,7 @@ def install(package: Path, slot: Path) -> Path:
     if not slot.is_dir():
         raise FileNotFoundError(f"Cartella {slot} assente: creare la cartella dati con 'epah dati init'")
     if any(p for p in slot.iterdir() if not p.name.startswith(".")):
-        raise FileExistsError(f"{slot} non è vuota: svuotarla a mano prima di installare un nuovo H05")
+        raise FileExistsError(f"{slot} non è vuota: svuotarla a mano prima di installare un nuovo pacchetto")
     for item in package.iterdir():
         shutil.copy2(item, slot / item.name)
     return slot
