@@ -14,7 +14,7 @@ def load(path):
         return list(csv.DictReader(handle))
 
 
-def test_legacy_population_and_income_rows_preserved_verbatim():
+def test_legacy_income_rows_verbatim_and_population_rows_revised_only_in_value():
     previous = load(BASELINE)
     current = load(CURRENT)
     assert len(previous) == 81
@@ -27,7 +27,10 @@ def test_legacy_population_and_income_rows_preserved_verbatim():
         if old["indicator_id"] != "old_building_stock"
     ]
     assert len(unchanged) == 54
-    assert all(old == new for old, new in unchanged)
+    revised = {"value", "limitations", "notes"}  # 65+ updated to the ISTAT file of 17 December 2026
+    for old, new in unchanged:
+        changed = {key for key in old if old[key] != new[key]}
+        assert changed <= (revised if old["indicator_id"] == "population_65_plus" else set())
     promoted_buildings = [
         (old, new) for old, new in zip(previous, current[:81])
         if old["indicator_id"] == "old_building_stock"

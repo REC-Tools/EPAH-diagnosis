@@ -21,6 +21,7 @@ BUILTIN = {
     "fermate-1km": "bus_stops_1km_v0_5",
     "clima": "clima_nwioi_bridge_v0_5",
     "frequenza-bus": "bus_frequency_v0_5",
+    "residenti-0-11": "h47_posas_v0_6",
 }
 # One-line descriptions of the BUILTIN commands (their modules have no HELP constant).
 # Kept equal to the `epah --help` lines; a test checks that they do not drift apart.
@@ -33,6 +34,7 @@ BUILTIN_HELP = {
     "fermate-1km": "residenti entro 1 km da una fermata (sezioni ISTAT 2021, online)",
     "clima": "H03/H04: gradi-giorno da griglie ARPA NWIOI (online)",
     "frequenza-bus": "H28 candidata: corse bus in un giorno feriale per Comune (GTFS, online)",
+    "residenti-0-11": "H47: residenti 0-11 anni, ZIP di revisione per l'atlante (ISTAT POSAS, online)",
 }
 # BUILTIN commands that write a "preview" block like the `fonte_*` modules, so `epah decisioni`
 # and the atlas can use them: {command: folder prefix in work/fonti}.

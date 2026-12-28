@@ -2,6 +2,11 @@
 
 **Ambito:** 27 Comuni di Sinergie in Canavese · **Stato:** `independently_reproduced_technical_only` **soltanto se l'audit riesce**. Non costituisce approvazione scientifica né modifica la v0.2 stabile.
 
+> **Aggiornamento del 28 dicembre 2026.** ISTAT ha ripubblicato il file: l'impronta valida è
+> ora quella in `config/sources.json` ([revisione di dicembre 2026](v0_6_revisione_posas_2026.md)). Il workflow citato sotto è
+> stato rimosso; l'audit gira con `epah fonti residenti-0-11`. L'audit accetta anche il titolo
+> del nuovo file, che non riporta più "stima". Il resto della pagina descrive la baseline di novembre.
+
 ## Perché è necessario
 
 Il workflow iniziale ISTAT ha calcolato 27 quote 0–11 anni e pubblicato un'anteprima. La prima versione dell'estrattore non riconosceva le intestazioni reali `Totale maschi` e `Totale femmine`; la PR #142 ha corretto questo problema e ha fatto passare la nuova esecuzione ufficiale. **La presenza di un flag QA nel risultato di un solo programma, tuttavia, non prova da sola la riproducibilità del calcolo.**

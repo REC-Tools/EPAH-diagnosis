@@ -46,6 +46,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah fonti gas                       rete e consumo gas per Comune (Regione Piemonte, online)
   epah fonti ape-fg --installa         H05: APE residenziali F/G nella cartella dati (online)
   epah fonti abitazioni --installa     abitazioni non occupate da residenti (ISTAT 2023, online)
+  epah fonti residenti-0-11 --installa   H47: residenti 0-11 anni, ZIP di revisione per l'atlante (ISTAT POSAS, online)
   epah fonti fermate                   fermate autobus per Comune (Regione Piemonte, online)
   epah fonti fermate-1km               residenti entro 1 km da una fermata (sezioni ISTAT 2021, online)
   epah fonti clima --maschera FILE --installa   H03/H04: gradi-giorno da griglie ARPA NWIOI (online)

@@ -35,21 +35,13 @@ v0.1/v0.2. Il file `.venv` non viene modificato dalle visualizzazioni.
 
 ## Secondo run: 10 indicatori quando è disponibile H47
 
-Scaricare il **nuovo** artefatto `posas-2026-h47-technical-review` da
-[Actions run #42189307301](https://github.com/REC-Tools/EPAH-diagnosis/actions/runs/42189307301)
-(via GitHub con accesso, entro i limiti di retention) e salvarlo fuori
-dal Git, per esempio `data/downloads/posas-2026-h47-technical-review.zip`.
-È necessario un artefatto con **audit schema `2.0`**, contenente
-`h47_independent_reproduction_audit.json`, gli hash dei quattro file verificati
-in `audited_files_sha256` e `sex_totals_verified=true`. Gli artefatti storici
-della PR #143 e del run collegato sopra non sono sufficienti se privi della
-nuova ricevuta. Rilanciare il workflow dopo questa correzione per rigenerare
-anteprima e audit della stessa esecuzione: non aggiornare il digest ISTAT atteso
-per aggirare eventuali revisioni della fonte.
-Il primo artefatto del 6 novembre **non basta**, perché saltava una
-verifica per sesso. Se l'artefatto è scaduto, rilanciare
-`v0.3 ISTAT POSAS 2026 official source QA` da GitHub Actions; non
-cambiare silenziosamente lo SHA ufficiale se ISTAT aggiorna la fonte.
+Creare lo ZIP di revisione con `uv run --locked epah fonti residenti-0-11`: il file è
+`work/fonti/residenti-0-11-<data>/h47/posas-2026-h47-technical-review.zip` (nell'esempio
+sotto è copiato in `data/downloads/`). Contiene l'audit schema `2.0` con gli hash dei
+quattro file verificati e `sex_totals_verified=true`; gli artefatti storici senza questa
+ricevuta non bastano. Fino a dicembre 2026 lo ZIP veniva da un workflow GitHub, ora rimosso
+([revisione dei dati](v0_6_revisione_posas_2026.md)). Non cambiare silenziosamente lo SHA
+atteso se ISTAT aggiorna la fonte.
 
 ```powershell
 $run = "outputs/v0.3-atlas-$(Get-Date -Format yyyyMMdd-HHmmss)"

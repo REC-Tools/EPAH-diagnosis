@@ -46,7 +46,7 @@ La pipeline rifiuta: codici ISTAT ripetuti, mismatch codice/nome, assenza di uno
 
 Questa fase non verifica automaticamente **l'anno realmente riportato nell'intestazione dello ZIP**, autenticità del download, licenza, copertura a livello di sezioni di censimento, comparabilità con altre annualità o approvazione metodologica. La data `--reference-date` da sola non prova che lo ZIP contenga dati del 2026: il revisore deve confrontare intestazione e pagina ufficiale. Il tentativo di scaricare l'originale ufficiale da questo ambiente è stato bloccato dalla rete; **nessun valore reale dei 27 Comuni è stato elaborato o verificato**. Il programma non determina l'incidenza della povertà energetica nei minori e non usa il dato per selezionare beneficiari. CIT/Pont Canavese rimane fuori da questo workflow.
 
-## Acquisizione dell'originale ISTAT 2026 e verifica su GitHub Actions
+## Acquisizione dell'originale ISTAT 2026 e verifica
 
 La [fonte ISTAT POSAS](https://demo.istat.it/app/?i=POS) distribuisce un
 archivio nazionale `POSAS_2026_it_Comuni.zip`: il 2026 è una
@@ -54,25 +54,12 @@ archivio nazionale `POSAS_2026_it_Comuni.zip`: il 2026 è una
 registro di progetto sono tutti nella provincia ISTAT **001 (Torino)**.
 **Non** inserire lo ZIP o la preview nei dati canonici della repository.
 
-Il workflow GitHub
-[`v0_3_posas_2026_source_qa.yml`](../.github/workflows/v0_3_posas_2026_source_qa.yml)
-è un **intake remoto, isolato dalla CI offline**. Si attiva alla PR che
-lo introduce (o che modifica gli script rilevanti) e, dopo il merge,
-manualmente tramite **Actions → v0.3 ISTAT POSAS 2026 official source QA → Run workflow**.
-Effettua il download HTTPS dalla URL ufficiale fissata nel workflow,
-verifica struttura e anno dichiarato nell'intestazione, calcola SHA-256
-dello ZIP e del CSV interno, poi usa la pipeline esistente per tentare
-la ricostruzione dei 27 valori reali.
-
-**In caso di fonte irraggiungibile o schema non compatibile, il workflow
-deve fallire**: non si omettono età, non si sostituiscono file alternativi
-e non si simula una riuscita. Non è un requisito dei test offline `pytest`.
-Solo se tutti i controlli riescono, l'artefatto Actions
-`posas-2026-h47-technical-review` contiene: `source_observation.json`,
-`population_0_11_preview.csv`, `qa.json`, `manifest.json`.
-La conservazione Actions è limitata a **7 giorni**. Lo ZIP originale
-**non viene caricato** nell'artefatto: per un audit duraturo, scaricarlo
-e conservarlo localmente, verificando lo SHA-256 riportato.
+Fino a dicembre 2026 un workflow GitHub scaricava la fonte e produceva l'artefatto. È stato
+rimosso: gli stessi controlli girano sul PC con `uv run --locked epah fonti residenti-0-11`,
+che conserva anche lo ZIP originale. Se la fonte è irraggiungibile, lo schema non è
+compatibile o l'impronta è diversa da quella in `config/sources.json`, il comando si ferma
+senza lasciare risultati. ISTAT ha ripubblicato il file a dicembre:
+[che cosa è cambiato](v0_6_revisione_posas_2026.md).
 
 Per la verifica offline dopo aver scaricato manualmente l'originale:
 
@@ -104,8 +91,8 @@ un controllo non eseguito in un'approvazione retroattiva.
 L'[audit separato di riproducibilità H47](v0_3_h47_source_reproduction_audit.md)
 ricalcola numeratori, denominatori e controlli per sesso **direttamente
 dall'originale ISTAT**, riconcilia ogni Comune con il CSV di preview e
-verifica gli hash di ZIP, membro, registro e output. Il workflow Actions
-esegue questa verifica prima di pubblicare il nuovo artefatto. L'hash
+verifica gli hash di ZIP, membro, registro e output. Il comando
+`epah fonti residenti-0-11` esegue questa verifica prima di creare lo ZIP. L'hash
 del primo originale scaricato è bloccato: una revisione ISTAT richiede
 un aggiornamento esplicito e documentato, non la sostituzione
 silenziosa del file.

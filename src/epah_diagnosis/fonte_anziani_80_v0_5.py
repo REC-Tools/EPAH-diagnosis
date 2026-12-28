@@ -41,8 +41,8 @@ MAX_BYTES = 200 * 1024 * 1024
 USER_AGENT = "EPAH-diagnosis/0.6"
 ITEM_ID = "quota_80_piu"
 NOTE = ("Quota di residenti con 80 anni compiuti o più sul totale dei residenti. Descrittore demografico: "
-        "non misura la povertà energetica e si sovrappone alla quota 65+. L'anno più recente è una "
-        "stima provvisoria ISTAT.")
+        "non misura la povertà energetica e si sovrappone alla quota 65+. ISTAT può rivedere "
+        "l'anno più recente.")
 ITEMS = [{"id": ITEM_ID, "label": "Residenti con 80 anni e più (ISTAT POSAS)", "note": NOTE}]
 CODE_COLUMNS = ("codice comune", "codice_comune", "codice", "pro_com_t")
 NAME_COLUMNS = ("comune", "denominazione", "nome comune")

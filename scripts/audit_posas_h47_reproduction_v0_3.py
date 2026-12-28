@@ -93,9 +93,9 @@ def source_rows(zip_path: Path, member: str, registry: dict[str, str]) -> tuple[
             break
     if header_index < 0:
         raise ValueError('Official POSAS male/female/total columns not found')
-    if not any('2026' in line and ('stima' in line.lower() or 'provvisor' in line.lower())
-               for line in lines[:header_index]):
-        raise ValueError('POSAS original preamble does not explicitly identify provisional 2026 data')
+    # The file reviewed in November 2026 said "(stima)"; the one republished in December does not.
+    if not any('2026' in line for line in lines[:header_index]):
+        raise ValueError('POSAS original preamble does not explicitly identify 2026 data')
     reader = csv.DictReader(io.StringIO('\n'.join(lines[header_index:])), delimiter=';')
     header = [x.strip() for x in (reader.fieldnames or [])]
     if len(header) != len(set(header)) or not set(REQUIRED_COLUMNS) <= set(header):
@@ -244,7 +244,7 @@ def audit(source_zip: Path, review_root: Path, registry_path: Path,
         ],
         'scientific_approval': False,
         'publication_allowed': False,
-        'limitations': 'ISTAT POSAS 2026 estimated/provisional. This QA is code-based and not source-license or institutional approval. No direct household energy-poverty measurement.',
+        'limitations': 'ISTAT POSAS 2026, a file that ISTAT can republish. This QA is code-based and not source-license or institutional approval. No direct household energy-poverty measurement.',
     }
 
 

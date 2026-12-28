@@ -16,7 +16,7 @@ uv run --locked epah fonti anziani-80 --file posas.csv --anno 2026
 | Voce | Contenuto |
 | --- | --- |
 | Fonte | ISTAT, popolazione residente per età singola e Comune (POSAS), lo stesso file che legge `istat_posas.py` per le quote 65+ e 0–11 (H47) |
-| Anno | 2026 (stima provvisoria ISTAT, riferimento 1° gennaio); `--anno` e `--url` per altri file, l'anno si legge anche dal nome `POSAS_AAAA…` |
+| Anno | 2026 (riferimento 1° gennaio; [revisione di dicembre 2026](v0_6_revisione_posas_2026.md)); `--anno` e `--url` per altri file, l'anno si legge anche dal nome `POSAS_AAAA…` |
 | Formula | residenti con età ≥ 80 / somma dei residenti di tutte le età, per Comune; la riga età 999 (totale) è esclusa dalle somme |
 | Voce di anteprima | `quota_80_piu`: quota in %, dettaglio "N su M residenti al 1° gennaio AAAA" |
 | Colonne macchina | `residenti_80_piu`, `popolazione_totale`, `quota_80_piu_pct`, `denominatore_piccolo`, `nome_fonte` |
