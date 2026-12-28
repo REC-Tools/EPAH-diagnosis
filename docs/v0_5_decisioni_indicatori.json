@@ -708,6 +708,26 @@
         "Il reddito medio si sovrappone a income_vulnerability; la quota da pensioni alla quota 65+.",
         "Importi lordi; la pensione media non dice se la persona vive sola o ha altri redditi."
       ]
+    },
+    {
+      "indicatore": "anziani-80",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Nome Cognome",
+      "ruolo": "manutentore",
+      "data": "2026-12-28",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "anziani-80-20261228-180125",
+        "tabella_sha256": "cac3c6440644268bab3bb0f6234a5df35e80db68024e37d9102dda445abff92c"
+      },
+      "note": "File ISTAT ripubblicato il 17 dicembre 2026",
+      "limiti_aperti": [
+        "Forte sovrapposizione con la quota 65+.",
+        "Descrittore demografico: non misura la povertà energetica."
+      ]
     }
   ]
 }
