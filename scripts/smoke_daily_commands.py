@@ -1,30 +1,60 @@
-"""Smoke test of the daily `epah` commands, meant for a clean Windows CI runner.
+"""Smoke test of the daily `epah` commands, for the Windows CI runner and the maintainer's PC.
 
 Reader: the maintainer. Several daily commands failed only on Windows
 (WinError 5 on directory publication, existing comuni.html, local paths in
-site/). This script replays the daily chain on the synthetic example in a
-fresh checkout and fails with the first command that misbehaves.
+site/). This script replays the daily chain on the synthetic example and fails
+with the first command that misbehaves.
 
-It writes into work/ of the checkout (the site goes to work/smoke-site, not
-to the committed site/), so it refuses to run when work/runs already exists:
-never on the maintainer's real folders.
+The commands write into work/ next to their own code, so they run on a temporary
+copy of the repository files: the real work/ is never read, written or deleted, and
+the script can be repeated at will. Files ignored by Git (work/, .venv/) are not copied.
+The copy is removed at the end; after a failure it stays, and its path is printed.
 """
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
+from ast import literal_eval
+from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_NAME = "20990101-000000"
 
 
-def epah(*args: str, expect: int = 0, contains: str | None = None) -> str:
+def copy_checkout(target: Path) -> None:
+    """Copy the files Git knows or would add, uncommitted changes included; never work/ or site/."""
+    listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                            cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+    for name in filter(None, listed.split("\0")):
+        source = ROOT / name
+        if name.split("/")[0] in {"work", "site"} or not source.is_file():
+            continue  # a deleted file is still listed until the deletion is committed
+        (target / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target / name)
+
+
+def _environment(checkout: Path) -> dict[str, str]:
+    return {**os.environ, "PYTHONPATH": str(checkout / "src")}
+
+
+def check_isolation(checkout: Path) -> None:
+    """Stop unless Python loads the code of the copy, whose work/ is then the one in use."""
+    done = subprocess.run([sys.executable, "-c", "import epah_diagnosis; print(ascii(epah_diagnosis.__file__))"],
+                          cwd=checkout, env=_environment(checkout), capture_output=True, text=True, check=True)
+    if not Path(literal_eval(done.stdout)).resolve().is_relative_to(checkout):
+        raise SystemExit("FAIL: i comandi non usano la copia temporanea")
+
+
+def run_epah(checkout: Path, *args: str, expect: int = 0, contains: str | None = None) -> str:
     command = [sys.executable, "-m", "epah_diagnosis.workflow_cli", *args]
     print("$ epah " + " ".join(args), flush=True)
-    done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    done = subprocess.run(command, cwd=checkout, env=_environment(checkout),
+                          capture_output=True, text=True, encoding="utf-8")
     output = done.stdout + done.stderr
     print(output.rstrip()[-1500:], flush=True)
     if done.returncode != expect:
@@ -36,10 +66,10 @@ def epah(*args: str, expect: int = 0, contains: str | None = None) -> str:
     return output
 
 
-def main() -> int:
-    work = ROOT / "work"
-    if (work / "runs").exists():
-        raise SystemExit("Rifiutato: work/runs esiste già; usare un checkout pulito")
+def replay(checkout: Path) -> None:
+    epah = partial(run_epah, checkout)
+    work = checkout / "work"
+    check_isolation(checkout)  # before any command that writes
     epah("--help", contains="aggiorna")
     epah("dati", "init")
     epah("dati", "inventario", contains="BLOCCANTE")
@@ -62,7 +92,7 @@ def main() -> int:
     epah("dashboard", "comuni", "--senza-anteprime", expect=2, contains="Nessuna run riuscita")
     epah("sito", "prepara", "--run-dir", str(run), "--senza-anteprime", "--out-dir", str(site),
          expect=2, contains="dati di prova")
-    # From here on the same run stands for one on real data: its marker is removed in this checkout only.
+    # From here on the same run stands for one on real data: its marker is removed in this copy only.
     for name in ("atlas_data.json", "atlas_manifest.json"):
         path = run / "hub" / "atlas" / name
         atlas = json.loads(path.read_text(encoding="utf-8"))
@@ -80,8 +110,21 @@ def main() -> int:
     for path in site.rglob("*"):
         if path.is_file() and path.suffix in {".html", ".json", ".csv", ".txt"}:
             text = path.read_text(encoding="utf-8", errors="replace")
-            if str(ROOT) in text or str(ROOT).replace("\\", "\\\\") in text:
-                raise SystemExit(f"FAIL: percorso locale in {path.relative_to(ROOT)}")
+            for root in (str(checkout), str(ROOT)):
+                if root in text or root.replace("\\", "\\\\") in text:
+                    raise SystemExit(f"FAIL: percorso locale in {path.relative_to(checkout)}")
+
+
+def main() -> int:
+    checkout = Path(tempfile.mkdtemp(prefix="epah-smoke-")).resolve()
+    print(f"Copia temporanea: {checkout} (la cartella work/ del repository non viene toccata)", flush=True)
+    try:
+        copy_checkout(checkout)
+        replay(checkout)
+    except BaseException:
+        print(f"Copia lasciata per il controllo: {checkout}", flush=True)
+        raise
+    shutil.rmtree(checkout, ignore_errors=True)  # only the folder created above
     print("OK: comandi quotidiani riusciti", flush=True)
     return 0
 

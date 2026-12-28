@@ -13,6 +13,10 @@ territoriali; le release sono **solo software**.
 | `windows-reviewed-csv.yml` | PR e push su `main` | Che gli hash dei CSV originali non cambino con un checkout su Windows |
 | `windows-daily-commands.yml` | PR e push su `main` che toccano il codice | Che i comandi quotidiani funzionino su Windows: `dati`, `aggiorna`, `examples`, `runs`, `dashboard comuni` e `sito prepara` ripetuti due volte, sui dati sintetici (`scripts/smoke_daily_commands.py`) |
 
+Lo smoke dei comandi quotidiani si può lanciare anche in locale, quante volte si vuole:
+`uv run --locked python scripts/smoke_daily_commands.py`. Lavora su una copia temporanea dei file
+del repository, senza `work/`: i dati reali non vengono letti, scritti o cancellati.
+
 Il guard dei dati legge il commit di testa della PR e non il riferimento di
 merge: GitHub cancella quest'ultimo al merge, e un controllo partito pochi
 secondi prima (ad esempio segnando la PR "pronta" e unendola subito) falliva
