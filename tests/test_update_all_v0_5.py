@@ -4,6 +4,7 @@ import io
 from pathlib import Path
 
 from epah_diagnosis import update_all_v0_5 as update
+from epah_diagnosis.pages_site_v0_5 import PUBLISH_HINT
 
 
 def _fake(codes: dict[str, int]):
@@ -26,7 +27,10 @@ def test_default_chain_order_without_sources(tmp_path):
     assert [c[:2] for c in calls] == [["dati", "inventario"], ["outputs", "run"],
                                       ["dashboard", "comuni"], ["sito", "prepara"]]
     assert "--allow-incomplete" in calls[1] and str(tmp_path) in calls[1]
-    assert "git push" in out.getvalue()
+    # one command per line, the same text as `epah sito prepara`
+    lines = [line.strip() for line in out.getvalue().splitlines()]
+    assert lines[-3:] == ["git add site", 'git commit -m "sito: aggiorna"', "git push"]
+    assert PUBLISH_HINT in out.getvalue() and "; git" not in out.getvalue()
 
 
 def test_online_sources_are_optional_and_never_block(tmp_path):
