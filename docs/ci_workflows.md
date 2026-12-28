@@ -41,10 +41,20 @@ I workflow di release v0.2.0–v0.5.0 (`v02-stable-software.yml` …
 Per la prossima versione si userà un workflow di release generico con la
 versione come parametro.
 
+## Sicurezza dei workflow
+
+- Ogni Action è fissata a un **commit** (40 caratteri), con la versione nel commento:
+  un'etichetta come `@v4` può essere spostata su altro codice. Un test rifiuta le
+  Actions non fissate (`tests/test_workflow_security_v0_6.py`).
+- `.github/dependabot.yml` propone gli aggiornamenti una volta al mese, in una sola PR.
+- `daily-review.yml` non stampa l'output completo del revisore: i log sono pubblici.
+  Se il run fallisce, controllare prima credito e limiti della chiave nella Console
+  Anthropic.
+
 ## Avvisi noti
 
-- I run mostrano "Node.js 20 is deprecated" per `actions/checkout@v4`,
-  `actions/setup-python@v5` e `actions/upload-artifact@v4`: oggi funzionano;
+- I run mostrano "Node.js 20 is deprecated" per `actions/checkout` v4,
+  `actions/setup-python` v5 e `actions/upload-artifact` v4: oggi funzionano;
   l'aggiornamento delle versioni va fatto e verificato in una PR dedicata.
 - Nelle impostazioni Actions può comparire `bootstrap-pr-lock.yml`, un
   workflow il cui file non esiste più: non gira e si può disattivare

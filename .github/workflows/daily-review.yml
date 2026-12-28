@@ -28,20 +28,19 @@ jobs:
     env:
       MODO: ${{ (github.event.schedule == '30 6 * * 6' || inputs.modo == 'lunga') && 'lunga' || 'leggera' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 50   # serve per leggere i commit recenti
 
-      - uses: astral-sh/setup-uv@v5
-      - run: uv sync
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - run: uv sync --locked
 
       - name: Revisione leggera
         if: env.MODO == 'leggera'
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         env:
           GH_TOKEN: ${{ github.token }}
         with:
-          show_full_output: true   # senza, gli errori API (es. credito) restano nascosti
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: >-
             --model claude-sonnet-5-5
@@ -67,11 +66,10 @@ jobs:
 
       - name: Revisione lunga
         if: env.MODO == 'lunga'
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         env:
           GH_TOKEN: ${{ github.token }}
         with:
-          show_full_output: true   # senza, gli errori API (es. credito) restano nascosti
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: >-
             --model claude-sonnet-5-5
