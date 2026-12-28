@@ -1,0 +1,14 @@
+# Le Actions sono fissate a un commit: Dependabot propone gli aggiornamenti in una
+# sola PR al mese. Il merge resta al manutentore.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Attende qualche giorno: una versione compromessa di solito viene ritirata presto.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
