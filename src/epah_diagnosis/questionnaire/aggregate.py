@@ -17,6 +17,7 @@ from .. import __version__
 from ..local_data_folder_v0_5 import AGGREGATE_DIR, RESERVED
 from .check import check_file
 from .disclosure import CELL_MIN, HIDDEN, suppress
+from .page import PAGE_NAME, render
 from .schema import NOT_ANSWERED, answer_questions, load_municipalities, load_schema
 
 MUNICIPALITY_MIN = 10
@@ -39,6 +40,7 @@ Questi file NON sono stime di prevalenza della povertà energetica: contano le r
 ricevute, da un campione auto-selezionato e non rappresentativo. Nessun confronto fra
 Comuni, graduatoria o punteggio va ricavato da qui.
 
+- conteggi.html           : gli stessi conteggi in una pagina da leggere o stampare.
 - conteggi_per_comune.csv : conteggi per Comune, domanda e valore. "{HIDDEN}" = nascosto:
   meno di {CELL_MIN} risposte (anche zero), oppure un numero che permetterebbe di ricavarne un altro.
 - campione_per_comune.csv : numero di risposte per Comune. Sotto {MUNICIPALITY_MIN} risposte: "{BELOW_MIN}",
@@ -112,6 +114,8 @@ def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
                ["istat_code", "comune", "domanda_id", "domanda", "valore", "etichetta", "conteggio", "nota"],
                counts_rows)
     _write_csv(out / "campione_per_comune.csv", ["istat_code", "comune", "n_risposte", "stato"], sample)
+    page = render(sample, counts_rows, municipality_min=MUNICIPALITY_MIN, test=result.get("test_form", False))
+    (out / PAGE_NAME).write_text(page, encoding="utf-8", newline="\n")
     (out / "LEGGIMI.txt").write_text(README, encoding="utf-8", newline="\n")
     manifest = {
         "schema_version": schema["schema_version"], "software_version": __version__,

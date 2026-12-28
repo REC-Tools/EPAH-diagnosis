@@ -11,6 +11,7 @@ from ..review_workflow_v0_4 import ROOT
 from .aggregate import aggregate
 from .check import check_file, format_report
 from .kobo import write_form
+from .page import PAGE_NAME
 from .schema import load_municipalities, load_schema
 from .template import write_template
 
@@ -89,4 +90,5 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     print(f"Risposte ricevute: {done['received']} (numero da non diffondere); contate nelle tabelle: "
           f"{m['n_responses']}; Comuni con campione insufficiente: {len(m['insufficient_municipalities'])}")
     print(f"Scritto in {done['folder']} (nessun dato riga per riga fuori da riservato/)")
+    print(f"Da aprire nel browser: {PAGE_NAME}")
     return 0

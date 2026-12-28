@@ -81,6 +81,7 @@ delle celle. Con `--json` l'esito è leggibile da altri strumenti.
 
 | File | Contenuto |
 | --- | --- |
+| `conteggi.html` | gli stessi conteggi in una pagina da leggere o stampare: risposte in riga, Comuni in colonna |
 | `conteggi_per_comune.csv` | conteggi per Comune, domanda e valore, con la nota "conteggio descrittivo, non stima di prevalenza" |
 | `campione_per_comune.csv` | risposte per Comune (`<10` sotto soglia) e stato |
 | `manifest.json` | versione dello schema, risposte contate nelle tabelle, regola di soppressione, SHA-256 dell'input e dei file prodotti |
