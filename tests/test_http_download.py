@@ -41,7 +41,7 @@ def run_with_replies(monkeypatch, replies, **kw):
         requests.append(req)
         return next(replies)
 
-    monkeypatch.setattr(http_download.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(http_download, "urlopen", fake_urlopen)
     monkeypatch.setattr(http_download.time, "sleep", lambda _: None)
     result = http_download.download_shapefile_zip(
         "https://example.org/official-shapes.zip", **kw

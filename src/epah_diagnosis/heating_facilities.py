@@ -7,6 +7,8 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 
+from .https_open import urlopen
+
 
 CPA_2011_URL = (
     "https://www.istat.it/storage/cartografia/variabili-censuarie/"
@@ -174,7 +176,7 @@ def download_heating_facilities(
             "Accept": "application/zip,application/octet-stream,*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
+    with urlopen(request, timeout=120) as response:
         payload = response.read()
     return parse_cpa_zip(payload)
 

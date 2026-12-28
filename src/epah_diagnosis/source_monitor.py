@@ -9,6 +9,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .https_open import urlopen
+
 
 DEFAULT_TIMEOUT = 25
 # A source the CI cannot reach (e.g. a site that blocks foreign servers) is
@@ -41,7 +43,7 @@ def _probe_url(url: str, timeout: int = DEFAULT_TIMEOUT) -> tuple[bool, int | No
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urlopen(request, timeout=timeout) as response:
             return 200 <= response.status < 400, response.status
     except urllib.error.HTTPError as exc:
         return False, exc.code
@@ -54,7 +56,7 @@ def _read_text(url: str, timeout: int = DEFAULT_TIMEOUT) -> str:
         url,
         headers={"User-Agent": "EPAH-diagnosis-source-monitor/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with urlopen(request, timeout=timeout) as response:
         raw = response.read(2_000_000)
     for encoding in ("utf-8", "latin-1"):
         try:

@@ -73,6 +73,7 @@ nella storia git; la prossima release userà un workflow unico parametrico.
 | --- | --- |
 | `check_documentation.py`, `check_framework.py`, `check_municipality_registry.py`, `check_sources.py` | Link della documentazione, catalogo, registro dei 27 Comuni, fonti |
 | `check_pr_data_guard.py`, `check_source_csv_checkout.py` | Protezione dei dati nelle PR, integrità dei CSV su Windows |
+| `check_public_content.py` | Prima di un commit: cerca chiavi, dati personali e file del questionario fra i file versionati |
 | `audit_repository_hygiene.py`, `audit_local_artifacts.py` | Inventario non distruttivo di script e file locali |
 | `report_completeness.py`, `export_completeness.py` | Completezza della matrice |
 | `migrate_legacy_indicator_ids.py`, `migrate_matrix_preview.py` | Migrazioni storiche: **non** usare sulla matrice attuale |

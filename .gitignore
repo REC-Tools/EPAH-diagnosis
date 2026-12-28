@@ -40,5 +40,15 @@ artifacts/
 # Local input copies and output runs shown in the v0.4 quickstart.
 /work/
 
+# Reserved material and keys: never in Git, wherever the folder is.
+riservato/
+questionario-aggregato/
+.env
+.env.*
+.cdsapirc
+.netrc
+*.pem
+*.key
+
 # Locally extracted territorial review packages are not source release assets.
 /EPAH_v*_technical_partial_*/

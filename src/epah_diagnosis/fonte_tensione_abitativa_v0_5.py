@@ -27,10 +27,11 @@ from pathlib import Path
 import re
 import unicodedata
 from urllib.parse import urljoin
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from . import fonti_output_v0_5 as out
 from .download import read_all
+from .https_open import urlopen
 
 HELP = "Comuni ad alta tensione abitativa (CIPE 2003) e classi di disagio abitativo (DGR 2019), Regione Piemonte (online)"
 PREFIX = "tensione-abitativa"

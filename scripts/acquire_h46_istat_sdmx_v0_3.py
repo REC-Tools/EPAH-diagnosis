@@ -25,7 +25,7 @@ import sys
 import tempfile
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.request import Request
 import xml.etree.ElementTree as ET
 
 FLOW = "DF_DCSS_ISTR_LAV_PEN_2_TV_3"
@@ -43,6 +43,7 @@ MAX_BYTES = 200 * 1024 * 1024
 sys.path.insert(0, str(ROOT / "src"))
 
 from epah_diagnosis.download import save  # noqa: E402
+from epah_diagnosis.https_open import urlopen  # noqa: E402
 
 
 def sha256(path: Path) -> str:

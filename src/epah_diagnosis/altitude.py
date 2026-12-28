@@ -8,6 +8,8 @@ from dataclasses import dataclass
 
 from openpyxl import load_workbook
 
+from .https_open import urlopen
+
 
 ALTITUDE_XLSX_URL = (
     "https://www.istat.it/wp-content/uploads/2026/02/"
@@ -270,7 +272,7 @@ def download_altitude(url: str = ALTITUDE_XLSX_URL) -> list[AltitudeRecord]:
         url,
         headers={"User-Agent": "Mozilla/5.0 EPAH-diagnosis/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
+    with urlopen(request, timeout=120) as response:
         payload = response.read()
     return parse_altitude_workbook(payload)
 

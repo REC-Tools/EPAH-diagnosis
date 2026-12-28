@@ -26,6 +26,7 @@ from pathlib import Path
 from .directory_publication import _rename_with_retry, publish_directory
 from .local_runs_v0_5 import SUCCESS, is_synthetic, read_receipt
 from .provenance import sha256_file
+from .public_content import in_reserved_folder, pdf_text, questionnaire_problems, text_problems
 
 MARKER = ".epah-site.json"
 SITE_MANIFEST = "site-manifest.json"
@@ -35,6 +36,13 @@ BACKUP_SUFFIX = ".precedente"
 TEXT_SUFFIXES = {".html", ".json", ".txt", ".csv", ".md", ".svg", ".geojson", ".js", ".css", ".xml"}
 # Files that cannot be rewritten safely: a leftover local path blocks the site.
 BINARY_SCAN_SUFFIXES = {".pdf"}
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".ico"}
+# Without a suffix or unknown to `Path.suffix`: written by this module.
+SERVICE_FILES = {".nojekyll"}
+# Pages without a policy of their own: only files of the site and inline code run,
+# and nothing can be loaded from or sent to another address.
+CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'")
 # Absolute paths that would reveal the maintainer's PC (raw or JSON-escaped).
 LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)\b|/(?:home|Users)/[^/\s\"']+/")
 BANNER_ID = "epah-bozza"
@@ -139,6 +147,11 @@ def _banner_count(text: str) -> int:
     return _find_banner(text).count
 
 
+_HEAD_ELEMENTS = re.compile(
+    r"(?:\s*(?:<!doctype[^>]*>|</?(?:html|head|meta|link)(?:\s[^>]*)?>"
+    r"|<title>.*?</title>|<(style|script)\b[^>]*>.*?</\1>))*", re.IGNORECASE | re.DOTALL)
+
+
 def _add_banner(path: Path, site: Path) -> None:
     text = path.read_text(encoding="utf-8")
     if _banner_count(text) > 0:
@@ -146,9 +159,23 @@ def _add_banner(path: Path, site: Path) -> None:
     relative = path.relative_to(site)
     banner = _banner("../" * (len(relative.parts) - 1), (site / "atlas" / "decisioni.html").is_file(),
                      (site / "atlas" / "segnali.html").is_file(), relative.as_posix())
-    match = re.search(r"<body[^>]*>", text, re.IGNORECASE)
-    text = text[:match.end()] + banner + text[match.end():] if match else banner + text
+    # Without <body> (allowed in HTML) the bar goes after the head elements: before
+    # the doctype it would switch the browser to its legacy layout.
+    match = re.search(r"<body[^>]*>", text, re.IGNORECASE) or _HEAD_ELEMENTS.match(text)
+    text = text[:match.end()] + banner + text[match.end():]
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _add_policy(path: Path) -> None:
+    """Add the content security policy to a page that does not declare one."""
+    text = path.read_text(encoding="utf-8")
+    if re.search(r"<meta[^>]+Content-Security-Policy", text, re.IGNORECASE):
+        return
+    match = (re.search(r"<head(?:\s[^>]*)?>", text, re.IGNORECASE)
+             or re.search(r"<html(?:\s[^>]*)?>", text, re.IGNORECASE))
+    at = match.end() if match else 0
+    meta = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
+    path.write_text(text[:at] + meta + text[at:], encoding="utf-8", newline="\n")
 
 
 WELCOME_ID = "epah-benvenuto"
@@ -268,8 +295,11 @@ def _strip_local_paths(path: Path, roots: list[str]) -> None:
 
 def _check(site: Path) -> None:
     for path in site.rglob("*"):
-        if any(part.lower() == "riservato" for part in path.relative_to(site).parts):
-            raise ValueError(f"File della cartella riservata nel sito: {path.relative_to(site)}")
+        name = path.relative_to(site).as_posix()
+        if in_reserved_folder(name):
+            raise ValueError(f"File della cartella riservata nel sito: {name}")
+        if path.is_file():
+            _check_private_content(path, name)
         if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
             if LOCAL_PATH.search(path.read_text(encoding="utf-8", errors="replace")):
                 raise ValueError(f"Percorso locale rimasto in {path.relative_to(site)}; sito non preparato")
@@ -289,10 +319,30 @@ def _check(site: Path) -> None:
                 "rigenerare il file senza il percorso del PC prima di preparare il sito")
 
 
+def _check_private_content(path: Path, name: str) -> None:
+    """Refuse unexpected file types, keys, personal data and questionnaire files."""
+    suffix = path.suffix.lower()
+    if suffix in IMAGE_SUFFIXES or path.name in SERVICE_FILES:
+        return
+    if suffix in TEXT_SUFFIXES:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        problems = text_problems(text) + questionnaire_problems(name, text)
+    elif suffix in BINARY_SCAN_SUFFIXES:
+        try:
+            text = pdf_text(path)
+        except ValueError as exc:
+            raise ValueError(f"{name}: {exc}; rigenerare il file. Sito non preparato") from exc
+        problems = text_problems(text) + (["percorso locale"] if LOCAL_PATH.search(text) else [])
+    else:
+        raise ValueError(f"Tipo di file non previsto nel sito: {name}; sito non preparato")
+    if problems:
+        raise ValueError(f"Contenuto da non pubblicare in {name}: {', '.join(problems)}; sito non preparato")
+
+
 def _binary_has_local_path(path: Path) -> bool:
     """Look for a PC path in a file that is not rewritten (PDF metadata, plain text streams).
 
-    Compressed PDF streams are not inflated; NUL bytes are dropped so UTF-16
+    Compressed PDF text is read by `_check_private_content`; NUL bytes are dropped so UTF-16
     metadata strings are read as well.
     """
     raw = path.read_bytes()
@@ -338,6 +388,7 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
                 _strip_local_paths(path, roots)
                 if path.suffix.lower() == ".html":
                     _add_banner(path, stage)
+                    _add_policy(path)
         _add_welcome(stage / "index.html", stage)
         _label_run_manifests(stage)
         (stage / ".nojekyll").write_text("", encoding="utf-8")

@@ -28,11 +28,11 @@ import http.client
 import io
 from pathlib import Path
 import re
-from urllib.request import urlopen
 import zipfile
 
 from . import fonti_output_v0_5 as out
 from .download import fetch
+from .https_open import urlopen
 from .mef_income import _detect_header, _find_exact_column, _to_float_it, _to_int
 
 HELP = "reddito medio, quota da pensioni e pensione media per Comune (MEF IRPEF, online)"

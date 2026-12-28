@@ -11,7 +11,9 @@ import http.client
 from collections.abc import Iterator
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from .https_open import urlopen
 
 CHUNK = 1024 * 1024
 

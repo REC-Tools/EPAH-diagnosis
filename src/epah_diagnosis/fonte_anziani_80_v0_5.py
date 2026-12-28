@@ -20,11 +20,11 @@ import http.client
 import io
 from pathlib import Path
 import re
-from urllib.request import urlopen
 import zipfile
 
 from . import fonti_output_v0_5 as out
 from .download import fetch
+from .https_open import urlopen
 from .istat_posas import POSAS_2026_URL, _detect_header, _pick_column
 
 HELP = "residenti con 80 anni e più per Comune (ISTAT POSAS, online)"

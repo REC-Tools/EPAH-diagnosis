@@ -8,6 +8,8 @@ import urllib.request
 from collections import defaultdict
 from dataclasses import dataclass
 
+from .https_open import urlopen
+
 
 MIM_ELEMENTS_BASE = (
     "https://dati.istruzione.it/opendata/opendata/catalogo/elements1"
@@ -73,7 +75,7 @@ def _download(url: str) -> bytes:
             "Accept": "text/csv,application/octet-stream,*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=180) as response:
+    with urlopen(request, timeout=180) as response:
         payload = response.read()
         content_type = (response.headers.get("Content-Type") or "").casefold()
 

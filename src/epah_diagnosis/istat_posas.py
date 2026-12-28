@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import csv
 import io
-import urllib.request
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
+
+from .https_open import urlopen
 
 
 POSAS_2026_URL = "https://demo.istat.it/data/posas/POSAS_2026_it_Comuni.zip"
@@ -122,7 +123,7 @@ def read_posas_csv(text: str) -> list[Population65Plus]:
 
 
 def download_posas(url: str = POSAS_2026_URL) -> list[Population65Plus]:
-    with urllib.request.urlopen(url, timeout=90) as response:
+    with urlopen(url, timeout=90) as response:
         payload = response.read()
 
     with zipfile.ZipFile(io.BytesIO(payload)) as archive:

@@ -24,9 +24,9 @@ import json
 from pathlib import Path
 import shutil
 import sys
-import urllib.request
 
 from .directory_publication import staged_directory
+from .https_open import urlopen
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -63,7 +63,7 @@ def download(url: str, target: Path) -> Path:
     """Stream ``url`` to ``target``; a truncated transfer is never kept."""
     part = target.with_name(target.name + ".part")
     try:
-        with urllib.request.urlopen(url, timeout=120) as response, part.open("wb") as out:
+        with urlopen(url, timeout=120) as response, part.open("wb") as out:
             expected = response.headers.get("Content-Length")
             shutil.copyfileobj(response, out, 1 << 20)
         size = part.stat().st_size

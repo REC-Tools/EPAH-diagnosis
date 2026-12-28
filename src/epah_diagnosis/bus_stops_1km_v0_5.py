@@ -32,10 +32,11 @@ import shutil
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from .directory_publication import staged_directory
 from .download import save
+from .https_open import urlopen
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
