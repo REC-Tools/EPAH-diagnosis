@@ -26,10 +26,11 @@ import shutil
 import tempfile
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.request import Request
 import xml.etree.ElementTree as ET
 
 from .download import save
+from .https_open import urlopen
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"

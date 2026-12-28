@@ -22,11 +22,11 @@ import http.client
 import io
 from pathlib import Path
 import re
-from urllib.request import urlopen
 import zipfile
 
 from . import fonti_output_v0_5 as out
 from .download import fetch
+from .https_open import urlopen
 
 HELP = "grado di urbanizzazione DEGURBA per Comune (Eurostat LAU, online)"
 PREFIX = "urbanizzazione"

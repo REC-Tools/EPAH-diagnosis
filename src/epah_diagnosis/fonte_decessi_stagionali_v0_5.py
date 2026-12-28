@@ -36,8 +36,9 @@ import json
 from pathlib import Path
 import re
 import zipfile
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
+from .https_open import urlopen
 from .directory_publication import staged_directory
 from .download import save
 from .fonti_output_v0_5 import STATUS, default_out_dir, registry

@@ -37,6 +37,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from . import fonti_output_v0_5 as out
+from . import https_open
 from .review_workflow_v0_4 import ROOT
 
 HELP = "gruppi termici CIT Piemonte: quota gasolio/GPL, solidi, almeno 20 anni (online)"
@@ -249,7 +250,7 @@ def build(out_dir: Path, *, files: dict[str, Path] | None = None, declared_date:
           urlopen=None, now: datetime | None = None,
           registry_path: Path = ROOT / "data" / "municipalities.csv") -> dict:
     files = dict(files or {})
-    urlopen = urlopen or urllib.request.urlopen
+    urlopen = urlopen or https_open.urlopen
     parser = wide_parser()
     origin, catalogue_info, raw, source_dates = {}, {}, {}, []
     with tempfile.TemporaryDirectory(prefix="epah-cit-") as tmp:

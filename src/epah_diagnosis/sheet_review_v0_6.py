@@ -19,6 +19,8 @@ import urllib.request
 
 from pypdf import PdfReader
 
+from .https_open import urlopen_with_key
+
 API = "https://api.anthropic.com"
 MODEL = "claude-sonnet-5-5"
 MAX_TOKENS = 8000
@@ -106,7 +108,7 @@ def http_call(method: str, url: str, key: str, body: dict | None = None) -> byte
         url, method=method, data=None if body is None else json.dumps(body).encode("utf-8"),
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with urlopen_with_key(request, timeout=120) as response:
             return response.read()
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:500]

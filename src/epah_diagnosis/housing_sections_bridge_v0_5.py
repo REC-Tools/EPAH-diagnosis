@@ -19,13 +19,14 @@ from pathlib import Path
 import re
 import shutil
 import zipfile
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from openpyxl import load_workbook
 
 from .ape_fg_bridge_v0_5 import _prepare_module, install
 from .directory_publication import staged_directory
 from .download import save
+from .https_open import urlopen
 from .istat_section_source_review_v0_5 import _identifier
 from .review_workflow_v0_4 import ROOT
 

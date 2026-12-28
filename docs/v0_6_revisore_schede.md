@@ -28,7 +28,8 @@ dell'invio; con la Batch API è indicativamente inferiore a 1 USD per le 27 sche
 - Si inviano le schede generate da dati pubblici. **Non** inviare dati di famiglie,
   questionari o altri dati originali senza autorizzazione scritta.
 - La chiave si legge solo da `ANTHROPIC_API_KEY`; non viene scritta né stampata, e non
-  viene inviata a indirizzi diversi da `https://api.anthropic.com`.
+  viene inviata a indirizzi diversi da `https://api.anthropic.com`, nemmeno se il server
+  risponde con un reindirizzamento.
 - Nel rapporto ogni citazione è confrontata con il testo della scheda: se non compare, è
   segnalata come "citazione non trovata".
 - Le schede non controllate (errore, risposta troncata, scaduta) sono elencate in fondo.

@@ -8,6 +8,8 @@ from dataclasses import dataclass
 
 from openpyxl import load_workbook
 
+from .https_open import urlopen
+
 
 SNAI_2020_URL = (
     "https://politichecoesione.governo.it/media/2825/"
@@ -180,7 +182,7 @@ def download_snai(url: str = SNAI_2020_URL) -> list[SnaiRecord]:
         url,
         headers={"User-Agent": "Mozilla/5.0 EPAH-diagnosis/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
+    with urlopen(request, timeout=120) as response:
         payload = response.read()
     return parse_snai_workbook(payload)
 

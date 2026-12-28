@@ -31,11 +31,12 @@ import io
 from pathlib import Path
 import re
 import unicodedata
-from urllib.request import Request, urlopen
+from urllib.request import Request
 import zipfile
 
 from . import fonti_output_v0_5 as out
 from .download import save
+from .https_open import urlopen
 from .review_workflow_v0_4 import ROOT
 
 HELP = "consumo elettrico domestico medio provincia di Torino / Italia (ARERA, contesto) (online)"

@@ -19,12 +19,13 @@ import io
 from pathlib import Path
 import re
 import tempfile
-from urllib.request import Request, urlopen
+from urllib.request import Request
 import zipfile
 
 from . import fonti_output_v0_5 as out
 from .bus_stops_1km_v0_5 import MAX_ZIP_BYTES, SECTIONS_URL, SECTIONS_YEAR
 from .download import save
+from .https_open import urlopen
 from .provenance import sha256_file
 from .review_workflow_v0_4 import ROOT
 

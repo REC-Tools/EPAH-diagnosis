@@ -16,6 +16,8 @@ import urllib.error
 import urllib.request
 import zipfile
 
+from .https_open import urlopen
+
 
 _LOG = logging.getLogger(__name__)
 _CHUNK_SIZE = 256 * 1024
@@ -89,7 +91,7 @@ def download_shapefile_zip(
         request = urllib.request.Request(url, headers=headers)
 
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with urlopen(request, timeout=timeout) as response:
                 status = getattr(response, "status", None)
                 if status is None:
                     status = response.getcode()

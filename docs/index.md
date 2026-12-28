@@ -20,6 +20,8 @@ Atlante v0.6: [aggiungere un indicatore e registro unico `config/atlas_indicator
 
 Atlante v0.6: [secondo lettore delle schede con la Batch API](v0_6_revisore_schede.md).
 
+Sicurezza v0.6: [controlli su dati personali, chiavi, sito e download](v0_6_sicurezza.md).
+
 Fonti v0.6: [verifica manuale della fonte DPR 412/1993 (gradi giorno), non raggiungibile dalla CI](v0_6_verifica_fonte_dpr412.md).
 
 Affitto e ISAC: [inventario degli originali ISTAT 2023 e limiti](v0_5_istat_section_review.md).

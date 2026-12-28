@@ -8,6 +8,8 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 
+from .https_open import urlopen
+
 
 MEF_IRPEF_2024_URL = (
     "https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/contenuti/"
@@ -234,7 +236,7 @@ def download_mef(url: str = MEF_IRPEF_2024_URL) -> list[IncomeVulnerability]:
             "Accept": "application/zip,application/octet-stream,*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=90) as response:
+    with urlopen(request, timeout=90) as response:
         payload = response.read()
 
     with zipfile.ZipFile(io.BytesIO(payload)) as archive:

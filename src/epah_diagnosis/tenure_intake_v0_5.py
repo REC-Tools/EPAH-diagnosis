@@ -10,9 +10,10 @@ from pathlib import Path
 import tempfile
 import time
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from .cli import read_municipality_codes
+from .https_open import urlopen
 from .tenure_source_review_v0_5 import DIMENSIONS, FLOW, SELECTION, check_run_receipt, inspect_response, metadata_profile
 
 INTERVAL_SECONDS = 16

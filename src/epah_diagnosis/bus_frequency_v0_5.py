@@ -30,12 +30,13 @@ import re
 import shutil
 import tempfile
 import time
-from urllib.request import Request, urlopen
+from urllib.request import Request
 import zipfile
 
 from .bus_stops_1km_v0_5 import point_in_rings
 from .directory_publication import staged_directory
 from .download import IncompleteDownload, read_all, save
+from .https_open import urlopen
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"

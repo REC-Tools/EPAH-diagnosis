@@ -9,6 +9,8 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
+from .https_open import urlopen
+
 
 PIEMONTE_DISTANCE_MATRIX_URL = (
     "https://www.istat.it/storage/cartografia/matrici_distanze/Piemonte.zip"
@@ -200,7 +202,7 @@ def download_piemonte_matrix(
             "Accept": "application/zip,application/octet-stream,*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=180) as response:
+    with urlopen(request, timeout=180) as response:
         return response.read()
 
 

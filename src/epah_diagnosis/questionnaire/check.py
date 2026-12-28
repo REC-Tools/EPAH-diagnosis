@@ -12,6 +12,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from ..public_content import FISCAL_CODE, IBAN
 from . import kobo
 from .schema import columns, load_municipalities, load_schema
 
@@ -27,7 +28,6 @@ _COMPACT_FORBIDDEN = ("email", "telefon", "phone", "indirizzo", "address", "cogn
 _TOKEN_FORBIDDEN = {"nome", "name", "mail", "tel", "cell", "mobile", "via", "civico", "cf", "ssn",
                     "iban", "ip", "cap", "zip", "contatto", "contact", "indirizzi", "whatsapp"}
 _EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[A-Za-z]{2,}")
-_FISCAL = re.compile(r"\b[A-Za-z]{6}\d{2}[A-Za-z]\d{2}[A-Za-z]\d{3}[A-Za-z]\b")
 _PHONE = re.compile(r"(?<!\d)\+?\d[\d .\-/]{7,}\d(?!\d)")
 
 
@@ -41,7 +41,8 @@ def forbidden_header(name: str) -> bool:
 
 
 def looks_personal(value: str, *, phone: bool = True) -> bool:
-    return bool(_EMAIL.search(value) or _FISCAL.search(value) or (phone and _PHONE.search(value)))
+    return bool(_EMAIL.search(value) or FISCAL_CODE.search(value) or IBAN.search(value)
+                or (phone and _PHONE.search(value)))
 
 
 def _delimiter(text: str) -> str:
@@ -115,7 +116,6 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
     pii_hits: dict[str, list[int]] = defaultdict(list)
     records: list[dict[str, str]] = []
     record_rows: list[int] = []
-    first_row: dict[str, int] = {}
     for number, cells in enumerate(rows, start=2):  # line 1 is the header
         if not any(cell.strip() for cell in cells):
             continue
@@ -152,7 +152,7 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
                 issues[(text, qid)].append(number)
     for name, numbers in pii_hits.items():
         blocked.append(f"colonna '{shown[name]}': righe {_rows(numbers)} contengono qualcosa che somiglia a "
-                       "e-mail, telefono o codice fiscale")
+                       "e-mail, telefono, codice fiscale o IBAN")
     if "response_id" in index:
         by_id: dict[str, list[int]] = defaultdict(list)
         for number, rec in zip(record_rows, records):

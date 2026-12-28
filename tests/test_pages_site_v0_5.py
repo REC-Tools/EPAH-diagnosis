@@ -10,6 +10,14 @@ from epah_diagnosis import pages_site_v0_5 as site
 from test_municipal_dashboard_v0_5 import _run, _snapshot
 
 
+def _pdf(path, *lines):
+    from reportlab.pdfgen.canvas import Canvas
+    canvas = Canvas(str(path), pageCompression=1)
+    for i, line in enumerate(lines):
+        canvas.drawString(50, 700 - 20 * i, line)
+    canvas.save()
+
+
 def _hub(tmp_path):
     run = _run(tmp_path, "20261203-100000", "technical_review_incomplete")
     hub = run / "hub"
@@ -354,7 +362,7 @@ def test_prepare_blocks_local_path_in_pdf(tmp_path, title):
 
 def test_prepare_accepts_pdf_without_paths_and_strips_js_css(tmp_path):
     run = _hub(tmp_path)
-    (run / "hub" / "sintesi.pdf").write_bytes(b"%PDF-1.4\n1 0 obj << /Title (EPAH v0.4) >> endobj\n%%EOF\n")
+    _pdf(run / "hub" / "sintesi.pdf", "EPAH v0.4")
     (run / "hub" / "atlas" / "app.js").write_text(f"const fonte = {json.dumps(str(tmp_path) + '/work/x.csv')};")
     (run / "hub" / "stile.css").write_text(f"/* {tmp_path}/work/stile.css */ body {{}}")
     out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
@@ -431,7 +439,7 @@ def test_preview_checks_without_touching_site(tmp_path):
     out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
     before = {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()}
     (run / "hub" / "sheets").mkdir()
-    (run / "hub" / "sheets" / "001003.pdf").write_bytes(b"%PDF-1.4\n%%EOF\n")
+    _pdf(run / "hub" / "sheets" / "001003.pdf")
     summary = site.prepare(run, out, repo_root=tmp_path, fonti_dir=None, preview=True)
     assert summary["run"] == run.name and summary["run_status"] == "technical_review_incomplete"
     assert summary["pdf"] == 1 and summary["html"] >= 3
@@ -488,3 +496,53 @@ def test_test_data_never_reach_the_site(tmp_path, monkeypatch, capsys, name):
     assert site.main(["prepara", "--run-dir", str(run), "--senza-anteprime"]) == 2
     assert "dati di prova" in capsys.readouterr().err
     assert not (tmp_path / "site").exists()
+
+
+@pytest.mark.parametrize("name, content, kind", [
+    ("nota.html", "<html><body>RSSMRA80A01H501U</body></html>", "codice fiscale"),
+    ("nota.txt", "scrivere a mario.rossi@posta.it", "e-mail"),
+    ("dati.csv", "response_id;municipality_istat\na1;001003\n", "questionario"),
+    ("conteggi.json", '{"nature": "descriptive_counts_not_prevalence_estimates"}', "questionario"),
+    ("export.xlsx", "PK", "Tipo di file non previsto"),
+])
+def test_prepare_refuses_private_content_and_keeps_the_old_site(tmp_path, name, content, kind):
+    run = _hub(tmp_path)
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    before = (out / site.SITE_MANIFEST).read_bytes()
+    (run / "hub" / name).write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match=kind) as error:
+        site.prepare(run, out, repo_root=tmp_path, fonti_dir=None)
+    assert name in str(error.value)
+    assert "RSSMRA" not in str(error.value) and "mario" not in str(error.value)
+    assert (out / site.SITE_MANIFEST).read_bytes() == before
+
+
+@pytest.mark.parametrize("line, kind", [("CF RSSMRA80A01H501U", "codice fiscale"),
+                                         ("/home/qualcuno/dati.csv", "percorso locale")])
+def test_prepare_reads_compressed_pdf_text(tmp_path, line, kind):
+    run = _hub(tmp_path)
+    _pdf(run / "hub" / "sintesi.pdf", line)
+    assert line.encode() not in (run / "hub" / "sintesi.pdf").read_bytes()
+    with pytest.raises(ValueError, match=kind):
+        site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+
+
+def test_every_page_has_one_policy_before_any_script(tmp_path):
+    run = _hub(tmp_path)
+    (run / "hub" / "con_head.html").write_text(
+        "<!doctype html><html lang=it><head><script>1</script></head><body><header>x</header></body></html>")
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    for page in out.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        assert text.count('http-equiv="Content-Security-Policy"') == 1, page
+        assert "<script" not in text[:text.index("Content-Security-Policy")]
+
+
+def test_bar_and_policy_follow_the_doctype_in_a_page_without_body(tmp_path):
+    run = _hub(tmp_path)
+    (run / "hub" / "registro.html").write_text(
+        '<!doctype html><html lang="it"><meta charset="utf-8"><title>R</title><style>p{color:red}</style><h1>R</h1>')
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    text = (out / "registro.html").read_text(encoding="utf-8")
+    assert text.startswith('<!doctype html><html lang="it"><meta http-equiv="Content-Security-Policy"')
+    assert text.index("</title>") < text.index(f'id="{site.BANNER_ID}"') < text.index("<h1>")
