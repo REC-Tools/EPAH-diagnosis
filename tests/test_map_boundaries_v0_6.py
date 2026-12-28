@@ -10,6 +10,7 @@ from pyproj import Transformer
 
 from epah_diagnosis import map_boundaries_v0_6 as boundaries, thematic_map_labels_v0_4 as maps
 from epah_diagnosis.cartography import RENDER_CRS, _polygons, check_source_crs
+from epah_diagnosis.public_content import text_problems
 from epah_diagnosis.questionnaire.schema import load_municipalities
 
 DETAILED = json.loads(boundaries.ASSET.read_text(encoding="utf-8"))
@@ -61,3 +62,4 @@ def test_outline_of_the_enti_is_plum_on_a_white_edge(tmp_path):
                               for i, code in enumerate(codes)})
     text = out.read_text(encoding="utf-8")
     assert f"stroke: {maps.ENTE_LINE.lower()}" in text and "Linee color prugna" in text
+    assert text_problems(text) == []  # the site check must accept the coordinates

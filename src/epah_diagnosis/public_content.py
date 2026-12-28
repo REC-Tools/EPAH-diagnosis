@@ -17,7 +17,8 @@ FISCAL_CODE = re.compile(
     r"(?![A-Za-z0-9])", re.IGNORECASE)
 IBAN = re.compile(r"(?<![A-Za-z0-9])IT\d{2} ?[A-Z] ?\d{3}(?: ?[A-Z0-9]){19}(?![A-Za-z0-9])", re.IGNORECASE)
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})")
-_PHONE = re.compile(r"(?<![\w+])(?:\+|00)39[ .-]?\d(?:[ .-]?\d){7,10}(?!\d)")
+# 0039 right after a decimal point is part of a number: "362.003906 276.159656" in a map.
+_PHONE = re.compile(r"(?<![\w+])(?:\+|(?<!\d\.)00)39[ .-]?\d(?:[ .-]?\d){7,10}(?!\d)")
 _KEY = re.compile(
     r"sk-ant-[\w-]{16,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}"
     r"|AIza[\w-]{35}|xox[abprs]-[\w-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
