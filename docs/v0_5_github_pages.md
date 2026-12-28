@@ -61,6 +61,13 @@ rimozione dei percorsi del PC.
 Il push va fatto su `main` (direttamente o con una PR). Il workflow controlla di
 nuovo percorsi locali e cartella riservata prima di pubblicare.
 
+## Se la pubblicazione fallisce
+GitHub a volte non trova subito il pacchetto del sito appena caricato (errore
+`No artifacts named "github-pages" were found`). Il workflow aspetta un minuto e
+riprova una volta. Se resta rosso: **Actions → Pubblica il sito (GitHub Pages) →
+Run workflow**. Non usare "Re-run jobs", che può creare un secondo pacchetto con lo
+stesso nome. Finché la pubblicazione non riesce resta online la versione precedente.
+
 ## Cosa non va mai nel sito
 - Dati del questionario o qualsiasi file di `work/dati-reali/riservato/`.
 - Prevalenze comunali di povertà energetica, classifiche o punteggi compositi.
