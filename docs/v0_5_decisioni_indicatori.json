@@ -1041,6 +1041,26 @@
         "Sovrapposizione parziale con reddito_medio (stesso file MEF).",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "famiglie-straniere",
+      "decisione": "approvato",
+      "scelta": "voce famiglie_soli_stranieri; verso contesto",
+      "voci_approvate": [
+        "famiglie_soli_stranieri"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Non indica di per sé un disagio: solo contesto, fuori dai Segnali.",
+        "La fonte pubblica la quota e il totale delle famiglie, non il numeratore.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }

@@ -549,6 +549,18 @@
       "verso": "lower",
       "natura": "misura",
       "dettaglio": "Comune"
+    },
+    {
+      "id": "famiglie_soli_stranieri",
+      "nome": "Famiglie di soli stranieri",
+      "unita": "% delle famiglie",
+      "gruppo": "Demografia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti famiglie-straniere",
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "Comune"
     }
   ]
 }

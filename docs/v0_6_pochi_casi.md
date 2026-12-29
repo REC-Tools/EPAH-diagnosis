@@ -24,7 +24,7 @@ schede PDF, nell'atlante, nella Dashboard per Comune, nel CSV delle osservazioni
 | ADD-HOUSING-01 | abitazioni | denominatore della fonte |
 | CIT01, CIT02, CIT03 | gruppi termici (soglia 20) | anteprima |
 | H27, quota_80_piu, fuori_centro | residenti | anteprima |
-| H32_1, quota_affitto, pm10_legna_famiglia, famiglie_monogenitore | famiglie | anteprima |
+| H32_1, quota_affitto, pm10_legna_famiglia, famiglie_monogenitore, famiglie_soli_stranieri | famiglie | anteprima |
 | reddito_medio, quota_reddito_pensione | contribuenti | anteprima |
 | pensione_media | pensionati | anteprima |
 | reddito_lavoro_dipendente | lavoratori dipendenti | anteprima |

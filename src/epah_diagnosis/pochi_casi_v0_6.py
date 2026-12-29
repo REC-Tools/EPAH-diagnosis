@@ -46,6 +46,7 @@ OPEN_COUNTS = {
     "ape_senza_riscaldamento": ("ape_residenziali_validi", "certificati APE validi", THRESHOLD),
     "ape_solare": ("ape_residenziali_validi", "certificati APE validi", THRESHOLD),
     "reddito_lavoro_dipendente": ("lavoratori_dipendenti", "lavoratori dipendenti", THRESHOLD),
+    "famiglie_soli_stranieri": ("famiglie_totali", "famiglie", THRESHOLD),
 }
 # Core v0.4 indicators: what the cases are (the counts come from `core_counts`, the
 # candidate previews or the denominator that the atlas already carries).
