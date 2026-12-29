@@ -28,7 +28,7 @@ from . import fonti_output_v0_5 as out
 from .download import fetch
 from .https_open import urlopen
 from .open_energy_sources import _ape_date, _integer, _json
-from .pochi_casi_v0_9 import THRESHOLD
+from .pochi_casi_v0_6 import THRESHOLD
 
 HELP = "certificati energetici di case senza impianto di riscaldamento o con solare (Regione Piemonte, online)"
 PREFIX = "ape-impianti"
