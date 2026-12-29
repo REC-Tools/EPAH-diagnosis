@@ -5,6 +5,11 @@ NetCDF del dataset Copernicus C3S e scrive, per ciascuno dei 27 Comuni, i
 **giorni di ondata di calore all'anno** e i **giorni di ondata di freddo
 all'anno** previsti dai modelli climatici. Bozza tecnica: non pubblicare.
 
+> [!IMPORTANT]
+> **Le ondate di freddo non sono disponibili per l'Italia.** La documentazione Copernicus (sezione 1.3,
+> letta il 29/12/2026) le definisce solo per Lituania, Lettonia, Estonia e Finlandia. La voce non è
+> nell'atlante. Per il freddo restano i gradi giorno di riscaldamento, già presenti.
+
 ## Indicatore EPAH collegato
 
 Handbook EPAH 1, tabella 5 (Clima): "Frequency of heat waves" e "Frequency of
@@ -29,8 +34,7 @@ Il comando non scarica. Dalla scheda "Download" del dataset scegliere (tra
 parentesi il valore della richiesta API, verificato in un esempio pubblico;
 le etichette del modulo web sono da confermare a schermo):
 
-- **Variable**: heat wave days (`heat_wave_days`) e, in una seconda
-  richiesta, cold spell days (valore API atteso `cold_spell_days`, non verificato);
+- **Variable**: heat wave days (`heat_wave_days`);
 - **Definition**: health related (`health_related`, europea EuroHEAT) oppure
   country related (`country_related`, nazionale: per l'Italia soglie per
   città, tra cui Torino);
@@ -44,7 +48,7 @@ le etichette del modulo web sono da confermare a schermo):
 ## Comando
 
 ```
-uv run --locked epah fonti ondate-calore-freddo --file C:\Scaricati\calore.zip --file C:\Scaricati\freddo.zip --anno 2030
+uv run --locked epah fonti ondate-calore-freddo --file C:\Scaricati\calore.zip --anno 2030
 ```
 
 `--anno` è l'anno centrale della media trentennale; `--confini` indica il
@@ -66,9 +70,5 @@ mancante, mai zero.
 
 - Verificati via web: nomi di file e variabili `HWD_EU_health`, `HWD_merged`,
   dimensioni `time`/`lat`/`lon`, unità `day`, tempo al 1° gennaio 1986-2085.
-- **Da verificare**: il nome della variabile delle ondate di freddo (atteso
-  `CSD_...`) e se per l'Italia contiene valori: la documentazione descrive
-  definizioni di freddo solo per alcuni Paesi. Se il comando si ferma con
-  `BLOCKED`, il messaggio elenca le variabili trovate.
 - Controllare che il Canavese montano (Ceresole Reale, Locana) abbia celle
   valide e che i valori siano plausibili rispetto alla mappa del CDS.

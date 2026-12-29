@@ -50,7 +50,9 @@ uv run --locked epah fonti patto-sindaci work/dati-reali/patto-sindaci/patto_sin
 
 ## Fonte e indicatore EPAH
 
-- Elenco dei firmatari: <https://eu-mayors.ec.europa.eu/en/signatories> (filtro Paese "Italy").
+- Elenco dei firmatari: <https://eu-mayors.ec.europa.eu/en/signatories> (filtro Paese "Italy"). Il codice
+  della pagina contiene l'elenco completo con il codice ISTAT (`lau_code`): un Comune assente da lì non è
+  firmatario. Le schede singole vanno aperte con calma, perché il sito limita le richieste ravvicinate.
 - Linee guida di rendicontazione sulla povertà energetica (gennaio 2025):
   <https://eu-mayors.ec.europa.eu/sites/default/files/2025-01/Covenant-reporting-guidelines-energy%20poverty-2025-EN.pdf>.
 - Indicatore EPAH Handbook 1, tabella 5 (Policy and regulatory framework):

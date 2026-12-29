@@ -42,7 +42,6 @@ NUMERIC = {
     "CIT02": (("comb_solidi",), "comb_gruppi_totali", "% dei gruppi termici"),
     "CIT03": (("eta_almeno_20_anni_certi",), "eta_gruppi_con_classe", "% dei gruppi termici (valore minimo)"),
     "ondate_calore": (("calore_giorni_anno",), None, "giorni/anno (proiezione)"),
-    "ondate_freddo": (("freddo_giorni_anno",), None, "giorni/anno (proiezione)"),
     "reddito_medio": (("reddito_medio_euro",), None, "€ per contribuente"),
     "quota_reddito_pensione": (("pensione_ammontare_euro",), "reddito_complessivo_ammontare_euro",
                                "% del reddito complessivo"),
