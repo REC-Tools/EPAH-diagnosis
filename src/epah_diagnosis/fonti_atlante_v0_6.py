@@ -63,6 +63,7 @@ NUMERIC = {
     "ape_senza_riscaldamento": (("ape_senza_riscaldamento_n",), "ape_residenziali_validi",
                                 "% dei certificati APE validi"),
     "ape_solare": (("ape_solare_n",), "ape_residenziali_validi", "% dei certificati APE validi"),
+    "reddito_lavoro_dipendente": (("reddito_lavoro_medio_euro",), None, "€ all'anno per lavoratore dipendente"),
 }
 # Categorical items with a machine column: column and {code in the column: label}.
 CATEGORICAL = {

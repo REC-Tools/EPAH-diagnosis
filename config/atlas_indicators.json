@@ -537,6 +537,18 @@
       "verso": "contesto",
       "natura": "misura",
       "dettaglio": "Comune"
+    },
+    {
+      "id": "reddito_lavoro_dipendente",
+      "nome": "Reddito medio da lavoro dipendente",
+      "unita": "€ all'anno per lavoratore dipendente",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti reddito-lavoro",
+      "verso": "lower",
+      "natura": "misura",
+      "dettaglio": "Comune"
     }
   ]
 }

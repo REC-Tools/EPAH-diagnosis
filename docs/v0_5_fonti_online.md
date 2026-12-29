@@ -494,6 +494,24 @@ sui certificati residenziali validi:
 - **Tempi:** la Regione risponde un Comune alla volta; servono uno o due minuti. Con `--file` si rifanno i conti sul file `raw/righe_impianti.json` già salvato, alla stessa data.
 - **Licenza:** CC BY 4.0, Regione Piemonte.
 
+## Reddito medio da lavoro dipendente (nell'atlante dal 29/12/2026)
+
+```bash
+uv run --locked epah fonti reddito-lavoro
+```
+
+Reddito da lavoro dipendente e assimilati diviso per le persone che lo dichiarano (`reddito_lavoro_dipendente`),
+dallo stesso file MEF di `redditi-mef`, anno d'imposta 2024. Il reddito medio per contribuente mescola stipendi,
+pensioni e altri redditi; questa voce guarda solo chi ha uno stipendio.
+
+- **Natura del dato:** misura, dichiarazioni dei redditi. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** riportati nella tabella. Sotto 100 lavoratori dipendenti il valore è segnalato.
+- **Comando separato:** una colonna in più in `redditi-mef` cambierebbe la tabella già approvata e toglierebbe dall'atlante le sue tre voci fino a una nuova conferma.
+- **File già scaricato:** `--file` accetta lo ZIP salvato da `redditi-mef` nella cartella `raw`.
+- **Verso di lettura (deciso il 29/12/2026):** `lower`. Si sovrappone in parte a `reddito_medio`.
+- **Limiti:** euro lordi all'anno. Part-time e lavori di pochi mesi abbassano la media e la fonte non li distingue. Non misura la povertà energetica.
+- **Licenza:** quella di `redditi-mef`.
+
 ## File scaricati a metà
 
 Se la connessione cade durante lo scarico, il comando si ferma con `BLOCKED` e la frase `file incompleto`,

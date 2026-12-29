@@ -45,6 +45,7 @@ OPEN_COUNTS = {
     "lavoro_fuori_comune": ("pendolari_lavoro", "persone", THRESHOLD),
     "ape_senza_riscaldamento": ("ape_residenziali_validi", "certificati APE validi", THRESHOLD),
     "ape_solare": ("ape_residenziali_validi", "certificati APE validi", THRESHOLD),
+    "reddito_lavoro_dipendente": ("lavoratori_dipendenti", "lavoratori dipendenti", THRESHOLD),
 }
 # Core v0.4 indicators: what the cases are (the counts come from `core_counts`, the
 # candidate previews or the denominator that the atlas already carries).
