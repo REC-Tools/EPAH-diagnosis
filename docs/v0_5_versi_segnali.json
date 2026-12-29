@@ -14,7 +14,6 @@
     "CIT02": {"verso": "higher", "nota": "gruppi termici a combustibili solidi"},
     "CIT03": {"verso": "higher", "nota": "gruppi termici con almeno 20 anni (valore minimo)"},
     "ondate_calore": {"verso": "higher", "nota": "giorni di ondata di calore (proiezione)"},
-    "ondate_freddo": {"verso": "higher", "nota": "giorni di ondata di freddo (proiezione)"},
     "ATA": {"verso": "categoria", "categorie": ["Sì (nell'elenco ATA)"], "nota": "Comune ad alta tensione abitativa"},
     "ADA": {"verso": "contesto", "nota": "classi di disagio abitativo"},
     "degurba": {"verso": "contesto", "nota": "grado di urbanizzazione"},

@@ -303,7 +303,7 @@ uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --inst
 | --- | --- | --- |
 | `epah fonti ape-ab` | APE residenziali nelle classi migliori | Riusa l'ultima fotografia APE in `work\fonti\`; `--scarica` ne prende una nuova |
 | `epah fonti impianti-termici` | Gruppi termici dal catasto CIT Piemonte | Online |
-| `epah fonti ondate-calore-freddo --file FILE` | Giorni di ondata di calore e di freddo (proiezioni Copernicus C3S) | Il file va scaricato prima |
+| `epah fonti ondate-calore-freddo --file FILE` | Giorni di ondata di calore (proiezioni Copernicus C3S; il freddo non è disponibile per l'Italia) | Il file va scaricato prima |
 | `epah fonti tensione-abitativa` | Classificazioni regionali del disagio abitativo | Online |
 | `epah fonti urbanizzazione` | Grado di urbanizzazione (Eurostat) | Online |
 | `epah fonti consumi-elettrici` | Consumo elettrico domestico, provincia di Torino e Italia | Contesto, non per Comune |

@@ -221,16 +221,6 @@
       "verso": "higher"
     },
     {
-      "id": "ondate_freddo",
-      "nome": "Giorni di ondata di freddo all'anno (proiezione)",
-      "unita": "giorni/anno (proiezione)",
-      "gruppo": "Clima",
-      "tipo": "numeric",
-      "origine": "fonte_aperta",
-      "comando": "epah fonti ondate-calore-freddo",
-      "verso": "higher"
-    },
-    {
       "id": "ATA",
       "nome": "Comune ad alta tensione abitativa (CIPE 2003)",
       "unita": "",

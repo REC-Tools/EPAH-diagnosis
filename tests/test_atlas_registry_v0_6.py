@@ -18,6 +18,13 @@ def test_repository_registry_is_valid_and_keeps_core_order():
     assert len(items) == len(set(i["id"] for i in items))
 
 
+def test_cold_spells_are_not_in_the_atlas():
+    # The Copernicus dataset defines cold spells only for LT, LV, EE and FI: no value for Italy.
+    ids = {item["id"] for item in reg.load()}
+    assert "ondate_calore" in ids and "ondate_freddo" not in ids
+    assert "ondate_freddo" not in segnali.load_versi()["versi"]
+
+
 def test_open_source_items_come_from_existing_epah_fonti_commands():
     commands = set(fonti_registry.sources())
     for item in reg.load():
