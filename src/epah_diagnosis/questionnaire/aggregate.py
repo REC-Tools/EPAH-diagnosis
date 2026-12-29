@@ -16,9 +16,9 @@ from pathlib import Path
 from .. import __version__
 from ..local_data_folder_v0_5 import AGGREGATE_DIR, RESERVED
 from .check import check_file
-from .disclosure import CELL_MIN, HIDDEN, suppress
+from .disclosure import CELL_MIN, HIDDEN, suppress, suppress_multiple
 from .page import PAGE_NAME, render
-from .schema import NOT_ANSWERED, answer_questions, load_municipalities, load_schema
+from .schema import NONE, NOT_ANSWERED, answer_questions, load_municipalities, load_schema
 
 MUNICIPALITY_MIN = 10
 BELOW_MIN = f"<{MUNICIPALITY_MIN}"
@@ -29,6 +29,8 @@ RULE = {"cell_min": CELL_MIN, "cell_label": HIDDEN, "municipality_min": MUNICIPA
         "municipality_label": INSUFFICIENT,
         "cells": f"'{HIDDEN}' sostituisce ogni cella sotto {CELL_MIN}, zero compreso, e le celle visibili più "
                  "piccole finché nessuna cella piccola è ricavabile; se non basta, tutta la domanda",
+        "multiple_choice": "ogni risposta è protetta da sola, insieme a chi non l'ha scelta; una cella "
+                           "in più è nascosta quando il totale farebbe ricavare quelle piccole",
         "single_count": "un solo conteggio, a raccolta chiusa: due conteggi successivi permetterebbero di "
                         "ricavare per differenza le risposte di una famiglia",
         "insufficient_municipalities": f"nessun conteggio per domanda: solo '{BELOW_MIN}' e stato in "
@@ -43,6 +45,7 @@ Comuni, graduatoria o punteggio va ricavato da qui.
 - conteggi.html           : gli stessi conteggi in una pagina da leggere o stampare.
 - conteggi_per_comune.csv : conteggi per Comune, domanda e valore. "{HIDDEN}" = nascosto:
   meno di {CELL_MIN} risposte (anche zero), oppure un numero che permetterebbe di ricavarne un altro.
+  Nelle domande con più risposte possibili la somma può superare le risposte ricevute.
 - campione_per_comune.csv : numero di risposte per Comune. Sotto {MUNICIPALITY_MIN} risposte: "{BELOW_MIN}",
   "{INSUFFICIENT}" e nessun conteggio per domanda.
 - manifest.json           : versione dello schema, regola di soppressione, impronta SHA-256 dell'input.
@@ -69,10 +72,13 @@ def build_tables(records: list[dict], schema: dict, municipalities: dict[str, st
             flagged.append(code)
             continue
         for q in questions:
-            cells = Counter(r[q["id"]] or NOT_ANSWERED for r in mine)
+            multiple = q["type"] == "multiple_choice"
+            cells = Counter(code for r in mine
+                            for code in (r[q["id"]].split() if multiple else [r[q["id"]] or NOT_ANSWERED]))
             order = [v["value"] for v in q["values"]] + ([] if q["required"] else [NOT_ANSWERED])
             labels = {v["value"]: v["label_it"] for v in q["values"]} | {NOT_ANSWERED: "Nessuna risposta"}
-            shown = suppress(tuple(cells.get(v, 0) for v in order))
+            counts = tuple(cells.get(v, 0) for v in order)
+            shown = suppress_multiple(counts, len(mine), order.index(NONE)) if multiple else suppress(counts)
             counts_rows += [[code, name, q["id"], q["text_it"], v, labels[v], cell, NOTE]
                             for v, cell in zip(order, shown)]
     return sample, counts_rows, flagged

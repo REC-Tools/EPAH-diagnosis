@@ -58,3 +58,20 @@ def suppress(counts: tuple[int, ...]) -> Shown:
             tuple(sorted(hidden)), sum(counts[i] for i in hidden), visible[0]):
         hidden.append(visible.pop(0)[1])
     return tuple(HIDDEN if i in hidden else v for i, v in enumerate(counts))
+
+
+def suppress_multiple(counts: tuple[int, ...], total: int, none: int) -> Shown:
+    """Hide the answers of a multiple choice; ``none`` is the position of "none of these".
+
+    Every answer is a table of its own: who chose it and who did not, both known from the total.
+    Every family chose something, so the cells add up at least to the total. When this leaves the
+    hidden ones little room below CELL_MIN, one more cell is hidden: "none" or, if it is already
+    hidden, the smallest visible one. The margin of one keeps two possible values also for a reader
+    who knows why that cell was hidden.
+    """
+    shown = [suppress((count, total - count))[0] for count in counts]
+    visible = [i for i, cell in enumerate(shown) if cell != HIDDEN]
+    hidden = len(shown) - len(visible)
+    if hidden and visible and total - sum(counts[i] for i in visible) >= _SMALL * hidden - 1:
+        shown[none if none in visible else min(visible, key=lambda i: (counts[i], i))] = HIDDEN
+    return tuple(shown)

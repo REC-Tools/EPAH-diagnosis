@@ -7,11 +7,12 @@ from pathlib import Path
 
 from ..review_workflow_v0_4 import ROOT
 
-SCHEMA_PATH = Path(__file__).with_name("schema_v0_1.json")
+SCHEMA_PATH = Path(__file__).with_name("schema_v0_2.json")
 REGISTRY_PATH = ROOT / "data" / "municipalities.csv"
 # Columns that carry no answer: excluded from the aggregated counts.
 NON_ANSWER = ("response_id", "municipality_istat", "consent")
 NOT_ANSWERED = "non_risposto"
+NONE = "none"  # in a multiple choice, the answer that excludes all the others
 
 
 def load_schema(path: Path = SCHEMA_PATH) -> dict:
@@ -19,6 +20,9 @@ def load_schema(path: Path = SCHEMA_PATH) -> dict:
     ids = [q["id"] for q in schema["questions"]]
     if len(ids) != len(set(ids)):
         raise ValueError("Schema non valido: identificativi di domanda duplicati")
+    for q in schema["questions"]:
+        if q["type"] == "multiple_choice" and not (q["required"] and any(v["value"] == NONE for v in q["values"])):
+            raise ValueError(f"Schema non valido: {q['id']} deve essere obbligatoria e avere la risposta '{NONE}'")
     return schema
 
 

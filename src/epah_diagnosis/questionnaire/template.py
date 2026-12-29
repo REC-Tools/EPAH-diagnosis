@@ -4,10 +4,10 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from .schema import columns, load_municipalities, load_schema
+from .schema import NONE, columns, load_municipalities, load_schema
 
-TEMPLATE_NAME = "modello_questionario_v0_1.csv"
-CODEBOOK_NAME = "codebook_questionario_v0_1.md"
+TEMPLATE_NAME = "modello_questionario_v0_2.csv"
+CODEBOOK_NAME = "codebook_questionario_v0_2.md"
 
 
 def codebook(schema: dict, municipalities: dict[str, str]) -> str:
@@ -36,6 +36,8 @@ def codebook(schema: dict, municipalities: dict[str, str]) -> str:
         else:
             lines += ["- Valori ammessi:", ""]
             lines += [f"  - `{v['value']}`: {v['label_it']}" for v in q["values"]]
+        if q["type"] == "multiple_choice":
+            lines += ["", f"- Più codici ammessi, separati da uno spazio; `{NONE}` solo da solo."]
         if not q["required"]:
             lines.append("- Cella vuota ammessa: viene contata come `non_risposto`.")
         lines.append("")
