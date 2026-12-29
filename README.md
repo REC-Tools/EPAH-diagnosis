@@ -88,6 +88,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti frequenza-bus` | **H28**, corse di autobus all'ora in un giorno feriale 06:00-20:00 per Comune (GTFS regionale): descrittiva, nell'atlante dal 14/12/2026; senza partenze nel feed = dato mancante |
 | `epah fonti redditi-mef` | Reddito complessivo medio per contribuente e quota del reddito da pensioni per Comune (MEF IRPEF, anno d'imposta 2024); `--file` per uno ZIP già scaricato |
 | `epah fonti pm10-legna` | PM10 da riscaldamento a legna, kg per famiglia (inventario regionale IREA, 2019): stima, non misura |
+| `epah fonti cers-fervores` | Comuni soci fondatori della comunità energetica CERS Fervores (fervores.it): descrittiva, fuori dall'atlante |
 | `epah fonti affitto` | **V05-19**, quota di famiglie in affitto 2021 dal pacchetto fonti revisionato (`work/source-review`), solo se la decisione del 24/11/2026 corrisponde ancora ai dati |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
