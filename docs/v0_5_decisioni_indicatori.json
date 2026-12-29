@@ -728,6 +728,26 @@
         "Forte sovrapposizione con la quota 65+.",
         "Descrittore demografico: non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "pm10-legna",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "pm10-legna-20261229-110651",
+        "tabella_sha256": "bd550bf7d812e4c77bfbe9dc98237fdfd4f85ca81425e4a3c2a40266fc453ce4"
+      },
+      "note": "Verso di lettura: contesto",
+      "limiti_aperti": [
+        "Emissioni stimate del 2019, non misure",
+        "Con molte seconde case il valore per famiglia può risultare più alto"
+      ]
     }
   ]
 }
