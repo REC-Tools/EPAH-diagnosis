@@ -23,9 +23,11 @@ schede PDF, nell'atlante, nella Dashboard per Comune, nel CSV delle osservazioni
 | ADD-HOUSING-01 | abitazioni | denominatore della fonte |
 | CIT01, CIT02, CIT03 | gruppi termici (soglia 20) | anteprima |
 | H27, quota_80_piu, fuori_centro | residenti | anteprima |
-| H32_1, quota_affitto, pm10_legna_famiglia | famiglie | anteprima |
+| H32_1, quota_affitto, pm10_legna_famiglia, famiglie_monogenitore | famiglie | anteprima |
 | reddito_medio, quota_reddito_pensione | contribuenti | anteprima |
 | pensione_media | pensionati | anteprima |
+| abitazioni_edificio_singolo | abitazioni | anteprima |
+| lavoro_fuori_comune | persone che si spostano per lavoro | anteprima |
 
 I numeri di `data/` si usano solo se la quota del file coincide con il valore dell'atlante.
 
@@ -33,7 +35,10 @@ I numeri di `data/` si usano solo se la quota del file coincide con il valore de
 
 Non sono quote o medie di casi contati, quindi non ricevono l'avviso: heating_degree_days,
 mean_altitude, dea_accessibility, upper_secondary_accessibility, rail_accessibility,
-snai_classification, H03, H04, ondate_calore, ATA, ADA, degurba, H28, H12.
+snai_classification, H03, H04, ondate_calore, stress_caldo, stress_freddo, ATA, ADA, degurba, H28, H12.
+
+Per auto_sotto_euro4 e occupati_20_64 la fonte pubblica solo la percentuale: l'avviso non è possibile, anche se nei
+Comuni piccoli il valore può cambiare molto con pochi casi.
 
 ## Dove si applica
 

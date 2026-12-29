@@ -771,6 +771,128 @@
         "Metodo di passaggio dalla griglia al Comune da confermare.",
         "Sono proiezioni climatiche, non osservazioni."
       ]
+    },
+    {
+      "indicatore": "auto-euro4",
+      "decisione": "approvato",
+      "scelta": "voce auto_sotto_euro4; verso higher",
+      "voci_approvate": [
+        "auto_sotto_euro4"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Un'auto vecchia non indica da sola una difficoltà economica.",
+        "La fonte non pubblica i conteggi: nei Comuni piccoli poche auto spostano molto la quota.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "monogenitori",
+      "decisione": "approvato",
+      "scelta": "voce famiglie_monogenitore; verso higher",
+      "voci_approvate": [
+        "famiglie_monogenitore"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "I figli possono essere adulti e il reddito non è noto.",
+        "Anno 2021.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "case-singole",
+      "decisione": "approvato",
+      "scelta": "voce abitazioni_edificio_singolo; verso higher",
+      "voci_approvate": [
+        "abitazioni_edificio_singolo"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "La fonte non dice se la casa è isolata, ristrutturata o attaccata ad altre.",
+        "Conteggi stimati da ISTAT, anno 2021.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "occupati",
+      "decisione": "approvato",
+      "scelta": "voce occupati_20_64; verso lower",
+      "voci_approvate": [
+        "occupati_20_64"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Sovrapposizione parziale con H46 (disoccupati sulle forze di lavoro).",
+        "La fonte non pubblica i conteggi: nei Comuni piccoli poche persone spostano molto la quota.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "stress-termico",
+      "decisione": "approvato",
+      "scelta": "voci stress_caldo, stress_freddo; verso contesto",
+      "voci_approvate": [
+        "stress_caldo",
+        "stress_freddo"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Nel 2025 le celle dei 27 Comuni hanno solo tre valori diversi; la quota non si vede.",
+        "Clima esterno, non comfort in casa.",
+        "Le ondate di calore dell'atlante sono proiezioni: non vanno confrontate.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "pendolari",
+      "decisione": "approvato",
+      "scelta": "voce lavoro_fuori_comune; verso contesto",
+      "voci_approvate": [
+        "lavoro_fuori_comune"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Anno 2019, prima della pandemia.",
+        "La fonte non dice mezzo, distanza e costo del viaggio.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }

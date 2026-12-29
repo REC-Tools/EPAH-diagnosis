@@ -51,6 +51,15 @@ NUMERIC = {
     "pensione_media": (("pensione_media_euro",), None, "€ all'anno per pensionato"),
     "fuori_centro": (("residenti_fuori_centro",), "residenti_totali", "% dei residenti (censimento 2021)"),
     "pm10_legna_famiglia": (("pm10_legna_kg_per_famiglia",), None, "kg di PM10 all'anno per famiglia"),
+    "auto_sotto_euro4": (("auto_sotto_euro4_pct",), None, "% delle auto circolanti"),
+    "famiglie_monogenitore": (("famiglie_monogenitore",), "famiglie_totali", "% delle famiglie (2021)"),
+    "abitazioni_edificio_singolo": (("abitazioni_edificio_singolo",), "abitazioni_occupate",
+                                    "% delle abitazioni occupate (2021)"),
+    "occupati_20_64": (("occupati_20_64_pct",), None, "% dei residenti tra 20 e 64 anni"),
+    "stress_caldo": (("stress_caldo_giorni",), None, "giorni all'anno"),
+    "stress_freddo": (("stress_freddo_giorni",), None, "giorni all'anno"),
+    "lavoro_fuori_comune": (("pendolari_lavoro_fuori",), "pendolari_lavoro",
+                            "% di chi si sposta ogni giorno per lavoro (2019)"),
 }
 # Categorical items with a machine column: column and {code in the column: label}.
 CATEGORICAL = {

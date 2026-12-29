@@ -6,12 +6,12 @@ The table does not say how people travel, how far or at what cost: this is conte
 on mobility, not a measure of transport or energy poverty.
 
 Source: ISTAT permanent census, commuting for study or work
-(DF_DCSS_ISTR_LAV_PEN_2_TV_5), resident population travelling daily, both sexes,
-reason "work". Numerator: destination outside the Comune of usual residence.
-Denominator: every destination. The two destinations must add up to the total,
-otherwise the Comune is a missing value. ISTAT marks some cells as wrong zeros left
-by a loading test (status JTEST): they are never read. Candidate preview only: no
-ranking, no score, no atlas entry until the maintainer records a decision.
+(DF_DCSS_ISTR_LAV_PEN_2_TV_5), resident population travelling daily, both sexes, reason
+"work". Numerator: destination outside the Comune of usual residence. Denominator: every
+destination. The two destinations must add up to the total, otherwise the Comune is a
+missing value. ISTAT marks some cells as wrong zeros left by a loading test (status
+JTEST): they are never read. In the atlas as context (reading direction "contesto") by
+maintainer decision of 2026-12-29: no ranking, no score.
 """
 from __future__ import annotations
 

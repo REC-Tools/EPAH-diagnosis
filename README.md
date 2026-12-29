@@ -89,12 +89,12 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti redditi-mef` | Reddito complessivo medio per contribuente e quota del reddito da pensioni per Comune (MEF IRPEF, anno d'imposta 2024); `--file` per uno ZIP già scaricato |
 | `epah fonti pm10-legna` | PM10 da riscaldamento a legna, kg per famiglia (inventario regionale IREA, 2019): stima, non misura |
 | `epah fonti cers-fervores` | Comuni soci fondatori della comunità energetica CERS Fervores (fervores.it): descrittiva, fuori dall'atlante |
-| `epah fonti auto-euro4` | Quota di auto sotto la classe Euro 4 (ISTAT su dati ACI, 2023): anteprima, fuori dall'atlante; `--file` per un file già scaricato |
-| `epah fonti monogenitori` | Quota di famiglie con un solo genitore (ISTAT, Censimento 2021): anteprima, fuori dall'atlante; `--file` per un file già scaricato |
-| `epah fonti case-singole` | Quota di abitazioni occupate in edifici con un solo alloggio (ISTAT, Censimento 2021): stima, anteprima fuori dall'atlante; `--file` per un file già scaricato |
-| `epah fonti occupati` | Tasso di occupazione tra 20 e 64 anni (ISTAT, Censimento permanente, 2023): solo il tasso, anteprima fuori dall'atlante; `--file` per un file già scaricato |
-| `epah fonti stress-termico --file FILE` | Giorni di stress da caldo e da freddo all'aperto (UTCI, Copernicus ERA5-HEAT, 2025): celle larghe, pochi valori diversi fra i Comuni; anteprima fuori dall'atlante; il file va scaricato prima |
-| `epah fonti pendolari` | Quota di chi lavora fuori Comune fra i residenti che si spostano ogni giorno per lavoro (ISTAT, Censimento permanente, 2019): anteprima fuori dall'atlante; `--file` per un file già scaricato |
+| `epah fonti auto-euro4` | Quota di auto sotto la classe Euro 4 (ISTAT su dati ACI, 2023); `--file` per un file già scaricato |
+| `epah fonti monogenitori` | Quota di famiglie con un solo genitore (ISTAT, Censimento 2021); `--file` per un file già scaricato |
+| `epah fonti case-singole` | Quota di abitazioni occupate in edifici con un solo alloggio (ISTAT, Censimento 2021): stima; `--file` per un file già scaricato |
+| `epah fonti occupati` | Tasso di occupazione tra 20 e 64 anni (ISTAT, Censimento permanente, 2023): solo il tasso; `--file` per un file già scaricato |
+| `epah fonti stress-termico --file FILE` | Giorni di stress da caldo e da freddo all'aperto (UTCI, Copernicus ERA5-HEAT, 2025): celle larghe, pochi valori diversi fra i Comuni; il file va scaricato prima |
+| `epah fonti pendolari` | Quota di chi lavora fuori Comune fra i residenti che si spostano ogni giorno per lavoro (ISTAT, Censimento permanente, 2019); `--file` per un file già scaricato |
 | `epah fonti affitto` | **V05-19**, quota di famiglie in affitto 2021 dal pacchetto fonti revisionato (`work/source-review`), solo se la decisione del 24/11/2026 corrisponde ancora ai dati |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).

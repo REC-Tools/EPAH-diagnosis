@@ -6,12 +6,12 @@ It is a descriptor of household structure, not a measure of energy poverty: the
 source says nothing about income, and the children can be adults.
 
 Source: ISTAT permanent census, "Famiglie per tipologia della famiglia - comuni"
-(DF_DCSS_POPHH_PHH_4_COM). Numerator: mothers or fathers with children in
-households with a single family nucleus, with or without other residents.
-Denominator: all households. ISTAT leaves out the empty categories: they count as
-zero only when the published ones add up exactly to the one-nucleus total,
-otherwise the Comune is a missing value. Candidate preview only: no ranking, no
-score, no atlas entry until the maintainer records a decision.
+(DF_DCSS_POPHH_PHH_4_COM). Numerator: mothers or fathers with children in households
+with a single family nucleus, with or without other residents. Denominator: all
+households. ISTAT leaves out the empty categories: they count as zero only when the
+published ones add up exactly to the one-nucleus total, otherwise the Comune is a
+missing value. In the atlas (reading direction "higher") by maintainer decision of
+2026-12-29: no ranking, no score.
 """
 from __future__ import annotations
 

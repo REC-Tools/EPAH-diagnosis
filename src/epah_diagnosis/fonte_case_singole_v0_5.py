@@ -6,13 +6,12 @@ so it tends to lose more heat. The source says nothing about insulation, floor
 area or heating: this is a descriptor of the housing stock, not a measure of
 energy poverty.
 
-Source: ISTAT permanent census, "Abitazioni occupate e non occupate per tipo di
-edificio - comuni" (DF_DCSS_HCUE_COM_7_COM). Numerator: homes occupied by at least
-one resident in residential buildings with one dwelling. Denominator: all homes
-occupied by at least one resident. The counts are ISTAT estimates with decimals.
-The categories must add up to the published total, otherwise the Comune is a
-missing value. Candidate preview only: no ranking, no score, no atlas entry until
-the maintainer records a decision.
+Source: ISTAT permanent census, "Abitazioni occupate e non occupate per tipo di edificio
+- comuni" (DF_DCSS_HCUE_COM_7_COM). Numerator: homes occupied by at least one resident
+in residential buildings with one dwelling. Denominator: all homes occupied by at least
+one resident. The counts are ISTAT estimates with decimals. The categories must add up
+to the published total, otherwise the Comune is a missing value. In the atlas (reading
+direction "higher") by maintainer decision of 2026-12-29: no ranking, no score.
 """
 from __future__ import annotations
 

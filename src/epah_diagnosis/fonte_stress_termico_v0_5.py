@@ -5,13 +5,13 @@ an outdoor "feels-like" temperature. Heat: days whose maximum is above 26 °C.
 Cold: days whose minimum is below 9 °C. It describes the outdoor climate, not
 comfort at home, and is not a measure of energy poverty.
 
-Source: CDS dataset derived-utci-historical 1.1, yearly statistics, one NetCDF the
-user has already downloaded (a CDS account is needed). The value of a Comune is
-the average of the grid cells that cover it, weighted by surface. Cells are 0.25
-degrees wide and neighbouring cells can repeat the same value, so many Comuni share
-one number: the detail and the manifest say how many different values there are.
-A Comune touching an empty or incomplete cell is a missing value. Candidate
-preview only: no ranking, no score, no atlas entry until a decision is recorded.
+Source: CDS dataset derived-utci-historical 1.1, yearly statistics, one NetCDF the user
+has already downloaded (a CDS account is needed). The value of a Comune is the average
+of the grid cells that cover it, weighted by surface. Cells are 0.25 degrees wide and
+neighbouring cells can repeat the same value, so many Comuni share one number: the
+detail and the manifest say how many different values there are. A Comune touching an
+empty or incomplete cell is a missing value. In the atlas as context (reading direction
+"contesto") by maintainer decision of 2026-12-29: no ranking, no score.
 """
 from __future__ import annotations
 

@@ -7,10 +7,9 @@ poverty: an old car can also be a second car or a choice.
 
 Source: ISTAT, "A misura di Comune", workbook "11 Territorio e ambiente", table
 "Autovetture circolanti con standard di emissioni inferiori alla classe Euro 4 per
-comune". The table gives the percentage only: the number of cars is not published
-there, so no numerator or denominator is written and none is reconstructed.
-Candidate preview only: no ranking, no score, no atlas entry until the maintainer
-records a decision (`epah decisioni approva auto-euro4`).
+comune". The table gives the percentage only: the number of cars is not published there,
+so no numerator or denominator is written and none is reconstructed. In the atlas
+(reading direction "higher") by maintainer decision of 2026-12-29: no ranking, no score.
 """
 from __future__ import annotations
 
