@@ -172,7 +172,11 @@ def main(argv: list[str] | None = None) -> int:
     listing.add_argument("--json", action="store_true")
     clean = actions.add_parser("pulisci", help=f"Sposta le run fallite in {TRASH}/, senza cancellare")
     clean.add_argument("--prova", action="store_true", help="Mostra cosa sposterebbe, senza farlo")
-    for action in (listing, clean):
+    diff = actions.add_parser("confronta", help="Che cosa è cambiato fra due run (sola lettura)")
+    diff.add_argument("prima", type=Path, nargs="?", help="Run più vecchia (predefinita: penultima riuscita)")
+    diff.add_argument("dopo", type=Path, nargs="?", help="Run più nuova (predefinita: ultima riuscita)")
+    diff.add_argument("--csv", type=Path, help="Scrive l'elenco anche in un NUOVO file CSV per Excel")
+    for action in (listing, clean, diff):
         action.add_argument("--dir", type=Path, help="Cartella delle run (predefinita work/runs)")
     args = parser.parse_args(argv)
     base = _runs_dir(args.dir, ROOT)
@@ -182,8 +186,12 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(runs, ensure_ascii=False, indent=2) if args.json
                   else format_inventory(runs, base))
             return 0
+        if args.action == "confronta":
+            from .confronto_run_v0_9 import run as compare_runs
+            print(compare_runs(args.prima, args.dopo, base, args.csv))
+            return 0
         moved = set_aside_failed(base, dry_run=args.prova)
-    except OSError as exc:
+    except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     if not moved:
         print("Nessuna run fallita da spostare.")

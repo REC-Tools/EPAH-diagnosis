@@ -35,6 +35,17 @@ Il codice di uscita è 1 se c'è qualcosa da correggere o se non c'è nessun rif
 Prima della consegna i riferimenti si tolgono da Word, su una copia: Trova e sostituisci, "Usa caratteri
 jolly", trovare `\[E:*\]` e lasciare vuoto il campo di sostituzione.
 
+## Dopo un aggiornamento dei dati
+
+```powershell
+uv run --locked epah runs confronta
+```
+
+Elenca che cosa è cambiato fra le ultime due run riuscite: valori cambiati, comparsi o mancanti,
+indicatori entrati o usciti, cambi di periodo, unità, fonte o avvertenza. Per altre run indicarne i nomi
+(`epah runs confronta 20261214-150000 20261229-140000`, prima la più vecchia); `--csv FILE` salva l'elenco
+per Excel. Una differenza è un avviso da verificare, non un errore. Poi rilanciare `epah report controlla`.
+
 ## Limiti
 
 - Il numero va scritto come nella tabella: "45 %" al posto di "45,5 %" viene segnalato.

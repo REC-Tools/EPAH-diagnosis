@@ -58,6 +58,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah report controlla FILE.docx      confronta i numeri di un report Word con l'ultima run
   epah sito prepara                    copia l'ultima run in site/ per GitHub Pages (bozza)
   epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite
+  epah runs confronta                  che cosa è cambiato fra le ultime due run
 
 prova senza dati reali:
   epah examples synthetic --out-dir work/prova-01
@@ -171,7 +172,7 @@ formatter_class=argparse.RawDescriptionHelpFormatter)
     site.add_argument("sito_args", nargs=argparse.REMAINDER, help="prepara [--run-dir ...]")
 
     runs = command.add_parser("runs", help="Elenca le run in work/runs e mette da parte quelle fallite")
-    runs.add_argument("runs_args", nargs=argparse.REMAINDER, help="elenco|pulisci [--prova]")
+    runs.add_argument("runs_args", nargs=argparse.REMAINDER, help="elenco|pulisci [--prova]|confronta [PRIMA] [DOPO]")
 
     examples = command.add_parser("examples", help="Esempio completo con dati fittizi, senza fonti reali")
     example_actions = examples.add_subparsers(dest="example_command", required=True)
