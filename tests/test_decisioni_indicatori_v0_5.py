@@ -50,7 +50,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
     assert set(chat) == NEW_SOURCES
     # Sources added after 2026-12-07 are previews without a decision until the maintainer records one.
     assert set(dec.indicators()) - NEW_SOURCES <= {"localita", "anziani-80", "frequenza-bus", "gas", "fermate-1km", "istat-famiglie",
-                                                 "redditi-mef", "affitto"}
+                                                 "redditi-mef", "affitto", "pm10-legna"}
     assert NEW_SOURCES <= set(dec.indicators())
     for name, entry in chat.items():
         assert entry["decisione"] == "approvato"

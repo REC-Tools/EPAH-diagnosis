@@ -310,6 +310,7 @@ uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --inst
 | `epah fonti decessi-stagionali` | Decessi estate/inverno, somma dei 27 Comuni | Non per Comune |
 | `epah fonti patto-sindaci` | Patto dei Sindaci | Raccolta a mano, in tre passi: `modello`, `controlla FILE`, poi `epah fonti patto-sindaci FILE` |
 | `epah fonti anziani-80` | Quota di residenti con 80 anni e più (ISTAT POSAS) | Online; `--file FILE` per un file già scaricato |
+| `epah fonti pm10-legna` | PM10 da riscaldamento a legna per famiglia (inventario IREA) | Online; prima `epah fonti istat-famiglie` |
 | `epah fonti redditi-mef` | Reddito medio per contribuente e quota del reddito da pensioni (MEF IRPEF) | Online; `--file FILE` per un file già scaricato |
 | `epah fonti affitto` | Quota di famiglie in affitto nel 2021 (V05-19) | Offline: serve il pacchetto fonti revisionato in `work\source-review\` (oppure `--source-pack`) |
 
