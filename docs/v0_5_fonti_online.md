@@ -360,6 +360,25 @@ Il comando fa una sola richiesta, che può durare un minuto.
 - **Limiti:** i figli possono essere adulti; il reddito non è noto; i genitori soli che vivono in famiglie con più nuclei non sono contati. Si sovrappone in parte ad altri descrittori delle famiglie e non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
+## Abitazioni in edifici con un solo alloggio (anteprima, fuori dall'atlante)
+
+```powershell
+uv run --locked epah fonti case-singole
+```
+
+Quota di abitazioni occupate da residenti che sono l'unico alloggio dell'edificio, sul totale di quelle
+occupate da residenti (`abitazioni_edificio_singolo`), dal Censimento permanente ISTAT 2021, tavola
+"Abitazioni occupate e non occupate per tipo di edificio - comuni" (`DF_DCSS_HCUE_COM_7_COM`) su
+[IstatData](https://esploradati.istat.it/databrowser/). Una casa di questo tipo in genere disperde più
+calore di un appartamento.
+
+- **Natura del dato:** stima, con conteggi decimali. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** riportati nella tabella. Il denominatore comprende le poche abitazioni in edifici non residenziali. Sotto 100 abitazioni il valore è segnalato.
+- **Categorie assenti:** valgono zero solo se le altre sommano al totale; altrimenti il Comune è dato mancante.
+- **Verso proposto, da decidere:** `higher`.
+- **Limiti:** la fonte non dice se la casa è isolata, ristrutturata, grande o attaccata ad altre. Le abitazioni non occupate da residenti sono escluse. Non misura la povertà energetica.
+- **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
+
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 
 ```powershell
