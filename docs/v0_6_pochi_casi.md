@@ -20,6 +20,7 @@ schede PDF, nell'atlante, nella Dashboard per Comune, nel CSV delle osservazioni
 | H47 | residenti | anteprima H47 |
 | H50 | residenti tra 25 e 64 anni | anteprima H50 |
 | H05, APE_A | certificati APE validi | denominatore della fonte |
+| ape_senza_riscaldamento, ape_solare | certificati APE validi | anteprima |
 | ADD-HOUSING-01 | abitazioni | denominatore della fonte |
 | CIT01, CIT02, CIT03 | gruppi termici (soglia 20) | anteprima |
 | H27, quota_80_piu, fuori_centro | residenti | anteprima |

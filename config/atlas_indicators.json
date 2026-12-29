@@ -513,6 +513,30 @@
       "verso": "contesto",
       "natura": "misura",
       "dettaglio": "Comune"
+    },
+    {
+      "id": "ape_senza_riscaldamento",
+      "nome": "Case certificate senza impianto di riscaldamento",
+      "unita": "% dei certificati APE validi",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti ape-impianti",
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
+    },
+    {
+      "id": "ape_solare",
+      "nome": "Case certificate con fotovoltaico o solare termico",
+      "unita": "% dei certificati APE validi",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti ape-impianti",
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "Comune"
     }
   ]
 }

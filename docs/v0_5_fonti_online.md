@@ -471,6 +471,29 @@ Segnali e non misura la povertà energetica. Il file
 è lo stesso di `epah fonti fermate-1km`: se quel comando lo ha già scaricato viene riusato, altrimenti si
 scarica (77 MB). Sotto 100 residenti la quota è segnalata.
 
+## Case certificate senza riscaldamento o con solare (nell'atlante dal 29/12/2026)
+
+```bash
+uv run --locked epah fonti ape-impianti
+```
+
+Dai certificati energetici della Regione Piemonte (dati degli impianti,
+`Sicee_v_datigen_impianti_v2_8399`, dalla [piattaforma regionale](https://api.smartdatanet.it)) il comando ricava due quote
+sui certificati residenziali validi:
+
+- `ape_senza_riscaldamento`: l'impianto di riscaldamento invernale manca. In questo caso il certificatore ne simula uno per calcolare la classe e scrive "simulato in quanto assente".
+- `ape_solare`: c'è almeno un impianto fotovoltaico o solare termico.
+
+- **Natura del dato:** misura, conteggio dei certificati registrati. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** riportati nella tabella. Contano i certificati residenziali, attivi e non scaduti il giorno dello scarico. Sotto 100 certificati il valore è segnalato.
+- **Più impianti:** un certificato conta come "senza riscaldamento" solo se tutti i suoi impianti invernali sono assenti. Se nessuna riga parla di riscaldamento, il certificato resta fuori dal conto.
+- **Comune:** si legge dal codice catastale, perché in pochi certificati il nome del Comune è sbagliato.
+- **Verso di lettura (deciso il 29/12/2026):** `higher` per le case senza riscaldamento, `contesto` per il solare.
+- **Limiti:** il certificato serve soprattutto per vendere o affittare, quindi non rappresenta tutte le case. Molte senza riscaldamento possono essere seconde case o case vuote, e una stufa può non risultare. Le descrizioni sono scritte a mano: chi scrive solo "impianto simulato" non è contato. Non misura la povertà energetica.
+- **Riservatezza:** il comando non chiede indirizzi né particelle. Il file originale con i codici dei certificati resta in `work/fonti/`, fuori da Git.
+- **Tempi:** la Regione risponde un Comune alla volta; servono uno o due minuti. Con `--file` si rifanno i conti sul file `raw/righe_impianti.json` già salvato, alla stessa data.
+- **Licenza:** CC BY 4.0, Regione Piemonte.
+
 ## File scaricati a metà
 
 Se la connessione cade durante lo scarico, il comando si ferma con `BLOCKED` e la frase `file incompleto`,
