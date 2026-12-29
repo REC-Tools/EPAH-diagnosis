@@ -342,6 +342,24 @@ che usa i dati ACI. Il comando legge l'anno più recente della tavola (2023 al 2
 
 Un valore non disponibile resta dato mancante, mai zero. Se la tavola cambia, il comando si ferma.
 
+## Famiglie con un solo genitore (anteprima, fuori dall'atlante)
+
+```powershell
+uv run --locked epah fonti monogenitori
+```
+
+Quota di famiglie formate da una madre o un padre con figli sul totale delle famiglie
+(`famiglie_monogenitore`), dal Censimento permanente ISTAT 2021, tavola "Famiglie per tipologia della
+famiglia - comuni" (`DF_DCSS_POPHH_PHH_4_COM`) su [IstatData](https://esploradati.istat.it/databrowser/).
+Il comando fa una sola richiesta, che può durare un minuto.
+
+- **Natura del dato:** misura censuaria. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** conteggi pubblicati, riportati nella tabella. Sotto 100 famiglie il valore è segnalato.
+- **Categorie assenti:** ISTAT non pubblica le righe a zero. Valgono zero solo se le altre sommano esattamente al totale delle famiglie con un nucleo; altrimenti il Comune è dato mancante.
+- **Verso proposto, da decidere:** `higher`.
+- **Limiti:** i figli possono essere adulti; il reddito non è noto; i genitori soli che vivono in famiglie con più nuclei non sono contati. Si sovrappone in parte ad altri descrittori delle famiglie e non misura la povertà energetica.
+- **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
+
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 
 ```powershell
