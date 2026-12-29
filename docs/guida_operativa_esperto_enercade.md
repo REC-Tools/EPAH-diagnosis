@@ -316,6 +316,7 @@ uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --inst
 | `epah fonti monogenitori` | Quota di famiglie con un solo genitore (ISTAT, Censimento 2021) | Online; `--file FILE` per un file già scaricato |
 | `epah fonti case-singole` | Quota di abitazioni occupate in edifici con un solo alloggio (ISTAT, Censimento 2021) | Online; `--file FILE` per un file già scaricato |
 | `epah fonti occupati` | Tasso di occupazione tra 20 e 64 anni (ISTAT, Censimento permanente, 2023) | Online; `--file FILE` per un file già scaricato |
+| `epah fonti stress-termico --file FILE` | Giorni di stress da caldo e da freddo all'aperto (UTCI, Copernicus, 2025) | Il file annuale va scaricato prima dal CDS (serve un account) |
 | `epah fonti redditi-mef` | Reddito medio per contribuente e quota del reddito da pensioni (MEF IRPEF) | Online; `--file FILE` per un file già scaricato |
 | `epah fonti affitto` | Quota di famiglie in affitto nel 2021 (V05-19) | Offline: serve il pacchetto fonti revisionato in `work\source-review\` (oppure `--source-pack`) |
 

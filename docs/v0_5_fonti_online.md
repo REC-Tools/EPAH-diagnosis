@@ -397,6 +397,28 @@ lavorano meno adulti, meno famiglie possono contare su uno stipendio.
 - **Limiti:** la fonte non dice quanto si guadagna, quante ore si lavora o con quale contratto. Non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
+## Stress da caldo e da freddo, UTCI (anteprima, fuori dall'atlante)
+
+```bash
+uv run --locked epah fonti stress-termico --file annuale.nc
+```
+
+Giorni dell'anno in cui la temperatura percepita all'aperto (indice UTCI) supera 26 °C nel momento più caldo
+(`stress_caldo`) o scende sotto 9 °C nel momento più freddo (`stress_freddo`). La fonte è Copernicus ERA5-HEAT,
+dataset [derived-utci-historical](https://cds.climate.copernicus.eu/datasets/derived-utci-historical) 1.1.
+
+**Prima di lanciare il comando** scaricare dal CDS, con un account, le statistiche annuali
+(`universal_thermal_climate_index_yearly_statistics`, versione 1.1, `consolidated_dataset`) di un solo anno; la
+[richiesta già usata per il 2025](v0_5_utci_2025_request.md) riporta anche l'area. Servono i confini comunali in
+`data/geography`, oppure `--confini FILE`.
+
+- **Natura del dato:** stima da rianalisi meteorologica, non misura di stazioni. **Dettaglio:** celle di 0,25°, circa 20 × 28 km.
+- **Valore del Comune:** media dei giorni delle celle, pesata sulla superficie del Comune in ogni cella.
+- **Pochi valori diversi:** celle vicine possono ripetere lo stesso numero. Nel 2025 le celle dei 27 Comuni hanno solo tre valori: due Comuni confinanti possono differire solo perché cadono in celle diverse. Il manifest riporta quanti sono.
+- **Dato mancante:** se il Comune esce dalla griglia, o se in una sua cella le classi non sommano ai giorni dell'anno.
+- **Verso proposto, da decidere:** `contesto` per entrambe le voci.
+- **Limiti:** la quota non si vede. Descrive il clima esterno, non il comfort in casa, e non misura la povertà energetica. Le ondate di calore dell'atlante sono invece [proiezioni](v0_5_fonte_ondate_calore_freddo.md): non vanno confrontate.
+
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 
 ```powershell
