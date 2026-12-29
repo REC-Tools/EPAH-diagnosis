@@ -1,10 +1,10 @@
-# Natura del dato e dettaglio territoriale (v0.9)
+# Natura del dato e dettaglio territoriale (v0.6.1)
 
 **A chi serve:** a chi scrive un report e deve sapere quali valori dell'atlante si possono confrontare.
 
 Ogni indicatore di `config/atlas_indicators.json` dichiara due campi, `natura` e `dettaglio`.
 Si leggono nell'atlante, nella pagina "Fonti e limiti" delle schede PDF, in `observations.csv`
-(`data_nature`, `spatial_detail`) e nei [valori citabili](v0_9_valori_citabili.md).
+(`data_nature`, `spatial_detail`) e nei [valori citabili](v0_6_valori_citabili.md).
 
 | Natura | Significato |
 |---|---|

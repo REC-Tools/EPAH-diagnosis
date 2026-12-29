@@ -1,4 +1,4 @@
-"""`epah runs confronta`: what changed between two runs of the atlas (v0.9), read-only.
+"""`epah runs confronta`: what changed between two runs of the atlas (v0.6.1), read-only.
 
 Reader: whoever wrote a report on an earlier run. When data are refreshed the
 report can fall behind without anyone noticing. This lists values that changed,
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .segnali_questionario_v0_5 import _safe_cell
 from .sheet_text_v0_6 import CATEGORY, display_source, format_value
-from .valori_citabili_v0_9 import read_run
+from .valori_citabili_v0_6 import read_run
 
 HEADER = ("tipo", "indicatore_id", "indicatore", "codice_istat", "comune", "prima", "dopo")
 MISSING = "dato mancante"

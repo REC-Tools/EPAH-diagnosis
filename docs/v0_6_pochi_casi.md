@@ -1,4 +1,4 @@
-# Regola "pochi casi" (v0.9)
+# Regola "pochi casi" (v0.6.1)
 
 **A chi serve:** a chi legge o cita un valore dell'atlante dei 27 Comuni e a chi aggiunge un indicatore.
 
@@ -42,7 +42,7 @@ Comuni piccoli il valore può cambiare molto con pochi casi.
 
 ## Dove si applica
 
-La regola sta in `src/epah_diagnosis/pochi_casi_v0_9.py` e agisce quando si costruisce l'atlante.
+La regola sta in `src/epah_diagnosis/pochi_casi_v0_6.py` e agisce quando si costruisce l'atlante.
 Le tabelle in `work/fonti/` non cambiano, quindi le impronte registrate all'approvazione restano
 valide. La tabella dei redditi scrive ancora "meno di 50 pensionati": l'atlante la porta a 100.
 Per vedere gli avvisi serve una nuova run (`epah aggiorna` o `epah outputs run`).

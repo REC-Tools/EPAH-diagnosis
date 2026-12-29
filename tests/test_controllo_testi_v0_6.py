@@ -5,7 +5,7 @@ import zipfile
 
 import pytest
 
-from epah_diagnosis import controllo_testi_v0_9 as mod
+from epah_diagnosis import controllo_testi_v0_6 as mod
 from epah_diagnosis import workflow_cli
 
 

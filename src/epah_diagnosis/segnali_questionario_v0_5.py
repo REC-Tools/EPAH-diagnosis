@@ -45,7 +45,7 @@ import statistics
 import tempfile
 
 from . import autorizzazioni_enti_v0_6 as autorizzazioni
-from . import pochi_casi_v0_9
+from . import pochi_casi_v0_6
 from .brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
@@ -128,7 +128,7 @@ def _cautions(payload: dict, iid: str) -> dict[str, str]:
 
 def few_cases(caution: str) -> str:
     """The sentence of a caution that says the value rests on very few cases, or ''."""
-    found = pochi_casi_v0_9.SENTENCE.search(caution)
+    found = pochi_casi_v0_6.SENTENCE.search(caution)
     return found.group().strip() if found else ""
 
 

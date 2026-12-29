@@ -38,7 +38,7 @@ from pathlib import Path
 
 from . import fonti_output_v0_5 as out
 from . import https_open
-from .pochi_casi_v0_9 import THRESHOLD_PLANTS
+from .pochi_casi_v0_6 import THRESHOLD_PLANTS
 from .review_workflow_v0_4 import ROOT
 
 HELP = "gruppi termici CIT Piemonte: quota gasolio/GPL, solidi, almeno 20 anni (online)"

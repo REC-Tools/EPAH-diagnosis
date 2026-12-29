@@ -26,19 +26,19 @@ acquisiti nel manifest dell'atlante ([dettagli](v0_5_atlante_integrativi.md)).
 4. **Registro dell'atlante.** Nuova voce in fondo a `config/atlas_indicators.json`:
    `id` (uguale a quello della colonna della fonte), `nome`, `unita`, `gruppo`, `tipo`
    (`numeric` o `categorical`), `origine: "fonte_aperta"`, `comando: "epah fonti NOME"`,
-   `verso` uguale al registro dei versi, `natura` e `dettaglio` ([valori ammessi](v0_9_natura_del_dato.md),
+   `verso` uguale al registro dei versi, `natura` e `dettaglio` ([valori ammessi](v0_6_natura_del_dato.md),
    da aggiungere anche alla tabella di quella pagina).
 5. **Valori.** Se la fonte scrive colonne numeriche (numeratore/denominatore) o una colonna di
    classe, aggiungere la voce a `NUMERIC` o `CATEGORICAL` in `src/epah_diagnosis/fonti_atlante_v0_6.py`;
    altrimenti si legge il valore mostrato (`<id>_valore`).
 6. **Pochi casi.** Se il valore è una quota o una media di casi contati, aggiungere a `OPEN_COUNTS` in
-   `src/epah_diagnosis/pochi_casi_v0_9.py` la colonna con il numero di casi; altrimenti dichiararlo in
-   `NO_CASES` con il motivo. Un test blocca l'indicatore che manca da entrambi ([regola](v0_9_pochi_casi.md)).
+   `src/epah_diagnosis/pochi_casi_v0_6.py` la colonna con il numero di casi; altrimenti dichiararlo in
+   `NO_CASES` con il motivo. Un test blocca l'indicatore che manca da entrambi ([regola](v0_6_pochi_casi.md)).
 7. **Controlli.** `uv run --locked pytest -q` (il test `tests/test_atlas_registry_v0_6.py`
    controlla ordine, comandi, tipi e versi) e `uv run --locked python scripts/check_documentation.py`.
 8. **PR in bozza** con la decisione citata; il merge lo fa il manutentore.
 
-## Che cosa serve per entrare nell'atlante (v0.9)
+## Che cosa serve per entrare nell'atlante (v0.6.1)
 
 Chi scrive un report deve trovare accanto a ogni valore che cosa è e che cosa non dice.
 Senza uno di questi requisiti l'indicatore si ferma, con il motivo:

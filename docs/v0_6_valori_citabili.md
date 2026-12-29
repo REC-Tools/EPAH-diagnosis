@@ -1,4 +1,4 @@
-# Valori citabili e controllo dei numeri nel report (v0.9)
+# Valori citabili e controllo dei numeri nel report (v0.6.1)
 
 **A chi serve:** a chi scrive in Word i report dell'assistenza tecnica EPAH.
 
@@ -14,8 +14,8 @@ una tabella con i valori pronti da citare e un comando confronta il report con l
    prima riga e nella riga del valore.
 
 La tabella contiene solo i valori presenti: un dato mancante non si può citare.
-Le colonne `natura` e `dettaglio` dicono [che tipo di dato è](v0_9_natura_del_dato.md).
-La colonna `avvertenza` dice che cosa va riportato insieme al numero, per esempio i [pochi casi](v0_9_pochi_casi.md).
+Le colonne `natura` e `dettaglio` dicono [che tipo di dato è](v0_6_natura_del_dato.md).
+La colonna `avvertenza` dice che cosa va riportato insieme al numero, per esempio i [pochi casi](v0_6_pochi_casi.md).
 
 ## Controllare il report
 

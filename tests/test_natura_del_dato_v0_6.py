@@ -13,7 +13,7 @@ from test_atlas_observations_v0_4 import inputs
 
 
 def test_document_table_matches_the_registry():
-    page = (registry.REGISTRY_PATH.parents[1] / "docs/v0_9_natura_del_dato.md").read_text(encoding="utf-8")
+    page = (registry.REGISTRY_PATH.parents[1] / "docs/v0_6_natura_del_dato.md").read_text(encoding="utf-8")
     rows = {m[1]: (m[2], m[3]) for m in re.finditer(r"\| .*\(`([^`]+)`\) \| ([^|]+) \| ([^|]+) \| [^|]+ \|", page)}
     assert rows == {item["id"]: (item["natura"], item["dettaglio"]) for item in registry.load()}
 
