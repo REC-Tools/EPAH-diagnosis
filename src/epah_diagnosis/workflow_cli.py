@@ -56,6 +56,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
   epah report controlla FILE.docx      confronta i numeri di un report Word con l'ultima run
+  epah report testi [FILE]             segnala frasi che sembrano graduatorie, punteggi, prevalenze o cause
   epah sito prepara                    copia l'ultima run in site/ per GitHub Pages (bozza)
   epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite
   epah runs confronta                  che cosa è cambiato fra le ultime due run
@@ -99,6 +100,9 @@ def main(argv: list[str] | None = None) -> int:
     if argv[:2] == ["report", "controlla"]:
         from .valori_citabili_v0_9 import main as report_check_main
         return report_check_main(argv[2:])
+    if argv[:2] == ["report", "testi"]:
+        from .controllo_testi_v0_9 import main as text_check_main
+        return text_check_main(argv[2:])
     parser = argparse.ArgumentParser(
         prog="epah",
         description="EPAH diagnosis - comandi protetti (i flussi territoriali richiedono il checkout dei sorgenti).",

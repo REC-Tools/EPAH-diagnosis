@@ -18,6 +18,8 @@ Questionario alle famiglie: [segnali per scegliere i Comuni da cui partire](v0_5
 
 Report v0.9: [valori citabili e controllo dei numeri in un file Word](v0_9_valori_citabili.md).
 
+Report v0.9: [frasi che sembrano graduatorie, punteggi, prevalenze o cause](v0_9_controllo_testi.md).
+
 Report v0.9: [natura del dato e dettaglio territoriale di ogni indicatore](v0_9_natura_del_dato.md).
 
 Avvertenze v0.9: [regola unica "pochi casi"](v0_9_pochi_casi.md).
