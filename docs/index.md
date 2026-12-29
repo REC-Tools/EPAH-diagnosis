@@ -16,6 +16,10 @@ Enti del progetto: [capofila, partner, catena decisionale e approvazione della p
 
 Questionario alle famiglie: [segnali per scegliere i Comuni da cui partire](v0_5_segnali_questionario.md).
 
+Report v0.9: [valori citabili e controllo dei numeri in un file Word](v0_9_valori_citabili.md).
+
+Avvertenze v0.9: [regola unica "pochi casi"](v0_9_pochi_casi.md).
+
 Atlante v0.6: [aggiungere un indicatore e registro unico `config/atlas_indicators.json`](v0_6_aggiungere_indicatore.md).
 
 Atlante v0.6: [secondo lettore delle schede con la Batch API](v0_6_revisore_schede.md).

@@ -33,9 +33,9 @@ def _script(name: str, *args: str) -> int:
     return _call(str(path), *args)
 
 
-_DAILY = ("aggiorna", "dati", "questionario", "fonti", "decisioni", "outputs", "dashboard", "sito", "runs", "examples")
+_DAILY = ("aggiorna", "dati", "questionario", "fonti", "decisioni", "outputs", "dashboard", "report", "sito", "runs", "examples")
 _CHECKS = ("status", "sources", "data", "local", "methodology", "pipeline", "replay", "cit")
-_HISTORICAL = ("build", "report", "sheets", "analysis", "review-pack", "audit")
+_HISTORICAL = ("build", "sheets", "analysis", "review-pack", "audit")
 _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah aggiorna [--con-fonti]           tutto in un comando: inventario, run, dashboard, site/
   epah dati init                       crea work/dati-reali/ (una volta)
@@ -55,6 +55,7 @@ _HELP_EPILOG = """uso quotidiano con i dati reali:
   epah decisioni approva IND --da NOME  registra una decisione (anche respingi / sospendi)
   epah outputs run --data-dir work/dati-reali --allow-incomplete
   epah dashboard comuni                vista per Comune dell'ultima run riuscita
+  epah report controlla FILE.docx      confronta i numeri di un report Word con l'ultima run
   epah sito prepara                    copia l'ultima run in site/ per GitHub Pages (bozza)
   epah runs elenco                     run locali; 'epah runs pulisci' sposta le fallite
 
@@ -94,6 +95,9 @@ def main(argv: list[str] | None = None) -> int:
         # Options come right after the command, which argparse.REMAINDER rejects.
         from .update_all_v0_5 import main as update_main
         return update_main(argv[1:])
+    if argv[:2] == ["report", "controlla"]:
+        from .valori_citabili_v0_9 import main as report_check_main
+        return report_check_main(argv[2:])
     parser = argparse.ArgumentParser(
         prog="epah",
         description="EPAH diagnosis - comandi protetti (i flussi territoriali richiedono il checkout dei sorgenti).",
@@ -180,11 +184,14 @@ formatter_class=argparse.RawDescriptionHelpFormatter)
     packet.add_argument("--run-dir", type=Path, required=True)
     packet.add_argument("--out-dir", type=Path, required=True)
 
-    report = command.add_parser("report", help="Create independent technical diagnostic reports")
+    report = command.add_parser("report", help="Controlla i numeri di un report Word (controlla); PDF v0.2 storico")
     report_versions = report.add_subparsers(dest="report_version", required=True)
     report_v02 = report_versions.add_parser("v0.2", help="V0.2 technical PDF from verified v0.1 pilot")
     report_v02.add_argument("--bundle", type=Path, help="Existing v0.1 pilot bundle")
     report_v02.add_argument("--out-dir", type=Path, help="New output directory, never overwritten")
+
+    report_versions.add_parser(  # handled above: listed here for 'epah report --help'
+        "controlla", help="Confronta i numeri di un report .docx con i valori citabili di una run")
 
     sheets = command.add_parser("sheets", help="Build 27 technical municipal PDF factsheets")
     sheets_actions = sheets.add_subparsers(dest="sheets_version", required=True)

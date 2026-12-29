@@ -2,6 +2,7 @@
 from dataclasses import replace
 from functools import partial
 from datetime import datetime
+import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -56,7 +57,10 @@ def successful_runner(target, *, incomplete=False, bad_audit=False, ids=None, ev
                 **({"input_evidence": evidence} if evidence else {}),
             })
         elif script == "build_v0_4_review_pack.py":
-            write(target / "review/manifest.json", {"synthetic_fixture": True})
+            (target / "review").mkdir()
+            (target / "review/observations.csv").write_bytes(b"")
+            write(target / "review/manifest.json", {
+                "synthetic_fixture": True, "outputs_sha256": {"observations.csv": hashlib.sha256(b"").hexdigest()}})
         elif script == "build_v0_4_output_hub.py":
             write(target / "hub/manifest.json", {"synthetic_fixture": True})
         else:
@@ -97,7 +101,8 @@ def test_review_with_absences_cannot_be_reported_as_complete(tmp_path):
     assert receipt["status"] == "technical_review_incomplete"
     assert datetime.fromisoformat(receipt["created_at"]).tzinfo is not None
     assert receipt["complete_snapshot"] is receipt["scientific_approval"] is False
-    assert len(receipt["artifacts_sha256"]) == 5
+    assert len(receipt["artifacts_sha256"]) == 6
+    assert (target / "valori_citabili.csv").is_file()
 
 
 def test_successful_snapshot_is_still_not_scientifically_approved(tmp_path):
