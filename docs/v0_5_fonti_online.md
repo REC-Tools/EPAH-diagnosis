@@ -323,6 +323,25 @@ e indica, per ogni Comune, "Socio fondatore" o "Non tra i fondatori". Un Comune 
 successivamente o partecipare tramite la propria Unione Montana: l'elenco non lo dice. Non misura la
 povertà energetica. Se la pagina cambia, il comando si ferma invece di indovinare.
 
+## Auto sotto la classe Euro 4 (anteprima, fuori dall'atlante)
+
+```powershell
+uv run --locked epah fonti auto-euro4
+uv run --locked epah fonti auto-euro4 --file 11-Territorio-e-ambiente.xlsx
+```
+
+Quota di autovetture sotto la classe Euro 4 sul totale delle auto circolanti nel Comune
+(`auto_sotto_euro4`), dal file "11 Territorio e ambiente" di
+[ISTAT, A misura di Comune](https://www.istat.it/statistica-sperimentale/aggiornamento-degli-indicatori-del-sistema-informativo-a-misura-di-comune/),
+che usa i dati ACI. Il comando legge l'anno più recente della tavola (2023 al 29/12/2026); `--anno` ne sceglie un altro.
+
+- **Natura del dato:** misura da registro amministrativo. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** non pubblicati nella tavola. Nei Comuni piccoli poche auto possono spostare molto la quota.
+- **Verso proposto, da decidere:** `higher`. Un'auto vecchia non indica da sola una difficoltà economica e il dato non misura la povertà energetica.
+- **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
+
+Un valore non disponibile resta dato mancante, mai zero. Se la tavola cambia, il comando si ferma.
+
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 
 ```powershell
