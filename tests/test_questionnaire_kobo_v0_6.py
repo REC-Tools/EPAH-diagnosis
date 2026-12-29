@@ -44,7 +44,8 @@ def label(question: dict, code: str) -> str:
 
 
 def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict | None = None,
-           test: bool = True, status: dict[int, str] | None = None):
+           test: bool = True, status: dict[int, str] | None = None, notice_text: str | None = None,
+           delimiter: str = ";"):
     extra, status = extra or {}, status or {}
     titles = {s["id"]: s["title_it"] for s in SCHEMA["sections"]}
     def name(q):
@@ -53,12 +54,12 @@ def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict
             return (f"{titles.get(group, 'Comune')}/" if groups else "") + kobo.question_text(q)
         return f"{kobo.GROUP_PREFIX}{group}/{q['id']}" if groups else q["id"]
     note = kobo.TEST_NOTE if labels else kobo.TEST_NOTE_NAME
-    notice = kobo.NOTICE_LABEL if labels else kobo.NOTICE_NAME
+    notice = kobo.notice_label(notice_text or kobo.NOTICE_PLACEHOLDER) if labels else kobo.NOTICE_NAME
     if groups:
         notice = f"{titles['consenso'] if labels else kobo.GROUP_PREFIX + 'consenso'}/{notice}"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.writer(handle, delimiter=";", quoting=csv.QUOTE_ALL)
+        writer = csv.writer(handle, delimiter=delimiter, quoting=csv.QUOTE_ALL)
         writer.writerow([*([note] if test else []), notice, *map(name, QUESTIONS), *SERVICE, *extra])
         for i in range(n):
             row = answers(i)
@@ -179,12 +180,12 @@ def test_form_matches_the_schema_and_is_not_overwritten(data, capsys):
     asked = [r for r in survey if r[0].startswith("select_one ")]
     in_form = sorted(QUESTIONS, key=lambda q: q["id"] != "consent")
     assert [q["id"] for q in in_form[:2]] == ["consent", "municipality_istat"]
-    assert [(r[1], r[2], r[4]) for r in asked] == [
+    assert [(r[1], r[2], r[3]) for r in asked] == [
         (q["id"], kobo.question_text(q), "yes" if q["required"] else "no") for q in in_form]
     assert sum(r[0] == "begin_group" for r in survey) == sum(r[0] == "end_group" for r in survey)
     assert survey[0][:3] == ("note", kobo.TEST_NOTE_NAME, kobo.TEST_NOTE)
     assert [r[1] for r in survey[1:4]] == ["sez_consenso", kobo.NOTICE_NAME, "consent"]
-    assert survey[2][2:4] == (kobo.NOTICE_LABEL, kobo.NOTICE_PLACEHOLDER)
+    assert survey[2][2] == f"**{kobo.NOTICE_LABEL}**\n\n{kobo.NOTICE_PLACEHOLDER}"
     choices: dict[str, list] = {}
     for list_name, code, text in book["choices"].iter_rows(min_row=2, values_only=True):
         assert isinstance(code, str)
@@ -217,7 +218,7 @@ def test_final_form_shows_the_notice_before_the_consent(data, tmp_path, capsys):
     book = load_workbook(data / "riservato" / "questionario" / kobo.FORM_NAME)
     survey = list(book["survey"].iter_rows(min_row=2, values_only=True))
     assert [r[1] for r in survey[:3]] == ["sez_consenso", kobo.NOTICE_NAME, "consent"]
-    assert [r[2:4] for r in survey if r[0] == "note"] == [(kobo.NOTICE_LABEL, NOTICE)]
+    assert [r[2] for r in survey if r[0] == "note"] == [f"**{kobo.NOTICE_LABEL}**\n\n{NOTICE}"]
     assert "PROVA" not in str(book["settings"]["A2"].value)
 
 
@@ -264,3 +265,28 @@ def test_without_a_file_the_only_export_is_used_and_two_are_refused(data, capsys
         qmain(["aggrega", "--dir", str(data)])
     assert "Più di un CSV" in capsys.readouterr().err
     assert not (data / "questionario-aggregato").exists()
+
+
+@pytest.mark.parametrize("delimiter", [";", ","])
+@pytest.mark.parametrize("groups", [False, True])
+def test_export_with_a_long_notice_in_the_header_is_read(tmp_path, delimiter, groups):
+    text = ("Titolare: Ente di prova, Via Esempio 1; tel. " + "0" * 10 + ".\n\n"
+            "Dettagli: https://example.org/privacy/questionario.\nScrivere a privacy@example.org, \"ufficio privacy\".")
+    result = check_file(export(tmp_path / "kobo.csv", labels=True, groups=groups, notice_text=text, delimiter=delimiter))
+    assert (result["status"], result["errors"], result["blocked"]) == ("OK", [], [])
+    assert result["n_rows"] == 27 and set(result["records"][0]) == set(columns(SCHEMA))
+    assert "example.org" not in json.dumps(result)
+
+
+def test_export_of_the_first_test_form_is_still_read(tmp_path):
+    path = export(tmp_path / "kobo.csv", labels=True, n=2)
+    label = kobo.notice_label(kobo.NOTICE_PLACEHOLDER)
+    path.write_text(path.read_text(encoding="utf-8").replace(label, kobo.NOTICE_LABEL), encoding="utf-8")
+    assert check_file(path)["status"] == "OK"
+
+
+def test_addresses_in_the_notice_become_links_once():
+    shown = kobo.notice_label("Vedi https://example.org/privacy. Oppure [il sito](https://example.org) "
+                              "(https://example.org/a)")
+    assert "[https://example.org/privacy](https://example.org/privacy). Oppure" in shown
+    assert "[il sito](https://example.org) (" in shown and "[[" not in shown

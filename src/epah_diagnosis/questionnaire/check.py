@@ -46,7 +46,14 @@ def looks_personal(value: str, *, phone: bool = True) -> bool:
 
 
 def _delimiter(text: str) -> str:
-    header = text.split("\n", 1)[0]
+    quoted, end = False, len(text)
+    for i, char in enumerate(text):  # a quoted column name (the privacy notice) may span several lines
+        if char == '"':
+            quoted = not quoted
+        elif char == "\n" and not quoted:
+            end = i
+            break
+    header = re.sub(r'"[^"]*"', "", text[:end])  # separators only, not the punctuation of the names
     return ";" if header.count(";") > header.count(",") else ","
 
 

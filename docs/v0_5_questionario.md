@@ -70,6 +70,10 @@ trattamento si salva in un file `.txt` o `.md` in UTF-8 e si aggiunge così:
 uv run --locked epah questionario modulo --informativa work\dati-reali\riservato\questionario\informativa.txt
 ```
 
+Il testo compare per intero, a grandezza normale. Una riga vuota separa i paragrafi, `**testo**` è in
+grassetto e gli indirizzi `https://` diventano link. Nell'export l'informativa torna come nome della prima
+colonna: `controlla` la riconosce dal titolo, che quindi non va cambiato in KoboToolbox.
+
 `--informativa` funziona anche con `--prova`. Senza `--prova` è obbligatoria: il modulo vero non viene
 scritto se manca. Non usarlo comunque con le famiglie finché il gruppo di lavoro non ha validato le
 domande e il titolare non ha approvato l'informativa.
