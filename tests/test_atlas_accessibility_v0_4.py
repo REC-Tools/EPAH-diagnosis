@@ -147,3 +147,9 @@ def test_print_shows_the_whole_municipal_table():
     base, _, printed = html.partition("@media print{.tablewrap{")
     assert printed.startswith("max-height:none;overflow:visible")
     assert ".tablewrap{max-height:600px" in base  # the print rule comes later, so it wins
+
+
+def test_print_hides_the_menus_and_names_the_indicator():
+    html = enhance_atlas_html(_atlas_html())
+    assert '<h2 id="indicator-name" class="print-only"></h2>' in html
+    assert "$('indicator-name').textContent=item.name;" in html

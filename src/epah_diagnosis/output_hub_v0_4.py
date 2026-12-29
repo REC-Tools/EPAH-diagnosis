@@ -342,7 +342,9 @@ a{color:#0f5a6f;text-decoration-thickness:1.5px;text-underline-offset:3px}
 a:focus-visible{outline:3px solid #c77d32;outline-offset:4px}
 ul{margin:8px 0 0;padding-left:21px}li{margin-bottom:7px}
 footer{color:#546978;padding:20px 0;font-size:.88rem}
-@media print{header{color:#17354a;background:white}.cards{display:block}article{break-inside:avoid;margin-bottom:12px}}
+@media print{header{color:#17354a;background:white}.cards{grid-template-columns:1fr 1fr;gap:8px}
+article{break-inside:avoid;padding:10px 12px}.inventory{break-inside:auto}.inventory td:nth-child(n+3){white-space:nowrap}article h2{font-size:11pt;margin:0 0 4px}article p{margin:0 0 5px}
+.note{padding:8px 12px}.summary{margin:10px 0;gap:8px}.summary div{padding:5px 12px}.summary strong{font-size:14pt}li{margin-bottom:2px}footer{padding:8px 0}}
 </style></head><body>
 <a class="skip" href="#contenuti">Vai ai contenuti</a>
 <header><h1>EPAH Diagnosis · Sinergie in Canavese</h1>

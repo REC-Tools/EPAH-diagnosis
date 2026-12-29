@@ -73,8 +73,20 @@ footer{{color:{MUTED}}}
 header::after{{content:"";display:block;width:252px;max-width:100%;height:54px;margin-top:10px;
 border-radius:6px;background:#fff url({_LOGO_URI}) center/contain no-repeat;
 -webkit-print-color-adjust:exact;print-color-adjust:exact}}
-@media print{{header{{background:#fff;color:{INK};border-bottom:2px solid {NAVY}}}
-header h1,header h2,header p,header a{{color:{INK}}}body{{background:#fff}}}}
+.print-only{{display:none}}
+/* Paper: no `size` here, some pages choose landscape. Browsers without margin boxes skip only the footer. */
+@page{{margin:10mm;
+@bottom-left{{content:"{DRAFT}";font:7.5pt {TEXT_FONT};color:{MUTED}}}
+@bottom-right{{content:"Pagina " counter(page) " di " counter(pages);font:7.5pt {TEXT_FONT};color:{MUTED}}}}}
+@media print{{body{{background:#fff;margin:0;padding:0;max-width:none;font-size:10pt;line-height:1.4}}
+header{{background:#fff;color:{INK};border-bottom:2px solid {NAVY};padding:0 0 8px;margin:0 0 10px}}
+header::before,header h1,header h2,header p,header small,header a{{color:{INK}}}
+header h1{{font-size:17pt;margin:0}}header p{{margin:2px 0 0}}header::after{{width:168px;height:36px;margin-top:6px}}
+header,main,footer{{max-width:none}}main,footer{{margin:0;padding:0}}
+.controls,.skip,.skip-link{{display:none}}.print-only{{display:block}}
+h1,h2,h3{{break-after:avoid}}tr{{break-inside:avoid}}thead{{display:table-header-group}}
+table{{font-size:8.5pt}}th,td{{padding:2px 6px}}
+.banner,.warning,.warn,.notice,.draft,.note{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
 """
 
 MARKER = "/* brand: CERS FERVORES x EPAH */"

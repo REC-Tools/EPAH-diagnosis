@@ -35,3 +35,13 @@ def test_published_outputs_name_the_project_version_and_draft_status(tmp_path):
         text = " ".join(page.extract_text() for page in PdfReader(str(path)).pages)
         assert "26-IT-Unione-TA26" in text and "v0.4" not in text and "NON PUBBLICARE" not in text
         assert PdfReader(str(path)).pages[0].images  # EPAH logos in the header
+
+
+def test_printed_pages_are_readable_and_say_draft_on_every_sheet():
+    printed = brand.CSS[brand.CSS.index("@media print"):]
+    # The project line above the title is white on screen: on white paper it must turn dark.
+    assert f"header::before,header h1,header h2,header p,header small,header a{{color:{brand.INK}}}" in printed
+    assert ".controls,.skip,.skip-link{display:none}" in printed
+    page_rule = brand.CSS[brand.CSS.index("@page{"):brand.CSS.index("@media print")]
+    assert brand.DRAFT in page_rule and "counter(page)" in page_rule
+    assert "size:" not in page_rule  # the Signals page chooses A4 landscape

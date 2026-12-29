@@ -99,7 +99,7 @@ table{border-collapse:collapse;width:100%;font-size:.89rem}th,td{padding:9px 7px
 th{position:sticky;top:0;background:#eaf1f4}td:last-child{text-align:right}
 .wrapper{max-height:660px;overflow:auto}small,.note{color:#526a77}.notice{border-left:4px solid #866c41;padding:9px 12px;background:#f8f4ed}
 @media(max-width:700px){.controls{grid-template-columns:1fr}.wrapper{overflow:auto}table{min-width:680px}}
-@media print{header{background:white;color:#183448}.controls{display:none}.wrapper{max-height:none;overflow:visible}}
+@media print{header{background:white;color:#183448}.controls{display:none}.wrapper{max-height:none;overflow:visible}th{position:static}article{padding:8px 12px;margin:8px 0}}
 </style></head><body>
 <header><h1>Fascicolo territoriale __VERSION__</h1><p>27 Comuni | confronto descrittivo | revisione tecnica</p></header>
 <main><article><p class="notice"><strong>__DRAFT__.</strong>
@@ -109,7 +109,7 @@ th{position:sticky;top:0;background:#eaf1f4}td:last-child{text-align:right}
  originale, verificando il manifest di provenienza.</p></article>
 <article><div class="controls"><div><label for="metric">Indicatore</label><select id="metric"></select></div>
 <div><label for="query">Cerca Comune o codice ISTAT</label><input id="query" type="search"></div></div>
-<p id="source" class="note"></p><p id="interpretation" class="note"></p><p id="count" aria-live="polite"></p></article>
+<h2 id="metric-name" class="print-only"></h2><p id="source" class="note"></p><p id="interpretation" class="note"></p><p id="count" aria-live="polite"></p></article>
 <article><div class="wrapper"><table><thead><tr><th>Comune</th><th>ISTAT</th><th>Periodo</th>
 <th>Valore</th><th>Numeratore / denominatore</th></tr></thead><tbody id="rows"></tbody></table></div></article>
 <p class="note"><a href="evidence_ledger.html">Registro delle evidenze: fonti, periodi, universi e assenze</a>. Metadati e SHA-256: metadata.json e manifest.json. Dati: observations.csv.
@@ -121,6 +121,7 @@ for(const m of data.indicators){const option=document.createElement("option");
  option.value=m.indicator_id;option.textContent=m.indicator_id+" | "+m.name;
  metric.append(option)}
 function redraw(){const m=data.indicators.find(x=>x.indicator_id===metric.value);
+ document.getElementById("metric-name").textContent=m.name;
  const source=document.getElementById("source");source.textContent=m.source+
  " | "+(m.available?"serie disponibile":"DATI ASSENTI")+
  " | periodi: "+(m.reference_periods.join(", ")||"non acquisiti");

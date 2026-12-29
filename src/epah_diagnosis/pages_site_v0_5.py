@@ -78,6 +78,9 @@ _BANNER_STYLE = (
     f"#{BANNER_ID} nav{{flex-wrap:nowrap;overflow-x:auto;width:100%;min-width:0;gap:12px;padding:3px 2px}}"
     f"#{BANNER_ID} a{{white-space:nowrap}}"
     "}"
+    # On paper the bar stays (the notice must be visible) but the menu is useless.
+    f"@media print{{#{BANNER_ID}{{position:static;margin-bottom:8px;-webkit-print-color-adjust:exact;"
+    f"print-color-adjust:exact}}#{BANNER_ID} nav{{display:none}}}}"
     "</style>"
 )
 

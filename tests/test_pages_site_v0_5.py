@@ -546,3 +546,10 @@ def test_bar_and_policy_follow_the_doctype_in_a_page_without_body(tmp_path):
     text = (out / "registro.html").read_text(encoding="utf-8")
     assert text.startswith('<!doctype html><html lang="it"><meta http-equiv="Content-Security-Policy"')
     assert text.index("</title>") < text.index(f'id="{site.BANNER_ID}"') < text.index("<h1>")
+
+
+def test_bar_prints_the_notice_without_the_menu():
+    from epah_diagnosis import pages_site_v0_5 as pages
+    printed = pages._BANNER_STYLE[pages._BANNER_STYLE.index("@media print"):]
+    assert "position:static" in printed and f"#{pages.BANNER_ID} nav{{display:none}}" in printed
+    assert f"#{pages.BANNER_ID}{{display:none" not in printed
