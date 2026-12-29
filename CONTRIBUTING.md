@@ -46,8 +46,9 @@ per le 23 proposte già censite, senza inventare osservazioni municipali. Acquis
 ## Release separate dallo sviluppo
 
 Un branch `release/vX.Y.Z` aggiorna insieme versione del progetto, pacchetto,
-sola voce del progetto nel lockfile, note e contratto di release. Le dipendenze
-non si aggiornano incidentalmente.
+sola voce del progetto nel lockfile e note di release. Dalla v0.6.0 non serve più
+il contratto `docs/releases/vX.Y.Z.json`. Le dipendenze non si aggiornano
+incidentalmente.
 Oggi non c'è un workflow di release: quelli delle versioni v0.2.0–v0.5.0 e i
 relativi gate sono stati rimossi a dicembre 2026, dopo la pubblicazione. Per la
 prossima versione si userà un workflow generico con la versione come parametro

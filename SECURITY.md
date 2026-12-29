@@ -4,8 +4,8 @@
 
 | Versione | Correzioni di sicurezza |
 | --- | --- |
-| ramo `main` (v0.6 in sviluppo) | sì |
-| v0.5.0 | no: le correzioni arrivano con la versione successiva |
+| ramo `main` | sì |
+| v0.6.0 | no: le correzioni arrivano con la versione successiva |
 | precedenti | no |
 
 ## Segnalare un problema
