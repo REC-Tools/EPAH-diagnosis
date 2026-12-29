@@ -7,19 +7,22 @@ Anything not recognised is passed through unchanged, so that the check reports i
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 FORM_NAME = "modulo_kobotoolbox_v0_1.xlsx"
 MUNICIPALITY_TEXT = "In quale Comune vive la famiglia?"
 TEST_NOTE = "PROVA: inserire solo risposte inventate."
 TEST_NOTE_NAME = "avviso_prova"
-# The notice has a fixed label and its text in the hint: the export carries only the label,
-# so the column stays recognisable whatever the controller writes (contacts included).
+# The whole notice is the label of a note, because the web form shows hints small, grey and in
+# italics. The export then repeats it as a column name: the fixed title makes it recognisable
+# whatever the controller writes (contacts included).
 NOTICE_LABEL = "Informativa sul trattamento dei dati personali"
 NOTICE_NAME = "informativa"
 NOTICE_PLACEHOLDER = ("[SPAZIO PER L'INFORMATIVA] Qui comparirà il testo fornito dal titolare del trattamento "
                       "(art. 13 GDPR). Finché manca, il modulo serve solo per le prove.")
-MAX_NOTICE = 32_767  # characters in an Excel cell
+MAX_NOTICE = 30_000  # an Excel cell holds 32,767 characters: room for the title and the links
+_BARE_URL = re.compile(r"(?<![(\[<\w])https?://[^\s<>()\[\]]*[^\s<>()\[\].,;:!?'\"»]")
 GROUP_PREFIX = "sez_"
 ID_COLUMN = "_uuid"
 STATUS_COLUMN = "_validation_status"
@@ -71,6 +74,19 @@ def _squash(text: str) -> str:
     return " ".join(text.split())
 
 
+def notice_label(text: str) -> str:
+    """Title and text of the notice, in the Markdown of the web form; bare addresses become links."""
+    return f"**{NOTICE_LABEL}**\n\n" + _BARE_URL.sub(lambda m: f"[{m[0]}]({m[0]})", text)
+
+
+def _is_notice(name: str, titles: set[str]) -> bool:
+    """True for the column of the notice, by name or by title, with or without its group."""
+    if name.rpartition("/")[2] == NOTICE_NAME:
+        return True
+    title, _, text = name.partition("/")
+    return _squash(text if title in titles else name).lstrip("*# ").startswith(NOTICE_LABEL)
+
+
 def to_schema(header: list[str], rows: list[list[str]], schema: dict,
               municipalities: dict[str, str]) -> tuple[list[str], list[list[str]]]:
     """Return header and rows with the schema names and codes; row order is unchanged."""
@@ -83,7 +99,7 @@ def to_schema(header: list[str], rows: list[list[str]], schema: dict,
         prefix, _, last = name.rpartition("/")
         if name == ID_COLUMN:
             names.append("response_id")
-        elif name in SERVICE_COLUMNS or last == NOTICE_NAME or _squash(last) == NOTICE_LABEL:
+        elif name in SERVICE_COLUMNS or _is_notice(name, titles):
             names.append(None)
         elif TEST_NOTE_NAME in (name, last) or _squash(name) == TEST_NOTE:
             names.append(None)
@@ -144,10 +160,10 @@ def write_form(folder: Path, schema: dict, municipalities: dict[str, str], *, te
     survey = book.active
     survey.title = "survey"
     choices, settings = book.create_sheet("choices"), book.create_sheet("settings")
-    survey.append(["type", "name", "label", "hint", "required", "appearance"])
+    survey.append(["type", "name", "label", "required", "appearance"])
     choices.append(["list_name", "name", "label"])
     if test:
-        survey.append(["note", TEST_NOTE_NAME, TEST_NOTE, None, None, None])
+        survey.append(["note", TEST_NOTE_NAME, TEST_NOTE, None, None])
     current = None
     for question in sorted(schema["questions"], key=lambda q: q["id"] != "consent"):  # consent first
         if question["type"] == "id":
@@ -156,19 +172,19 @@ def write_form(folder: Path, schema: dict, municipalities: dict[str, str], *, te
         section = "comune" if municipality else question["section"]
         if section != current:
             if current:
-                survey.append(["end_group", None, None, None, None, None])
+                survey.append(["end_group", None, None, None, None])
             survey.append(["begin_group", GROUP_PREFIX + section,
-                           "Comune" if municipality else titles[section], None, None, None])
+                           "Comune" if municipality else titles[section], None, None])
             current = section
         if question["id"] == "consent":
-            survey.append(["note", NOTICE_NAME, NOTICE_LABEL, notice or NOTICE_PLACEHOLDER, None, None])
+            survey.append(["note", NOTICE_NAME, notice_label(notice or NOTICE_PLACEHOLDER), None, None])
         list_name = f"l_{question['id']}"
-        survey.append([f"select_one {list_name}", question["id"], question_text(question), None,
+        survey.append([f"select_one {list_name}", question["id"], question_text(question),
                        "yes" if question["required"] else "no", "minimal" if municipality else None])
         for code, label in _choices(question, municipalities):
             choices.append([list_name, code, label])
             choices.cell(choices.max_row, 2).number_format = "@"  # leading zeros of ISTAT codes
-    survey.append(["end_group", None, None, None, None, None])
+    survey.append(["end_group", None, None, None, None])
     settings.append(["form_title", "form_id"])
     settings.append(["PROVA - Questionario famiglie EPAH", "epah_famiglie_prova"] if test
                     else ["Questionario famiglie EPAH", "epah_famiglie"])
