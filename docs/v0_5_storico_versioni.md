@@ -113,7 +113,7 @@ La v0.2.0 è **stabile come software**, non come diagnosi approvata dall'Unione 
 
 ## Percorso per una revisione (15 minuti)
 
-1. [Note di release v0.5.0](releases/v0.5.0.md): funzioni, installazione e limiti della release corrente.
+1. [Note di release v0.6.0](releases/v0.6.0.md): funzioni, installazione e limiti della release corrente.
    [Contribuire](../CONTRIBUTING.md): branch, commit, PR e release separate.
 2. [Registro scientifico EPAH v0.3](v0_3_scientific_scope.md): perché i candidati sono proxy e non misure di povertà energetica.
 3. [Atlante esplorativo v0.3](v0_3_visual_atlas.md): come si generano mappe e grafici.
