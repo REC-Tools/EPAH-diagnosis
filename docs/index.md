@@ -67,7 +67,7 @@ Per le scelte 2025 e tutte le nuove risorse: [registro e piano v0.5](v0_5_2025_s
 | Mappe v0.3 | [Atlante esplorativo](v0_3_visual_atlas.md) | Generare mappe e grafici dei 9 indicatori pilota e dei candidati |
 | Sviluppo v0.4 | [Revisione tecnica e roadmap](v0_4_review_and_roadmap.md) | Difetti riprodotti, correzioni, candidati prioritari e miglioramenti degli output; proposta, non release |
 | Output integrati v0.4 (Step 2) | [Portale offline, sintesi PDF e CSV](v0_4_output_hub_step2.md) | Atlante navigabile come prodotto principale, rapporto tecnico e audit sullo stesso snapshot; solo anteprima |
-| Prossimi passi | [Percorso in dieci passi](v0_4_ten_steps.md) | Armonizzazione EPAH, mappe, grafici, scenari aggregati sperimentali, pulizia e assistente Codex persistente |
+| Prossimi passi | [Percorso in dieci passi](v0_4_ten_steps.md) | Armonizzazione EPAH, mappe, grafici, pulizia e assistente Codex persistente |
 | Output v0.4 (Step 3) | [Schede comunali A4, 2 pagine](v0_4_municipal_sheets_step3.md) | 27 profili PDF, un volume da 54 pagine e indice nel portale offline; non pubblicabili |
 | Output v0.4 (Step 4) | [Catalogo editoriale dei 16 indicatori](v0_4_editorial_catalog_step4.md) | Unica descrizione di ruoli, universi e limiti senza trasformazioni dei dati |
 | Cartografia v0.4 (Step 5) | [Etichette selettive sulle mappe](v0_4_thematic_map_labels_step5.md) | Fino a cinque Comuni etichettati per geometria, con tutti i 27 consultabili in tabella |
