@@ -7,9 +7,8 @@ burning wood is not in itself energy poverty.
 
 Source: Arpa Piemonte map service "Aria - Emissioni IREA" (field `p2l`, tonnes
 of PM10 a year from wood heating). Families: the ISTAT totals saved by `epah
-fonti istat-famiglie`, in the complete year nearest to the emissions. Candidate
-preview only: no ranking, no score, no atlas entry until the maintainer records
-a decision (`epah decisioni approva pm10-legna`).
+fonti istat-famiglie`, in the complete year nearest to the emissions. In the
+atlas as context (maintainer decision, 2026-12-29): no ranking, no score.
 """
 from __future__ import annotations
 

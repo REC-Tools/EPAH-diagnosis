@@ -36,6 +36,6 @@ L'uscita va in `work/fonti/pm10-legna-AAAAMMGG-HHMMSS/` (esclusa da Git), stato
 
 ## Stato
 
-Il 29 dicembre 2026 il manutentore ha scelto il valore per famiglia. Il comando è stato provato lo
-stesso giorno sul servizio reale: copertura 27/27. È solo un'anteprima: per entrare nell'atlante servono
-l'approvazione registrata e il verso di lettura ([procedura](v0_6_aggiungere_indicatore.md)).
+Nell'atlante dal 29 dicembre 2026, verso `contesto` (decisione del manutentore, registrata in
+`v0_5_decisioni_indicatori.json`): un valore alto non è un segnale sfavorevole. Provato lo stesso giorno sul
+servizio reale: copertura 27/27.
