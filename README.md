@@ -90,6 +90,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti pm10-legna` | PM10 da riscaldamento a legna, kg per famiglia (inventario regionale IREA, 2019): stima, non misura |
 | `epah fonti cers-fervores` | Comuni soci fondatori della comunità energetica CERS Fervores (fervores.it): descrittiva, fuori dall'atlante |
 | `epah fonti auto-euro4` | Quota di auto sotto la classe Euro 4 (ISTAT su dati ACI, 2023): anteprima, fuori dall'atlante; `--file` per un file già scaricato |
+| `epah fonti monogenitori` | Quota di famiglie con un solo genitore (ISTAT, Censimento 2021): anteprima, fuori dall'atlante; `--file` per un file già scaricato |
 | `epah fonti affitto` | **V05-19**, quota di famiglie in affitto 2021 dal pacchetto fonti revisionato (`work/source-review`), solo se la decisione del 24/11/2026 corrisponde ancora ai dati |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
