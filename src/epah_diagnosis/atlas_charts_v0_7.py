@@ -17,28 +17,9 @@ from epah_diagnosis.atlas_accessibility_v0_4 import _one
 from epah_diagnosis.cartography import RENDER_CRS, _polygons
 from epah_diagnosis.fonti_atlante_v0_6 import CATEGORY_COLORS
 from epah_diagnosis.release_artifacts import SNAI_COLORS
-from epah_diagnosis.thematic_map_labels_v0_4 import ENTE_LINE, MapLabel, _ente_boundaries
+from epah_diagnosis.thematic_map_labels_v0_4 import MapLabel
 
 WIDTH = 900
-
-
-def _chains(edges: list[tuple]) -> list[list[tuple]]:
-    """Join edges end to end, so that the outlines take a fraction of the space."""
-    left: dict[tuple, set[tuple]] = {}
-    for a, b in sorted(edges):
-        left.setdefault(a, set()).add(b)
-        left.setdefault(b, set()).add(a)
-    chains = []
-    for start in sorted(left):
-        while left[start]:
-            chain = [start]
-            while left[chain[-1]]:
-                following = min(left[chain[-1]])
-                left[chain[-1]].remove(following)
-                left[following].remove(chain[-1])
-                chain.append(following)
-            chains.append(chain)
-    return chains
 
 
 def drawing(geography: dict, labels: list[MapLabel], enti: dict[str, str] | None) -> dict:
@@ -56,16 +37,13 @@ def drawing(geography: dict, labels: list[MapLabel], enti: dict[str, str] | None
     def place(point: tuple) -> str:
         return f"{(point[0] - west) * scale:.1f},{(north - point[1]) * scale:.1f}"
 
-    def line(chain: list[tuple], end: str = "") -> str:
-        return "M" + "L".join(place(point) for point in chain) + end
+    def line(ring: list[tuple]) -> str:
+        return "M" + "L".join(place(point) for point in ring) + "Z"
 
-    boundaries = _ente_boundaries(geography, transform, enti) if enti else {}
-    edges = {edge for own in boundaries.values() for edge in own}
     return {
         "vista": f"-6 -6 {WIDTH + 12} {height + 12:.0f}",
-        "comuni": {code: "".join(line(ring, "Z") for ring in rings) for code, rings in sorted(shapes.items())},
+        "comuni": {code: "".join(line(ring) for ring in rings) for code, rings in sorted(shapes.items())},
         "enti": enti or {},
-        "confini": "".join(line(chain) for chain in _chains(list(edges))),
         "nomi": [[item.name, *(float(v) for v in place((item.x, item.y)).split(","))] for item in labels],
         "scala": list(brand.SEQUENTIAL),
         "snai": SNAI_COLORS,
@@ -107,7 +85,7 @@ background:linear-gradient(90deg,{",".join(brand.SEQUENTIAL)})}}
 .scala i{{position:absolute;top:-4px;width:4px;height:20px;margin-left:-2px;background:{brand.INK};outline:2px solid #fff}}
 .legenda .capi{{justify-content:space-between}}
 .legenda em{{display:inline-block;width:16px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px;
-print-color-adjust:exact;-webkit-print-color-adjust:exact}}.legenda .linea{{height:0;border-top:3px solid {ENTE_LINE};vertical-align:4px;border-radius:0}}
+print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .manca{{background:repeating-linear-gradient(135deg,#fff 0 3px,#C9CED6 3px 6px)}}
 .punti{{--nome:168px;font-size:13px;line-height:20px;position:relative}}
 .punti .r{{display:grid;grid-template-columns:var(--nome) minmax(0,1fr);height:20px;cursor:pointer}}
@@ -151,7 +129,6 @@ mappa.setAttribute('viewBox',disegno.vista);
 {const p=svg('pattern',{id:'tratteggio',width:12,height:12,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},svg('defs',{}));
 svg('rect',{width:12,height:12,fill:'#fff'},p);svg('rect',{width:6,height:12,fill:'#C9CED6'},p)}
 for(const r of data.municipalities){forme[r.code]=svg('path',{class:'c',d:disegno.comuni[r.code],'data-c':r.code})}
-svg('path',{class:'e',d:disegno.confini,stroke:'#fff','stroke-width':5});svg('path',{class:'e',d:disegno.confini,stroke:'__ENTE__','stroke-width':2.4});
 const bordo=[svg('path',{class:'e',stroke:'#fff','stroke-width':7}),svg('path',{class:'e',stroke:'__INK__','stroke-width':3.5})];
 for(const [n,x,y] of disegno.nomi)svg('text',{x,y}).textContent=n;
 const scelto=()=>$('municipality-choice').value;let ora=null;
@@ -175,7 +152,7 @@ mappa.setAttribute('aria-label','Mappa dei 27 Comuni: '+item.name+'.'+altro);$('
 const legenda=$('legenda'),voce=(cls,sfondo,t)=>{const s=el('span'),e=el('em',cls);if(sfondo)e.style.background=sfondo;s.append(e,t);return s},voci=el('div');legenda.replaceChildren();
 if(classi)for(const k of classi)if(conteggi[k])voci.append(voce('',coloreClasse(k),nomeClasse(k)));
 if(!classi){const barra=el('div','scala'),capi=el('div','capi');barra.id='barra';capi.append(el('span','',numero(lo)),el('span','',conUnita(hi,item)));legenda.append(barra,capi)}
-if(mancanti)voci.append(voce('manca','','Dato mancante ('+mancanti+')'));if(disegno.confini)voci.append(voce('linea','','Confini delle Unioni Montane'));legenda.append(voci);
+if(mancanti)voci.append(voce('manca','','Dato mancante ('+mancanti+')'));legenda.append(voci);
 const punti=$('punti'),corpo=el('div','corpo'),righe=el('div'),griglia=el('div','g'),sopra=el('div','asse'),sotto=el('div','asse');
 const a100=p=>(p*100).toFixed(2)+'%',segna=(p,cls)=>{const i=el('i',cls);i.style.left=a100(p);griglia.append(i)};
 if(classi){sopra.classList.add('classi');sopra.style.gridTemplateColumns='repeat('+classi.length+',minmax(0,1fr))';for(const k of classi){const stretto=classi.length>3,s=el('span','',stretto?k:nomeClasse(k));s.append(el('br'),el('strong','',conteggi[k]+(stretto?'':conteggi[k]===1?' Comune':' Comuni')));sopra.append(s)}segni.forEach(p=>segna(p))}
@@ -206,4 +183,4 @@ zona.addEventListener('pointerleave',()=>evidenzia(scelto()));
 zona.addEventListener('click',ev=>{const c=codice(ev.target);if(!c||String(getSelection()))return;const menu=$('municipality-choice');menu.value=menu.value===c?'':c;
 if($('search').value){$('search').value='';draw()}else evidenzia(scelto());
 const riga=$('comune-'+c),area=document.querySelector('.tablewrap');if(zona!==$('rows')&&riga&&menu.value)area.scrollTop=riga.offsetTop-area.clientHeight/2})}
-""".replace("__ENTE__", ENTE_LINE).replace("__INK__", brand.INK)
+""".replace("__INK__", brand.INK)

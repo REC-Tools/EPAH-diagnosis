@@ -61,6 +61,8 @@ si producono ancora e restano da scaricare sotto la mappa.
 - **Grafico:** una riga per Comune, in ordine di codice ISTAT, mai per valore. Per gli indicatori
   a categorie ogni colonna è una categoria, con il numero di Comuni.
 - **Colori:** gli stessi delle immagini. Il dato mancante è tratteggiato sulla mappa e scritto nel grafico.
+- **Unioni Montane:** sulla mappa non sono disegnate, né nella pagina né nelle immagini: i loro bordi
+  si confondevano con la lettura dei colori. L'Unione è scritta accanto al Comune scelto.
 - **Tastiera e lettori di schermo:** il menu "Vai direttamente a un Comune" e la tabella danno
   le stesse informazioni; mappa e grafico rimandano alla tabella.
 
