@@ -30,9 +30,12 @@ acquisiti nel manifest dell'atlante ([dettagli](v0_5_atlante_integrativi.md)).
 5. **Valori.** Se la fonte scrive colonne numeriche (numeratore/denominatore) o una colonna di
    classe, aggiungere la voce a `NUMERIC` o `CATEGORICAL` in `src/epah_diagnosis/fonti_atlante_v0_6.py`;
    altrimenti si legge il valore mostrato (`<id>_valore`).
-6. **Controlli.** `uv run --locked pytest -q` (il test `tests/test_atlas_registry_v0_6.py`
+6. **Pochi casi.** Se il valore è una quota o una media di casi contati, aggiungere a `OPEN_COUNTS` in
+   `src/epah_diagnosis/pochi_casi_v0_9.py` la colonna con il numero di casi; altrimenti dichiararlo in
+   `NO_CASES` con il motivo. Un test blocca l'indicatore che manca da entrambi ([regola](v0_9_pochi_casi.md)).
+7. **Controlli.** `uv run --locked pytest -q` (il test `tests/test_atlas_registry_v0_6.py`
    controlla ordine, comandi, tipi e versi) e `uv run --locked python scripts/check_documentation.py`.
-7. **PR in bozza** con la decisione citata; il merge lo fa il manutentore.
+8. **PR in bozza** con la decisione citata; il merge lo fa il manutentore.
 
 ## Cosa non si fa
 

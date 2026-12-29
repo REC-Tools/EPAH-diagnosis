@@ -26,6 +26,7 @@ from . import fonti_output_v0_5 as out
 from .bus_stops_1km_v0_5 import MAX_ZIP_BYTES, SECTIONS_URL, SECTIONS_YEAR
 from .download import save
 from .https_open import urlopen
+from .pochi_casi_v0_9 import THRESHOLD
 from .provenance import sha256_file
 from .review_workflow_v0_4 import ROOT
 
@@ -44,7 +45,7 @@ TYPES = {"1": "residenti_centri", "2": "residenti_nuclei", "3": "residenti_local
          "4": "residenti_case_sparse"}
 MEMBER = re.compile(r"(^|/)SEZ_R01_21\.csv$", re.IGNORECASE)
 NEEDED = ("PRO_COM", "SEZ21_ID", "TIPO_LOC", "POP21")
-SMALL_POPULATION = 100
+SMALL_POPULATION = THRESHOLD
 
 
 def read_sections(archive: Path, municipalities: dict[str, str]) -> tuple[dict[str, dict[str, int]], bytes]:

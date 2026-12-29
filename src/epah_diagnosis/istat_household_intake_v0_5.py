@@ -31,6 +31,7 @@ import xml.etree.ElementTree as ET
 
 from .download import save
 from .https_open import urlopen
+from .pochi_casi_v0_9 import THRESHOLD
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"
@@ -40,7 +41,7 @@ FLOW_VERSION = "1.0"
 BASE = "https://esploradati.istat.it/SDMXWS/rest"
 METADATA_URL = f"{BASE}/dataflow/IT1/{FLOW}/{FLOW_VERSION}/?detail=Full&references=Descendants"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
-SMALL_DENOMINATOR = 100  # households; values are shown but flagged for caution
+SMALL_DENOMINATOR = THRESHOLD  # households; values are shown but flagged for caution
 _TOTAL = re.compile(r"^\s*(totale|total|tutte|all)\b", re.I)
 _SIZE = re.compile(r"^\s*(\d+)\s*(component\w*|person\w*|members?)?\s*(e\s+pi[uù]|o\s+pi[uù]|e\s+oltre|and\s+more|or\s+more|\+)?", re.I)
 

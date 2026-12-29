@@ -25,6 +25,7 @@ import shutil
 import sys
 import tempfile
 
+from epah_diagnosis import pochi_casi_v0_9
 from epah_diagnosis import visual_atlas_v0_3 as v3
 from epah_diagnosis.editorial_catalog_v0_4 import CATALOG, annotate_v04, snapshot, VERSION
 from epah_diagnosis.atlas_observations_v0_4 import build as export_observations
@@ -467,6 +468,7 @@ def build(bundle: Path, out_dir: Path, *, registry_path: Path = v3.REGISTRY,
                 "years": sorted({r["year"] for r in series.values()}),
                 "evidence": "technical_v0_4_candidate_unreviewed" if series else "not_available",
             })
+        pochi_casi_v0_9.apply_core(payload["municipalities"], {"H46": h46_dir, "H47": h47_zip, "H50": h50_dir})
         if len(payload["indicators"]) != len(v3.METRICS) + len(NEW):
             raise ValueError("Unexpected atlas inventory")
         extra_metrics, open_evidence = append_open_indicators(
