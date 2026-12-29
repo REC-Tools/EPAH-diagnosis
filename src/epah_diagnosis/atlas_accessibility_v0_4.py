@@ -156,7 +156,12 @@ margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
         "found.scrollIntoView({block:'nearest'})}});"
         "$('reset-search').addEventListener('click',()=>{"
         "$('search').value='';choice.value='';draw();$('search').focus()});"
-        "select.addEventListener('change',draw);"
-        "$('search').addEventListener('input',()=>{choice.value='';draw()});draw();",
+        # `index.html#<indicator id>` opens that indicator; the address follows the menu.
+        "function openLinked(){const id=location.hash.slice(1);"
+        "if(!data.indicators.some(i=>i.id===id))return;"
+        "select.value=id;draw();select.scrollIntoView({block:'center'})}"
+        "window.addEventListener('hashchange',openLinked);"
+        "select.addEventListener('change',()=>{draw();history.replaceState(null,'','#'+select.value)});"
+        "$('search').addEventListener('input',()=>{choice.value='';draw()});draw();openLinked();",
     )
     return html
