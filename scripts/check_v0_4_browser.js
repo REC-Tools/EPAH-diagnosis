@@ -136,7 +136,9 @@ async function main() {
       for (const metric of payload.indicators) {
         await page.locator('#indicator').selectOption(metric.id);
         const cells = await page.locator('#rows tr').evaluateAll(rows =>
-          rows.map(row => Array.from(row.cells, cell => cell.textContent)));
+          // notes under a value (<small>) are not part of the value
+          rows.map(row => Array.from(row.cells, cell => Array.from(cell.childNodes)
+            .filter(node => node.nodeName !== 'SMALL').map(node => node.textContent).join(''))));
         assert(cells.length === 27, 'Municipality coverage changed');
         for (const [index, town] of payload.municipalities.entries()) {
           const observation = town.values[metric.id];
