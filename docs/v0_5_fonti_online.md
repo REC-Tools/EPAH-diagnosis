@@ -419,6 +419,24 @@ dataset [derived-utci-historical](https://cds.climate.copernicus.eu/datasets/der
 - **Verso proposto, da decidere:** `contesto` per entrambe le voci.
 - **Limiti:** la quota non si vede. Descrive il clima esterno, non il comfort in casa, e non misura la povertà energetica. Le ondate di calore dell'atlante sono invece [proiezioni](v0_5_fonte_ondate_calore_freddo.md): non vanno confrontate.
 
+## Chi lavora fuori Comune (anteprima, fuori dall'atlante)
+
+```bash
+uv run --locked epah fonti pendolari
+```
+
+Fra i residenti che ogni giorno si spostano per lavoro, quota di chi va in un altro Comune
+(`lavoro_fuori_comune`), dal Censimento permanente ISTAT, tavola `DF_DCSS_ISTR_LAV_PEN_2_TV_5` su
+[IstatData](https://esploradati.istat.it/databrowser/). Il comando legge l'anno più recente della tavola (2019).
+Chi lavora altrove dipende ogni giorno dall'auto o dai mezzi pubblici.
+
+- **Natura del dato:** conteggio del Censimento permanente. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** riportati nella tabella. Sotto 100 persone il valore è segnalato.
+- **Dato mancante:** se fuori Comune e dentro Comune non sommano al totale. ISTAT contrassegna alcuni zeri come errati (stato `JTEST`): il comando non li legge.
+- **Verso proposto, da decidere:** `contesto`.
+- **Limiti:** il 2019 precede la pandemia. La fonte non dice con quale mezzo si viaggia, quanto lontano o a quale costo. Chi non lavora o lavora da casa non è contato. Non misura la povertà energetica o dei trasporti.
+- **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
+
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 
 ```powershell
