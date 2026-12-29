@@ -6,21 +6,21 @@
   "municipalities": 27,
   "indicator_slots": 41,
   "reference_atlas_sha256": {
-    "atlas_data.json": "217d4ebae542f2d70ce66c91feb2e59608fc79eda34e3d815a32d4b4063e0fec",
-    "atlas_manifest.json": "05034bb0f6dd528e5252ad91a5adece912879e6ee897d5c20a5ce1cd0ddd9281",
+    "atlas_data.json": "bf36457c920e7671b720fedcb5c46c3e18cff324c66af325c806973b0070c833",
+    "atlas_manifest.json": "b671d716f13c957b6579345ebc248d36e6628dfe39e8007fcd08d0d7f5e72042",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
     "catalogo_editoriale.json": "82e4524f9c1bb777fb87b630b27e926360c166a0402ea9eca0389c2521bff192",
     "evidence_ledger.html": "4d04bf47c142eb09c8d8a7079c922097de6a3d06c9ca3df10c196e3c8e6455e6",
-    "evidence_ledger.json": "15d053e67b4b5781e20417878eac0a76fdc64b90d35f46fb50c828481aceb8de",
-    "indicator_review_template.csv": "af41f403c4ef77bb3e950b7e997dc59dbb43bcf110d699844ddfc121fe3833e2",
+    "evidence_ledger.json": "804cf5a7810051090ff17dd98da37ba3e93eda78668e8aa187e79559f2468307",
+    "indicator_review_template.csv": "5670ea32b681a845e2dd7a0cafba64862eb64d5064eefb6e6124ec90c931005c",
     "metadata.json": "eb8f0379c5f8ff1d06f63f0b03f552e54a0af826621fd2b33ad38dd5cf5e29e7",
-    "observations.csv": "1e752fbf0764811422a07c7ff8c2ea7426f8159b3afb913dcf04b58612e91e1a",
-    "observations_manifest.json": "97ac5914bd5774de3a39c66cb8f35569435c54a53c7c4552d7cd6a4b68d71242",
+    "observations.csv": "63bbf2cf5c4d82b1672a32c7fac9cb8d85c63895089d37bc65cb8953d16c2606",
+    "observations_manifest.json": "7a1844ed10b6ad29d83de05b5f8025c43948ce69a1620212b1082d8b63e12f54",
     "README_REVIEW.txt": "13aa234af4176fedd106256493a64d3c76f87e25639641faa23e7bad9c3986cd",
-    "review.html": "26f6cbd3d2eca71b03040d0a2d5bb424ea9854a748cf443cdbdf51546cdd8f48",
-    "review.pdf": "675ce7cfe53f34691886ada59bf685fac77026b8cc853239f1c72f120f6e4d40"
+    "review.html": "47c92502fc6a58ce37bc015dcb287ad94ff959abd95af35b3d26d0ee68e046e8",
+    "review.pdf": "1d7f699420ecb71f3d97738d08410b6f8c01e5e355fd35b22127b079e1bb6112"
   },
   "output_hash_scope": "local_run_before_site_preparation"
 }

@@ -33,7 +33,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "income_vulnerability",
@@ -58,7 +60,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "old_building_stock",
@@ -83,7 +87,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "sezione di censimento"
     },
     {
       "id": "heating_degree_days",
@@ -108,7 +114,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "norma",
+      "spatial_detail": "Comune"
     },
     {
       "id": "mean_altitude",
@@ -133,7 +141,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "dea_accessibility",
@@ -158,7 +168,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "upper_secondary_accessibility",
@@ -183,7 +195,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "rail_accessibility",
@@ -208,7 +222,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "snai_classification",
@@ -233,7 +249,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "historical_pilot_technical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "elenco amministrativo",
+      "spatial_detail": "Comune"
     },
     {
       "id": "H47",
@@ -258,7 +276,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "H50",
@@ -283,7 +303,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "H46",
@@ -308,7 +330,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "H03",
@@ -333,7 +357,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "cella di griglia"
     },
     {
       "id": "H04",
@@ -358,7 +384,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "cella di griglia"
     },
     {
       "id": "H05",
@@ -383,7 +411,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "ADD-HOUSING-01",
@@ -408,7 +438,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "candidate_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "sezione di censimento"
     },
     {
       "id": "APE_A",
@@ -435,7 +467,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "CIT01",
@@ -462,7 +496,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "CIT02",
@@ -489,7 +525,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "CIT03",
@@ -516,7 +554,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "ondate_calore",
@@ -543,7 +583,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "proiezione",
+      "spatial_detail": "cella di griglia"
     },
     {
       "id": "ATA",
@@ -573,7 +615,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "elenco amministrativo",
+      "spatial_detail": "Comune"
     },
     {
       "id": "ADA",
@@ -604,7 +648,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "elenco amministrativo",
+      "spatial_detail": "Comune"
     },
     {
       "id": "degurba",
@@ -635,7 +681,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "elenco amministrativo",
+      "spatial_detail": "Comune"
     },
     {
       "id": "H28",
@@ -662,7 +710,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "punto"
     },
     {
       "id": "H12",
@@ -693,7 +743,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "elenco amministrativo",
+      "spatial_detail": "Comune"
     },
     {
       "id": "H27",
@@ -720,7 +772,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "sezione di censimento"
     },
     {
       "id": "H32_1",
@@ -747,7 +801,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "reddito_medio",
@@ -774,7 +830,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "quota_reddito_pensione",
@@ -801,7 +859,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "quota_80_piu",
@@ -828,7 +888,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "quota_affitto",
@@ -855,7 +917,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "pensione_media",
@@ -882,7 +946,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "fuori_centro",
@@ -909,7 +975,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "sezione di censimento"
     },
     {
       "id": "pm10_legna_famiglia",
@@ -936,7 +1004,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "auto_sotto_euro4",
@@ -963,7 +1033,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "famiglie_monogenitore",
@@ -990,7 +1062,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
     },
     {
       "id": "abitazioni_edificio_singolo",
@@ -1017,7 +1091,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "occupati_20_64",
@@ -1044,7 +1120,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     },
     {
       "id": "stress_caldo",
@@ -1071,7 +1149,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "cella di griglia"
     },
     {
       "id": "stress_freddo",
@@ -1098,7 +1178,9 @@
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
-      }
+      },
+      "data_nature": "stima",
+      "spatial_detail": "cella di griglia"
     }
   ],
   "municipalities": [

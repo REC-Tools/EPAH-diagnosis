@@ -3,7 +3,7 @@
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
-  "atlas_data_sha256": "217d4ebae542f2d70ce66c91feb2e59608fc79eda34e3d815a32d4b4063e0fec",
+  "atlas_data_sha256": "bf36457c920e7671b720fedcb5c46c3e18cff324c66af325c806973b0070c833",
   "municipalities": 27,
   "indicator_slots": 41,
   "indicators": [
