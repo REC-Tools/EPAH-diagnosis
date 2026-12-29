@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2",
+  "schema_version": "0.3",
   "status": "technical_draft_do_not_publish",
   "description_it": "Schema del questionario famiglie EPAH per Sinergie in Canavese. Nessun campo libero, nessun nome, indirizzo, telefono o e-mail. Bozza tecnica: il testo delle domande va validato dal gruppo di lavoro.",
   "wording_note_it": "Le domande su comfort termico e arretrati richiamano l'impostazione EU-SILC; la formulazione definitiva va confermata prima dell'uso.",
@@ -59,7 +59,7 @@
     {
       "id": "consent",
       "section": "consenso",
-      "text_it": "Ho letto l'informativa e acconsento al trattamento dei dati in forma anonima per la diagnosi territoriale",
+      "text_it": "Ho letto l'informativa e acconsento al trattamento dei dati per la diagnosi territoriale, con risultati diffusi solo in forma anonima",
       "type": "single_choice",
       "required": true,
       "sensitive": false,
@@ -415,9 +415,9 @@
       ]
     },
     {
-      "id": "cannot_keep_warm",
+      "id": "can_keep_warm",
       "section": "comfort_termico",
-      "text_it": "Nell'ultimo inverno la famiglia non ha potuto mantenere l'abitazione adeguatamente calda per motivi economici?",
+      "text_it": "La famiglia può permettersi di tenere la casa abbastanza calda in inverno?",
       "type": "single_choice",
       "required": true,
       "sensitive": true,
@@ -429,13 +429,17 @@
         {
           "value": "no",
           "label_it": "No"
+        },
+        {
+          "value": "prefer_not_say",
+          "label_it": "Preferisco non rispondere"
         }
       ]
     },
     {
-      "id": "cannot_keep_cool",
+      "id": "can_keep_cool",
       "section": "comfort_termico",
-      "text_it": "Nell'ultima estate la famiglia non ha potuto mantenere l'abitazione adeguatamente fresca?",
+      "text_it": "La famiglia riesce a tenere la casa abbastanza fresca in estate?",
       "type": "single_choice",
       "required": true,
       "sensitive": true,
@@ -447,6 +451,10 @@
         {
           "value": "no",
           "label_it": "No"
+        },
+        {
+          "value": "prefer_not_say",
+          "label_it": "Preferisco non rispondere"
         }
       ]
     },
@@ -459,16 +467,16 @@
       "sensitive": true,
       "values": [
         {
+          "value": "yes",
+          "label_it": "Sì"
+        },
+        {
           "value": "no",
           "label_it": "No"
         },
         {
-          "value": "once",
-          "label_it": "Sì, una volta"
-        },
-        {
-          "value": "twice_or_more",
-          "label_it": "Sì, due o più volte"
+          "value": "prefer_not_say",
+          "label_it": "Preferisco non rispondere"
         }
       ]
     },

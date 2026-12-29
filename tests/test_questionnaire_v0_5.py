@@ -56,7 +56,7 @@ def export(data):
 
 
 def test_schema_has_required_sections_and_no_free_text():
-    assert SCHEMA["schema_version"] == "0.2"
+    assert SCHEMA["schema_version"] == "0.3"
     assert {s["id"] for s in SCHEMA["sections"]} >= {
         "abitazione", "comfort_termico", "morosita", "spesa_energetica", "famiglia", "reddito", "consenso"}
     for q in SCHEMA["questions"]:
@@ -69,10 +69,10 @@ def test_schema_has_required_sections_and_no_free_text():
 def test_modello_writes_template_and_codebook_without_overwriting(data, capsys):
     assert qmain(["modello", "--dir", str(data)]) == 0
     target = data / "riservato" / "questionario"
-    header = (target / "modello_questionario_v0_2.csv").read_text(encoding="utf-8").strip().split(",")
+    header = (target / "modello_questionario_v0_3.csv").read_text(encoding="utf-8").strip().split(",")
     assert header == columns(SCHEMA)
-    book = (target / "codebook_questionario_v0_2.md").read_text(encoding="utf-8")
-    assert "cannot_keep_warm" in book and "001007" in book and "Sì" in book
+    book = (target / "codebook_questionario_v0_3.md").read_text(encoding="utf-8")
+    assert "can_keep_warm" in book and "001007" in book and "Sì" in book
     with pytest.raises(SystemExit) as error:
         qmain(["modello", "--dir", str(data)])
     assert error.value.code == 2 and "non sovrascritti" in capsys.readouterr().err
@@ -173,7 +173,7 @@ def test_aggregate_writes_outside_riservato_with_manifest(export, data):
     out = done["folder"]
     assert out == data / "questionario-aggregato" / "20261203-100000"
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "0.2" and manifest["n_responses"] == 12
+    assert manifest["schema_version"] == "0.3" and manifest["n_responses"] == 12
     import hashlib
     assert manifest["input_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert manifest["suppression_rule"]["cell_min"] == 5
@@ -291,3 +291,55 @@ def test_multiple_choice_counts_every_answer_of_a_family(data):
         shown = {r["valore"]: r["conteggio"] for r in csv.DictReader(handle) if r["domanda_id"] == "heating_system_other"}
     assert (shown["stove_fireplace"], shown["electric_heaters"], shown["none"]) == ("8", "8", "8")
     assert shown["heat_pump"] == "n.d."
+
+
+def test_delicate_questions_can_be_declined():
+    by_id = {q["id"]: [v["value"] for v in q["values"]] for q in SCHEMA["questions"] if q["type"] == "single_choice"}
+    for qid in ("can_keep_warm", "can_keep_cool", "arrears_utility"):
+        assert by_id[qid] == ["yes", "no", "prefer_not_say"]
+
+
+def area_run(data, sizes):
+    rng = random.Random(11)
+    codes = [code for code, n in zip(CODES, sizes) for _ in range(n)]
+    path = write_csv(data / "riservato" / "questionario" / "area.csv",
+                     [fake_row(i, code, rng) for i, code in enumerate(codes)])
+    assert qmain(["aggrega", str(path), "--dir", str(data)]) == 0
+    folder_ = next((data / "questionario-aggregato").iterdir())
+    def read(name):
+        with (folder_ / name).open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+    return folder_, read
+
+
+def test_the_default_count_covers_the_whole_area_and_no_single_town(data):
+    folder_, read = area_run(data, [4] * 24 + [12, 9])
+    counts = read("conteggi_area.csv")
+    assert {r["istat_code"] for r in counts} == {"area"} and not (folder_ / "conteggi_per_comune.csv").exists()
+    consent_free = [r for r in counts if r["domanda_id"] == "has_65_plus"]
+    assert sum(int(r["conteggio"]) for r in consent_free) == 4 * 24 + 21
+    sample = {r["istat_code"]: r["n_risposte"] for r in read("campione_per_comune.csv")}
+    assert sample["area"] == "117" and sample[CODES[24]] == "12" and sample[CODES[0]] == sample[CODES[25]] == "<10"
+    page = (folder_ / "conteggi.html").read_text(encoding="utf-8")
+    assert "Area dei 27 Comuni" in page and "Da dove arrivano le risposte" in page
+    manifest = json.loads((folder_ / "manifest.json").read_text(encoding="utf-8"))
+    assert (manifest["scope"], manifest["n_responses"]) == ("area", 117)
+
+
+def test_a_small_area_has_no_counts(data):
+    _, read = area_run(data, [3, 3, 3])
+    assert read("conteggi_area.csv") == []
+    assert {r["n_risposte"] for r in read("campione_per_comune.csv")} == {"<10"}
+
+
+def test_the_only_town_below_the_threshold_cannot_be_found_by_subtraction(data):
+    _, read = area_run(data, [12, 7] + [11] + [13] * 24)
+    sample = {r["istat_code"]: r["n_risposte"] for r in read("campione_per_comune.csv")}
+    assert (sample[CODES[1]], sample[CODES[2]], sample[CODES[0]]) == ("<10", "n.d.", "12")
+
+
+def test_counts_by_town_and_of_the_area_are_never_both_made(data):
+    area_run(data, [12, 12])
+    with pytest.raises(SystemExit):
+        qmain(["aggrega", "--per-comune", "--dir", str(data)])
+    assert len(list((data / "questionario-aggregato").iterdir())) == 1

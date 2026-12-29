@@ -6,8 +6,8 @@ from pathlib import Path
 
 from .schema import NONE, columns, load_municipalities, load_schema
 
-TEMPLATE_NAME = "modello_questionario_v0_2.csv"
-CODEBOOK_NAME = "codebook_questionario_v0_2.md"
+TEMPLATE_NAME = "modello_questionario_v0_3.csv"
+CODEBOOK_NAME = "codebook_questionario_v0_3.md"
 
 
 def codebook(schema: dict, municipalities: dict[str, str]) -> str:

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..review_workflow_v0_4 import ROOT
 
-SCHEMA_PATH = Path(__file__).with_name("schema_v0_2.json")
+SCHEMA_PATH = Path(__file__).with_name("schema_v0_3.json")
 REGISTRY_PATH = ROOT / "data" / "municipalities.csv"
 # Columns that carry no answer: excluded from the aggregated counts.
 NON_ANSWER = ("response_id", "municipality_istat", "consent")

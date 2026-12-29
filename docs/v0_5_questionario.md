@@ -41,7 +41,7 @@ vera togliere gli export di prova dalla cartella.
 
 ## 1. Lo schema
 
-Schema versionato: `src/epah_diagnosis/questionnaire/schema_v0_2.json`. Ogni domanda ha
+Schema versionato: `src/epah_diagnosis/questionnaire/schema_v0_3.json`. Ogni domanda ha
 identificativo, testo italiano, tipo, valori ammessi, obbligatorietà e un flag "sensibile".
 Sezioni: abitazione (tipo, periodo, superficie, riscaldamento e combustibile, isolamento),
 comfort termico (caldo e fresco, impostazione EU-SILC), arretrati sulle bollette, fascia di
@@ -52,7 +52,8 @@ Il Comune è il codice ISTAT a 6 cifre di `data/municipalities.csv`.
 I testi delle domande e le fasce sono una proposta tecnica: vanno validati dal gruppo di
 lavoro prima di costruire il modulo.
 
-Dalla versione 0.2 dello schema il sistema di riscaldamento e il combustibile principali restano a risposta
+Dalla versione 0.3 le domande su casa calda e casa fresca sono in positivo e senza anno di riferimento, gli
+arretrati sono Sì / No, e a tutte e tre si può rispondere "Preferisco non rispondere". Dalla versione 0.2 dello schema il sistema di riscaldamento e il combustibile principali restano a risposta
 unica, seguiti da due domande a scelta multipla sugli altri sistemi e sugli altri combustibili usati. "Nessun
 altro" si può scegliere solo da solo. Gli export dei moduli di prova precedenti non hanno queste domande e non
 superano più il controllo.
@@ -126,11 +127,17 @@ delle celle. Con `--json` l'esito è leggibile da altri strumenti.
 
 | File | Contenuto |
 | --- | --- |
-| `conteggi.html` | gli stessi conteggi in una pagina da leggere o stampare: risposte in riga, Comuni in colonna |
-| `conteggi_per_comune.csv` | conteggi per Comune, domanda e valore, con la nota "conteggio descrittivo, non stima di prevalenza" |
+| `conteggi.html` | gli stessi conteggi in una pagina da leggere o stampare: risposte in riga |
+| `conteggi_area.csv` | conteggi dell'intera area per domanda e valore, con la nota "conteggio descrittivo, non stima di prevalenza" |
 | `campione_per_comune.csv` | risposte per Comune (`<10` sotto soglia) e stato |
 | `manifest.json` | versione dello schema, risposte contate nelle tabelle, regola di soppressione, SHA-256 dell'input e dei file prodotti |
 | `LEGGIMI.txt` | come leggere i file |
+
+**Un conteggio per tutta l'area.** L'obiettivo è di circa 100 risposte nei 27 Comuni, senza un minimo per
+Comune: divise per Comune resterebbero quasi tutte nascoste. Per questo `aggrega` conta l'area intera e di ogni
+Comune dice solo quante risposte sono arrivate. Con molte risposte per Comune si può usare invece
+`aggrega --per-comune`, che scrive `conteggi_per_comune.csv`: i due conteggi non si fanno mai insieme, perché
+dalla differenza si ricaverebbero le risposte di poche famiglie.
 
 **Un solo conteggio, a raccolta chiusa.** `aggrega` si ferma se esiste già un conteggio vero: dal confronto
 fra due conteggi successivi si ricaverebbero le risposte di una famiglia. Durante la raccolta il numero di
@@ -147,7 +154,7 @@ Nelle domande a scelta multipla ogni risposta è protetta da sola: è nascosta s
 meno di 5 famiglie. Una cella in più, di solito "Nessun altro", è nascosta quando il totale permetterebbe di
 ricavare quelle piccole. La somma può superare le risposte ricevute.
 
-Un Comune con meno di 10 risposte ha `<10`, `campione insufficiente` e nessun conteggio per domanda: il
+Un Comune, o l'area intera, con meno di 10 risposte ha `<10`, `campione insufficiente` e nessun conteggio per domanda: il
 numero vero non compare nei file. Le celle vuote delle domande facoltative sono contate come `non_risposto`.
 Ogni domanda è protetta da sola, non nei legami con le altre.
 

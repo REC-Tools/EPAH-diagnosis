@@ -31,8 +31,8 @@ def _table(towns: list[list], questions: dict, cells: dict) -> str:
 
 
 @branded
-def render(sample: list[list], counts: list[list], *, municipality_min: int, test: bool) -> str:
-    """``sample`` and ``counts`` are the rows of campione_per_comune.csv and conteggi_per_comune.csv."""
+def render(sample: list[list], counts: list[list], *, municipality_min: int, test: bool, area: bool = False) -> str:
+    """``sample`` and ``counts`` are the rows written to the CSV files; ``area``: one count for all the towns."""
     questions: dict[str, tuple[str, dict[str, str]]] = {}
     cells = {}
     for code, _, qid, text, value, label, shown, _ in counts:
@@ -41,25 +41,34 @@ def render(sample: list[list], counts: list[list], *, municipality_min: int, tes
     with_counts = {row[0] for row in counts}
     towns = [row for row in sample if row[0] in with_counts]
     below = [row[1] for row in sample if row[0] not in with_counts]
+    if area:  # the first row of the sample is the area
+        below = [f"{name}: {n}" for _, name, n, _ in sample[1:]]
+    title, note = ((_AREA_TITLE, _AREA_NOTE) if area else (_TOWNS_TITLE, _TOWNS_NOTE))
     tables = "".join(_table(towns[i:i + TOWNS_PER_TABLE], questions, cells)
                      for i in range(0, len(towns), TOWNS_PER_TABLE))
     return (_TEMPLATE
             .replace("__TEST__", '<p class="banner"><strong>PROVA: risposte inventate.</strong> '
                                  "Questi numeri non descrivono il territorio.</p>" if test else "")
             .replace("__HIDDEN__", HIDDEN).replace("__CELL_MIN__", str(CELL_MIN))
+            .replace("__SECTION__", title).replace("__SECTION_NOTE__", note)
             .replace("__MIN__", str(municipality_min))
             .replace("__BELOW__", f"<p>{escape(', '.join(below))}.</p>" if below
                      else "<p>Nessuno.</p>")
-            .replace("__TABLES__", tables or f"<p>Nessun Comune raggiunge {municipality_min} risposte: "
+            .replace("__TABLES__", tables or f"<p>{'L’area non' if area else 'Nessun Comune'} raggiunge {municipality_min} risposte: "
                                              "non ci sono conteggi da mostrare.</p>"))
 
+
+_TOWNS_TITLE, _TOWNS_NOTE = "Comuni con campione insufficiente", "Meno di __MIN__ risposte: nessun conteggio."
+_AREA_TITLE = "Da dove arrivano le risposte"
+_AREA_NOTE = ("Risposte ricevute per Comune, senza altri conteggi. Le risposte non si distribuiscono come la popolazione: "
+              "i totali dell'area pesano di più i Comuni che hanno risposto di più.")
 
 _TEMPLATE = """<!doctype html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
-<title>Questionario famiglie: conteggi per Comune</title>
+<title>Questionario famiglie: conteggi</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-size:16px;line-height:1.5}
 header{padding:24px 16px}header h1{margin:0;font-size:1.7rem}header p{margin:4px 0 0}
@@ -80,7 +89,7 @@ main{max-width:none;padding:0}.banner{margin:6px 0;padding:6px 10px}
 .wrap{overflow:visible;max-height:none;border:0;margin:0}.wrap+.wrap{break-before:page}
 .wrap table{font-size:8.5pt}th,td{padding:2px 6px}thead th{position:static}tbody{break-inside:avoid}}
 </style></head><body>
-<header><h1>Questionario famiglie: conteggi per Comune</h1>
+<header><h1>Questionario famiglie: conteggi</h1>
 <p>Bozza tecnica, non pubblicare · technical_draft_do_not_publish</p></header>
 <main>
 __TEST__
@@ -94,8 +103,8 @@ Nelle domande con più risposte possibili la somma può superare le risposte ric
 I Comuni sono in ordine di codice ISTAT.</p>
 <h2>Conteggi</h2>
 __TABLES__
-<h2>Comuni con campione insufficiente</h2>
-<p>Meno di __MIN__ risposte: nessun conteggio.</p>
+<h2>__SECTION__</h2>
+<p>__SECTION_NOTE__</p>
 __BELOW__
 </main>
 </body></html>
