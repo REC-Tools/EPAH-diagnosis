@@ -27,6 +27,8 @@ def answers(i: int) -> dict[str, str]:
                      else q["values"][i % len(q["values"])]["value"]) for q in QUESTIONS}
     if i % 3 == 1:
         row["income_band"] = ""
+    if i % 2:
+        row["heating_system_other"] = "stove_fireplace electric_heaters"
     return row
 
 
@@ -39,13 +41,15 @@ def service(i: int) -> list[str]:
 def label(question: dict, code: str) -> str:
     if not code:
         return ""
-    return TOWNS[code] if question["type"] == "municipality" else next(
-        v["label_it"] for v in question["values"] if v["value"] == code)
+    if question["type"] == "municipality":
+        return TOWNS[code]
+    return " ".join(v["label_it"] for v in question["values"] if v["value"] in code.split())
 
 
 def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict | None = None,
            test: bool = True, status: dict[int, str] | None = None, notice_text: str | None = None,
-           delimiter: str = ";"):
+           delimiter: str = ";", split: bool = True):
+    """``split``: one more 0/1 column per answer of the multiple choices, as KoboToolbox does by default."""
     extra, status = extra or {}, status or {}
     titles = {s["id"]: s["title_it"] for s in SCHEMA["sections"]}
     def name(q):
@@ -53,6 +57,12 @@ def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict
         if labels:
             return (f"{titles.get(group, 'Comune')}/" if groups else "") + kobo.question_text(q)
         return f"{kobo.GROUP_PREFIX}{group}/{q['id']}" if groups else q["id"]
+    def names(q):
+        options = q["values"] if split and q["type"] == "multiple_choice" else []
+        return [name(q), *(f"{name(q)}/{v['label_it' if labels else 'value']}" for v in options)]
+    def cells(q, code):
+        options = q["values"] if split and q["type"] == "multiple_choice" else []
+        return [label(q, code) if labels else code, *(str(int(v["value"] in code.split())) for v in options)]
     note = kobo.TEST_NOTE if labels else kobo.TEST_NOTE_NAME
     notice = kobo.notice_label(notice_text or kobo.NOTICE_PLACEHOLDER) if labels else kobo.NOTICE_NAME
     if groups:
@@ -60,12 +70,12 @@ def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, delimiter=delimiter, quoting=csv.QUOTE_ALL)
-        writer.writerow([*([note] if test else []), notice, *map(name, QUESTIONS), *SERVICE, *extra])
+        writer.writerow([*([note] if test else []), notice, *(n for q in QUESTIONS for n in names(q)), *SERVICE, *extra])
         for i in range(n):
             row = answers(i)
             tail = service(i)
             tail[SERVICE.index("_validation_status")] = status.get(i, "")
-            writer.writerow([*([""] if test else []), "", *(label(q, row[q["id"]]) if labels else row[q["id"]] for q in QUESTIONS),
+            writer.writerow([*([""] if test else []), "", *(c for q in QUESTIONS for c in cells(q, row[q["id"]])),
                              *tail, *extra.values()])
     return path
 
@@ -78,7 +88,8 @@ def data(tmp_path):
 
 
 @pytest.mark.parametrize("options", [
-    {"labels": True}, {"labels": False}, {"labels": True, "groups": True}, {"labels": False, "groups": True}])
+    {"labels": True}, {"labels": False}, {"labels": True, "groups": True}, {"labels": False, "groups": True},
+    {"labels": False, "split": False}])
 def test_export_with_texts_or_codes_gives_the_schema_records(tmp_path, options):
     result = check_file(export(tmp_path / "kobo.csv", **options))
     assert (result["status"], result["errors"], result["blocked"]) == ("OK", [], [])
@@ -177,11 +188,13 @@ def test_form_matches_the_schema_and_is_not_overwritten(data, capsys):
     assert str(path) in capsys.readouterr().out
     book = load_workbook(path)
     survey = [r for r in book["survey"].iter_rows(min_row=2, values_only=True)]
-    asked = [r for r in survey if r[0].startswith("select_one ")]
+    asked = [r for r in survey if r[0].startswith("select_")]
     in_form = sorted(QUESTIONS, key=lambda q: q["id"] != "consent")
     assert [q["id"] for q in in_form[:2]] == ["consent", "municipality_istat"]
     assert [(r[1], r[2], r[3]) for r in asked] == [
         (q["id"], kobo.question_text(q), "yes" if q["required"] else "no") for q in in_form]
+    assert [r[1] for r in asked if r[0].startswith("select_multiple ")] == ["heating_system_other", "heating_fuel_other"]
+    assert all(("'none'" in (r[5] or "")) is r[0].startswith("select_multiple ") for r in asked)
     assert sum(r[0] == "begin_group" for r in survey) == sum(r[0] == "end_group" for r in survey)
     assert survey[0][:3] == ("note", kobo.TEST_NOTE_NAME, kobo.TEST_NOTE)
     assert [r[1] for r in survey[1:4]] == ["sez_consenso", kobo.NOTICE_NAME, "consent"]
@@ -290,3 +303,16 @@ def test_addresses_in_the_notice_become_links_once():
                               "(https://example.org/a)")
     assert "[https://example.org/privacy](https://example.org/privacy). Oppure" in shown
     assert "[il sito](https://example.org) (" in shown and "[[" not in shown
+
+
+def test_multiple_choice_with_a_damaged_answer_column_is_reported(tmp_path):
+    path = export(tmp_path / "kobo.csv", labels=True, n=2)
+    with path.open(encoding="utf-8", newline="") as handle:
+        table = list(csv.reader(handle, delimiter=";"))
+    column = next(i for i, h in enumerate(table[0]) if h.endswith("/Stufa o camino"))
+    table[1][column] = "SEGRETO"
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        csv.writer(handle, delimiter=";", quoting=csv.QUOTE_ALL).writerows(table)
+    result = check_file(path)
+    assert result["status"] == "BLOCKED" and "heating_system_other" in " ".join(result["errors"])
+    assert "SEGRETO" not in " ".join(result["errors"])

@@ -41,7 +41,7 @@ vera togliere gli export di prova dalla cartella.
 
 ## 1. Lo schema
 
-Schema versionato: `src/epah_diagnosis/questionnaire/schema_v0_1.json`. Ogni domanda ha
+Schema versionato: `src/epah_diagnosis/questionnaire/schema_v0_2.json`. Ogni domanda ha
 identificativo, testo italiano, tipo, valori ammessi, obbligatorietà e un flag "sensibile".
 Sezioni: abitazione (tipo, periodo, superficie, riscaldamento e combustibile, isolamento),
 comfort termico (caldo e fresco, impostazione EU-SILC), arretrati sulle bollette, fascia di
@@ -51,6 +51,11 @@ Il Comune è il codice ISTAT a 6 cifre di `data/municipalities.csv`.
 
 I testi delle domande e le fasce sono una proposta tecnica: vanno validati dal gruppo di
 lavoro prima di costruire il modulo.
+
+Dalla versione 0.2 dello schema il sistema di riscaldamento e il combustibile principali restano a risposta
+unica, seguiti da due domande a scelta multipla sugli altri sistemi e sugli altri combustibili usati. "Nessun
+altro" si può scegliere solo da solo. Gli export dei moduli di prova precedenti non hanno queste domande e non
+superano più il controllo.
 
 ## 2. Preparare il modulo e l'esportazione
 
@@ -92,7 +97,8 @@ In KoboToolbox:
 4. il consenso è obbligatorio e ha una sola risposta: chi non acconsente non può inviare;
 5. esportare da **DATA → Downloads** in **CSV** e salvare il file direttamente in
    `work/dati-reali/riservato/questionario/`. Vanno bene sia le etichette (scelta predefinita) sia i
-   codici ("Question & choice names" o "XML values and headers").
+   codici ("Question & choice names" o "XML values and headers"). Per le domande a scelta multipla lasciare
+   l'opzione predefinita "Single and separate columns": con le etichette in una colonna sola il controllo si ferma.
 
 Con altri strumenti le colonne devono chiamarsi come nel codebook e contenere i codici, più una
 colonna `response_id` con un codice casuale per riga, mai con e-mail o nomi. La colonna di data e ora
@@ -136,6 +142,10 @@ Celle nascoste, tutte con lo stesso simbolo `n.d.`:
 - ogni cella con meno di 5 risposte, zero compreso;
 - poi le celle visibili più piccole, finché nessuna cella sotto 5 è ricavabile dal totale, dalle celle
   visibili e dalla regola stessa, che è pubblica; se non basta, tutta la domanda.
+
+Nelle domande a scelta multipla ogni risposta è protetta da sola: è nascosta se l'hanno scelta, o non scelta,
+meno di 5 famiglie. Una cella in più, di solito "Nessun altro", è nascosta quando il totale permetterebbe di
+ricavare quelle piccole. La somma può superare le risposte ricevute.
 
 Un Comune con meno di 10 risposte ha `<10`, `campione insufficiente` e nessun conteggio per domanda: il
 numero vero non compare nei file. Le celle vuote delle domande facoltative sono contate come `non_risposto`.

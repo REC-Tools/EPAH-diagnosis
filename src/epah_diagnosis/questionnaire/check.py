@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..public_content import FISCAL_CODE, IBAN
 from . import kobo
-from .schema import columns, load_municipalities, load_schema
+from .schema import NONE, columns, load_municipalities, load_schema
 
 MAX_BYTES = 20_000_000
 MAX_ROWS_SHOWN = 8
@@ -153,6 +153,12 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
                 if value not in municipalities:
                     hint = " (zeri iniziali persi?)" if value.zfill(6) in municipalities else ""
                     issues[("codice ISTAT non presente nel registro dei Comuni" + hint, qid)].append(number)
+            elif q["type"] == "multiple_choice":
+                chosen = value.split()
+                if len(set(chosen)) != len(chosen) or not set(chosen) <= {v["value"] for v in q["values"]}:
+                    issues[("valore non ammesso (vedi codebook)", qid)].append(number)
+                elif NONE in chosen and len(chosen) > 1:
+                    issues[(f"'{NONE}' insieme ad altre risposte", qid)].append(number)
             elif value not in {v["value"] for v in q["values"]}:
                 text = ("consenso non dato: la riga va esclusa dall'esportazione" if qid == "consent"
                         else "valore non ammesso (vedi codebook)")

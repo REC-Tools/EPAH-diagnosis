@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "status": "technical_draft_do_not_publish",
   "description_it": "Schema del questionario famiglie EPAH per Sinergie in Canavese. Nessun campo libero, nessun nome, indirizzo, telefono o e-mail. Bozza tecnica: il testo delle domande va validato dal gruppo di lavoro.",
   "wording_note_it": "Le domande su comfort termico e arretrati richiamano l'impostazione EU-SILC; la formulazione definitiva va confermata prima dell'uso.",
@@ -215,6 +215,48 @@
       ]
     },
     {
+      "id": "heating_system_other",
+      "section": "abitazione",
+      "text_it": "Quali altri sistemi di riscaldamento usa la famiglia, oltre al principale? (più risposte possibili)",
+      "type": "multiple_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "central",
+          "label_it": "Impianto centralizzato condominiale"
+        },
+        {
+          "value": "autonomous_boiler",
+          "label_it": "Caldaia autonoma"
+        },
+        {
+          "value": "heat_pump",
+          "label_it": "Pompa di calore / climatizzatore"
+        },
+        {
+          "value": "stove_fireplace",
+          "label_it": "Stufa o camino"
+        },
+        {
+          "value": "electric_heaters",
+          "label_it": "Stufette o radiatori elettrici"
+        },
+        {
+          "value": "district_heating",
+          "label_it": "Teleriscaldamento"
+        },
+        {
+          "value": "other",
+          "label_it": "Altro"
+        },
+        {
+          "value": "none",
+          "label_it": "Nessun altro sistema"
+        }
+      ]
+    },
+    {
       "id": "heating_fuel",
       "section": "abitazione",
       "text_it": "Qual è il combustibile o la fonte principale per il riscaldamento?",
@@ -257,6 +299,52 @@
         {
           "value": "none",
           "label_it": "Nessuno"
+        }
+      ]
+    },
+    {
+      "id": "heating_fuel_other",
+      "section": "abitazione",
+      "text_it": "Quali altri combustibili o fonti usa la famiglia per il riscaldamento, oltre al principale? (più risposte possibili)",
+      "type": "multiple_choice",
+      "required": true,
+      "sensitive": false,
+      "values": [
+        {
+          "value": "natural_gas",
+          "label_it": "Gas naturale"
+        },
+        {
+          "value": "lpg",
+          "label_it": "GPL"
+        },
+        {
+          "value": "heating_oil",
+          "label_it": "Gasolio"
+        },
+        {
+          "value": "wood",
+          "label_it": "Legna"
+        },
+        {
+          "value": "pellet",
+          "label_it": "Pellet"
+        },
+        {
+          "value": "electricity",
+          "label_it": "Elettricità"
+        },
+        {
+          "value": "district_heat",
+          "label_it": "Calore da teleriscaldamento"
+        },
+        {
+          "value": "other",
+          "label_it": "Altro"
+        },
+        {
+          "value": "none",
+          "label_it": "Nessun altro combustibile o fonte"
         }
       ]
     },

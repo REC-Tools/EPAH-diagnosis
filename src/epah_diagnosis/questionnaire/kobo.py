@@ -10,7 +10,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-FORM_NAME = "modulo_kobotoolbox_v0_1.xlsx"
+from .schema import NONE
+
+FORM_NAME = "modulo_kobotoolbox_v0_2.xlsx"
 MUNICIPALITY_TEXT = "In quale Comune vive la famiglia?"
 TEST_NOTE = "PROVA: inserire solo risposte inventate."
 TEST_NOTE_NAME = "avviso_prova"
@@ -87,6 +89,22 @@ def _is_notice(name: str, titles: set[str]) -> bool:
     return _squash(text if title in titles else name).lstrip("*# ").startswith(NOTICE_LABEL)
 
 
+def _answer_columns(header: list[str], questions: dict[str, dict], titles: set[str]) -> dict[int, tuple[str, str]]:
+    """Position -> (question, code) of the 0/1 columns, one per answer of a multiple choice."""
+    known = {}
+    for qid, q in questions.items():
+        if q["type"] == "multiple_choice":
+            for v in q["values"]:
+                known[f"{qid}/{v['value']}"] = known[_squash(f"{question_text(q)}/{v['label_it']}")] = (qid, v["value"])
+    found = {}
+    for i, name in enumerate(header):
+        group, _, rest = name.partition("/")
+        key = _squash(rest if group in titles or group.startswith(GROUP_PREFIX) else name)
+        if key in known:
+            found[i] = known[key]
+    return found
+
+
 def to_schema(header: list[str], rows: list[list[str]], schema: dict,
               municipalities: dict[str, str]) -> tuple[list[str], list[list[str]]]:
     """Return header and rows with the schema names and codes; row order is unchanged."""
@@ -94,8 +112,12 @@ def to_schema(header: list[str], rows: list[list[str]], schema: dict,
     by_text = {_squash(question_text(q)): qid for qid, q in questions.items()}
     titles = {s["title_it"] for s in schema["sections"]} | {"Comune"}
     status = header.index(STATUS_COLUMN) if STATUS_COLUMN in header else None
+    answers = _answer_columns(header, questions, titles)
     names: list[str | None] = []
-    for name in header:
+    for i, name in enumerate(header):
+        if i in answers:
+            names.append(None)
+            continue
         prefix, _, last = name.rpartition("/")
         if name == ID_COLUMN:
             names.append("response_id")
@@ -111,6 +133,17 @@ def to_schema(header: list[str], rows: list[list[str]], schema: dict,
     codes = {qid: {_squash(label): code for code, label in _choices(q, municipalities)}
              for qid, q in questions.items()}
     kept = [i for i, name in enumerate(names) if name is not None]
+    split: dict[str, dict[str, int]] = {}
+    for i, (qid, code) in answers.items():
+        split.setdefault(qid, {})[code] = i
+
+    def value(i: int, cells: list[str]) -> str:
+        columns = split.get(names[i])
+        if columns:  # the 0/1 columns are unambiguous, the texts joined by spaces are not
+            marks = {code: cells[at].strip() for code, at in columns.items()}
+            valid = set(marks.values()) <= {"0", "1", ""}
+            return " ".join(code if valid else mark for code, mark in marks.items() if mark == "1" or not valid)
+        return codes.get(names[i], {}).get(_squash(cells[i]), cells[i])
 
     def convert(cells: list[str]) -> list[str]:
         if len(cells) != len(header):
@@ -119,7 +152,7 @@ def to_schema(header: list[str], rows: list[list[str]], schema: dict,
             return [*cells, ""] if len(cells) == len(kept) else cells
         if status is not None and cells[status].strip().lower() in EXCLUDED_STATUS:
             return [""] * len(kept)  # blank row: skipped by the check, row numbers unchanged
-        return [codes.get(names[i], {}).get(_squash(cells[i]), cells[i]) for i in kept]
+        return [value(i, cells) for i in kept]
 
     return [names[i] for i in kept], [convert(cells) for cells in rows]
 
@@ -160,7 +193,7 @@ def write_form(folder: Path, schema: dict, municipalities: dict[str, str], *, te
     survey = book.active
     survey.title = "survey"
     choices, settings = book.create_sheet("choices"), book.create_sheet("settings")
-    survey.append(["type", "name", "label", "required", "appearance"])
+    survey.append(["type", "name", "label", "required", "appearance", "constraint", "constraint_message"])
     choices.append(["list_name", "name", "label"])
     if test:
         survey.append(["note", TEST_NOTE_NAME, TEST_NOTE, None, None])
@@ -179,8 +212,15 @@ def write_form(folder: Path, schema: dict, municipalities: dict[str, str], *, te
         if question["id"] == "consent":
             survey.append(["note", NOTICE_NAME, notice_label(notice or NOTICE_PLACEHOLDER), None, None])
         list_name = f"l_{question['id']}"
-        survey.append([f"select_one {list_name}", question["id"], question_text(question),
-                       "yes" if question["required"] else "no", "minimal" if municipality else None])
+        row = [question["id"], question_text(question), "yes" if question["required"] else "no",
+               "minimal" if municipality else None]
+        if question["type"] == "multiple_choice":
+            none = next(v["label_it"] for v in question["values"] if v["value"] == NONE)
+            survey.append([f"select_multiple {list_name}", *row,
+                           f"not(selected(., '{NONE}') and count-selected(.) > 1)",
+                           f"«{none}» non si può scegliere insieme ad altre risposte."])
+        else:
+            survey.append([f"select_one {list_name}", *row])
         for code, label in _choices(question, municipalities):
             choices.append([list_name, code, label])
             choices.cell(choices.max_row, 2).number_format = "@"  # leading zeros of ISTAT codes

@@ -87,3 +87,27 @@ def test_number_of_responses_below_the_threshold_is_never_written(data):  # noqa
     sample = (done["folder"] / "campione_per_comune.csv").read_text(encoding="utf-8").splitlines()
     assert sum(",<10,campione insufficiente" in line for line in sample) == 26
     assert done["manifest"]["n_responses"] == 12 and done["received"] == 19
+
+
+@pytest.mark.parametrize("size,totals", [(1, range(10, 24)), (2, range(10, 24)), (3, range(10, 19))])
+def test_no_small_group_is_recoverable_from_a_multiple_choice(size, totals):
+    """The reader knows the total, that "none" excludes the others and that the others may overlap."""
+    for total in totals:
+        groups = defaultdict(list)
+        for none in range(total + 1):
+            some = total - none
+            for others in product(range(some + 1), repeat=size):
+                if sum(others) >= some:
+                    counts = (*others, none)
+                    shown = dis.suppress_multiple(counts, total, none=size)
+                    assert all(s in (c, dis.HIDDEN) for s, c in zip(shown, counts))
+                    assert all(dis.CELL_MIN <= s <= total - dis.CELL_MIN for s in shown if s != dis.HIDDEN)
+                    groups[shown].append(counts)
+        assert lone_small_cells(groups) == [], total
+        unselected = {k: [tuple(total - c for c in m) for m in members] for k, members in groups.items()}
+        assert lone_small_cells(unselected) == [], total
+
+
+def test_none_is_hidden_when_it_would_give_away_the_only_small_answer():
+    assert dis.suppress_multiple((5, 4, 10), 19, none=2) == (5, "n.d.", "n.d.")
+    assert dis.suppress_multiple((9, 4, 10), 19, none=2) == (9, "n.d.", 10)

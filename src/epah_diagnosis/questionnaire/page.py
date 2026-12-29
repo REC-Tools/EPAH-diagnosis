@@ -90,6 +90,7 @@ Comuni.</p>
 <h2>Come leggere</h2>
 <p>Ogni numero è una quantità di risposte. <strong>__HIDDEN__</strong> significa nascosto per proteggere le
 famiglie: meno di __CELL_MIN__ risposte (anche zero), oppure un numero che permetterebbe di ricavarne un altro.
+Nelle domande con più risposte possibili la somma può superare le risposte ricevute.
 I Comuni sono in ordine di codice ISTAT.</p>
 <h2>Conteggi</h2>
 __TABLES__

@@ -56,12 +56,12 @@ def export(data):
 
 
 def test_schema_has_required_sections_and_no_free_text():
-    assert SCHEMA["schema_version"] == "0.1"
+    assert SCHEMA["schema_version"] == "0.2"
     assert {s["id"] for s in SCHEMA["sections"]} >= {
         "abitazione", "comfort_termico", "morosita", "spesa_energetica", "famiglia", "reddito", "consenso"}
     for q in SCHEMA["questions"]:
         assert {"id", "text_it", "type", "required", "sensitive"} <= set(q)
-        assert q["type"] in {"id", "municipality", "single_choice"}  # no free text
+        assert q["type"] in {"id", "municipality", "single_choice", "multiple_choice"}  # no free text
         assert not chk.forbidden_header(q["id"])
     assert next(q for q in SCHEMA["questions"] if q["id"] == "income_band")["required"] is False
 
@@ -69,9 +69,9 @@ def test_schema_has_required_sections_and_no_free_text():
 def test_modello_writes_template_and_codebook_without_overwriting(data, capsys):
     assert qmain(["modello", "--dir", str(data)]) == 0
     target = data / "riservato" / "questionario"
-    header = (target / "modello_questionario_v0_1.csv").read_text(encoding="utf-8").strip().split(",")
+    header = (target / "modello_questionario_v0_2.csv").read_text(encoding="utf-8").strip().split(",")
     assert header == columns(SCHEMA)
-    book = (target / "codebook_questionario_v0_1.md").read_text(encoding="utf-8")
+    book = (target / "codebook_questionario_v0_2.md").read_text(encoding="utf-8")
     assert "cannot_keep_warm" in book and "001007" in book and "Sì" in book
     with pytest.raises(SystemExit) as error:
         qmain(["modello", "--dir", str(data)])
@@ -173,7 +173,7 @@ def test_aggregate_writes_outside_riservato_with_manifest(export, data):
     out = done["folder"]
     assert out == data / "questionario-aggregato" / "20261203-100000"
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "0.1" and manifest["n_responses"] == 12
+    assert manifest["schema_version"] == "0.2" and manifest["n_responses"] == 12
     import hashlib
     assert manifest["input_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert manifest["suppression_rule"]["cell_min"] == 5
@@ -270,3 +270,24 @@ def test_timestamp_header_is_case_sensitive_and_does_not_excuse_personal_columns
     assert result["status"] == "BLOCKED"
     assert any("'email'" in m for m in result["blocked"])
     assert any("'timestamp'" in e and "non prevista" in e for e in result["errors"])
+
+
+@pytest.mark.parametrize("value,ok", [("stove_fireplace", True), ("stove_fireplace electric_heaters", True), ("none", True),
+                                      ("none stove_fireplace", False), ("stove_fireplace stove_fireplace", False),
+                                      ("stove_fireplace SEGRETO", False), ("", False)])
+def test_multiple_choice_accepts_several_codes_but_none_only_alone(data, value, ok):
+    row = {**fake_row(1, CODES[0], random.Random(1)), "heating_system_other": value}
+    result = chk.check_file(write_csv(data / "riservato" / "questionario" / "m.csv", [row]))
+    assert (result["status"] == "OK") is ok
+    assert "SEGRETO" not in json.dumps(result["errors"])
+
+
+def test_multiple_choice_counts_every_answer_of_a_family(data):
+    rng = random.Random(2)
+    rows = [{**fake_row(i, CODES[0], rng), "heating_system_other": "stove_fireplace electric_heaters" if i < 8 else "none"}
+            for i in range(16)]
+    done = agg.aggregate(write_csv(data / "riservato" / "questionario" / "m.csv", rows), data)
+    with (done["folder"] / "conteggi_per_comune.csv").open(encoding="utf-8", newline="") as handle:
+        shown = {r["valore"]: r["conteggio"] for r in csv.DictReader(handle) if r["domanda_id"] == "heating_system_other"}
+    assert (shown["stove_fireplace"], shown["electric_heaters"], shown["none"]) == ("8", "8", "8")
+    assert shown["heat_pump"] == "n.d."
