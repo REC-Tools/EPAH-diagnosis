@@ -33,6 +33,7 @@ from epah_diagnosis.brand_v0_5 import branded
 from epah_diagnosis import brand_v0_5 as brand
 from epah_diagnosis import brand_pdf_v0_5 as brand_pdf
 from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
+from epah_diagnosis import sheet_graphics_v0_7 as graphics
 from epah_diagnosis import sheet_text_v0_6 as sheet_text
 from epah_diagnosis.sheet_text_v0_6 import pages_per_sheet
 
@@ -170,24 +171,37 @@ def _footnotes(c: canvas.Canvas) -> None:
 
 
 def _draw_values_page(c: canvas.Canvas, town: dict, rows: list[tuple], *, page: int, total: int,
+                      strips: list[dict | None] | None = None, shapes: dict | None = None,
                       synthetic_fixture: bool = False) -> None:
     name, code = town["name"], town["code"]
     top = _frame(c, name, code, page, synthetic_fixture=synthetic_fixture, total=total)
-    top = _para(c, name, 42, top, WIDTH - 84, size=19.5, leading=24, bold=True, color=NAVY) - 3
+    text_width = WIDTH - 84
+    if shapes:
+        text_width -= graphics.MAP_SIZE[0] + 14
+        graphics.draw_locator(c, shapes, code, WIDTH - 42 - graphics.MAP_SIZE[0], HEIGHT - 56 - graphics.MAP_SIZE[1])
+    top = _para(c, name, 42, top, text_width, size=19.5, leading=24, bold=True, color=NAVY) - 3
     top = _para(c, f"Comune ISTAT {code}  |  Il valore del Comune accanto agli altri Comuni dell'area. "
-                "Non è una graduatoria.", 42, top, WIDTH - 84, size=9, color=MUTED) - 12
+                "Non è una graduatoria.", 42, top, text_width, size=9, color=MUTED) - 1
+    top = _para(c, "Nella striscia: punto blu = questo Comune, punti grigi = gli altri, tacca = mediana.",
+                42, top, text_width, size=8, leading=10, color=MUTED) - 8
+    if shapes:
+        top = min(top, HEIGHT - 56 - graphics.MAP_SIZE[1] - 14)
     _para(c, "Indicatore", 42, top, 240, size=7.8, leading=10, bold=True, color=MUTED)
     _para(c, "Comune", 298, top, 100, size=7.8, leading=10, bold=True, color=MUTED)
     top = _para(c, "Tra i Comuni: minimo · mediana · massimo", 402, top, WIDTH - 444,
                 size=7.8, leading=9.4, bold=True, color=MUTED) - 4
-    for theme, label, detail, value, comparison in rows:
+    for (theme, label, detail, value, comparison), strip in zip(rows, strips or [None] * len(rows), strict=True):
         if theme:
             top = _para(c, theme, 42, top - 3, WIDTH - 84, size=11, leading=14, bold=True, color=NAVY) - 3
         start = top
         left = _para(c, label, 42, start - 3, 248, size=8.8, leading=10.6, bold=True)
         left = _para(c, detail, 42, left - 1, 248, size=7.2, leading=8.8, color=MUTED)
         middle = _para(c, value, 298, start - 3, 98, size=10.2, leading=12.4, bold=True)
-        right = _para(c, comparison, 402, start - 3, WIDTH - 444, size=8.2, leading=10.4)
+        below = start - 3
+        if strip:
+            graphics.draw_strip(c, strip, 406, start - 9, WIDTH - 452)
+            below = start - 15
+        right = _para(c, comparison, 402, below, WIDTH - 444, size=8.2, leading=10.4)
         top = min(left, middle, right, start - 31) - 3
         c.setStrokeColor(RULE)
         c.line(42, top, WIDTH - 42, top)
@@ -234,14 +248,16 @@ def _draw_sources_page(c: canvas.Canvas, town: dict, entries: list[tuple], *, pa
 
 
 def _one_pdf(path: Path, town: dict, metrics: list[dict], records: list[dict], *,
-             summaries: dict[str, dict], has_evidence: bool = False,
+             summaries: dict[str, dict], shapes: dict | None = None, has_evidence: bool = False,
              synthetic_fixture: bool = False) -> None:
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
     c.setTitle(f"EPAH {brand.VERSION_LABEL} - Profilo {town['name']} (bozza tecnica)")
     total = pages_per_sheet(len(records))
     values = sheet_text.value_pages(records, summaries)
-    for number, rows in enumerate(values, 1):
-        _draw_values_page(c, town, rows, page=number, total=total, synthetic_fixture=synthetic_fixture)
+    strips = graphics.strip_pages(records, summaries)
+    for number, (rows, row_strips) in enumerate(zip(values, strips, strict=True), 1):
+        _draw_values_page(c, town, rows, page=number, total=total, strips=row_strips,
+                          shapes=shapes if number == 1 else None, synthetic_fixture=synthetic_fixture)
     for index, entries in enumerate(sheet_text.source_pages(records, universes(metrics))):
         _draw_sources_page(c, town, entries, page=len(values) + 1 + index, total=total, first=index == 0,
                            has_evidence=has_evidence, synthetic_fixture=synthetic_fixture)
@@ -307,11 +323,12 @@ def render_verified(atlas_payload: dict, review_csv: Path, out_dir: Path,
     per_sheet = pages_per_sheet(len(metrics))
     book_pages = 27 * per_sheet
     summaries = sheet_text.comparisons(per_code)
+    shapes = graphics.boundaries({town["code"] for town in towns})
     combined = PdfWriter()
     for town in towns:
         sheet = pdf_dir / (town["code"] + ".pdf")
         _one_pdf(sheet, town, metrics, per_code[town["code"]], summaries=summaries,
-                 has_evidence=evidence_dir is not None,
+                 shapes=shapes, has_evidence=evidence_dir is not None,
                  synthetic_fixture=atlas_payload.get("synthetic_fixture") is True)
         combined.append(str(sheet))
         if evidence_dir is not None:
