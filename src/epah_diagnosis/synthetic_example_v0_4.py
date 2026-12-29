@@ -64,6 +64,8 @@ def _inputs(directory: Path):
         else:  # H05 carries its fraction of valid residential APE certificates
             values[PARTIAL_INDICATOR].update(numerator=str(index), denominator="100",
                                              universe="valid_residential_ape_certificates")
+        if index == 0:  # one caution of the source, repeated in the CSV and on the sheet
+            values["H46"].update(note="Avvertenza di prova: valore poco stabile.", flag=True)
         towns.append({"code": code, "name": name, "values": values})
     payload = {"status": atlas.STATUS, "publication_allowed": False,
         "scientific_approval": False, "no_composite_score": True,

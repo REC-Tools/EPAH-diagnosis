@@ -71,3 +71,11 @@ def test_sources_omit_placeholder_universe_and_repeated_year():
     entries = dict(text.source_pages(rows, {"a": "Residenti", "b": "Fonte aperta"})[0])
     assert entries["Nome a"] == "Universo: Residenti. Fonte: Censimento 2024"
     assert entries["Nome b"] == "Fonte: Catasto, 2024"
+
+
+def test_only_flagged_cautions_are_printed():
+    assert text.caution_text(row()) == ""
+    assert text.caution_text(row(note="Un solo giorno feriale tipo.", note_flag="")) == ""
+    assert text.caution_text(row(note="Meno di 20 gruppi.", note_flag="true")) == "Attenzione: Meno di 20 gruppi."
+    assert text.caution_text(row(note="totale \u2212 parti", note_flag="true")) == "Attenzione: totale - parti"
+    assert text.caution_text(row(note="", note_flag="true")) == "Attenzione: valore da leggere con cautela."

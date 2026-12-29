@@ -22,13 +22,28 @@ COLUMNS = (
     "municipality_code", "municipality", "indicator_id", "indicator_name",
     "family", "reference_period", "value", "unit", "source",
     "evidence_status", "source_preview_sha256", "numerator", "denominator",
-    "universe", "geography_version", "missing_reason",
+    "universe", "geography_version", "missing_reason", "note", "note_flag",
     "human_review_status", "publication_allowed", "scientific_approval", "evidence_ledger",
 )
 
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def caution(observation: dict | None) -> dict[str, str]:
+    """Note of the source on one atlas value; note_flag is 'true' when the value needs care."""
+    note, flag = (observation or {}).get("note") or "", (observation or {}).get("flag") or False
+    if not isinstance(note, str) or not isinstance(flag, bool):
+        raise ValueError("Invalid caution on an atlas observation")
+    return {"note": note, "note_flag": "true" if flag else ""}
+
+
+def check_caution(row: dict, observation: dict | None) -> None:
+    """The CSV must repeat the caution of the atlas; an older CSV without the columns has none."""
+    if {key: row.get(key) or "" for key in ("note", "note_flag")} != caution(observation):
+        raise ValueError("Avvertenza dell'atlante mancante o diversa nel CSV: "
+                         f"{row['municipality_code']}/{row['indicator_id']}")
 
 
 def _registry(path: Path) -> dict[str, str]:
@@ -169,6 +184,7 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
                 "universe": candidate.get("universe", ""), "geography_version": "",
                 "missing_reason": ("" if observation is not None else
                                    "no_source_record" if is_available else "not_acquired"),
+                **caution(observation),
                 "human_review_status": "not_approved", "publication_allowed": "false",
                 "scientific_approval": "false", "evidence_ledger": "evidence_ledger.json",
             })
