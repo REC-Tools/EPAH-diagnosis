@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                       help="Testo dell'informativa del titolare (.txt o .md); obbligatorio senza --prova")
     model = actions.add_parser("modello", help="Scrive CSV vuoto e codebook in riservato/questionario/")
     check = actions.add_parser("controlla", help="Controlla un CSV esportato dal modulo (sola lettura)")
-    agg = actions.add_parser("aggrega", help="Conteggio unico per Comune, a raccolta chiusa, con le celle piccole nascoste")
+    agg = actions.add_parser("aggrega", help="Conteggio unico su tutta l'area, a raccolta chiusa, con le celle piccole nascoste")
     for sub in (form, model, check, agg):
         sub.add_argument("--dir", type=Path, default=DEFAULT_DIR, help="Cartella dati (predefinita work/dati-reali)")
     for sub in (check, agg):
@@ -73,6 +73,8 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                          help="CSV dentro riservato/; se manca, l'unico CSV in riservato/questionario/")
     agg.add_argument("--prova", action="store_true",
                      help="Solo per risposte inventate: conteggio di prova, che non blocca quello vero")
+    agg.add_argument("--per-comune", action="store_true",
+                     help="Conta ogni Comune da solo invece dell'area: serve solo con molte risposte per Comune")
     check.add_argument("--json", action="store_true", help="Esito in JSON (senza valori delle celle)")
     args = parser.parse_args(argv)
     try:
@@ -103,7 +105,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             else:
                 _say(format_report(result, path.name))
             return 0 if result["status"] == "OK" else 2
-        done = aggregate(path, _resolve(args.dir, root), test=args.prova)
+        done = aggregate(path, _resolve(args.dir, root), test=args.prova, area=not args.per_comune)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"BLOCKED: {exc}\n")
     m = done["manifest"]
