@@ -63,10 +63,9 @@ territorio, non misurano la povertà energetica delle famiglie. Lo stato resta
 - L'avviso "⚠ pochi casi" dipende dalla nota scritta dalla fonte ("meno di …"): una fonte che non la scrive
   non riceve l'avviso.
 
-## Convalide degli enti
+## Autorizzazioni degli enti
 
-Le pagine Segnali e Decisioni mostrano il riquadro "Convalide degli enti", letto dal
-registro pubblico `docs/v0_5_convalide_enti.json`. Nel registro vanno solo le convalide
-che gli enti hanno autorizzato a citare in pubblico: ente, data, oggetto e dove è
-conservata l'evidenza scritta (documentazione interna, mai nella repo). Una convalida
-non cambia lo stato delle uscite, che restano bozze tecniche.
+Le pagine Segnali e Decisioni mostrano il riquadro "Autorizzazioni degli enti", con gli
+enti di cui si attende l'autorizzazione tramite procedimenti ufficiali. È solo un avviso:
+non blocca nessun comando e non cambia lo stato delle uscite, che restano bozze tecniche.
+Percorso: [enti del progetto](v0_6_enti_progetto.md).
