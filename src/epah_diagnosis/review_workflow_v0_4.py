@@ -19,6 +19,7 @@ import tempfile
 
 from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 from epah_diagnosis.editorial_catalog_v0_4 import check_layout
+from epah_diagnosis.valori_citabili_v0_9 import write_table as write_citable_values
 
 ROOT = Path(__file__).resolve().parents[2]
 STATUS = "technical_draft_do_not_publish"
@@ -223,7 +224,7 @@ def run(inputs: ReviewInputs, out_dir: Path, *, root: Path = ROOT,
         if pending and not allow_incomplete:
             raise ValueError("Missing indicator observations; a complete output run was requested")
         names = ("atlas/atlas_manifest.json", "review/manifest.json", "hub/manifest.json",
-                 "qa/pack.json", "qa/hub.json")
+                 "qa/pack.json", "qa/hub.json", write_citable_values(target).name)
         receipt.update(status="technical_review_incomplete" if pending else "technical_review_ready",
                        indicators_available=available, indicators_pending=pending,
                        complete_snapshot=not pending, visual_review_completed=False,
