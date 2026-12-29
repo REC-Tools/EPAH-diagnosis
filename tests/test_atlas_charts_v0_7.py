@@ -30,16 +30,10 @@ def test_drawing_has_every_comune_and_the_colours_of_the_downloads():
     assert set(data["comuni"]) == CODES == set(data["enti"])
     assert all(line.startswith("M") and line.endswith("Z") for line in data["comuni"].values())
     assert data["scala"] == list(brand.SEQUENTIAL)
-    assert len(data["nomi"]) == 5 and data["confini"].startswith("M")
+    assert len(data["nomi"]) == 5
     _, _, width, height = map(float, data["vista"].split())
     for name, x, y in data["nomi"]:
         assert 0 < x < width and 0 < y < height, name
-
-
-def test_chains_keep_every_edge_once():
-    edges = [((0, 0), (1, 0)), ((1, 0), (1, 1)), ((0, 0), (1, 1)), ((5, 5), (6, 6))]
-    drawn = [tuple(sorted(pair)) for chain in charts._chains(edges) for pair in zip(chain, chain[1:])]
-    assert sorted(drawn) == sorted(edges)
 
 
 def test_page_replaces_the_images_and_leaves_the_values_alone():
@@ -48,7 +42,15 @@ def test_page_replaces_the_images_and_leaves_the_values_alone():
     assert "createElement('img')" not in after and 'id="mappa"' in after and 'id="punti"' in after
     assert "a.href='charts/'+item.id+'_'+kind+'.'+f" in after  # PNG and SVG stay available
     assert "innerHTML" not in after and "http://" not in after.replace("http://www.w3.org/2000/svg", "")
-    assert json.loads(_json(after, "disegno"))["confini"] == ""  # no Unioni for other codes
+    assert json.loads(_json(after, "disegno"))["enti"] == {}  # no Unioni for other codes
+
+
+def test_unione_is_written_for_the_chosen_comune_and_never_outlined():
+    # Maintainer decision (2026-12-29): the outlines were misleading over the colours of an indicator.
+    _, page = _page(unioni.for_codes(sorted(CODES)))
+    assert set(json.loads(_json(page, "disegno"))) == {
+        "vista", "comuni", "enti", "nomi", "scala", "snai", "categorie"}
+    assert "disegno.enti[code]" in page and "Confini delle" not in page
 
 
 def test_chart_never_sorts_by_value():

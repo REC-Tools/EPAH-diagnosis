@@ -283,8 +283,7 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
         for suffix in ("png", "svg"):
             shown = render_thematic_map(
                 geometry, metric, series,
-                stage / "charts" / f"{metric.id}_map.{suffix}", suffix, labels,
-                **({"enti": enti} if enti else {}))
+                stage / "charts" / f"{metric.id}_map.{suffix}", suffix, labels)
             label_visibility[metric.id][suffix] = shown
         # Re-render v0.4 distributions for ALL available indicators, without
         # changing the stable v0.3 chart builder or original data bundle.
