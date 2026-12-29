@@ -1061,6 +1061,26 @@
         "La fonte pubblica la quota e il totale delle famiglie, non il numeratore.",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "fibra",
+      "decisione": "approvato",
+      "scelta": "voce copertura_fibra; verso contesto",
+      "voci_approvate": [
+        "copertura_fibra"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Conta celle della mappa, non famiglie né abbonamenti.",
+        "I valori dal 2024 non sono confrontabili con il 2022 e il 2023.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }

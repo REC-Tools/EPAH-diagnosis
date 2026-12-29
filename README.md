@@ -98,6 +98,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti ape-impianti` | Quota di certificati energetici residenziali senza impianto di riscaldamento e con solare (Regione Piemonte): certificati, non tutte le case; `--file` per rifare i conti su dati già scaricati |
 | `epah fonti reddito-lavoro` | Reddito medio da lavoro dipendente per Comune (MEF IRPEF, anno d'imposta 2024); `--file` per uno ZIP già scaricato |
 | `epah fonti famiglie-straniere` | Quota di famiglie composte solo da stranieri (ISTAT, Censimento permanente, 2023): contesto; `--file` per un file già scaricato |
+| `epah fonti fibra` | Copertura della fibra FTTH (ISTAT su dati AGCOM, 2024): aree raggiunte, non famiglie; contesto; `--file` per un file già scaricato |
 | `epah fonti affitto` | **V05-19**, quota di famiglie in affitto 2021 dal pacchetto fonti revisionato (`work/source-review`), solo se la decisione del 24/11/2026 corrisponde ancora ai dati |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).
