@@ -157,6 +157,7 @@ svg a.g path{fill:#6C9DAD}svg a.off path{fill:#1E5163}svg a.on path{fill:#fff}
 #nome{height:58px;margin:0 0 4px;font:700 26px/1.1 Montserrat,sans-serif}
 #nome small{display:block;font:15px/1.5 "Open Sans",sans-serif;color:#DCE8EC}
 .credit{font-size:13px;color:#B9D0D8;margin:8px 0 0;text-align:right}
+svg a:focus{outline:none}/* browsers frame the bounding box of a clicked shape; the keyboard uses the list */
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .band{padding-block:48px}
 h2{font-size:28px;font-weight:700;color:var(--petrol)}
@@ -214,6 +215,10 @@ function filter(){const q=norm(cerca.value),hit=list.filter(l=>!q||norm(l.textCo
   show(q&&hit.length===1?hit[0]:null);
   for(const x of all)x.classList.toggle('off',!codes.has(x.dataset.c));
   esito.textContent=!q?'':hit.length===0?'Nessun Comune con questo nome tra i 27.':hit.length===1?'Premi Invio per aprire '+hit[0].textContent+'.':hit.length+' Comuni trovati.';return hit}
+// Without this a small movement during the click starts dragging the link and nothing opens.
+document.querySelector('svg').addEventListener('mousedown',ev=>ev.preventDefault());
+// Back from another page: the browser restores the page as it was, with the last Comune still chosen.
+addEventListener('pageshow',ev=>{if(ev.persisted){document.activeElement.blur();filter()}});
 cerca.addEventListener('input',filter);
 cerca.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const h=filter();if(cerca.value.trim()&&h.length===1)h[0].click()}});
 }</script></body></html>

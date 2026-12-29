@@ -64,6 +64,13 @@ def test_home_links_only_files_of_the_site_and_calls_no_other_address(tmp_path):
     assert not re.search(r'(?:src|href)="https?:|url\(https?:', page)
 
 
+def test_a_click_on_the_map_leaves_no_frame_and_no_drag(tmp_path):
+    page = (_prepare(tmp_path, _real_run(tmp_path)) / "index.html").read_text(encoding="utf-8")
+    assert "svg a:focus{outline:none}" in page
+    assert "querySelector('svg').addEventListener('mousedown',ev=>ev.preventDefault())" in page
+    assert "addEventListener('pageshow'" in page
+
+
 def test_package_page_keeps_inventory_welcome_and_manifests(tmp_path):
     run = _real_run(tmp_path)
     out = _prepare(tmp_path, run)
