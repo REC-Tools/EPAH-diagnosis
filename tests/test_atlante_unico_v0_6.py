@@ -23,6 +23,7 @@ from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 from epah_diagnosis import decisioni_indicatori_v0_5 as dec
 from epah_diagnosis import fonti_output_v0_5 as out
 from epah_diagnosis import online_previews_v0_5 as online
+from epah_diagnosis import pochi_casi_v0_9
 from epah_diagnosis import synthetic_example_v0_4 as example
 from epah_diagnosis.editorial_catalog_v0_4 import CATALOG
 from epah_diagnosis.fonti_atlante_v0_6 import atlas_series, fingerprint_reminder
@@ -73,7 +74,7 @@ def _categorical(fonti):
         extra[code] = {"degurba_classe": cls}
     out.write_preview(fonti / "urbanizzazione-20261207-100000", prefix="urbanizzazione",
                       table="urbanizzazione_per_comune.csv", source="Eurostat sintetico", year="2024",
-                      items=[{"id": "degurba", "label": "DEGURBA", "note": ""}],
+                      items=[{"id": "degurba", "label": "DEGURBA", "note": "Nota degurba."}],
                       values=values, municipalities=_names(), extra_columns=extra)
     return fonti / "urbanizzazione-20261207-100000" / "urbanizzazione_per_comune.csv"
 
@@ -152,6 +153,27 @@ def test_series_admit_only_approved_coherent_indicators_in_registry_order(tmp_pa
     # No previews at all: every open-source indicator is listed as not acquired.
     none, _, _, all_missing = atlas_series(None, register, _names())
     assert none == [] and [m["id"] for m in all_missing] == atlas_registry.open_ids()
+
+
+def test_an_incomplete_indicator_stays_out_and_says_what_is_missing(tmp_path, monkeypatch):
+    fonti, register = _setup(tmp_path)
+
+    def reason():
+        _, _, _, missing = atlas_series(fonti, register, _names())
+        return next((m["motivo"] for m in missing if m["id"] == "CIT01"), None)
+
+    assert reason() is None
+    counts = pochi_casi_v0_9.OPEN_COUNTS
+    monkeypatch.setattr(pochi_casi_v0_9, "OPEN_COUNTS", {**counts, "CIT01": ("colonna_assente", "gruppi termici", 20)})
+    assert "manca la colonna 'colonna_assente'" in reason()
+    monkeypatch.setattr(pochi_casi_v0_9, "OPEN_COUNTS", {k: v for k, v in counts.items() if k != "CIT01"})
+    assert "OPEN_COUNTS o a NO_CASES" in reason()
+    monkeypatch.undo()
+    manifest = fonti / "impianti-termici-20261207-100000" / "manifest.json"
+    receipt = json.loads(manifest.read_text(encoding="utf-8"))
+    receipt["preview"]["items"][0]["note"] = " "
+    manifest.write_text(json.dumps(receipt), encoding="utf-8")
+    assert "senza avvertenze" in reason()
 
 
 def test_per_municipality_caution_note_and_counts_reach_atlas_and_dashboard(tmp_path, monkeypatch):
