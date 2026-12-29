@@ -48,7 +48,7 @@ def test_every_comune_is_linked_from_the_map_and_from_its_unione(tmp_path):
     assert groups < drawing
     for body in set(unioni.load().values()):
         label = body.removeprefix("Unione Montana ") if body.startswith("Unione") else "Fuori dalle Unioni"
-        assert f"<h3>{label}</h3>" in page
+        assert f"<h2>{label}</h2>" in page
     assert not re.search(r"__[A-Z_]+__", page)
     # Invented values of the fixture: the home never shows or draws a value.
     assert "Indicatore B" not in page  # not available in the run
@@ -58,7 +58,7 @@ def test_every_comune_is_linked_from_the_map_and_from_its_unione(tmp_path):
 def test_home_links_only_files_of_the_site_and_calls_no_other_address(tmp_path):
     out = _prepare(tmp_path, _real_run(tmp_path))
     page = (out / "index.html").read_text(encoding="utf-8")
-    for href in re.findall(r'href="([^"#]+)[^"]*"', page):
+    for href in re.findall(r'<a [^>]*href="([^"#]+)[^"]*"', page):
         assert (out / href).is_file(), href
     assert "sintesi.pdf" not in page  # missing in this run
     assert not re.search(r'(?:src|href)="https?:|url\(https?:', page)

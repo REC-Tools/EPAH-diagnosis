@@ -61,7 +61,7 @@ def _groups(names: dict[str, str], bodies: dict[str, str], group: dict[str, int]
         title = body.removeprefix(_UNION) if body.startswith(_UNION) else "Fuori dalle Unioni"
         links = " ".join(f'<a href="comuni.html#{code}" data-c="{code}">{html.escape(names[code])}</a>'
                          for code in sorted(names, key=names.get) if bodies[code] == body)
-        items.append(f'<li data-g="{number}"><h3>{html.escape(title)}</h3><p>{links}</p></li>')
+        items.append(f'<li data-g="{number}"><h2>{html.escape(title)}</h2><p>{links}</p></li>')
     return "".join(items)
 
 
@@ -137,7 +137,7 @@ html{scroll-padding-top:52px}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px;font-size:15px}
 nav strong{font:700 17px Montserrat,sans-serif;margin-right:auto}
 nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;align-items:center;padding-block:20px 44px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;align-items:start;padding-block:20px 44px}
 h1{font-size:clamp(30px,3.6vw,44px);font-weight:700;text-wrap:balance}
 .lead{margin:12px 0 20px;color:#DCE8EC;max-width:46ch}
 label{display:block;font-weight:600;margin-bottom:6px}
@@ -145,7 +145,7 @@ input{font:inherit;width:100%;height:48px;padding:0 14px;border:0;border-radius:
 #esito{min-height:24px;margin:6px 0 8px;font-size:14px;color:#DCE8EC}
 .enti{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .enti li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;font-size:15px}
-.enti h3{font-size:13px;font-weight:600;color:#B9D0D8;padding-top:5px;line-height:1.3}
+.enti h2{font-size:13px;font-weight:600;color:#B9D0D8;padding-top:5px;line-height:1.3}
 .enti p{margin:0;display:flex;flex-wrap:wrap;gap:0 14px}
 .enti a{padding:2px 0;text-underline-offset:3px;text-decoration-color:#7FA6B3}
 .enti a.on{background:#fff;color:var(--petrol);box-shadow:0 0 0 4px #fff;text-decoration:none}
@@ -172,13 +172,13 @@ main a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px
 .doc h3{font-size:17px;color:var(--petrol)}.doc li{padding:5px 0}.doc small{display:block;font-size:14px;color:#4A5B70}
 footer{background:var(--petrol);color:#DCE8EC;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding-block:24px}
-footer img{height:48px;background:#fff;border-radius:4px;padding:2px 6px}footer p{margin:0;flex:1 1 320px}footer a{color:#fff}
+footer img{width:auto;height:48px;background:#fff;border-radius:4px;padding:2px 6px}footer p{margin:0;flex:1 1 320px}footer a{color:#fff}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:8px 32px}.map{grid-row:2}.pick{display:contents}.intro{grid-row:1}.find{grid-row:3}
 .temi{grid-template-columns:repeat(2,minmax(0,1fr))}.doc{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(max-width:560px){.in{padding:0 16px}nav strong{flex:1 0 100%}nav{gap:0 18px}nav a{padding:10px 0}.temi{grid-template-columns:minmax(0,1fr)}
 .enti li{grid-template-columns:minmax(0,1fr);gap:0}.enti a{padding:9px 0}#nome{font-size:21px;height:50px}.band{padding-block:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{@page{margin:12mm}#epah-bozza{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,footer{background:#fff;color:var(--ink)}.top a,.lead,.credit,.enti h3,footer,footer a{color:var(--ink)}.find label,.find input,nav a,#nome{display:none}svg path{fill:#D1D9F1;stroke:#fff}.map{max-width:420px}.band{padding-block:20px}#indicatori{break-before:page}.docs{break-inside:avoid;background:#fff}.doc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{@page{margin:12mm}#epah-bozza{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,footer{background:#fff;color:var(--ink)}.top a,.lead,.credit,.enti h2,footer,footer a{color:var(--ink)}.find label,.find input,nav a,#nome{display:none}svg path{fill:#D1D9F1;stroke:#fff}.map{max-width:420px}.band{padding-block:20px}#indicatori{break-before:page}.docs{break-inside:avoid;background:#fff}.doc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 <div id="epah-bozza"><div class="in">BOZZA TECNICA: dati non validati scientificamente, non usare per decisioni</div></div>
 <header class="top"><div class="in">
@@ -196,13 +196,13 @@ footer img{height:48px;background:#fff;border-radius:4px;padding:2px 6px}footer 
 <div class="in band" id="indicatori"><h2>Parti da un indicatore</h2><p>Ogni indicatore ha una mappa, un grafico e la tabella dei 27 Comuni, con fonte e anno. Un dato mancante non vale zero.</p><div class="temi">__THEMES__</div></div>
 <div class="docs"><div class="in band" id="documenti"><h2>Documenti e dati</h2><div class="doc">
 __DOCS__</div></div></div></main>
-<footer><div class="in"><img src="data:image/png;base64,__LOGO__" alt="EU Energy Poverty Advisory Hub, Technical Assistance"><p>CERS Fervores, Comunità Energetica Rinnovabile e Solidale. Assistenza tecnica EPAH 26-IT-Unione-TA26, Sinergie in Canavese.</p></div></footer>
+<footer><div class="in"><img width="504" height="108" src="data:image/png;base64,__LOGO__" alt="EU Energy Poverty Advisory Hub, Technical Assistance"><p>CERS Fervores, Comunità Energetica Rinnovabile e Solidale. Assistenza tecnica EPAH 26-IT-Unione-TA26, Sinergie in Canavese.</p></div></footer>
 <script>{
 const all=[...document.querySelectorAll('[data-c]')],nome=document.getElementById('nome'),start=[...nome.childNodes].map(n=>n.cloneNode(true));
 const cerca=document.getElementById('cerca'),esito=document.getElementById('esito');
 const list=all.filter(a=>a.closest('.enti')),label=a=>list.find(x=>x.dataset.c===a.dataset.c);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const group=l=>l.closest('li').querySelector('h3').textContent;
+const group=l=>l.closest('li').querySelector('h2').textContent;
 function show(a){const l=a&&label(a);
   for(const x of all)x.classList.toggle('on',!!a&&x.dataset.c===a.dataset.c);
   const g=l&&l.closest('li').dataset.g;

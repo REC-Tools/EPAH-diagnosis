@@ -152,7 +152,7 @@ def test_bar_is_prepended_to_a_page_without_body(tmp_path):
 ])
 def test_check_requires_exactly_one_bar_on_every_page(tmp_path, content):
     (tmp_path / "atlas").mkdir()
-    (tmp_path / "index.html").write_text('<div id="epah-bozza">BOZZA TECNICA</div>', encoding="utf-8")
+    (tmp_path / "index.html").write_text(site.ROBOTS + '<div id="epah-bozza">BOZZA TECNICA</div>', encoding="utf-8")
     (tmp_path / "atlas" / "pagina.html").write_text(content, encoding="utf-8")
     with pytest.raises(ValueError, match="barra BOZZA TECNICA") as error:
         site._check(tmp_path)
@@ -536,6 +536,28 @@ def test_every_page_has_one_policy_before_any_script(tmp_path):
         text = page.read_text(encoding="utf-8")
         assert text.count('http-equiv="Content-Security-Policy"') == 1, page
         assert "<script" not in text[:text.index("Content-Security-Policy")]
+
+
+def test_every_page_is_hidden_from_search_and_has_icon_and_description(tmp_path):
+    run = _hub(tmp_path)
+    (run / "hub" / "senza_titolo.html").write_text("<p>x</p>")
+    (run / "hub" / "titolo.html").write_text('<html><head><meta charset="utf-8"><title>A "B" &amp; C</title></head><body>x</body></html>')
+    out = site.prepare(run, tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    pages = list(out.rglob("*.html"))
+    assert len(pages) > 3
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        assert len(re.findall(r'<meta name="robots" content="noindex,nofollow"', text)) == 1, page
+        assert text.count('<meta name="description"') == 1 and text.count('<link rel="icon"') == 1, page
+        assert text.index('rel="icon"') < text.index(f'id="{site.BANNER_ID}"'), page
+    assert 'content="A &quot;B&quot; &amp; C. Bozza' in (out / "titolo.html").read_text(encoding="utf-8")
+
+
+def test_a_page_open_to_search_engines_blocks_the_site(tmp_path, monkeypatch):
+    monkeypatch.setattr(site, "ROBOTS", "")
+    with pytest.raises(ValueError, match="motori di ricerca"):
+        site.prepare(_hub(tmp_path), tmp_path / "site", repo_root=tmp_path, fonti_dir=None)
+    assert not (tmp_path / "site").exists()
 
 
 def test_bar_and_policy_follow_the_doctype_in_a_page_without_body(tmp_path):
