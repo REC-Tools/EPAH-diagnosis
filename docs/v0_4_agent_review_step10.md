@@ -1,6 +1,6 @@
 # Step 10 v0.4 — Workflow manuale autorizzato, pianificazione disattivata
 
-> **Storico (dicembre 2026):** il workflow `v04-agent-cycle.yml` con Codex è stato rimosso. La revisione quotidiana ora la fa un'attività pianificata di Claude, in sola lettura, che propone 5 idee al giorno. Questa pagina resta come documentazione storica.
+> **Storico (dicembre 2026):** il workflow `v04-agent-cycle.yml` con Codex è stato rimosso. Dal 29 dicembre 2026 il repository non ha più una revisione automatica giornaliera. Questa pagina resta come documentazione storica.
 
 **Alternativa senza credito API AI:** il [preflight locale e lo studio della
 pianificazione con accesso ChatGPT o Ollama](v0_4_agent_no_api.md) proseguono questo
