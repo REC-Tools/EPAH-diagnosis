@@ -275,6 +275,7 @@ a{color:#115a70;text-decoration-thickness:1.5px;text-underline-offset:3px}
 a:focus-visible{outline:3px solid #bc7035;outline-offset:4px}
 small{display:block;color:#526879;margin-top:4px}
 .warning{border-left:4px solid #bd854b;background:#fff8eb;padding:14px}
+@media print{ul{grid-template-columns:repeat(3,1fr);gap:4px}li{padding:3px 8px}p{margin:6px 0}}
 </style></head><body><header><h1>Le 27 schede comunali</h1>
 <p>Profili A4 di __PAGES_WORD__ pagine · Revisione tecnica __VERSION__</p></header>
 <main><p class="warning"><strong>__DRAFT__.</strong>

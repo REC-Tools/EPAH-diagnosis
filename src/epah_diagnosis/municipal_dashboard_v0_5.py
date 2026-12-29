@@ -250,7 +250,13 @@ svg.strip{overflow:visible;touch-action:pan-y}svg.strip:focus-visible{outline-of
 #tip strong{display:block;font-size:1rem}#tip span{color:var(--muted)}
 table.vals{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:6px}table.vals th,table.vals td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}table.vals td.n{text-align:right;font-variant-numeric:tabular-nums}details{margin-top:6px;font-size:.9rem}summary{cursor:pointer;color:var(--accent)}
 a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}h2{break-after:avoid}.card,.panel{border-color:#999}details{display:none}.dot{fill-opacity:.75}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}h2{break-after:avoid}details{display:none}
+.banner{margin:6px 0;padding:6px 10px}h2{font-size:12pt;margin:10px 0 2px}.panel{padding:8px 12px;margin:8px 0}.legend{margin:4px 0}
+.summary{gap:8px}.summary div{padding:4px 10px}.summary strong{font-size:13pt}
+.cards{display:block}.card{display:grid;grid-template-columns:36% 22% 1fr;column-gap:12px;align-items:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0}
+.card>*{grid-column:1;margin:0}.card h3{font-size:9.5pt}.card .meta,.card .ctx{font-size:7.5pt;line-height:1.3}
+.card>.value,.card>.missing{grid-column:2;grid-row:1/span 4;font-size:11pt;line-height:1.25}
+.card>div,.card>.classes{grid-column:3;grid-row:1/span 4}.card svg.strip{margin:0;max-width:260px}.dot{fill-opacity:.75}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (forced-colors:active){.own{fill:Highlight}.dot{fill:GrayText;fill-opacity:1}.med{stroke:CanvasText}.track{stroke:GrayText}}
 </style></head><body>
 <header><h1 id="page-title">__TITLE__</h1><p>Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese</p></header>
@@ -370,7 +376,7 @@ function strip(item,town){
 function categoryContext(item,town){
   const counts={};for(const t of data.municipalities){const v=t.values[item.id];if(present(v))counts[v.value]=(counts[v.value]||0)+1}
   const keys=Object.keys(counts).sort();if(!keys.length)return null;
-  return el('p','ctx','Distribuzione tra i Comuni: '+keys.map(k=>k+' = '+counts[k]).join(' · '));
+  return el('p','ctx classes','Distribuzione tra i Comuni: '+keys.map(k=>k+' = '+counts[k]).join(' · '));
 }
 function caution(box,v){
   if(v.detail)box.append(el('p','meta','Calcolo: '+v.detail));

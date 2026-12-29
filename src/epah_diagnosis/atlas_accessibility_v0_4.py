@@ -45,7 +45,11 @@ margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .media figure{max-width:100%}
 }
 @media print{.tablewrap{max-height:none;overflow:visible}
-.tablewrap tr{break-inside:avoid}}
+.tablewrap tr{break-inside:avoid}
+.panel,.intro{padding:8px 12px;margin-bottom:8px}.statgrid{display:none}.panel h2{font-size:12pt;margin:4px 0}
+#indicator-name{font-size:14pt;margin:0}#indicator-status{margin:4px 0}.note{margin:4px 0}
+.media{grid-template-columns:1fr 1fr;gap:10px;align-items:start}.media figure{break-inside:avoid}.media figcaption{display:none}.media img{max-height:76mm;object-fit:contain}.tablewrap caption{display:none}
+.tablewrap{border:0}footer{padding:6px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 </style></head><body><a class="skip-link" href="#indicator">Salta ai filtri dell'atlante</a>""")
     html = _one(html, '<main><section class="intro">',
@@ -69,6 +73,7 @@ margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
         '<option value="">Seleziona un Comune</option></select>'
         '<div class="search-actions"><button id="reset-search" type="button">'
         'Mostra tutti i Comuni</button></div></div></div>\n'
+        '<h2 id="indicator-name" class="print-only"></h2>'
         '<p id="indicator-status" role="status" aria-live="polite" aria-atomic="true">',
     )
     html = _one(
@@ -105,7 +110,9 @@ margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
         "function draw(){const item=data.indicators.find(i=>i.id===select.value);",
         "function normaliseSearch(s){return String(s).normalize('NFD')"
         ".replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('it-IT').trim()}"
-        "function draw(){const item=data.indicators.find(i=>i.id===select.value);",
+        "function draw(){const item=data.indicators.find(i=>i.id===select.value);"
+        # On paper the menus are hidden: this heading says which indicator is printed.
+        "$('indicator-name').textContent=item.name;",
     )
     html = _one(
         html,
