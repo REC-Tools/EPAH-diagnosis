@@ -1,0 +1,69 @@
+"""Map and dot chart drawn in the atlas page."""
+from __future__ import annotations
+
+import json
+import re
+
+import pytest
+
+from epah_diagnosis import (atlas_accessibility_v0_4 as accessibility, atlas_charts_v0_7 as charts,
+                            brand_v0_5 as brand, unioni_v0_6 as unioni, visual_atlas_v0_3 as atlas)
+from epah_diagnosis.map_boundaries_v0_6 import ASSET
+from epah_diagnosis.thematic_map_labels_v0_4 import select_map_labels
+from test_municipal_dashboard_v0_5 import _snapshot
+
+GEOGRAPHY = json.loads(ASSET.read_text(encoding="utf-8"))
+CODES = {f["properties"]["municipality_code"] for f in GEOGRAPHY["features"]}
+
+
+def _page(enti=None, payload=None) -> tuple[str, str]:
+    before = accessibility.enhance_atlas_html(atlas._atlas_html(payload or _snapshot(27)))
+    return before, charts.add_charts(before, GEOGRAPHY, select_map_labels(GEOGRAPHY), enti)
+
+
+def _json(page: str, name: str) -> str:
+    return re.search(rf'<script type="application/json" id="{name}">(.*?)</script>', page, re.S)[1]
+
+
+def test_drawing_has_every_comune_and_the_colours_of_the_downloads():
+    data = charts.drawing(GEOGRAPHY, select_map_labels(GEOGRAPHY), unioni.for_codes(sorted(CODES)))
+    assert set(data["comuni"]) == CODES == set(data["enti"])
+    assert all(line.startswith("M") and line.endswith("Z") for line in data["comuni"].values())
+    assert data["scala"] == list(brand.SEQUENTIAL)
+    assert len(data["nomi"]) == 5 and data["confini"].startswith("M")
+    _, _, width, height = map(float, data["vista"].split())
+    for name, x, y in data["nomi"]:
+        assert 0 < x < width and 0 < y < height, name
+
+
+def test_chains_keep_every_edge_once():
+    edges = [((0, 0), (1, 0)), ((1, 0), (1, 1)), ((0, 0), (1, 1)), ((5, 5), (6, 6))]
+    drawn = [tuple(sorted(pair)) for chain in charts._chains(edges) for pair in zip(chain, chain[1:])]
+    assert sorted(drawn) == sorted(edges)
+
+
+def test_page_replaces_the_images_and_leaves_the_values_alone():
+    before, after = _page()
+    assert _json(after, "data") == _json(before, "data")
+    assert "createElement('img')" not in after and 'id="mappa"' in after and 'id="punti"' in after
+    assert "a.href='charts/'+item.id+'_'+kind+'.'+f" in after  # PNG and SVG stay available
+    assert "innerHTML" not in after and "http://" not in after.replace("http://www.w3.org/2000/svg", "")
+    assert json.loads(_json(after, "disegno"))["confini"] == ""  # no Unioni for other codes
+
+
+def test_chart_never_sorts_by_value():
+    script = charts._SCRIPT
+    assert ".sort(" not in script
+    assert "for(const r of data.municipalities){const riga=" in script
+    assert "dato mancante" in script
+
+
+def test_hostile_ente_cannot_close_the_drawing_script():
+    _, after = _page({code: "</script><script>alert(1)</script>" for code in CODES})
+    assert "<script>alert(1)" not in after
+
+
+def test_changed_template_is_refused():
+    before, after = _page()
+    with pytest.raises(ValueError):
+        charts.add_charts(after, GEOGRAPHY, [], None)

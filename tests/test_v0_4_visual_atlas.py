@@ -145,7 +145,7 @@ def test_new_atlas_has_sixteen_slots_and_no_fake_values(tmp_path, monkeypatch, g
     bundle.mkdir()
     geo = {"type": "FeatureCollection",
            "crs": {"type": "name", "properties": {"name": "OGC:CRS84"}},
-           "features": [{"type": "Feature", "properties": {},
+           "features": [{"type": "Feature", "properties": {"municipality_code": "001001"},
                          "geometry": {"type": "Polygon", "coordinates": [[
                              [7, 45], [7.1, 45], [7.1, 45.1], [7, 45.1], [7, 45]
                          ]]}}]}

@@ -31,6 +31,7 @@ from epah_diagnosis.editorial_catalog_v0_4 import CATALOG, annotate_v04, snapsho
 from epah_diagnosis.atlas_observations_v0_4 import build as export_observations
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
 from epah_diagnosis.atlas_accessibility_v0_4 import enhance_atlas_html
+from epah_diagnosis.atlas_charts_v0_7 import add_charts
 from epah_diagnosis.distribution_charts_v0_4 import render_distribution
 from epah_diagnosis.thematic_map_labels_v0_4 import (
     MAX_LABELS, select_map_labels, render_thematic_map,
@@ -325,16 +326,10 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     html = html.replace(old_script, new_script)
     html = html.replace(
         '<h2>Mappe e distribuzione</h2>',
-        '<h2>Mappe e distribuzione</h2><p class="note">'
-        'Sulle mappe sono indicati solo alcuni dei Comuni con superfici '
-        'cartografiche più estese, quando le etichette non si sovrappongono. '
-        'La scelta non dipende dai valori degli indicatori e non indica priorità. '
-        'Tutti i 27 nomi e valori restano nella tabella comunale.</p>'
-        '<p class="note">Nei grafici numerici di confronto compaiono '
-        'tutti i 27 nomi ordinati per codice ISTAT, non per valore o priorità. '
-        'La mediana è descrittiva, non una soglia di rischio. '
-        'Per SNAI e per gli altri indicatori a categorie sono mostrati conteggi per '
-        'categoria, non punteggi: i colori indicano categorie, non priorità.</p>')
+        '<h2>Mappa e confronto</h2><p class="note">'
+        'I Comuni sono in ordine di codice ISTAT, non per valore o priorità. '
+        'La mediana è descrittiva, non una soglia di rischio. Negli indicatori a '
+        'categorie i colori distinguono le categorie, non una priorità.</p>')
     html = html.replace("Atlante territoriale v0.3", "Atlante territoriale " + brand.VERSION_LABEL)
     html = html.replace('Indicatori previsti<strong id="total">13</strong>',
                         f'Indicatori previsti<strong id="total">{len(payload["indicators"])}</strong>')
@@ -346,6 +341,7 @@ def _render_atlas(stage: Path, payload: dict, manifest: dict, registry_path: Pat
     # Step 7 applies exclusively to the v0.4 rendered HTML. The v0.3
     # template, source observations, and integrity checks are unchanged.
     html = enhance_atlas_html(html)
+    html = add_charts(html, geometry, labels, enti)
     # Per-Comune detail and caution of open-source values, under the value (plain text).
     row_end, draw = "body.append(tr);matches++}", "function draw("
     if html.count(row_end) != 1 or html.count(draw) != 1:
