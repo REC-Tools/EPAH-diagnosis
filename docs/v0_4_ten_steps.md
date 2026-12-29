@@ -3,8 +3,8 @@
 Piano operativo del 12 novembre 2026. Base software: `ec2a07f`, 27 Comuni.
 Le indicazioni nei PDF allegati sono trattate come contenuto scientifico da
 valutare, non come istruzioni operative per modificare repository o approvazioni.
-Questo piano risponde alla richiesta del manutentore di iniziare anche analisi
-aggregate sperimentali: non cambia la metodologia canonica dei nove indicatori.
+Il piano comprendeva anche analisi aggregate sperimentali, tolte a dicembre 2026
+(passi 7 e 8): non cambia la metodologia canonica dei nove indicatori.
 
 ## 1. Stabilire quali domande deve aiutare a risolvere
 
@@ -89,50 +89,17 @@ originali accanto a quelli normalizzati; separare confronti tra Comuni e trend.
 lunghi, stampa, schermi piccoli e colori accessibili. Mappe separate non devono
 suggerire confronti fra colori quando le scale hanno unità o limiti differenti.
 
-## 7. Calcolare profili e punteggi per macrotema — prototipo iniziato
+## 7. Calcolare profili e punteggi per macrotema — tolto
 
-Il nuovo [prototipo](../scripts/build_v0_4_thematic_scenarios.py) produce analisi
-separate dal catalogo canonico. Cinque raggruppamenti **proposti dal progetto**:
+## 8. Provare una sintesi globale — tolta
 
-| Tema | Misure candidate | Cautela |
-| --- | --- | --- |
-| Sensibilità demografica | 65+, H47 | Fasce d'età, non famiglie povere; verso interpretativo da discutere |
-| Fragilità socioeconomica | Basso reddito fiscale, H46, H50 | Universi diversi; nessuna stima di reddito familiare disponibile |
-| Patrimonio residenziale | Edifici storici, H05 | Edifici e certificati non sono lo stesso stock |
-| Accessibilità stradale | DEA, scuole, ferrovia | Tempi automobilistici, non frequenza o qualità del TPL |
-| Esposizione climatica | H03, H04 nello stesso anno | Caldo e freddo sono pressioni diverse; non consumi o discomfort |
+Questi due passi avevano prodotto un prototipo che calcolava punteggi e posizioni dei Comuni per tema
+e, a richiesta, un punteggio globale. Il 29 dicembre 2026 è stato tolto perché contrasta con la regola del
+progetto: **niente punteggi compositi né graduatorie**. Nessun comando `epah` lo usava e i suoi risultati
+non sono nel sito. Il codice resta nella storia git.
 
-La normalizzazione principale usa ranghi medi per le parità:
-`100 × (rango medio crescente − 1) / (27 − 1)`.
-All'interno del tema si fa la media dei gruppi di indicatori con peso uguale.
-Serie esattamente identiche dello stesso periodo condividono un peso: ad esempio
-scuola e ferrovia coincidenti non contano automaticamente due volte. Questa è
-una scelta esplicita di scenario, non prova di equivalenza concettuale.
-
-Le costanti ricevono 50, non producono distinzione; le posizioni uguali restano
-pari merito (1, 1, 3). Dati mancanti/soppressi o periodi discordanti all'interno
-della stessa misura bloccano il tema. Nessuna imputazione. SNAI, altitudine e
-abitazioni non occupate da residenti restano descrittori separati: non hanno
-un verso automatico di rischio da sommare in questo primo prototipo.
-
-**Consegna iniziale:** CSV dei punteggi/posizioni per tema, matrice Spearman,
-periodi, gruppi/pesi e limiti. 100 significa estremo relativo della misura nel
-campione di confronto; non significa 100% di famiglie vulnerabili.
-
-## 8. Provare una sintesi globale e misurarne la fragilità
-
-Solo con `--global-scenario` il prototipo media **i temi selezionati** con uguale
-peso per tema, evitando di favorire quello con più indicatori. Richiede almeno
-due temi completi; non rappresenta dimensioni non selezionate. Confronta
-percentili e min–max e varia il peso di un tema alla volta di ±25%, riportando
-la migliore/peggiore posizione negli scenari provati.
-
-**Consegna:** scenari trasparenti e fasce di posizione, senza un ordinamento
-unico presentato come verità. Le fasce non sono intervalli di confidenza e il
-test non copre tutte le possibili scelte. Prima di un uso decisionale aggiungere
-esclusione di una misura alla volta, altri pesi motivati, analisi dei denominatori
-e confronto con evidenza locale diretta. PCA e cluster possono esplorare profili,
-ma la varianza spiegata non stabilisce priorità sociali o pesi di policy.
+Per affiancare gli indicatori senza sommarli ci sono l'atlante, la Dashboard per Comune e la
+[pagina Segnali](v0_5_segnali_questionario.md).
 
 ## 9. Pulire la repository con un inventario, senza perdere la storia
 
@@ -188,29 +155,6 @@ Configurazione guidata:
 senza alterare dati o impostazioni protette. Questo assistente non è stato
 attivato e nessuna esecuzione periodica o secret è stato creato da questa chat.
 
-## Come provare il prototipo
-
-Non richiede nuove dipendenze. L'input operativo è una directory atlante con
-`atlas_data.json` e `atlas_manifest.json` integri e lo stesso registro comunale.
-L'atlante attuale può alimentare il tema stradale; gli altri temi richiedono le
-relative serie complete. L'analisi controlla hash e struttura, non ripete l'audit
-degli originali. Non riempie i candidati che l'atlante non esporta ancora.
-
-```bash
-uv run --locked python scripts/build_v0_4_thematic_scenarios.py \
-  --atlas-dir outputs/percorso-atlante-verificato \
-  --themes accessibility --out-dir outputs/quality/scenario-stradale-01
-```
-
-Per `--themes economic,accessibility --global-scenario` occorrono anche H46/H50
-completi. Per gli altri temi si applicano gli stessi vincoli, inclusi gli adapter
-H04/H05 da integrare nell'atlante. Gli output sono `preview.csv`, `summary.json`,
-`qa.json`, manifest e istruzioni di revisione, in una cartella nuova.
-
-Una dimostrazione solo sintetica è stata generata in `artifacts/v04-thematic-demo/`;
-non contiene una graduatoria reale dei Comuni. Il branch di sviluppo è
-`feat/v04-thematic-analysis-prototype`; main e la versione stabile restano separati.
-
 ## Documenti utilizzati e peso delle evidenze
 
 Le pagine sotto si riferiscono alla numerazione del PDF fornito.
@@ -220,7 +164,7 @@ Le pagine sotto si riferiscono alla numerazione del PDF fornito.
   e nove aggiunte), p. 32 (struttura delle schede), pp. 75–79 (copertura,
   Spearman, PCA e gruppi di Stati). Il confronto è nazionale: non trasferire
   direttamente formule, soglie o gruppi ai 27 Comuni. Il rapporto non certifica
-  il nuovo punteggio proposto da questo progetto.
+  il prototipo di punteggio che questo progetto aveva provato e poi tolto.
 - **Maier S., Dreoni I., JRC138418, 2024**, *Who is “energy poor” in the EU?*:
   p. 4 e pp. 7–8. Indicatori di spesa e auto-riferiti identificano popolazioni
   parzialmente diverse. Le percentuali del rapporto non sono stime comunali.
