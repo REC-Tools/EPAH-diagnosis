@@ -29,12 +29,5 @@
     "fuori_centro",
     "pm10_legna_famiglia"
   ],
-  "non_acquisiti": [
-    {
-      "id": "ondate_freddo",
-      "nome": "Giorni di ondata di freddo all'anno (proiezione)",
-      "comando": "epah fonti ondate-calore-freddo",
-      "motivo": "dato mancante per tutti i Comuni"
-    }
-  ]
+  "non_acquisiti": []
 }

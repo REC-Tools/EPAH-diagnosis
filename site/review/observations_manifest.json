@@ -4,8 +4,8 @@
   "publication_allowed": false,
   "scientific_approval": false,
   "inputs_sha256": {
-    "atlas_data.json": "d82dfd7e4c59bdfea544f9f15ae59d569679f42095866da33befa43be4e01d85",
-    "atlas_manifest.json": "98d1eaaf3d8f09663b987e2b1c4d507a24c8212450d40ad91f6e3be12f148966",
+    "atlas_data.json": "2049080a493a283896de881f3501a1f1af304f86f6c867cce73aec4acae7c0e0",
+    "atlas_manifest.json": "abce88b30358b26a79fe1bf0f67721feaae819ab668f9f26fdf87046b166d52a",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "candidate_preview_integrity_receipts": {
@@ -25,7 +25,7 @@
   },
   "outputs_sha256": {
     "evidence_ledger.html": "584d805063fe725d216a31eee63296e59c5b737adfc51a05901caf3c1575c10f",
-    "evidence_ledger.json": "5136bfcc02314c1a121d03761a765ee657b80fc18471adbd829898ddf63e75a1",
+    "evidence_ledger.json": "d3af629f56fc29ba06c6c6c8ee257b75f1c3f575e702097c9def4c3a7742a2cb",
     "metadata.json": "b0d19ae2542dcb43b9ef874dbaa81b67507fc2e38604967702e8a22cad036d6b",
     "observations.csv": "ed6a874b2274ddf48b0629af59714735c923516aac3dbe58adb10a9654b2b2ef"
   },

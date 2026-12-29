@@ -13,20 +13,15 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d",
-  "convalide": [
-    {
-      "ente": "Unione Montana Valli Orco e Soana",
-      "data": "2026-12-09",
-      "oggetto": [
-        "set di indicatori della diagnosi: 16 indicatori dell'atlante e indicatori da fonti aperte approvati",
-        "protocollo dati e privacy della diagnosi",
-        "metodo dei segnali per scegliere i Comuni del questionario"
-      ],
-      "evidenza": "conferma scritta del 2026-12-10, conservata nella documentazione interna del progetto"
-    }
-  ],
-  "registro_convalide": "docs/v0_5_convalide_enti.json",
+  "registro_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc",
+  "autorizzazioni": {
+    "in_attesa": [
+      "CERS FERVORES",
+      "le altre Unioni Montane (Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra)",
+      "Enercade srl"
+    ],
+    "nota": "Le autorizzazioni saranno date tramite procedimenti ufficiali. Nel frattempo le uscite restano bozze tecniche, senza approvazione scientifica."
+  },
   "indicatori": [
     {
       "indicatore": "frequenza-bus",
@@ -331,6 +326,48 @@
       }
     },
     {
+      "indicatore": "auto-euro4",
+      "descrizione": "auto sotto la classe Euro 4 per Comune (ISTAT su dati ACI, online)",
+      "comando_presente": true,
+      "decisione": null,
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva auto-euro4 --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi auto-euro4 --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi auto-euro4 --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "cers-fervores",
+      "descrizione": "Comuni soci fondatori della comunità energetica CERS Fervores (fervores.it, online)",
+      "comando_presente": true,
+      "decisione": null,
+      "anteprima": {
+        "cartella": "cers-fervores-20261229-123149",
+        "creata_utc": "2026-12-29T11:31:50+00:00",
+        "copertura": "27/27",
+        "tabella": "cers_fervores_per_comune.csv",
+        "tabella_sha256": "0c2ba11dbce53061711b67982807246e1b002b2d6e861d4b13983f4861c20343"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20cers-fervores%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20cers-fervores%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20cers-fervores%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva cers-fervores --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi cers-fervores --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi cers-fervores --da \"Nome Cognome\""
+      }
+    },
+    {
       "indicatore": "consumi-elettrici",
       "descrizione": "consumo elettrico domestico medio provincia di Torino / Italia (ARERA, contesto) (online)",
       "comando_presente": true,
@@ -493,12 +530,14 @@
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-14",
+        "data": "2026-12-29",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
         "origine": "comando",
         "scelta": "",
-        "voci_approvate": [],
+        "voci_approvate": [
+          "ondate_calore"
+        ],
         "atlante": true,
         "limiti_aperti": [
           "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
@@ -519,12 +558,12 @@
       },
       "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20approvato&indicator=ondate-calore-freddo&decision=approvato&atlas=s%C3%AC&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni.",
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20approvato&indicator=ondate-calore-freddo&decision=approvato&atlas=s%C3%AC&items=ondate_calore&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20sospeso&indicator=ondate-calore-freddo&decision=sospeso&atlas=no&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni.",
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ondate-calore-freddo%3A%20respinto&indicator=ondate-calore-freddo&decision=respinto&atlas=no&limits=Scenario%2C%20anno%20e%20definizione%20di%20ondata%20sono%20quelli%20del%20file%20Copernicus%20scaricato%3A%20vanno%20dichiarati%20accanto%20al%20valore.%0AMetodo%20di%20passaggio%20dalla%20griglia%20al%20Comune%20da%20confermare.%0ASono%20proiezioni%20climatiche%2C%20non%20osservazioni."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva ondate-calore-freddo --da \"Nome Cognome\"",
+        "approva": "uv run --locked epah decisioni approva ondate-calore-freddo --da \"Nome Cognome\" --voci ondate_calore",
         "sospendi": "uv run --locked epah decisioni sospendi ondate-calore-freddo --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi ondate-calore-freddo --da \"Nome Cognome\""
       }

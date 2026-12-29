@@ -16,19 +16,14 @@
   "versi_decisi_da": "Tommaso Ferrucci (manutentore)",
   "versi_data": "2026-12-10",
   "ordine_tabelle": "codice ISTAT",
-  "convalide": [
-    {
-      "ente": "Unione Montana Valli Orco e Soana",
-      "data": "2026-12-09",
-      "oggetto": [
-        "set di indicatori della diagnosi: 16 indicatori dell'atlante e indicatori da fonti aperte approvati",
-        "protocollo dati e privacy della diagnosi",
-        "metodo dei segnali per scegliere i Comuni del questionario"
-      ],
-      "evidenza": "conferma scritta del 2026-12-10, conservata nella documentazione interna del progetto"
-    }
-  ],
-  "registro_convalide": "docs/v0_5_convalide_enti.json",
+  "autorizzazioni": {
+    "in_attesa": [
+      "CERS FERVORES",
+      "le altre Unioni Montane (Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra)",
+      "Enercade srl"
+    ],
+    "nota": "Le autorizzazioni saranno date tramite procedimenti ufficiali. Nel frattempo le uscite restano bozze tecniche, senza approvazione scientifica."
+  },
   "usati": [
     {
       "id": "population_65_plus",

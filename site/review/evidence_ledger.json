@@ -3,7 +3,7 @@
   "status": "technical_draft_do_not_publish",
   "scientific_approval": false,
   "publication_allowed": false,
-  "atlas_data_sha256": "d82dfd7e4c59bdfea544f9f15ae59d569679f42095866da33befa43be4e01d85",
+  "atlas_data_sha256": "2049080a493a283896de881f3501a1f1af304f86f6c867cce73aec4acae7c0e0",
   "municipalities": 27,
   "indicator_slots": 35,
   "indicators": [
@@ -4771,7 +4771,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5089,7 +5089,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5407,7 +5407,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -5725,7 +5725,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6028,10 +6028,12 @@
         "decision": {
           "decisione": "approvato",
           "scelta": "",
-          "voci_approvate": [],
+          "voci_approvate": [
+            "ondate_calore"
+          ],
           "atlante": true,
           "ruolo": "manutentore",
-          "data": "2026-12-14",
+          "data": "2026-12-29",
           "origine": "comando",
           "limiti_aperti": [
             "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
@@ -6041,7 +6043,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6353,7 +6355,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6665,7 +6667,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -6977,7 +6979,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7298,7 +7300,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7615,7 +7617,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -7933,7 +7935,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8250,7 +8252,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8570,7 +8572,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -8890,7 +8892,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9205,7 +9207,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9525,7 +9527,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -9845,7 +9847,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -10163,7 +10165,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -10478,7 +10480,7 @@
         },
         "decision_fingerprint": "coincide",
         "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-        "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+        "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
       },
       "locally_verified_candidate_receipt": null,
       "original_artifact": null,
@@ -10834,7 +10836,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "CIT01": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -10859,7 +10861,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "CIT02": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -10884,7 +10886,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "CIT03": {
       "preview_sha256": "497a3294ad89e9ddb6a9e39e42c37ac2fd7065b816697d796ad270fa3e805440",
@@ -10909,7 +10911,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "ondate_calore": {
       "preview_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a",
@@ -10921,10 +10923,12 @@
       "decision": {
         "decisione": "approvato",
         "scelta": "",
-        "voci_approvate": [],
+        "voci_approvate": [
+          "ondate_calore"
+        ],
         "atlante": true,
         "ruolo": "manutentore",
-        "data": "2026-12-14",
+        "data": "2026-12-29",
         "origine": "comando",
         "limiti_aperti": [
           "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
@@ -10934,7 +10938,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "ATA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -10955,7 +10959,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "ADA": {
       "preview_sha256": "52f1c5d9bdb7e00440a6577cd076517d6d80d3d112b75999efba37ef32224534",
@@ -10976,7 +10980,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "degurba": {
       "preview_sha256": "48e8692fd89724f7954c487dd1bc64b297ad18ad54054693f0880b404e8349c0",
@@ -10997,7 +11001,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "H28": {
       "preview_sha256": "5fa78582df276f2c169ba8dff2fb44c86642be9bf29f8d31bd891c35558b72ad",
@@ -11025,7 +11029,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "H12": {
       "preview_sha256": "7c084cacf543fd130f2db2d3651a4930fd28f9a6138926c7afccfbedc0158737",
@@ -11051,7 +11055,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "H27": {
       "preview_sha256": "714b3c757274b3df3e2a04e9a41837fee315bb8a7b6b94342fe90bdf15e85fa3",
@@ -11078,7 +11082,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "H32_1": {
       "preview_sha256": "b99b3eb252572017bad520dc03fb882f14fcec50aeed98a643f121127767a3b0",
@@ -11104,7 +11108,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "reddito_medio": {
       "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
@@ -11133,7 +11137,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "quota_reddito_pensione": {
       "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
@@ -11162,7 +11166,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "quota_80_piu": {
       "preview_sha256": "cac3c6440644268bab3bb0f6234a5df35e80db68024e37d9102dda445abff92c",
@@ -11186,7 +11190,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "quota_affitto": {
       "preview_sha256": "7cfce75beef7a5c6018f2d7becf708c1208ac17e0671d9c2db0dafabcdbfb6d6",
@@ -11215,7 +11219,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "pensione_media": {
       "preview_sha256": "5c8c5dfd27e1531d3324200df24d8e795a75642c27e18b59786d8fe14d3917c6",
@@ -11244,7 +11248,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "fuori_centro": {
       "preview_sha256": "04cc7c5666a2f609b6be5b7ef39dcfc0fe7bf8fbbd5877abb12214457520653f",
@@ -11271,7 +11275,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     },
     "pm10_legna_famiglia": {
       "preview_sha256": "bd550bf7d812e4c77bfbe9dc98237fdfd4f85ca81425e4a3c2a40266fc453ce4",
@@ -11295,7 +11299,7 @@
       },
       "decision_fingerprint": "coincide",
       "decisions_register": "docs/v0_5_decisioni_indicatori.json",
-      "decisions_register_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d"
+      "decisions_register_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc"
     }
   },
   "limitations": [
