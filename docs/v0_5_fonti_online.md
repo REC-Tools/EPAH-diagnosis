@@ -312,6 +312,17 @@ Kg di PM10 all'anno per famiglia residente, dall'inventario regionale delle emis
 Serve prima `epah fonti istat-famiglie`. Sono stime, non misure della qualità dell'aria, e riguardano
 solo la legna. Verso `contesto`: [fonte, formula e limiti](v0_5_fonte_pm10_legna.md).
 
+## Soci fondatori della CERS Fervores (anteprima, fuori dall'atlante)
+
+```powershell
+uv run --locked epah fonti cers-fervores
+```
+
+Legge l'elenco "I soci fondatori" dalla [pagina pubblica della fondazione](https://fervores.it/chi-siamo)
+e indica, per ogni Comune, "Socio fondatore" o "Non tra i fondatori". Un Comune può avere aderito
+successivamente o partecipare tramite la propria Unione Montana: l'elenco non lo dice. Non misura la
+povertà energetica. Se la pagina cambia, il comando si ferma invece di indovinare.
+
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 
 ```powershell
