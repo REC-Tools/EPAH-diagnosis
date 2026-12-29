@@ -138,3 +138,12 @@ def test_embedded_json_rejects_injection_and_allows_accents():
     assert "<script>alert(1)</script>" not in html
     assert "\\u003c/script" in html
     assert _embedded_payload(html)[0] == payload
+
+
+def test_print_shows_the_whole_municipal_table():
+    html = enhance_atlas_html(_atlas_html())
+    # On screen the table scrolls inside 600px: on paper that would cut the last Comuni.
+    assert ".tablewrap{max-height:600px" in html
+    base, _, printed = html.partition("@media print{.tablewrap{")
+    assert printed.startswith("max-height:none;overflow:visible")
+    assert ".tablewrap{max-height:600px" in base  # the print rule comes later, so it wins
