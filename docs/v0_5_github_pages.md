@@ -11,6 +11,12 @@ e "Segnali per il questionario" quando esiste la pagina `atlas/segnali.html`
 ([segnali per scegliere i Comuni del questionario](v0_5_segnali_questionario.md)).
 La preparazione si blocca se una pagina non ha la barra, o ne ha più di una.
 
+Finché il sito è una bozza, ogni pagina chiede ai motori di ricerca di non mostrarla
+(`noindex,nofollow`, scelta del manutentore del 2026-12-29). Chi ha il collegamento la apre
+normalmente. È una richiesta, non una protezione, e non si può scrivere dentro PDF, CSV e JSON.
+Per togliere la richiesta si modificano `ROBOTS` e il suo controllo in `pages_site_v0_5.py` e le quattro
+pagine che la scrivono da sole. `epah sito prepara` aggiunge anche icona e descrizione delle pagine.
+
 ## Pagina iniziale
 La pagina iniziale (`site_home_v0_7.py`) apre le altre pagine da tre punti:
 

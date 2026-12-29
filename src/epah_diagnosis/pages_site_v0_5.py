@@ -4,7 +4,8 @@
 municipalities, sheets, review, PDF) and a fresh "Dashboard per Comune" into
 `site/`. The maintainer decided on 2026-12-03 to publish the technical drafts:
 every page keeps a visible "bozza tecnica" bar, local paths are stripped, and
-nothing from the reserved folder (`riservato/`) can enter the site.
+nothing from the reserved folder (`riservato/`) can enter the site. For the same
+reason every page asks search engines not to list it (maintainer, 2026-12-29).
 The home page is the map of the 27 Comuni (site_home_v0_7); the home of the run
 becomes `documenti.html` and opens with a short bilingual block (English, then
 Italian) for the EPAH reviewers, linking only to the pages that exist in the site.
@@ -23,6 +24,7 @@ import tempfile
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote
 
 from .directory_publication import _rename_with_retry, publish_directory
 from .local_runs_v0_5 import SUCCESS, is_synthetic, read_receipt
@@ -188,6 +190,45 @@ def _add_policy(path: Path) -> None:
     path.write_text(text[:at] + meta + text[at:], encoding="utf-8", newline="\n")
 
 
+ROBOTS = '<meta name="robots" content="noindex,nofollow">'
+# A house with a lit window, in the site colours. Inline: every policy allows `img-src data:`.
+_ICON = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='#083B4C'/>"
+         "<path d='M16 5 27 15h-3v11H8V15H5z' fill='#fff'/><rect x='13' y='16' width='6' height='6' fill='#F9AD32'/></svg>")
+ICON = f'<link rel="icon" href="data:image/svg+xml,{quote(_ICON, safe="/:= ")}">'
+_DESCRIPTIONS = {
+    "index.html": "Mappa e indicatori dei 27 Comuni di Sinergie in Canavese",
+    "atlas/index.html": "Mappa, grafico e tabella di ogni indicatore per i 27 Comuni, con fonte e anno",
+    "comuni.html": "Gli indicatori di un Comune alla volta, con fonte e anno",
+    "atlas/decisioni.html": "Stato delle decisioni tecniche sugli indicatori",
+    "atlas/segnali.html": "Gli indicatori dei 27 Comuni affiancati, senza punteggio né graduatoria",
+    "sheets/index.html": "Una scheda PDF per ciascuno dei 27 Comuni",
+    "documenti.html": "Documenti, dati e registri del pacchetto EPAH Diagnosis",
+}
+
+
+def _add_metadata(path: Path, site: Path) -> None:
+    """Description, icon and the request to search engines not to list the page."""
+    text = path.read_text(encoding="utf-8")
+    title = re.search(r"<title>(.*?)</title>", text, re.IGNORECASE | re.DOTALL)
+    # After the title: before it they could push the charset past the first 1024 bytes.
+    at = title.end() if title else _HEAD_ELEMENTS.match(text).end()
+    about = _DESCRIPTIONS.get(path.relative_to(site).as_posix()) or (
+        html.unescape(title[1]).strip() if title else "EPAH Diagnosis")
+    parts = []
+    if not re.search(r"<meta[^>]+name=[\"']?description", text, re.IGNORECASE):
+        parts.append(f'<meta name="description" content="{html.escape(about)}. '
+                     'Bozza tecnica, dati non validati scientificamente.">')
+    if not _hidden_from_search(text):
+        parts.append(ROBOTS)
+    if not re.search(r"<link[^>]+rel=[\"']?icon", text, re.IGNORECASE):
+        parts.append(ICON)
+    path.write_text(text[:at] + "".join(parts) + text[at:], encoding="utf-8", newline="\n")
+
+
+def _hidden_from_search(text: str) -> bool:
+    return bool(re.search(r"<meta[^>]+name=[\"']?robots[^>]+noindex", text, re.IGNORECASE))
+
+
 WELCOME_ID = "epah-benvenuto"
 # Welcome for the EPAH reviewers (English first, then Italian). Each point
 # lists pages as (page, {"en": (label, text), "it": (label, text)}); a page is
@@ -328,7 +369,8 @@ def _check(site: Path) -> None:
             if LOCAL_PATH.search(path.read_text(encoding="utf-8", errors="replace")):
                 raise ValueError(f"Percorso locale rimasto in {path.relative_to(site)}; sito non preparato")
         if path.is_file() and path.suffix.lower() == ".html":
-            bar = _find_banner(path.read_text(encoding="utf-8", errors="replace"))
+            page = path.read_text(encoding="utf-8", errors="replace")
+            bar = _find_banner(page)
             if bar.count != 1:
                 raise ValueError(
                     f"La pagina {path.relative_to(site).as_posix()} deve avere una sola barra BOZZA TECNICA "
@@ -337,6 +379,8 @@ def _check(site: Path) -> None:
                 raise ValueError(
                     f"La barra BOZZA TECNICA della pagina {path.relative_to(site).as_posix()} "
                     "non contiene l'avviso; sito non preparato")
+            if not _hidden_from_search(page):
+                raise ValueError(f"La pagina {name} non chiede ai motori di ricerca di ignorarla; sito non preparato")
         if path.is_file() and path.suffix.lower() in BINARY_SCAN_SUFFIXES and _binary_has_local_path(path):
             raise ValueError(
                 f"Percorso locale nel file {path.relative_to(site)} (per esempio nei metadati del PDF); "
@@ -414,6 +458,7 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
                 if path.suffix.lower() == ".html":
                     _add_banner(path, stage)
                     _add_policy(path)
+                    _add_metadata(path, stage)
         _add_welcome(package_page, stage)
         _label_run_manifests(stage, package_page)
         (stage / ".nojekyll").write_text("", encoding="utf-8")
