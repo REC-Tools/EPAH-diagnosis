@@ -25,7 +25,11 @@ SCHEMA_VERSION = "0.6-atlas-indicators-1"
 ORIGINS = ("nucleo_v0_4", "fonte_aperta")
 TYPES = ("numeric", "categorical")
 DIRECTIONS = ("higher", "lower", "categoria", "contesto", None)
-REQUIRED = ("id", "nome", "unita", "gruppo", "tipo", "origine", "comando", "verso")
+REQUIRED = ("id", "nome", "unita", "gruppo", "tipo", "origine", "comando", "verso", "natura", "dettaglio")
+# What kind of number it is and the finest level at which the source gives it (v0.9): a report
+# must not compare a projection with a count, nor two Comuni that share the same grid cell.
+NATURES = ("misura", "stima", "proiezione", "norma", "elenco amministrativo")
+DETAILS = ("Comune", "sezione di censimento", "cella di griglia", "punto")
 
 
 def load(path: Path = REGISTRY_PATH) -> list[dict]:
@@ -51,6 +55,9 @@ def load(path: Path = REGISTRY_PATH) -> list[dict]:
             raise ValueError(f"{REGISTRY_LABEL}: {iid} senza nome")
         if item["origine"] not in ORIGINS or item["tipo"] not in TYPES or item["verso"] not in DIRECTIONS:
             raise ValueError(f"{REGISTRY_LABEL}: {iid} ha origine, tipo o verso non ammessi")
+        if item["natura"] not in NATURES or item["dettaglio"] not in DETAILS:
+            raise ValueError(f"{REGISTRY_LABEL}: {iid} ha natura o dettaglio non ammessi "
+                             f"(natura: {', '.join(NATURES)}; dettaglio: {', '.join(DETAILS)})")
         if item["origine"] == "fonte_aperta" and not str(item["comando"] or "").startswith("epah fonti "):
             raise ValueError(f"{REGISTRY_LABEL}: {iid} da fonte aperta senza comando 'epah fonti ...'")
         if item["origine"] == "nucleo_v0_4" and item["comando"] is not None:

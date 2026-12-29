@@ -60,7 +60,7 @@ def _write(tmp_path, items, **extra):
 
 def _item(iid, origine="nucleo_v0_4", comando=None, **kw):
     base = {"id": iid, "nome": iid, "unita": "%", "gruppo": "G", "tipo": "numeric", "origine": origine,
-            "comando": comando, "verso": "higher"}
+            "comando": comando, "verso": "higher", "natura": "misura", "dettaglio": "Comune"}
     return {**base, **kw}
 
 
@@ -71,6 +71,9 @@ def _item(iid, origine="nucleo_v0_4", comando=None, **kw):
     [_item("B", origine="fonte_aperta", comando="epah fonti x"), _item("A")],
     [_item("A", comando="epah fonti x")],
     [{"id": "A"}],
+    [_item("A", natura="osservata")],
+    [_item("A", dettaglio="regione")],
+    [{k: v for k, v in _item("A").items() if k != "natura"}],
 ])
 def test_invalid_registries_are_refused(tmp_path, items):
     with pytest.raises(ValueError):

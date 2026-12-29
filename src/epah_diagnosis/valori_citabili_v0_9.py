@@ -33,7 +33,7 @@ from .sheet_text_v0_6 import CATEGORY, display_source, format_value
 STATUS = "technical_draft_do_not_publish"
 FILE = "valori_citabili.csv"
 HEADER = ("riferimento", "codice_istat", "comune", "indicatore_id", "indicatore", "valore", "unita", "periodo",
-          "fonte", "avvertenza", "citazione", "run", "atlante_sha256", "stato")
+          "natura", "dettaglio", "fonte", "avvertenza", "citazione", "run", "atlante_sha256", "stato")
 REFERENCE = re.compile(r"\[E:\s*(\d{6})\s*-\s*([\w-]+?)\s*\]")
 _NUMBER = r"(?<![\d.,])(?:<\s?)?(?:(?<!\w)[-\u2212])?\d+(?:[.,]\d+)*"
 _YEAR = re.compile(r"(?<![\d.,])(?:19|20)\d{2}(?![\d]|[.,]\d)")
@@ -74,7 +74,8 @@ def citable(observations: list[dict], run: str, atlas_sha256: str) -> dict[str, 
             "riferimento": f"[E:{reference}]", "codice_istat": row["municipality_code"],
             "comune": row["municipality"], "indicatore_id": row["indicator_id"],
             "indicatore": row["indicator_name"], "valore": value, "unita": row["unit"],
-            "periodo": row["reference_period"], "fonte": display_source(row["source"]),
+            "periodo": row["reference_period"],
+            "natura": row.get("data_nature", ""), "dettaglio": row.get("spatial_detail", ""), "fonte": display_source(row["source"]),
             "avvertenza": row["note"] if row["note_flag"] == "true" else "",
             "citazione": f"{row['municipality']}: {value} ({row['reference_period']}) [E:{reference}]",
             "run": run, "atlante_sha256": atlas_sha256, "stato": f"bozza tecnica · {STATUS}",

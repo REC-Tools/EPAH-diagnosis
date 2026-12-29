@@ -142,7 +142,7 @@ def _sheet_pdf_matches(texts: list[str], town: dict, records: list[dict], *,
                 for rows in values]
     expected += [("senza pesi per popolazione.", [part for entry in entries for part in entry],
                   "Definizioni complete:")
-                 for entries in sheet_text.source_pages(records, universes(metrics))]
+                 for entries in sheet_text.source_pages(records, universes(metrics), summaries)]
     for page, (before, body, after) in zip(pages, expected, strict=True):
         if normalise(town["name"]) not in page or town["code"] not in page:
             raise ValueError("Municipal PDF identifier differs from CSV")

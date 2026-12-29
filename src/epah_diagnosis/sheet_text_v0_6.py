@@ -160,13 +160,29 @@ def value_pages(records: list[dict], summaries: dict[str, dict]) -> list[list[tu
     return pages
 
 
-def source_pages(records: list[dict], universes: dict[str, str]) -> list[list[tuple[str, str]]]:
-    """Per page, (name, universe and source) in the same order as the value pages."""
+def nature_text(row: dict, summary: dict | None = None) -> str:
+    """'stima, cella di griglia (9 valori diversi per 27 Comuni)'; '' for older observations."""
+    if not row.get("data_nature"):
+        return ""
+    text = f"{row['data_nature']}, {row['spatial_detail']}"
+    values = (summary or {}).get("values", [])
+    # Comuni in the same cell share one number: their difference cannot be seen in the source.
+    if row["spatial_detail"] == "cella di griglia" and values:
+        text += f" ({len(set(values))} valori diversi per {len(values)} Comuni)"
+    return text
+
+
+def source_pages(records: list[dict], universes: dict[str, str],
+                 summaries: dict[str, dict] | None = None) -> list[list[tuple[str, str]]]:
+    """Per page, (name, universe, nature and source) in the same order as the value pages."""
     entries = []
     for _, row in ordered(records):
         universe = universes.get(row["indicator_id"], "")
         # "Fonte aperta" is the editorial placeholder for an undeclared universe.
         parts = [f"Universo: {universe}."] if universe and universe != "Fonte aperta" else []
+        nature = nature_text(row, (summaries or {}).get(row["indicator_id"]))
+        if nature:
+            parts.append(f"Dato: {nature}.")
         source = display_source(row["source"])
         period = row["reference_period"] or "periodo non acquisito"
         parts.append(f"Fonte: {source}" + ("" if period in source else f", {period}"))

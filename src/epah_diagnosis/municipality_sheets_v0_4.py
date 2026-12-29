@@ -116,9 +116,10 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
                 or row["publication_allowed"] != "false"):
             raise ValueError("Review CSV contains an unknown, duplicate or approved observation")
         metric = metrics[ids.index(mid)]
-        if any(row[key] != metric.get(source_key, "") for key, source_key in (
+        if any(row.get(key, "") != metric.get(source_key, "") for key, source_key in (
             ("indicator_name", "name"), ("family", "family"),
             ("unit", "unit"), ("source", "source"),
+            ("data_nature", "data_nature"), ("spatial_detail", "spatial_detail"),
         )):
             raise ValueError(f"Review and atlas indicator metadata differ for {mid}")
         original = towns_by_code[code]["values"].get(mid)
@@ -262,7 +263,7 @@ def _one_pdf(path: Path, town: dict, metrics: list[dict], records: list[dict], *
     for number, (rows, row_strips) in enumerate(zip(values, strips, strict=True), 1):
         _draw_values_page(c, town, rows, page=number, total=total, strips=row_strips,
                           shapes=shapes if number == 1 else None, synthetic_fixture=synthetic_fixture)
-    for index, entries in enumerate(sheet_text.source_pages(records, universes(metrics))):
+    for index, entries in enumerate(sheet_text.source_pages(records, universes(metrics), summaries)):
         _draw_sources_page(c, town, entries, page=len(values) + 1 + index, total=total, first=index == 0,
                            has_evidence=has_evidence, synthetic_fixture=synthetic_fixture)
     c.save()
