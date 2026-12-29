@@ -6,11 +6,11 @@ The rate says nothing about pay, hours or contracts: this is a descriptor of the
 local economy, not a measure of energy poverty.
 
 Source: ISTAT, municipal table of the composite fragility index
-(DF_COMP_FRA_IND_MUNICIPAL_01). Only the elementary indicator EMPL_RATE_20_64 is
-read: employed residents aged 20-64 / residents aged 20-64 x 100. The composite
-index in the same table is never used. The table has the rate only, without the
-two counts, so small Comuni cannot be flagged one by one. Candidate preview only:
-no ranking, no score, no atlas entry until the maintainer records a decision.
+(DF_COMP_FRA_IND_MUNICIPAL_01). Only the elementary indicator EMPL_RATE_20_64 is read:
+employed residents aged 20-64 / residents aged 20-64 x 100. The composite index in the
+same table is never used. The table has the rate only, without the two counts, so small
+Comuni cannot be flagged one by one. In the atlas (reading direction "lower") by
+maintainer decision of 2026-12-29: no ranking, no score.
 """
 from __future__ import annotations
 

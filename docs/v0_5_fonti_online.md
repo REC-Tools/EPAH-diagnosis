@@ -323,7 +323,7 @@ e indica, per ogni Comune, "Socio fondatore" o "Non tra i fondatori". Un Comune 
 successivamente o partecipare tramite la propria Unione Montana: l'elenco non lo dice. Non misura la
 povertà energetica. Se la pagina cambia, il comando si ferma invece di indovinare.
 
-## Auto sotto la classe Euro 4 (anteprima, fuori dall'atlante)
+## Auto sotto la classe Euro 4 (nell'atlante dal 29/12/2026)
 
 ```powershell
 uv run --locked epah fonti auto-euro4
@@ -337,12 +337,12 @@ che usa i dati ACI. Il comando legge l'anno più recente della tavola (2023 al 2
 
 - **Natura del dato:** misura da registro amministrativo. **Dettaglio:** Comune.
 - **Numeratore e denominatore:** non pubblicati nella tavola. Nei Comuni piccoli poche auto possono spostare molto la quota.
-- **Verso proposto, da decidere:** `higher`. Un'auto vecchia non indica da sola una difficoltà economica e il dato non misura la povertà energetica.
+- **Verso di lettura (deciso il 29/12/2026):** `higher`. Un'auto vecchia non indica da sola una difficoltà economica e il dato non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
 Un valore non disponibile resta dato mancante, mai zero. Se la tavola cambia, il comando si ferma.
 
-## Famiglie con un solo genitore (anteprima, fuori dall'atlante)
+## Famiglie con un solo genitore (nell'atlante dal 29/12/2026)
 
 ```powershell
 uv run --locked epah fonti monogenitori
@@ -356,11 +356,11 @@ Il comando fa una sola richiesta, che può durare un minuto.
 - **Natura del dato:** misura censuaria. **Dettaglio:** Comune.
 - **Numeratore e denominatore:** conteggi pubblicati, riportati nella tabella. Sotto 100 famiglie il valore è segnalato.
 - **Categorie assenti:** ISTAT non pubblica le righe a zero. Valgono zero solo se le altre sommano esattamente al totale delle famiglie con un nucleo; altrimenti il Comune è dato mancante.
-- **Verso proposto, da decidere:** `higher`.
+- **Verso di lettura (deciso il 29/12/2026):** `higher`.
 - **Limiti:** i figli possono essere adulti; il reddito non è noto; i genitori soli che vivono in famiglie con più nuclei non sono contati. Si sovrappone in parte ad altri descrittori delle famiglie e non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
-## Abitazioni in edifici con un solo alloggio (anteprima, fuori dall'atlante)
+## Abitazioni in edifici con un solo alloggio (nell'atlante dal 29/12/2026)
 
 ```powershell
 uv run --locked epah fonti case-singole
@@ -375,11 +375,11 @@ calore di un appartamento.
 - **Natura del dato:** stima, con conteggi decimali. **Dettaglio:** Comune.
 - **Numeratore e denominatore:** riportati nella tabella. Il denominatore comprende le poche abitazioni in edifici non residenziali. Sotto 100 abitazioni il valore è segnalato.
 - **Categorie assenti:** valgono zero solo se le altre sommano al totale; altrimenti il Comune è dato mancante.
-- **Verso proposto, da decidere:** `higher`.
+- **Verso di lettura (deciso il 29/12/2026):** `higher`.
 - **Limiti:** la fonte non dice se la casa è isolata, ristrutturata, grande o attaccata ad altre. Le abitazioni non occupate da residenti sono escluse. Non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
-## Occupati tra 20 e 64 anni (anteprima, fuori dall'atlante)
+## Occupati tra 20 e 64 anni (nell'atlante dal 29/12/2026)
 
 ```bash
 uv run --locked epah fonti occupati
@@ -393,11 +393,11 @@ lavorano meno adulti, meno famiglie possono contare su uno stipendio.
 - **Natura del dato:** elaborazione ISTAT sul Censimento permanente. **Dettaglio:** Comune.
 - **Numeratore e denominatore:** la tavola non li pubblica. Nei Comuni più piccoli bastano poche persone per cambiare molto la quota, e il comando non può segnalare quali.
 - **Indice di fragilità:** la stessa tavola contiene l'indice composito ISTAT. Il comando non lo usa.
-- **Verso proposto, da decidere:** `lower`. Si sovrappone in parte a H46 (disoccupati sulle forze di lavoro), che però non conta chi non cerca lavoro.
+- **Verso di lettura (deciso il 29/12/2026):** `lower`. Si sovrappone in parte a H46 (disoccupati sulle forze di lavoro), che però non conta chi non cerca lavoro.
 - **Limiti:** la fonte non dice quanto si guadagna, quante ore si lavora o con quale contratto. Non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
-## Stress da caldo e da freddo, UTCI (anteprima, fuori dall'atlante)
+## Stress da caldo e da freddo, UTCI (nell'atlante dal 29/12/2026)
 
 ```bash
 uv run --locked epah fonti stress-termico --file annuale.nc
@@ -416,10 +416,10 @@ dataset [derived-utci-historical](https://cds.climate.copernicus.eu/datasets/der
 - **Valore del Comune:** media dei giorni delle celle, pesata sulla superficie del Comune in ogni cella.
 - **Pochi valori diversi:** celle vicine possono ripetere lo stesso numero. Nel 2025 le celle dei 27 Comuni hanno solo tre valori: due Comuni confinanti possono differire solo perché cadono in celle diverse. Il manifest riporta quanti sono.
 - **Dato mancante:** se il Comune esce dalla griglia, o se in una sua cella le classi non sommano ai giorni dell'anno.
-- **Verso proposto, da decidere:** `contesto` per entrambe le voci.
+- **Verso di lettura (deciso il 29/12/2026):** `contesto` per entrambe le voci.
 - **Limiti:** la quota non si vede. Descrive il clima esterno, non il comfort in casa, e non misura la povertà energetica. Le ondate di calore dell'atlante sono invece [proiezioni](v0_5_fonte_ondate_calore_freddo.md): non vanno confrontate.
 
-## Chi lavora fuori Comune (anteprima, fuori dall'atlante)
+## Chi lavora fuori Comune (nell'atlante dal 29/12/2026)
 
 ```bash
 uv run --locked epah fonti pendolari
@@ -433,7 +433,7 @@ Chi lavora altrove dipende ogni giorno dall'auto o dai mezzi pubblici.
 - **Natura del dato:** conteggio del Censimento permanente. **Dettaglio:** Comune.
 - **Numeratore e denominatore:** riportati nella tabella. Sotto 100 persone il valore è segnalato.
 - **Dato mancante:** se fuori Comune e dentro Comune non sommano al totale. ISTAT contrassegna alcuni zeri come errati (stato `JTEST`): il comando non li legge.
-- **Verso proposto, da decidere:** `contesto`.
+- **Verso di lettura (deciso il 29/12/2026):** `contesto`.
 - **Limiti:** il 2019 precede la pandemia. La fonte non dice con quale mezzo si viaggia, quanto lontano o a quale costo. Chi non lavora o lavora da casa non è contato. Non misura la povertà energetica o dei trasporti.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 

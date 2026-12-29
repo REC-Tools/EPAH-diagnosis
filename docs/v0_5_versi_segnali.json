@@ -27,6 +27,13 @@
     "quota_affitto": {"verso": "higher", "nota": "famiglie in affitto 2021: chi è in affitto difficilmente può riqualificare la casa (decisione 2026-12-14)"},
     "pensione_media": {"verso": "lower", "nota": "reddito medio da pensione: valori bassi = lato meno favorevole (decisione 2026-12-22)"},
     "fuori_centro": {"verso": "contesto", "nota": "residenti in nuclei e case sparse: dice come è dispersa la popolazione, utile per raggiungere le famiglie (decisione 2026-12-22)"},
-    "pm10_legna_famiglia": {"verso": "contesto", "nota": "PM10 da riscaldamento a legna per famiglia: emissioni stimate, usare legna non è di per sé un disagio (decisione 2026-12-29)"}
+    "pm10_legna_famiglia": {"verso": "contesto", "nota": "PM10 da riscaldamento a legna per famiglia: emissioni stimate, usare legna non è di per sé un disagio (decisione 2026-12-29)"},
+    "auto_sotto_euro4": {"verso": "higher", "nota": "auto sotto la classe Euro 4: un parco auto vecchio può indicare difficoltà a sostituire l'auto (decisione 2026-12-29)"},
+    "famiglie_monogenitore": {"verso": "higher", "nota": "famiglie con un solo genitore: spesso un solo reddito per le spese di casa (decisione 2026-12-29)"},
+    "abitazioni_edificio_singolo": {"verso": "higher", "nota": "abitazioni che sono l'unico alloggio dell'edificio: in genere disperdono più calore di un appartamento (decisione 2026-12-29)"},
+    "occupati_20_64": {"verso": "lower", "nota": "occupati tra 20 e 64 anni: valori bassi = lato meno favorevole (decisione 2026-12-29)"},
+    "stress_caldo": {"verso": "contesto", "nota": "giorni di stress da caldo UTCI: celle larghe, non adatte a confrontare Comuni vicini (decisione 2026-12-29)"},
+    "stress_freddo": {"verso": "contesto", "nota": "giorni di stress da freddo UTCI: celle larghe, non adatte a confrontare Comuni vicini (decisione 2026-12-29)"},
+    "lavoro_fuori_comune": {"verso": "contesto", "nota": "chi lavora fuori Comune fra i pendolari per lavoro: dice quanto ci si sposta, non con quale mezzo o a quale costo (decisione 2026-12-29)"}
   }
 }

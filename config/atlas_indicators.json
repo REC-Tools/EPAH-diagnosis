@@ -359,6 +359,76 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti pm10-legna",
       "verso": "contesto"
+    },
+    {
+      "id": "auto_sotto_euro4",
+      "nome": "Auto sotto la classe Euro 4",
+      "unita": "% delle auto circolanti",
+      "gruppo": "Servizi",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti auto-euro4",
+      "verso": "higher"
+    },
+    {
+      "id": "famiglie_monogenitore",
+      "nome": "Famiglie con un solo genitore (2021)",
+      "unita": "% delle famiglie (2021)",
+      "gruppo": "Demografia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti monogenitori",
+      "verso": "higher"
+    },
+    {
+      "id": "abitazioni_edificio_singolo",
+      "nome": "Abitazioni in edifici con un solo alloggio (2021)",
+      "unita": "% delle abitazioni occupate (2021)",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti case-singole",
+      "verso": "higher"
+    },
+    {
+      "id": "occupati_20_64",
+      "nome": "Occupati tra 20 e 64 anni",
+      "unita": "% dei residenti tra 20 e 64 anni",
+      "gruppo": "Economia",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti occupati",
+      "verso": "lower"
+    },
+    {
+      "id": "stress_caldo",
+      "nome": "Giorni di stress da caldo (UTCI oltre 26 °C)",
+      "unita": "giorni all'anno",
+      "gruppo": "Clima",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti stress-termico",
+      "verso": "contesto"
+    },
+    {
+      "id": "stress_freddo",
+      "nome": "Giorni di stress da freddo (UTCI sotto 9 °C)",
+      "unita": "giorni all'anno",
+      "gruppo": "Clima",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti stress-termico",
+      "verso": "contesto"
+    },
+    {
+      "id": "lavoro_fuori_comune",
+      "nome": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
+      "unita": "% di chi si sposta ogni giorno per lavoro (2019)",
+      "gruppo": "Territorio",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti pendolari",
+      "verso": "contesto"
     }
   ]
 }

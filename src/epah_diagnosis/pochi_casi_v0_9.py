@@ -40,6 +40,9 @@ OPEN_COUNTS = {
     "quota_affitto": ("famiglie_totali", "famiglie", THRESHOLD),
     "fuori_centro": ("residenti_totali", "residenti", THRESHOLD),
     "pm10_legna_famiglia": ("famiglie_totali", "famiglie", THRESHOLD),
+    "famiglie_monogenitore": ("famiglie_totali", "famiglie", THRESHOLD),
+    "abitazioni_edificio_singolo": ("abitazioni_occupate", "abitazioni", THRESHOLD),
+    "lavoro_fuori_comune": ("pendolari_lavoro", "persone", THRESHOLD),
 }
 # Core v0.4 indicators: what the cases are (the counts come from `core_counts`, the
 # candidate previews or the denominator that the atlas already carries).
@@ -53,7 +56,7 @@ CORE_UNITS = {
     "H05": "certificati APE validi",
     "ADD-HOUSING-01": "abitazioni",
 }
-# Not a share or a mean of counted cases: the rule has nothing to count.
+# Not a share or a mean of counted cases, or the source hides the counts: nothing to count.
 NO_CASES = {
     "heating_degree_days": "valore normativo del Comune",
     "mean_altitude": "misura del territorio",
@@ -69,6 +72,10 @@ NO_CASES = {
     "degurba": "classe del Comune",
     "H28": "corse di un giorno tipo",
     "H12": "presenza del servizio",
+    "auto_sotto_euro4": "quota senza conteggi nella fonte",
+    "occupati_20_64": "tasso senza conteggi nella fonte",
+    "stress_caldo": "stima climatica",
+    "stress_freddo": "stima climatica",
 }
 _CANDIDATES = {
     "H46": ("unemployment_15_plus_preview.csv", "labour_force_15_plus"),
