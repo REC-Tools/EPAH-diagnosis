@@ -1,4 +1,4 @@
-EPAH v0.5.0 | OUTPUT INTEGRATI | BOZZA TECNICA · dati non validati, non usare per decisioni
+EPAH v0.6.0 | OUTPUT INTEGRATI | BOZZA TECNICA · dati non validati, non usare per decisioni
 Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese
 Aprire index.html; atlante in atlas/, rapporto e dati in review/.
 Le 27 schede A4 (5 pagine per Comune) sono in sheets/.

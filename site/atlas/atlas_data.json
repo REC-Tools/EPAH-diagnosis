@@ -728,7 +728,7 @@
       "unit": "% delle famiglie",
       "family": "Demografia",
       "description": "Indicatore da fonte aperta (epah fonti istat-famiglie), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: solo famiglie di una persona, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Non indica l'età: non sono necessariamente anziani soli.",
-      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261222-153259",
+      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261229-110538",
       "available": true,
       "count": 27,
       "years": [
@@ -910,6 +910,33 @@
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
       }
+    },
+    {
+      "id": "pm10_legna_famiglia",
+      "name": "PM10 da riscaldamento a legna, per famiglia",
+      "unit": "kg di PM10 all'anno per famiglia",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti pm10-legna), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Emissioni stimate da un inventario, non misure della qualità dell'aria. Solo legna, non tutto il riscaldamento. Dove ci sono molte seconde case il valore per famiglia residente può risultare più alto. Usare legna non è di per sé povertà energetica.",
+      "source": "Regione Piemonte e Arpa Piemonte, inventario delle emissioni IREA; famiglie ISTAT · epah fonti pm10-legna · anteprima pm10-legna-20261229-110651",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2019"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti pm10-legna",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti pm10-legna)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "PM10 da riscaldamento a legna, per famiglia (kg di PM10 all'anno per famiglia); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti pm10-legna'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
     }
   ],
   "municipalities": [
@@ -1081,6 +1108,11 @@
           "value": 17.5,
           "year": "2021",
           "detail": "42 su 240 residenti: 32 in nuclei, 10 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 23.83,
+          "year": "2019",
+          "detail": "3,4 t nel 2019 su 142 famiglie (2020)"
         }
       }
     },
@@ -1253,6 +1285,11 @@
           "value": 60.30927835051546,
           "year": "2021",
           "detail": "351 su 582 residenti: 262 in nuclei, 89 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 13.88,
+          "year": "2019",
+          "detail": "4,1 t nel 2019 su 297 famiglie (2020)"
         }
       }
     },
@@ -1425,6 +1462,11 @@
           "value": 56.993006993006986,
           "year": "2021",
           "detail": "163 su 286 residenti: 99 in nuclei, 64 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 26.09,
+          "year": "2019",
+          "detail": "3,8 t nel 2019 su 144 famiglie (2020)"
         }
       }
     },
@@ -1598,6 +1640,11 @@
           "value": 16.503352243424445,
           "year": "2021",
           "detail": "1600 su 9695 residenti: 789 in nuclei, 801 in case sparse, 10 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 7.8,
+          "year": "2019",
+          "detail": "34,4 t nel 2019 su 4406 famiglie (2020)"
         }
       }
     },
@@ -1772,6 +1819,11 @@
           "value": 54.3640897755611,
           "year": "2021",
           "detail": "218 su 401 residenti: 52 in nuclei, 166 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 19.61,
+          "year": "2019",
+          "detail": "4,9 t nel 2019 su 248 famiglie (2020)"
         }
       }
     },
@@ -1945,6 +1997,11 @@
           "value": 25.157232704402517,
           "year": "2021",
           "detail": "40 su 159 residenti: 15 in nuclei, 25 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 30.63,
+          "year": "2019",
+          "detail": "3,3 t nel 2019 su 107 famiglie (2020)"
         }
       }
     },
@@ -2117,6 +2174,11 @@
           "value": 58.87445887445888,
           "year": "2021",
           "detail": "136 su 231 residenti: 83 in nuclei, 53 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 20.06,
+          "year": "2019",
+          "detail": "2,2 t nel 2019 su 111 famiglie (2020)"
         }
       }
     },
@@ -2289,6 +2351,11 @@
           "value": 52.916666666666664,
           "year": "2021",
           "detail": "127 su 240 residenti: 50 in nuclei, 77 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 16.95,
+          "year": "2019",
+          "detail": "2,1 t nel 2019 su 121 famiglie (2020)"
         }
       }
     },
@@ -2465,6 +2532,11 @@
           "value": 19.230769230769234,
           "year": "2021",
           "detail": "60 su 312 residenti: 7 in nuclei, 53 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 19.04,
+          "year": "2019",
+          "detail": "3,0 t nel 2019 su 155 famiglie (2020)"
         }
       }
     },
@@ -2636,6 +2708,11 @@
           "value": 9.042609712039102,
           "year": "2021",
           "detail": "851 su 9411 residenti: 509 in nuclei, 342 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 5.65,
+          "year": "2019",
+          "detail": "25,2 t nel 2019 su 4460 famiglie (2020)"
         }
       }
     },
@@ -2809,6 +2886,11 @@
           "value": 4.736842105263158,
           "year": "2021",
           "detail": "153 su 3230 residenti: 99 in nuclei, 54 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 8.14,
+          "year": "2019",
+          "detail": "12,1 t nel 2019 su 1481 famiglie (2020)"
         }
       }
     },
@@ -2981,6 +3063,11 @@
           "value": 35.483870967741936,
           "year": "2021",
           "detail": "99 su 279 residenti: 60 in nuclei, 39 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 32.84,
+          "year": "2019",
+          "detail": "4,8 t nel 2019 su 146 famiglie (2020)"
         }
       }
     },
@@ -3170,6 +3257,13 @@
           "detail": "33 su 42 residenti: 25 in nuclei, 8 in case sparse, 0 in località produttive",
           "note": "meno di 100 residenti: la quota cambia molto con poche persone",
           "flag": true
+        },
+        "pm10_legna_famiglia": {
+          "value": 55.9,
+          "year": "2019",
+          "detail": "1,5 t nel 2019 su 27 famiglie (2020)",
+          "note": "Meno di 100 famiglie: valore poco stabile.",
+          "flag": true
         }
       }
     },
@@ -3329,6 +3423,11 @@
           "value": 6.320541760722348,
           "year": "2021",
           "detail": "28 su 443 residenti: 13 in nuclei, 15 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 12.83,
+          "year": "2019",
+          "detail": "2,9 t nel 2019 su 224 famiglie (2020)"
         }
       }
     },
@@ -3488,6 +3587,11 @@
           "value": 22.92755787901419,
           "year": "2021",
           "detail": "307 su 1339 residenti: 230 in nuclei, 77 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 16.83,
+          "year": "2019",
+          "detail": "12,5 t nel 2019 su 740 famiglie (2020)"
         }
       }
     },
@@ -3669,6 +3773,13 @@
           "value": 47.66355140186916,
           "year": "2021",
           "detail": "51 su 107 residenti: 32 in nuclei, 19 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 37.37,
+          "year": "2019",
+          "detail": "2,9 t nel 2019 su 77 famiglie (2020)",
+          "note": "Meno di 100 famiglie: valore poco stabile.",
+          "flag": true
         }
       }
     },
@@ -3840,6 +3951,11 @@
           "value": 30.851063829787233,
           "year": "2021",
           "detail": "232 su 752 residenti: 166 in nuclei, 66 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 12.51,
+          "year": "2019",
+          "detail": "4,1 t nel 2019 su 329 famiglie (2020)"
         }
       }
     },
@@ -3996,6 +4112,11 @@
           "value": 10.528020732102366,
           "year": "2021",
           "detail": "325 su 3087 residenti: 199 in nuclei, 126 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 7.94,
+          "year": "2019",
+          "detail": "12,1 t nel 2019 su 1518 famiglie (2020)"
         }
       }
     },
@@ -4167,6 +4288,11 @@
           "value": 64.18732782369146,
           "year": "2021",
           "detail": "466 su 726 residenti: 245 in nuclei, 221 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 18.88,
+          "year": "2019",
+          "detail": "6,6 t nel 2019 su 351 famiglie (2020)"
         }
       }
     },
@@ -4339,6 +4465,11 @@
           "value": 48.90829694323144,
           "year": "2021",
           "detail": "224 su 458 residenti: 127 in nuclei, 97 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 21.42,
+          "year": "2019",
+          "detail": "4,9 t nel 2019 su 231 famiglie (2020)"
         }
       }
     },
@@ -4522,6 +4653,13 @@
           "detail": "17 su 49 residenti: 15 in nuclei, 2 in case sparse, 0 in località produttive",
           "note": "meno di 100 residenti: la quota cambia molto con poche persone",
           "flag": true
+        },
+        "pm10_legna_famiglia": {
+          "value": 51.56,
+          "year": "2019",
+          "detail": "2,2 t nel 2019 su 42 famiglie (2020)",
+          "note": "Meno di 100 famiglie: valore poco stabile.",
+          "flag": true
         }
       }
     },
@@ -4695,6 +4833,11 @@
           "value": 16.626602564102562,
           "year": "2021",
           "detail": "415 su 2496 residenti: 135 in nuclei, 250 in case sparse, 30 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 9.39,
+          "year": "2019",
+          "detail": "10,6 t nel 2019 su 1128 famiglie (2020)"
         }
       }
     },
@@ -4867,6 +5010,11 @@
           "value": 51.19453924914675,
           "year": "2021",
           "detail": "150 su 293 residenti: 135 in nuclei, 15 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 41.03,
+          "year": "2019",
+          "detail": "7,4 t nel 2019 su 180 famiglie (2020)"
         }
       }
     },
@@ -5040,6 +5188,11 @@
           "value": 64.24581005586593,
           "year": "2021",
           "detail": "230 su 358 residenti: 187 in nuclei, 43 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 15.53,
+          "year": "2019",
+          "detail": "2,6 t nel 2019 su 167 famiglie (2020)"
         }
       }
     },
@@ -5211,6 +5364,11 @@
           "value": 23.49137931034483,
           "year": "2021",
           "detail": "218 su 928 residenti: 185 in nuclei, 33 in case sparse, 0 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 14.81,
+          "year": "2019",
+          "detail": "6,9 t nel 2019 su 463 famiglie (2020)"
         }
       }
     },
@@ -5382,6 +5540,11 @@
           "value": 18.15736381977135,
           "year": "2021",
           "detail": "540 su 2974 residenti: 347 in nuclei, 159 in case sparse, 34 in località produttive"
+        },
+        "pm10_legna_famiglia": {
+          "value": 8.75,
+          "year": "2019",
+          "detail": "11,7 t nel 2019 su 1339 famiglie (2020)"
         }
       }
     },
@@ -5566,6 +5729,13 @@
           "year": "2021",
           "detail": "24 su 90 residenti: 21 in nuclei, 3 in case sparse, 0 in località produttive",
           "note": "meno di 100 residenti: la quota cambia molto con poche persone",
+          "flag": true
+        },
+        "pm10_legna_famiglia": {
+          "value": 73.01,
+          "year": "2019",
+          "detail": "5,0 t nel 2019 su 68 famiglie (2020)",
+          "note": "Meno di 100 famiglie: valore poco stabile.",
           "flag": true
         }
       }
@@ -6144,6 +6314,22 @@
         ]
       },
       "fuori_centro": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "pm10_legna_famiglia": {
         "png": [
           "001134",
           "001073",
@@ -7656,6 +7842,49 @@
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
         "median_unweighted_descriptive": 30.851063829787233,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "pm10_legna_famiglia": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 18.88,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

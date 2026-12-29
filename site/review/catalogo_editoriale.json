@@ -632,7 +632,7 @@
       "unit": "% delle famiglie",
       "family": "Demografia",
       "description": "Indicatore da fonte aperta (epah fonti istat-famiglie), approvato per l'atlante dal manutentore il 2026-12-22 (scelta: solo famiglie di una persona, come contesto). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Non indica l'età: non sono necessariamente anziani soli.",
-      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261222-153259",
+      "source": "ISTAT, Censimento permanente (famiglie per numero di componenti) · epah fonti istat-famiglie · anteprima istat-famiglie-20261229-110538",
       "available": true,
       "years": [
         "2025"
@@ -782,6 +782,29 @@
         "operational_meaning": "Residenti fuori dai centri abitati (% dei residenti (censimento 2021)); indicatore da fonte aperta, gruppo Territorio.",
         "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti localita'. Non sommare agli altri indicatori.",
         "epah_dimension": "Territorio",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "pm10_legna_famiglia",
+      "name": "PM10 da riscaldamento a legna, per famiglia",
+      "unit": "kg di PM10 all'anno per famiglia",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti pm10-legna), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Emissioni stimate da un inventario, non misure della qualità dell'aria. Solo legna, non tutto il riscaldamento. Dove ci sono molte seconde case il valore per famiglia residente può risultare più alto. Usare legna non è di per sé povertà energetica.",
+      "source": "Regione Piemonte e Arpa Piemonte, inventario delle emissioni IREA; famiglie ISTAT · epah fonti pm10-legna · anteprima pm10-legna-20261229-110651",
+      "available": true,
+      "years": [
+        "2019"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti pm10-legna)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "PM10 da riscaldamento a legna, per famiglia (kg di PM10 all'anno per famiglia); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti pm10-legna'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false

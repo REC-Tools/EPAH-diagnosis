@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 918,
+  "observations": 945,
   "municipalities": 27,
   "indicators": [
     {
@@ -277,6 +277,14 @@
       "municipalities": 27,
       "reference_periods": [
         "2021"
+      ]
+    },
+    {
+      "indicator_id": "pm10_legna_famiglia",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2019"
       ]
     }
   ],

@@ -26,7 +26,8 @@
     "quota_80_piu",
     "quota_affitto",
     "pensione_media",
-    "fuori_centro"
+    "fuori_centro",
+    "pm10_legna_famiglia"
   ],
   "non_acquisiti": [
     {

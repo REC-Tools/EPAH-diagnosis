@@ -351,6 +351,12 @@
       "nome": "Residenti fuori dai centri abitati",
       "origine": "fonte aperta: localita",
       "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "pm10_legna_famiglia",
+      "nome": "PM10 da riscaldamento a legna, per famiglia",
+      "origine": "fonte aperta: pm10-legna",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
     }
   ],
   "comuni": [

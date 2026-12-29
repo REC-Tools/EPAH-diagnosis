@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "397f4516f6b0725e72ba0d7218d1027f9acafd15a1063e3191bdf276ee457610",
+  "registro_sha256": "b36b1c1bb29896d0b64fb07059061f5597c4e36ab65705343d755193c9e8d20d",
   "convalide": [
     {
       "ente": "Unione Montana Valli Orco e Soana",
@@ -185,7 +185,7 @@
         }
       },
       "anteprima": {
-        "cartella": "istat-famiglie-20261222-153259",
+        "cartella": "istat-famiglie-20261229-110538",
         "creata_utc": null,
         "copertura": "27/27",
         "tabella": "famiglie_per_comune.csv",
@@ -559,6 +559,47 @@
       }
     },
     {
+      "indicatore": "pm10-legna",
+      "descrizione": "PM10 da riscaldamento a legna per famiglia (inventario IREA, Arpa Piemonte, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-29",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Emissioni stimate del 2019, non misure",
+          "Con molte seconde case il valore per famiglia può risultare più alto"
+        ],
+        "dati_verificati": {
+          "cartella": "pm10-legna-20261229-110651",
+          "tabella_sha256": "bd550bf7d812e4c77bfbe9dc98237fdfd4f85ca81425e4a3c2a40266fc453ce4"
+        }
+      },
+      "anteprima": {
+        "cartella": "pm10-legna-20261229-110651",
+        "creata_utc": "2026-12-29T10:06:51+00:00",
+        "copertura": "27/27",
+        "tabella": "pm10_legna_per_comune.csv",
+        "tabella_sha256": "bd550bf7d812e4c77bfbe9dc98237fdfd4f85ca81425e4a3c2a40266fc453ce4"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pm10-legna%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Emissioni%20stimate%20del%202019%2C%20non%20misure%0ACon%20molte%20seconde%20case%20il%20valore%20per%20famiglia%20pu%C3%B2%20risultare%20pi%C3%B9%20alto",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pm10-legna%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Emissioni%20stimate%20del%202019%2C%20non%20misure%0ACon%20molte%20seconde%20case%20il%20valore%20per%20famiglia%20pu%C3%B2%20risultare%20pi%C3%B9%20alto",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pm10-legna%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Emissioni%20stimate%20del%202019%2C%20non%20misure%0ACon%20molte%20seconde%20case%20il%20valore%20per%20famiglia%20pu%C3%B2%20risultare%20pi%C3%B9%20alto"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva pm10-legna --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi pm10-legna --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi pm10-legna --da \"Nome Cognome\""
+      }
+    },
+    {
       "indicatore": "redditi-mef",
       "descrizione": "reddito medio, quota da pensioni e pensione media per Comune (MEF IRPEF, online)",
       "comando_presente": true,
@@ -920,6 +961,13 @@
       {
         "id": "fuori_centro",
         "name": "Residenti fuori dai centri abitati",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "pm10_legna_famiglia",
+        "name": "PM10 da riscaldamento a legna, per famiglia",
         "available": true,
         "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"
