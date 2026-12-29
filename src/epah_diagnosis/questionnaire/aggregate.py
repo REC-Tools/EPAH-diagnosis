@@ -86,19 +86,23 @@ def _counts_already_made(base: Path) -> str | None:
 
 def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
               municipalities: dict[str, str] | None = None,
-              now: datetime | None = None) -> dict:
-    """Validate then aggregate; raises ValueError when the export is not valid or already counted."""
+              now: datetime | None = None, test: bool = False) -> dict:
+    """Validate then aggregate; raises ValueError when the export is not valid or already counted.
+
+    ``test`` marks invented answers whose form no longer carries the test note.
+    """
     schema = schema or load_schema()
     municipalities = municipalities if municipalities is not None else load_municipalities()
     result = check_file(file, schema=schema, municipalities=municipalities)
     if result["status"] != "OK":
         raise ValueError("Il file non supera il controllo: eseguire 'epah questionario controlla'")
+    test = test or result.get("test_form", False)
     sample, counts_rows, flagged = build_tables(result["records"], schema, municipalities)
     base = data_dir / AGGREGATE_DIR
     if base.resolve().is_relative_to((data_dir / RESERVED).resolve()):
         raise ValueError("La destinazione non può stare dentro riservato/")
     stamp = (now or datetime.now()).strftime("%Y%m%d-%H%M%S")
-    if result.get("test_form"):
+    if test:
         stamp = TEST_PREFIX + stamp
     elif done := _counts_already_made(base):
         raise ValueError(
@@ -114,7 +118,7 @@ def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
                ["istat_code", "comune", "domanda_id", "domanda", "valore", "etichetta", "conteggio", "nota"],
                counts_rows)
     _write_csv(out / "campione_per_comune.csv", ["istat_code", "comune", "n_risposte", "stato"], sample)
-    page = render(sample, counts_rows, municipality_min=MUNICIPALITY_MIN, test=result.get("test_form", False))
+    page = render(sample, counts_rows, municipality_min=MUNICIPALITY_MIN, test=test)
     (out / PAGE_NAME).write_text(page, encoding="utf-8", newline="\n")
     (out / "LEGGIMI.txt").write_text(README, encoding="utf-8", newline="\n")
     manifest = {
@@ -128,7 +132,7 @@ def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
         "suppression_rule": RULE,
         "input_sha256": result["sha256"],
         "input_format": result["source"],
-        "test_data": result.get("test_form", False),
+        "test_data": test,
         "outputs": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in sorted(out.iterdir()) if p.name != "manifest.json"},
     }

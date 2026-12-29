@@ -234,3 +234,33 @@ def test_final_form_without_a_usable_notice_is_not_written(data, tmp_path, capsy
             qmain(["modulo", "--dir", str(data), *extra])
         assert stop.value.code == 2 and message in capsys.readouterr().err
     assert not (data / "riservato" / "questionario" / kobo.FORM_NAME).exists()
+
+
+def test_invented_answers_without_the_note_can_be_counted_as_a_test(data, capsys):
+    export(data / "riservato" / "questionario" / "kobo.csv", labels=True, test=False)
+    assert qmain(["aggrega", "--prova", "--dir", str(data)]) == 0
+    assert "PROVA: risposte inventate" in capsys.readouterr().out
+    folder_name = next((data / "questionario-aggregato").iterdir())
+    assert folder_name.name.startswith("PROVA-")
+    assert json.loads((folder_name / "manifest.json").read_text(encoding="utf-8"))["test_data"] is True
+    assert "PROVA: risposte inventate." in (folder_name / "conteggi.html").read_text(encoding="utf-8")
+    assert qmain(["aggrega", "--dir", str(data)]) == 0  # the real count is still possible, once
+    with pytest.raises(SystemExit):
+        qmain(["aggrega", "--dir", str(data)])
+
+
+def test_without_a_file_the_only_export_is_used_and_two_are_refused(data, capsys):
+    reserved = data / "riservato" / "questionario"
+    with pytest.raises(SystemExit):
+        qmain(["controlla", "--dir", str(data)])
+    assert "Nessun CSV" in capsys.readouterr().err
+    assert qmain(["modello", "--dir", str(data)]) == 0  # the empty template is not an export
+    export(reserved / "kobo.csv", labels=True)
+    capsys.readouterr()
+    assert qmain(["controlla", "--dir", str(data)]) == 0
+    assert "kobo.csv" in capsys.readouterr().out
+    export(reserved / "altro.csv", labels=True)
+    with pytest.raises(SystemExit):
+        qmain(["aggrega", "--dir", str(data)])
+    assert "Più di un CSV" in capsys.readouterr().err
+    assert not (data / "questionario-aggregato").exists()
