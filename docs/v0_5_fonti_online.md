@@ -302,7 +302,7 @@ nell'atlante, verso `higher` (i grandi anziani sono più sensibili al freddo e p
 Si sovrappone molto alla quota 65+ e non misura la povertà energetica; POSAS 2026 è una stima
 provvisoria. Provato sul file reale il 14/12/2026: copertura 27/27.
 
-## PM10 da riscaldamento a legna (anteprima, fuori dall'atlante)
+## PM10 da riscaldamento a legna (nell'atlante dal 29/12/2026)
 
 ```powershell
 uv run --locked epah fonti pm10-legna
@@ -310,7 +310,7 @@ uv run --locked epah fonti pm10-legna
 
 Kg di PM10 all'anno per famiglia residente, dall'inventario regionale delle emissioni IREA (2019).
 Serve prima `epah fonti istat-famiglie`. Sono stime, non misure della qualità dell'aria, e riguardano
-solo la legna: [fonte, formula e limiti](v0_5_fonte_pm10_legna.md).
+solo la legna. Verso `contesto`: [fonte, formula e limiti](v0_5_fonte_pm10_legna.md).
 
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 

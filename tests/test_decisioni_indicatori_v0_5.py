@@ -67,7 +67,8 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
     latest = dec.latest(payload)
     assert set(latest) == NEW_SOURCES | {"frequenza-bus", "gas", "fermate-1km", "istat-famiglie", "redditi-mef", "anziani-80",
                                         "affitto",  # chat 2026-12-14
-                                        "localita"}
+                                        "localita",
+                                        "pm10-legna"}  # maintainer 2026-12-29
     assert latest["frequenza-bus"]["voci_approvate"] == ["H28"] and latest["frequenza-bus"]["atlante"] is True
     for entry in payload["decisioni"]:
         if entry["origine"] == "comando" and entry["decisione"] == "approvato":

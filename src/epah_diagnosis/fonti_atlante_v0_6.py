@@ -50,6 +50,7 @@ NUMERIC = {
     "quota_80_piu": (("residenti_80_piu",), "popolazione_totale", "% dei residenti"),
     "pensione_media": (("pensione_media_euro",), None, "€ all'anno per pensionato"),
     "fuori_centro": (("residenti_fuori_centro",), "residenti_totali", "% dei residenti (censimento 2021)"),
+    "pm10_legna_famiglia": (("pm10_legna_kg_per_famiglia",), None, "kg di PM10 all'anno per famiglia"),
 }
 # Categorical items with a machine column: column and {code in the column: label}.
 CATEGORICAL = {

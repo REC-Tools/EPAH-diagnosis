@@ -359,6 +359,16 @@
       "origine": "fonte_aperta",
       "comando": "epah fonti localita",
       "verso": "contesto"
+    },
+    {
+      "id": "pm10_legna_famiglia",
+      "nome": "PM10 da riscaldamento a legna, per famiglia",
+      "unita": "kg di PM10 all'anno per famiglia",
+      "gruppo": "Edifici",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti pm10-legna",
+      "verso": "contesto"
     }
   ]
 }

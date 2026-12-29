@@ -9,6 +9,7 @@ import pytest
 
 from epah_diagnosis import fonte_pm10_legna_v0_5 as fonte
 from epah_diagnosis import fonti_registry_v0_5 as registry
+from epah_diagnosis.fonti_atlante_v0_6 import item_values
 
 TOWNS = {"001007": "Alpette", "001029": "Borgiallo", "001133": "Levone"}
 
@@ -102,3 +103,10 @@ def test_download_asks_only_for_the_given_comuni_and_is_discovered(tmp_path, hou
     assert len(seen) == 1 and seen[0].startswith(fonte.QUERY_URL) and "001133" in seen[0]
     assert manifest["source_url"] == seen[0] and manifest["raw_sha256"]
     assert registry.discovered()["pm10-legna"] == "fonte_pm10_legna_v0_5"
+
+
+def test_atlas_reads_the_numeric_column_and_keeps_missing_apart_from_zero(tmp_path, households):
+    _, rows = _run(tmp_path, households, _payload(ROWS))
+    values = item_values("pm10_legna_famiglia", list(rows.values()))
+    assert values["values"] == {"001007": 20.0, "001029": 0.0}  # Levone is missing, never zero
+    assert values["unit"] == "kg di PM10 all'anno per famiglia" and values["from"] == "colonne della tabella"
