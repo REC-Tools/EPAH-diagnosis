@@ -893,6 +893,112 @@
         "La fonte non dice mezzo, distanza e costo del viaggio.",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "stress-termico",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "stress-termico-20261229-142458",
+        "tabella_sha256": "3bc3aa9325fb91adfa995e5df5183948fdcb9badd30e5aa1aaae32910c25e27a"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Nel 2025 le celle dei 27 Comuni hanno solo tre valori diversi; la quota non si vede.",
+        "Clima esterno, non comfort in casa.",
+        "Le ondate di calore dell'atlante sono proiezioni: non vanno confrontate.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "auto-euro4",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "auto-euro4-20261229-141810",
+        "tabella_sha256": "ea90709e76b9451e3cac8f5f250cd76db07ec4b1f602952317b41a68595fea93"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Un'auto vecchia non indica da sola una difficoltà economica.",
+        "La fonte non pubblica i conteggi: nei Comuni piccoli poche auto spostano molto la quota.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "monogenitori",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "monogenitori-20261229-141819",
+        "tabella_sha256": "deb353a530a71de5c4159d931a680203167c8181094331f7eb03b59b44756996"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "I figli possono essere adulti e il reddito non è noto.",
+        "Anno 2021.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "case-singole",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "case-singole-20261229-141839",
+        "tabella_sha256": "fb9f3d558667174ff0a5df8d470bf0f3d4023683d284cd03d7e94eca768b23f5"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "La fonte non dice se la casa è isolata, ristrutturata o attaccata ad altre.",
+        "Conteggi stimati da ISTAT, anno 2021.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "occupati",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "occupati-20261229-141900",
+        "tabella_sha256": "74bd0bb7a564230dcd8affdf0a4c49906df7e1abc3c96d3ecd413ad0548fd73f"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Sovrapposizione parziale con H46 (disoccupati sulle forze di lavoro).",
+        "La fonte non pubblica i conteggi: nei Comuni piccoli poche persone spostano molto la quota.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }
