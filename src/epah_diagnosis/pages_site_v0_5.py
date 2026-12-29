@@ -5,8 +5,9 @@ municipalities, sheets, review, PDF) and a fresh "Dashboard per Comune" into
 `site/`. The maintainer decided on 2026-12-03 to publish the technical drafts:
 every page keeps a visible "bozza tecnica" bar, local paths are stripped, and
 nothing from the reserved folder (`riservato/`) can enter the site.
-The home page opens with a short bilingual block (English, then Italian) for
-the EPAH reviewers, linking only to the pages that exist in the site.
+The home page is the map of the 27 Comuni (site_home_v0_7); the home of the run
+becomes `documenti.html` and opens with a short bilingual block (English, then
+Italian) for the EPAH reviewers, linking only to the pages that exist in the site.
 The `.github/workflows/pages.yml` workflow deploys `site/` after a push to main.
 """
 
@@ -188,7 +189,7 @@ def _add_policy(path: Path) -> None:
 
 
 WELCOME_ID = "epah-benvenuto"
-# Home welcome for the EPAH reviewers (English first, then Italian). Each point
+# Welcome for the EPAH reviewers (English first, then Italian). Each point
 # lists pages as (page, {"en": (label, text), "it": (label, text)}); a page is
 # linked only if it exists, a point is shown only if at least one of its pages does.
 _WELCOME_POINTS = (
@@ -216,7 +217,7 @@ _WELCOME_POINTS = (
 
 
 def _welcome(site: Path) -> str:
-    """Short bilingual block for the home page, linking only to pages that exist."""
+    """Short bilingual block for the package page, linking only to pages that exist."""
     esc = html.escape
     items: dict[str, list[str]] = {"en": [], "it": []}
     for point in _WELCOME_POINTS:
@@ -255,7 +256,7 @@ def _welcome(site: Path) -> str:
 
 
 def _add_welcome(home: Path, site: Path) -> None:
-    """Put the welcome block at the top of the home content (start of <main>, else after the bar)."""
+    """Put the welcome block at the top of the page content (start of <main>, else after the bar)."""
     text = home.read_text(encoding="utf-8")
     if WELCOME_ID in text:
         return
@@ -269,7 +270,22 @@ def _add_welcome(home: Path, site: Path) -> None:
     home.write_text(text[:at] + block + text[at:], encoding="utf-8", newline="\n")
 
 
-def _label_run_manifests(site: Path) -> None:
+def _set_home(site: Path) -> Path:
+    """Write the map home and return the page with the inventory of the run."""
+    from .site_home_v0_7 import PACKAGE_PAGE, render
+
+    home, package_page = site / "index.html", site / PACKAGE_PAGE
+    page = render(site)
+    if page is None:
+        return home
+    if package_page.exists():
+        raise ValueError(f"La run contiene già {PACKAGE_PAGE}; sito non preparato")
+    home.rename(package_page)
+    home.write_text(page, encoding="utf-8", newline="\n")
+    return package_page
+
+
+def _label_run_manifests(site: Path, package_page: Path) -> None:
     for relative_path in RUN_MANIFESTS:
         path = site / relative_path
         if path.is_file():
@@ -278,13 +294,12 @@ def _label_run_manifests(site: Path) -> None:
             path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8", newline="\n")
 
-    home = site / "index.html"
-    text = home.read_text(encoding="utf-8").replace(
+    text = package_page.read_text(encoding="utf-8").replace(
         '<a href="manifest.json">Manifest SHA-256 del pacchetto</a>',
         f'<a href="{SITE_MANIFEST}">Manifest SHA-256 del sito</a> · '
         '<a href="manifest.json">Manifest della run locale</a>',
     )
-    home.write_text(text, encoding="utf-8", newline="\n")
+    package_page.write_text(text, encoding="utf-8", newline="\n")
 
 
 def _site_hashes(site: Path) -> dict[str, str]:
@@ -392,14 +407,15 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
         stage = Path(temp) / "site"
         shutil.copytree(hub, stage)
         build(stage / "atlas", stage / "comuni.html", stage / "sheets", fonti_dir, run_dir=run_dir)
+        package_page = _set_home(stage)
         for path in stage.rglob("*"):
             if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
                 _strip_local_paths(path, roots)
                 if path.suffix.lower() == ".html":
                     _add_banner(path, stage)
                     _add_policy(path)
-        _add_welcome(stage / "index.html", stage)
-        _label_run_manifests(stage)
+        _add_welcome(package_page, stage)
+        _label_run_manifests(stage, package_page)
         (stage / ".nojekyll").write_text("", encoding="utf-8")
         (stage / MARKER).write_text(json.dumps({
             "run": run_dir.name,

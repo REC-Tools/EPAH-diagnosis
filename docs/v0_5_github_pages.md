@@ -1,16 +1,34 @@
 # Sito GitHub Pages: dashboard dei 27 Comuni e del singolo Comune
 
-Il sito pubblica l'ultima run riuscita sul PC: la pagina iniziale degli output,
-l'atlante dei 27 Comuni (`atlas/`), le schede comunali (`sheets/`), la revisione
+Il sito pubblica l'ultima run riuscita sul PC: una pagina iniziale con la mappa, l'atlante dei 27 Comuni (`atlas/`), le schede comunali (`sheets/`), la revisione
 (`review/`), la sintesi PDF e la **Dashboard per Comune** (`comuni.html`).
 
 Sono **bozze tecniche senza approvazione scientifica**: la pubblicazione è una
 scelta del manutentore. Ogni pagina ha in alto una barra "BOZZA TECNICA" con i
-collegamenti Home · 27 Comuni · Singolo Comune, più "Decisioni" quando esiste la pagina
+collegamenti (nella pagina iniziale il menu è sotto la barra) Home · 27 Comuni · Singolo Comune, più "Decisioni" quando esiste la pagina
 `atlas/decisioni.html` ([decisioni sugli indicatori](v0_5_decisioni_indicatori.md#dal-sito-pagina-decisioni))
 e "Segnali per il questionario" quando esiste la pagina `atlas/segnali.html`
 ([segnali per scegliere i Comuni del questionario](v0_5_segnali_questionario.md)).
 La preparazione si blocca se una pagina non ha la barra, o ne ha più di una.
+
+## Pagina iniziale
+La pagina iniziale (`site_home_v0_7.py`) apre le altre pagine da tre punti:
+
+- la **mappa** e l'**elenco per Unione Montana** dei 27 Comuni, con una ricerca per nome:
+  ogni Comune apre la sua scheda in `comuni.html`;
+- gli **indicatori disponibili** divisi per tema: ognuno apre l'atlante già su
+  quell'indicatore (`atlas/index.html#<id indicatore>`);
+- i **documenti**: schede, sintesi, segnali, decisioni, registro delle evidenze e CSV.
+
+La mappa mostra solo dove si trova un Comune. Non riporta valori, confronti o
+graduatorie. La pagina contiene i propri caratteri e non chiama siti esterni.
+
+La pagina iniziale del pacchetto della run, con l'inventario dei file e i manifest,
+diventa `documenti.html`. In alto ha la presentazione del sito in inglese e in italiano.
+Se la run non riguarda i 27 Comuni della mappa, la pagina del pacchetto resta quella iniziale.
+
+Il collegamento diretto a un indicatore funziona solo negli atlanti creati da questa
+versione in poi: prima di preparare il sito va rifatta la run.
 
 ## Impostazione (una volta)
 1. Su GitHub: Settings → Pages → **Build and deployment → Source: GitHub Actions**.
