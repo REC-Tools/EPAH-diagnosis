@@ -98,10 +98,10 @@ def main(argv: list[str] | None = None) -> int:
         from .update_all_v0_5 import main as update_main
         return update_main(argv[1:])
     if argv[:2] == ["report", "controlla"]:
-        from .valori_citabili_v0_9 import main as report_check_main
+        from .valori_citabili_v0_6 import main as report_check_main
         return report_check_main(argv[2:])
     if argv[:2] == ["report", "testi"]:
-        from .controllo_testi_v0_9 import main as text_check_main
+        from .controllo_testi_v0_6 import main as text_check_main
         return text_check_main(argv[2:])
     parser = argparse.ArgumentParser(
         prog="epah",

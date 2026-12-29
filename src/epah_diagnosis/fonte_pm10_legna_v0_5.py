@@ -24,7 +24,7 @@ from . import fonti_output_v0_5 as out
 from .download import fetch
 from .gas_summary_v0_5 import latest_household_run
 from .https_open import urlopen
-from .pochi_casi_v0_9 import THRESHOLD
+from .pochi_casi_v0_6 import THRESHOLD
 
 HELP = "PM10 da riscaldamento a legna per famiglia (inventario IREA, Arpa Piemonte, online)"
 PREFIX = "pm10-legna"

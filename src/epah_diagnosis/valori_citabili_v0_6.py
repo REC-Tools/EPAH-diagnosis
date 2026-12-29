@@ -1,4 +1,4 @@
-"""Citable values of a run and the check of the numbers written in a Word report (v0.9).
+"""Citable values of a run and the check of the numbers written in a Word report (v0.6.1).
 
 Reader: whoever writes the EPAH technical-assistance reports. Numbers copied by
 hand end up with the wrong Comune, unit or year. Every run therefore writes

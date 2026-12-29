@@ -31,7 +31,7 @@ import xml.etree.ElementTree as ET
 
 from .download import save
 from .https_open import urlopen
-from .pochi_casi_v0_9 import THRESHOLD
+from .pochi_casi_v0_6 import THRESHOLD
 from .review_workflow_v0_4 import ROOT
 
 STATUS = "technical_draft_do_not_publish"

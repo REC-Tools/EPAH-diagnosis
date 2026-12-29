@@ -1,4 +1,4 @@
-# Controllo dei testi (v0.9)
+# Controllo dei testi (v0.6.1)
 
 **A chi serve:** a chi scrive i report dell'assistenza tecnica EPAH e a chi rilegge pagine e schede.
 

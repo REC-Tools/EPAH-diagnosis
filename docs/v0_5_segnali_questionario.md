@@ -32,7 +32,7 @@ questionario alle famiglie (Task 4 del piano di lavoro).
   per scuola superiore e ferrovia; l'intestazione della seconda colonna lo dice.
 - **Pochi casi** (decisione del manutentore, 22/12/2026): un valore basato su pochi casi (meno di 100 persone,
   famiglie, abitazioni o certificati, meno di 20 gruppi termici) resta in tabella, conta come gli altri e
-  porta l'avviso "⚠ pochi casi". Dalla v0.9 la [regola è unica](v0_9_pochi_casi.md) e vale anche per il nucleo. Un riquadro elenca tutti questi valori e dice quali danno un segnale.
+  porta l'avviso "⚠ pochi casi". Dalla v0.6.1 la [regola è unica](v0_6_pochi_casi.md) e vale anche per il nucleo. Un riquadro elenca tutti questi valori e dice quali danno un segnale.
 - Gli indicatori di contesto o senza verso sono elencati come non usati.
   Un valore mancante è scritto "dato mancante", mai zero.
 
@@ -61,7 +61,7 @@ territorio, non misurano la povertà energetica delle famiglie. Lo stato resta
   `epah outputs run`), che li mette nell'atlante quando decisione e anteprima sono coerenti
   ([dettagli](v0_5_atlante_integrativi.md)).
 - L'avviso "⚠ pochi casi" riguarda solo gli indicatori che contano casi: gli altri sono elencati nella
-  [regola](v0_9_pochi_casi.md).
+  [regola](v0_6_pochi_casi.md).
 
 ## Autorizzazioni degli enti
 

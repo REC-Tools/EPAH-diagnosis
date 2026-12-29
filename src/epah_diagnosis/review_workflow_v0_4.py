@@ -19,7 +19,7 @@ import tempfile
 
 from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
 from epah_diagnosis.editorial_catalog_v0_4 import check_layout
-from epah_diagnosis.valori_citabili_v0_9 import write_table as write_citable_values
+from epah_diagnosis.valori_citabili_v0_6 import write_table as write_citable_values
 
 ROOT = Path(__file__).resolve().parents[2]
 STATUS = "technical_draft_do_not_publish"

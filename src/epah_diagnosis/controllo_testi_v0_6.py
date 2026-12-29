@@ -1,4 +1,4 @@
-"""`epah report testi`: sentences that read like a ranking, a score, a prevalence or a cause (v0.9).
+"""`epah report testi`: sentences that read like a ranking, a score, a prevalence or a cause (v0.6.1).
 
 Reader: whoever writes the reports. The project rule is "no rankings, scores or
 estimates of energy-poor households". This finds sentences that may break it, in
@@ -165,7 +165,7 @@ def read_blocks(path: Path) -> list[tuple[str, str]]:
     """(place, text) of every block of a file."""
     suffix = path.suffix.lower()
     if suffix == ".docx":
-        from .valori_citabili_v0_9 import read_docx
+        from .valori_citabili_v0_6 import read_docx
         return [(f"paragrafo {n}", block.text) for n, block in enumerate(read_docx(path), 1)]
     if suffix == ".pdf":
         from pypdf import PdfReader

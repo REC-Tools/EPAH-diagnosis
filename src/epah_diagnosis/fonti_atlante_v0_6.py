@@ -24,7 +24,7 @@ import re
 
 from . import atlas_registry_v0_6 as atlas_registry
 from . import brand_v0_5 as brand
-from . import pochi_casi_v0_9
+from . import pochi_casi_v0_6
 
 STATUS = "technical_draft_do_not_publish"
 COMMAND_PREFIX = "epah fonti "
@@ -210,12 +210,12 @@ def incomplete(iid: str, note: str, rows: list[dict]) -> str | None:
     """
     if not note:
         return "senza avvertenze: compilare 'note' della voce nell'anteprima (che cosa il valore non dice)"
-    if iid in pochi_casi_v0_9.NO_CASES:
+    if iid in pochi_casi_v0_6.NO_CASES:
         return None
-    if iid not in pochi_casi_v0_9.OPEN_COUNTS:
+    if iid not in pochi_casi_v0_6.OPEN_COUNTS:
         return ("regola \"pochi casi\" non dichiarata: aggiungere la voce a OPEN_COUNTS o a NO_CASES in "
-                "src/epah_diagnosis/pochi_casi_v0_9.py")
-    column = pochi_casi_v0_9.OPEN_COUNTS[iid][0]
+                "src/epah_diagnosis/pochi_casi_v0_6.py")
+    column = pochi_casi_v0_6.OPEN_COUNTS[iid][0]
     if any(column not in row for row in rows):
         return f"regola \"pochi casi\" non applicabile: manca la colonna '{column}' nella tabella dell'anteprima"
     return None
@@ -315,9 +315,9 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
                     series[code][key] = text
             if row.get(f"{iid}_segnala") == "True":
                 series[code]["flag"] = True
-            if iid in pochi_casi_v0_9.OPEN_COUNTS:
-                column, cases, threshold = pochi_casi_v0_9.OPEN_COUNTS[iid]
-                pochi_casi_v0_9.mark(series[code], pochi_casi_v0_9.number(row.get(column)), cases, threshold)
+            if iid in pochi_casi_v0_6.OPEN_COUNTS:
+                column, cases, threshold = pochi_casi_v0_6.OPEN_COUNTS[iid]
+                pochi_casi_v0_6.mark(series[code], pochi_casi_v0_6.number(row.get(column)), cases, threshold)
         source = str(block.get("source") or name)
         warning = "" if check == "coincide" else UNVERIFIED_WARNING
         unit = (CATEGORY_UNIT if item["tipo"] == "categorical"

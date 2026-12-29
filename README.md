@@ -4,7 +4,7 @@
 
 Assistenza tecnica EPAH **26-IT-Unione-TA26**: capofila CERS FERVORES, partner Enercade e Unione Montana Valli Orco e Soana, con le Unioni Montane Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra e il Comune di Cuorgnè ([enti del progetto e approvazione](docs/v0_6_enti_progetto.md)). I loghi non sono coperti dalla licenza MIT: vedi [la nota](src/epah_diagnosis/assets/NOTICE.md).
 
-![versione](https://img.shields.io/badge/software-v0.6.0-17324d) ![perimetro](https://img.shields.io/badge/perimetro-27%20Comuni-0b6e8a) ![stato](https://img.shields.io/badge/output-bozza%20tecnica%2C%20non%20validata-a66a2c)
+![versione](https://img.shields.io/badge/software-v0.6.1-17324d) ![perimetro](https://img.shields.io/badge/perimetro-27%20Comuni-0b6e8a) ![stato](https://img.shields.io/badge/output-bozza%20tecnica%2C%20non%20validata-a66a2c)
 
 Strumento offline per la **diagnosi territoriale della vulnerabilità alla povertà energetica** nei 27 Comuni della Green Community Sinergie in Canavese, nell'ambito dell'assistenza tecnica EPAH. Con pochi comandi produce:
 
@@ -120,8 +120,9 @@ La pagina `atlas/segnali.html` usa insieme tutti gli indicatori dell'atlante, co
 - **Per il gruppo di lavoro:** [nota delle decisioni aperte](docs/nota_decisioni_gruppo_di_lavoro.md)
 - **Enti del progetto:** [ruoli, catena decisionale e approvazione della piattaforma](docs/v0_6_enti_progetto.md)
 - **Guide d'uso:** [cartella dati](docs/v0_5_local_data_folder.md) · [dashboard per Comune](docs/v0_4_municipal_dashboard.md) · [fonti online](docs/v0_5_fonti_online.md) · [indice completo](docs/index.md)
+- **Scrivere un report:** [valori da citare e controllo dei numeri](docs/v0_6_valori_citabili.md) · [controllo dei testi](docs/v0_6_controllo_testi.md)
 - **Metodo:** [metodologia v0.5](docs/v0_5_methodology.md) · [decisioni scientifiche aperte](docs/v0_4_scientific_decisions.md) · [governance](docs/governance.md)
-- **Storico:** [versioni v0.2–v0.5](docs/v0_5_storico_versioni.md) · [note di release v0.6.0](docs/releases/v0.6.0.md) · [workflow CI](docs/ci_workflows.md)
+- **Storico:** [versioni v0.2–v0.5](docs/v0_5_storico_versioni.md) · [note di release v0.6.1](docs/releases/v0.6.1.md) · [workflow CI](docs/ci_workflows.md)
 
 <details>
 <summary><strong>🗂️ Com'è organizzato il repository</strong></summary>

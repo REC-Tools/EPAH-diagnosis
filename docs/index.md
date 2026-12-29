@@ -1,6 +1,6 @@
 # Indice della documentazione — EPAH Diagnosis
 
-**Stato corrente: v0.6.0 software stabile (solo sorgenti).** Le analisi dei 27 Comuni sono output tecnici soggetti a revisione; i candidati v0.3 hanno pipeline stabili ma non sono canonici né approvati. Ogni documento della cartella compare **una sola volta** in questo indice, nella sezione che ne descrive l'uso.
+**Stato corrente: v0.6.1 software stabile (solo sorgenti).** Le analisi dei 27 Comuni sono output tecnici soggetti a revisione; i candidati v0.3 hanno pipeline stabili ma non sono canonici né approvati. Ogni documento della cartella compare **una sola volta** in questo indice, nella sezione che ne descrive l'uso.
 
 ## 1. Leggere prima
 
@@ -16,13 +16,13 @@ Enti del progetto: [capofila, partner, catena decisionale e approvazione della p
 
 Questionario alle famiglie: [segnali per scegliere i Comuni da cui partire](v0_5_segnali_questionario.md).
 
-Report v0.9: [valori citabili e controllo dei numeri in un file Word](v0_9_valori_citabili.md).
+Report v0.6.1: [valori citabili e controllo dei numeri in un file Word](v0_6_valori_citabili.md).
 
-Report v0.9: [frasi che sembrano graduatorie, punteggi, prevalenze o cause](v0_9_controllo_testi.md).
+Report v0.6.1: [frasi che sembrano graduatorie, punteggi, prevalenze o cause](v0_6_controllo_testi.md).
 
-Report v0.9: [natura del dato e dettaglio territoriale di ogni indicatore](v0_9_natura_del_dato.md).
+Report v0.6.1: [natura del dato e dettaglio territoriale di ogni indicatore](v0_6_natura_del_dato.md).
 
-Avvertenze v0.9: [regola unica "pochi casi"](v0_9_pochi_casi.md).
+Avvertenze v0.6.1: [regola unica "pochi casi"](v0_6_pochi_casi.md).
 
 Atlante v0.6: [aggiungere un indicatore e registro unico `config/atlas_indicators.json`](v0_6_aggiungere_indicatore.md).
 
@@ -62,7 +62,7 @@ Per le scelte 2025 e tutte le nuove risorse: [registro e piano v0.5](v0_5_2025_s
 | Completare la v0.4 territoriale | [Piano operativo](v0_4_delivery_plan.md) · [Readiness riconciliata](v0_4_territorial_release_readiness.md) | Attività già svolte, dipendenze e criteri di uscita |
 | Evidenze del recupero locale | [Esecuzione del 17 novembre](v0_4_source_recovery_progress.md) | Resoconto datato: 13 serie, limiti e controlli locali; non una release |
 | Decisioni di fonte e metodo | [Dossier D1–D4](v0_4_scientific_decisions.md) | Quesiti su clima, APE e mapping abitazioni, con evidenze richieste |
-| Versione e limiti | [Release v0.6.0](releases/v0.6.0.md) · [Release v0.5.0](releases/v0.5.0.md) · [Release v0.4.0](releases/v0.4.0.md) · [Release v0.3.0](releases/v0.3.0.md) · [Release v0.2.0](releases/v0.2.0.md) | Contratto del software stabile, stato dei candidati, non pubblicazione dei risultati |
+| Versione e limiti | [Release v0.6.1](releases/v0.6.1.md) · [Release v0.6.0](releases/v0.6.0.md) · [Release v0.5.0](releases/v0.5.0.md) · [Release v0.4.0](releases/v0.4.0.md) · [Release v0.3.0](releases/v0.3.0.md) · [Release v0.2.0](releases/v0.2.0.md) | Contratto del software stabile, stato dei candidati, non pubblicazione dei risultati |
 | Ricerca v0.3 | [Registro scientifico EPAH](v0_3_scientific_scope.md) | 56 indicatori e 35 fonti; differenza tra esito diretto, proxy e descrittore |
 | Mappe v0.3 | [Atlante esplorativo](v0_3_visual_atlas.md) | Generare mappe e grafici dei 9 indicatori pilota e dei candidati |
 | Sviluppo v0.4 | [Revisione tecnica e roadmap](v0_4_review_and_roadmap.md) | Difetti riprodotti, correzioni, candidati prioritari e miglioramenti degli output; proposta, non release |

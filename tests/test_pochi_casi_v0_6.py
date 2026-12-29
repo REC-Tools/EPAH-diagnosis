@@ -7,7 +7,7 @@ import re
 import pytest
 
 from epah_diagnosis import atlas_registry_v0_6 as atlas_registry
-from epah_diagnosis import pochi_casi_v0_9 as rule
+from epah_diagnosis import pochi_casi_v0_6 as rule
 from epah_diagnosis.segnali_questionario_v0_5 import few_cases
 
 
@@ -58,7 +58,7 @@ def test_every_atlas_indicator_is_counted_or_declared_without_cases():
 
 
 def test_document_lists_every_indicator_without_cases():
-    text = (rule.ROOT / "docs/v0_9_pochi_casi.md").read_text(encoding="utf-8")
+    text = (rule.ROOT / "docs/v0_6_pochi_casi.md").read_text(encoding="utf-8")
     section = text.split("## Indicatori senza")[1].split("## ")[0]
     assert set(rule.NO_CASES) <= set(re.findall(r"\w+", section))
 

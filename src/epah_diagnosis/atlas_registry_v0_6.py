@@ -26,7 +26,7 @@ ORIGINS = ("nucleo_v0_4", "fonte_aperta")
 TYPES = ("numeric", "categorical")
 DIRECTIONS = ("higher", "lower", "categoria", "contesto", None)
 REQUIRED = ("id", "nome", "unita", "gruppo", "tipo", "origine", "comando", "verso", "natura", "dettaglio")
-# What kind of number it is and the finest level at which the source gives it (v0.9): a report
+# What kind of number it is and the finest level at which the source gives it (v0.6.1): a report
 # must not compare a projection with a count, nor two Comuni that share the same grid cell.
 NATURES = ("misura", "stima", "proiezione", "norma", "elenco amministrativo")
 DETAILS = ("Comune", "sezione di censimento", "cella di griglia", "punto")

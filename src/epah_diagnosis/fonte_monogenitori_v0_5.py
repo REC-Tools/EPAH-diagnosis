@@ -23,7 +23,7 @@ from pathlib import Path
 from . import fonti_output_v0_5 as out
 from . import istat_sdmx_v0_7 as istat
 from .https_open import urlopen
-from .pochi_casi_v0_9 import THRESHOLD
+from .pochi_casi_v0_6 import THRESHOLD
 
 HELP = "famiglie con un solo genitore per Comune (ISTAT, Censimento 2021, online)"
 PREFIX = "monogenitori"

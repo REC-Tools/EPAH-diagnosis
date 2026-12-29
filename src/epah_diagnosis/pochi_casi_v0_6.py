@@ -1,4 +1,4 @@
-"""One "pochi casi" rule for every atlas value with a known number of cases (v0.9).
+"""One "pochi casi" rule for every atlas value with a known number of cases (v0.6.1).
 
 Reader: whoever adds an indicator or reads a caution in the outputs. A share
 resting on few residents, families, taxpayers, dwellings or certificates jumps

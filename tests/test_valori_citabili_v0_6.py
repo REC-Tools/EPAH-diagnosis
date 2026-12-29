@@ -8,7 +8,7 @@ import zipfile
 
 import pytest
 
-from epah_diagnosis import valori_citabili_v0_9 as mod
+from epah_diagnosis import valori_citabili_v0_6 as mod
 from epah_diagnosis import workflow_cli
 from epah_diagnosis.atlas_observations_v0_4 import COLUMNS
 

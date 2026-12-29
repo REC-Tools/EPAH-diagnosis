@@ -187,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
                   else format_inventory(runs, base))
             return 0
         if args.action == "confronta":
-            from .confronto_run_v0_9 import run as compare_runs
+            from .confronto_run_v0_6 import run as compare_runs
             print(compare_runs(args.prima, args.dopo, base, args.csv))
             return 0
         moved = set_aside_failed(base, dry_run=args.prova)
