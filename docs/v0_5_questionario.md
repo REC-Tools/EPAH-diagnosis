@@ -15,6 +15,30 @@ colonne dello schema, per esempio da Google Forms, restano accettati.
 > I conteggi sono **descrittivi**: contano le risposte di un campione auto-selezionato.
 > Non sono stime di prevalenza della povertà energetica, né graduatorie o punteggi dei Comuni.
 
+## Il flusso in breve
+
+| Fase | Cosa si fa | Fatto quando |
+| --- | --- | --- |
+| 1. Preparare | Validare domande e informativa, generare il modulo con `modulo --informativa FILE` | il modulo vero è scritto |
+| 2. Pubblicare | Creare un progetto KoboToolbox nuovo, attivare l'invio senza account | una risposta di verifica supera `controlla` ed è stata poi eliminata da KoboToolbox |
+| 3. Raccogliere | Seguire il numero di risposte in KoboToolbox, senza fare conteggi | la data di chiusura è passata |
+| 4. Chiudere | Disattivare l'invio in KoboToolbox, esportare una volta sola il CSV in `riservato/questionario/` | nella cartella c'è solo l'export finale |
+| 5. Contare | `controlla`, poi `aggrega`, una volta sola | `conteggi.html` si apre e il numero di risposte torna con KoboToolbox |
+| 6. Leggere | Usare solo i numeri visibili, mai ricostruire gli `n.d.` | il gruppo di lavoro ha rivisto i conteggi |
+| 7. Cancellare | Eliminare export e progetto online entro il termine fissato dal titolare | restano solo i conteggi aggregati |
+
+Se in `riservato/questionario/` c'è un solo CSV, oltre al modello vuoto, le fasi 4 e 5 si riducono a:
+
+```powershell
+uv run --locked epah questionario controlla
+uv run --locked epah questionario aggrega
+```
+
+Per provare il flusso con **risposte inventate** usare `aggrega --prova`: i conteggi finiscono in una cartella
+`PROVA-…` e non bloccano quello vero. Serve quando il modulo online non ha più l'avviso di prova. Non usarla mai
+con risposte vere: aggirerebbe la regola del conteggio unico, che protegge le famiglie. Prima della raccolta
+vera togliere gli export di prova dalla cartella.
+
 ## 1. Lo schema
 
 Schema versionato: `src/epah_diagnosis/questionnaire/schema_v0_1.json`. Ogni domanda ha
