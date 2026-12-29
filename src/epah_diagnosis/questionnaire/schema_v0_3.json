@@ -59,7 +59,7 @@
     {
       "id": "consent",
       "section": "consenso",
-      "text_it": "Ho letto l'informativa e acconsento al trattamento dei dati in forma anonima per la diagnosi territoriale",
+      "text_it": "Ho letto l'informativa e acconsento al trattamento dei dati per la diagnosi territoriale, con risultati diffusi solo in forma anonima",
       "type": "single_choice",
       "required": true,
       "sensitive": false,
