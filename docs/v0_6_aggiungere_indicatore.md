@@ -38,6 +38,24 @@ acquisiti nel manifest dell'atlante ([dettagli](v0_5_atlante_integrativi.md)).
    controlla ordine, comandi, tipi e versi) e `uv run --locked python scripts/check_documentation.py`.
 8. **PR in bozza** con la decisione citata; il merge lo fa il manutentore.
 
+## Che cosa serve per entrare nell'atlante (v0.9)
+
+Chi scrive un report deve trovare accanto a ogni valore che cosa è e che cosa non dice.
+Senza uno di questi requisiti l'indicatore si ferma, con il motivo:
+
+| Requisito | Dove si scrive | Se manca |
+|---|---|---|
+| Natura del dato e dettaglio territoriale | `natura` e `dettaglio` nel registro | il registro non si carica e la run si ferma |
+| Avvertenza: che cosa il valore non dice | `note` della voce nell'anteprima | l'indicatore resta fuori, "non acquisito" |
+| Regola "pochi casi" | `OPEN_COUNTS` o `NO_CASES`, passo 6 | l'indicatore resta fuori, "non acquisito" |
+| Colonna con il numero di casi | tabella dell'anteprima | l'indicatore resta fuori, "non acquisito" |
+
+I motivi si leggono in `open_indicators_not_acquired` del manifest dell'atlante e nel messaggio della run.
+L'avvertenza dell'indicatore si legge nell'atlante e nella Dashboard per Comune; quella sul singolo Comune, come
+"pochi casi", arriva anche nelle schede PDF e in `valori_citabili.csv`.
+Se la fonte non pubblica i conteggi, dirlo nell'avvertenza, come per `auto_sotto_euro4` e `occupati_20_64`.
+Con molti indicatori in più, controllare a vista che la scheda di un Comune resti leggibile.
+
 ## Cosa non si fa
 
 - Non si cambiano in silenzio definizione, denominatore, anno, unità, universo o codici di un

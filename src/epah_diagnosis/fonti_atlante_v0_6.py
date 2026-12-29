@@ -203,6 +203,24 @@ def collect(fonti_dir: Path | None, decisions_path: Path) -> tuple[list[dict], l
     return chosen, skipped
 
 
+def incomplete(iid: str, note: str, rows: list[dict]) -> str | None:
+    """What a report would miss about this indicator, in the maintainer's words; None when nothing.
+
+    Nature and spatial detail are required by the registry itself, which does not load without them.
+    """
+    if not note:
+        return "senza avvertenze: compilare 'note' della voce nell'anteprima (che cosa il valore non dice)"
+    if iid in pochi_casi_v0_9.NO_CASES:
+        return None
+    if iid not in pochi_casi_v0_9.OPEN_COUNTS:
+        return ("regola \"pochi casi\" non dichiarata: aggiungere la voce a OPEN_COUNTS o a NO_CASES in "
+                "src/epah_diagnosis/pochi_casi_v0_9.py")
+    column = pochi_casi_v0_9.OPEN_COUNTS[iid][0]
+    if any(column not in row for row in rows):
+        return f"regola \"pochi casi\" non applicabile: manca la colonna '{column}' nella tabella dell'anteprima"
+    return None
+
+
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -279,6 +297,10 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
         if not data["values"]:
             skip("dato mancante per tutti i Comuni")
             continue
+        note = str(declared.get("note") or "").strip()
+        if gap := incomplete(iid, note, rows):
+            skip(gap)
+            continue
         block_year = str(block.get("year") or "").strip()
         series = {}
         for row in rows:
@@ -298,7 +320,6 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
                 pochi_casi_v0_9.mark(series[code], pochi_casi_v0_9.number(row.get(column)), cases, threshold)
         source = str(block.get("source") or name)
         warning = "" if check == "coincide" else UNVERIFIED_WARNING
-        note = str(declared.get("note") or "").strip()
         unit = (CATEGORY_UNIT if item["tipo"] == "categorical"
                 else item["unita"] or data["unit"] or "valore")
         categories = []
