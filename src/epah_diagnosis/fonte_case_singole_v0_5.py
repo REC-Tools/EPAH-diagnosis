@@ -25,6 +25,7 @@ from pathlib import Path
 from . import fonti_output_v0_5 as out
 from . import istat_sdmx_v0_7 as istat
 from .https_open import urlopen
+from .pochi_casi_v0_9 import THRESHOLD
 
 HELP = "abitazioni occupate in edifici con un solo alloggio per Comune (ISTAT, Censimento 2021, online)"
 PREFIX = "case-singole"
@@ -37,7 +38,7 @@ OCCUPIED = "DW_RESPERS"
 SINGLE, TOTAL = "N_DW_1", "TOTAL"
 PARTS = (SINGLE, "N_DW_2", "N_DW_GE3", "NOTRB")  # 1, 2, 3 or more dwellings; non-residential buildings
 TOLERANCE = 0.01  # the source rounds its decimals
-SMALL_DENOMINATOR = 100
+SMALL_DENOMINATOR = THRESHOLD
 ITEM_ID = "abitazioni_edificio_singolo"
 NOTE = ("Abitazioni occupate da residenti che sono l'unico alloggio dell'edificio, sul totale di quelle occupate da "
         "residenti. In genere disperdono più calore di un appartamento, ma la fonte non dice se sono isolate o "

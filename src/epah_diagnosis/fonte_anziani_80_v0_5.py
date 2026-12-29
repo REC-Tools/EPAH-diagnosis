@@ -26,6 +26,7 @@ from . import fonti_output_v0_5 as out
 from .download import fetch
 from .https_open import urlopen
 from .istat_posas import POSAS_2026_URL, _detect_header, _pick_column
+from .pochi_casi_v0_9 import THRESHOLD
 
 HELP = "residenti con 80 anni e più per Comune (ISTAT POSAS, online)"
 PREFIX = "anziani-80"
@@ -36,7 +37,7 @@ LICENCE = ("Dati ISTAT: riutilizzo consentito citando la fonte "
            "(https://www.istat.it/note-legali/); verificare la licenza dell'anno scaricato.")
 DEFAULT_YEAR = "2026"
 AGE_THRESHOLD = 80
-SMALL_POPULATION = 100  # below this the share moves by whole percentage points per person
+SMALL_POPULATION = THRESHOLD  # below this the share moves by whole percentage points per person
 MAX_BYTES = 200 * 1024 * 1024
 USER_AGENT = "EPAH-diagnosis/0.6"
 ITEM_ID = "quota_80_piu"

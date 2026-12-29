@@ -10,6 +10,7 @@ examined at approval does not enter and is listed as not acquired.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
@@ -167,6 +168,26 @@ def test_per_municipality_caution_note_and_counts_reach_atlas_and_dashboard(tmp_
     dashboard = (tmp_path / "comuni.html").read_text(encoding="utf-8")
     for expected in ("Pochi gruppi termici: quota instabile.", "3 su 40", "caution(c,v)", "'dettaglio','nota','segnala'"):
         assert expected in dashboard
+
+
+def test_few_cases_are_marked_even_when_the_source_does_not_say_so(tmp_path):
+    fonti, register = _setup(tmp_path)
+    table = fonti / "impianti-termici-20261207-100000" / "impianti_termici_per_comune.csv"
+    with table.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    row = next(r for r in rows if r["codice_istat"] == "001010")
+    row.update(comb_gruppi_totali="19", CIT01_dettaglio="10 su 19")
+    with table.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(row), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    manifest = table.parent / "manifest.json"
+    receipt = json.loads(manifest.read_text(encoding="utf-8"))
+    receipt["impianti_termici_per_comune_sha256"] = hashlib.sha256(table.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(receipt), encoding="utf-8")
+    cells = atlas_series(fonti, register, _names())[1]["CIT01"]
+    assert cells["001010"]["note"] == "Meno di 20 gruppi termici (19): valore poco stabile."
+    assert cells["001010"]["flag"] is True and "flag" not in cells["001011"]
 
 
 def _chain(tmp_path, fonti, register, monkeypatch):

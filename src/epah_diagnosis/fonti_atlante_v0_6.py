@@ -24,6 +24,7 @@ import re
 
 from . import atlas_registry_v0_6 as atlas_registry
 from . import brand_v0_5 as brand
+from . import pochi_casi_v0_9
 
 STATUS = "technical_draft_do_not_publish"
 COMMAND_PREFIX = "epah fonti "
@@ -283,6 +284,9 @@ def atlas_series(fonti_dir: Path | None, decisions_path: Path, registry: dict[st
                     series[code][key] = text
             if row.get(f"{iid}_segnala") == "True":
                 series[code]["flag"] = True
+            if iid in pochi_casi_v0_9.OPEN_COUNTS:
+                column, cases, threshold = pochi_casi_v0_9.OPEN_COUNTS[iid]
+                pochi_casi_v0_9.mark(series[code], pochi_casi_v0_9.number(row.get(column)), cases, threshold)
         source = str(block.get("source") or name)
         warning = "" if check == "coincide" else UNVERIFIED_WARNING
         note = str(declared.get("note") or "").strip()

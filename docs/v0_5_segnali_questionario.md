@@ -30,9 +30,9 @@ questionario alle famiglie (Task 4 del piano di lavoro).
 - **Serie identiche** (decisione del manutentore, 22/12/2026): due indicatori con gli stessi valori in tutti
   i Comuni, la stessa unità e lo stesso verso restano in due colonne ma contano **una volta sola**. Oggi vale
   per scuola superiore e ferrovia; l'intestazione della seconda colonna lo dice.
-- **Pochi casi** (decisione del manutentore, 22/12/2026): un valore che la fonte segnala come basato su pochi
-  casi (per esempio meno di 20 gruppi termici o meno di 100 contribuenti) resta in tabella, conta come gli
-  altri e porta l'avviso "⚠ pochi casi". Un riquadro elenca tutti questi valori e dice quali danno un segnale.
+- **Pochi casi** (decisione del manutentore, 22/12/2026): un valore basato su pochi casi (meno di 100 persone,
+  famiglie, abitazioni o certificati, meno di 20 gruppi termici) resta in tabella, conta come gli altri e
+  porta l'avviso "⚠ pochi casi". Dalla v0.9 la [regola è unica](v0_9_pochi_casi.md) e vale anche per il nucleo. Un riquadro elenca tutti questi valori e dice quali danno un segnale.
 - Gli indicatori di contesto o senza verso sono elencati come non usati.
   Un valore mancante è scritto "dato mancante", mai zero.
 
@@ -60,8 +60,8 @@ territorio, non misurano la povertà energetica delle famiglie. Lo stato resta
 - Gli indicatori delle fonti aperte entrano solo dopo una nuova run (`epah aggiorna` o
   `epah outputs run`), che li mette nell'atlante quando decisione e anteprima sono coerenti
   ([dettagli](v0_5_atlante_integrativi.md)).
-- L'avviso "⚠ pochi casi" dipende dalla nota scritta dalla fonte ("meno di …"): una fonte che non la scrive
-  non riceve l'avviso.
+- L'avviso "⚠ pochi casi" riguarda solo gli indicatori che contano casi: gli altri sono elencati nella
+  [regola](v0_9_pochi_casi.md).
 
 ## Autorizzazioni degli enti
 
