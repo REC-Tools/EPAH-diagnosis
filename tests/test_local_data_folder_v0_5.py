@@ -171,3 +171,17 @@ def test_pilot_without_root_files_is_not_ready(tmp_path):
     _write(target / "pilota" / "note.txt")
     pilot = _slot(folder.inventory(target), "pilota")
     assert pilot["state"] == "non_valida" and "release_manifest.json" in pilot["problem"]
+
+
+def test_folder_of_the_covenant_template_is_explained_not_unrecognised(data):
+    from epah_diagnosis.fonte_patto_sindaci_v0_5 import DEFAULT_DIR
+    assert DEFAULT_DIR.name == folder.PATTO_DIR
+    before = folder.inventory(data)
+    assert "patto-sindaci" not in folder.format_inventory(before)
+    _write(data / folder.PATTO_DIR / "patto_sindaci_27_comuni.csv")
+    _write(data / "altro" / "file.csv")
+    report = folder.inventory(data)
+    assert report["unrecognised_entries"] == ["altro"]
+    assert report["fingerprint"] == before["fingerprint"]
+    text = folder.format_inventory(report)
+    assert "patto-sindaci/: raccolta a mano" in text and "(ignorati): altro" in text
