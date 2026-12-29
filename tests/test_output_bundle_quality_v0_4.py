@@ -379,3 +379,47 @@ def test_sheet_csv_comparison_preserves_zero_and_fractional_counts(tmp_path, syn
     row["denominator"] = "8.5"
     with pytest.raises(ValueError, match="Municipal PDF.*CSV"):
         _sheet_pdf_matches(texts, town, rows, metrics=metrics, summaries=summaries)
+
+
+def test_caution_reaches_csv_and_sheet(synthetic_hub):
+    import csv
+    with (synthetic_hub / "review/observations.csv").open(encoding="utf-8", newline="") as stream:
+        noted = [row for row in csv.DictReader(stream) if row["note"] or row["note_flag"]]
+    assert [(row["indicator_id"], row["note"], row["note_flag"]) for row in noted] == [
+        ("H46", "Avvertenza di prova: valore poco stabile.", "true")]
+    printed = {path.stem: "Attenzione: Avvertenza di prova" in
+               " ".join(" ".join(page.extract_text() for page in PdfReader(path).pages).split())
+               for path in (synthetic_hub / "sheets/pdf").glob("*.pdf")}
+    assert [code for code, found in printed.items() if found] == [noted[0]["municipality_code"]]
+
+
+@pytest.mark.parametrize("change", [{"note": ""}, {"note_flag": ""}, {"note": "Altro testo"}, None])
+def test_caution_lost_in_the_csv_stops_the_audit(tmp_path, synthetic_hub, change):
+    """Also when the whole review was rewritten consistently from the wrong CSV."""
+    import csv
+    from epah_diagnosis.municipality_sheets_v0_4 import _read
+    from epah_diagnosis.output_quality_v0_4 import audit
+    review = tmp_path / "review"
+    shutil.copytree(synthetic_hub / "review", review)
+    path = review / "observations.csv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for row in rows:
+        if change is None:
+            del row["note"], row["note_flag"]
+        elif row["note"]:
+            row.update(change)
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    nested = json.loads((review / "observations_manifest.json").read_text(encoding="utf-8"))
+    nested["outputs_sha256"]["observations.csv"] = _sha(path)
+    (review / "observations_manifest.json").write_text(json.dumps(nested), encoding="utf-8")
+    rehash(review, "observations.csv")
+    rehash(review, "observations_manifest.json")
+    with pytest.raises(ValueError, match="Avvertenza dell'atlante"):
+        audit(review, atlas=synthetic_hub / "atlas")
+    payload = json.loads((synthetic_hub / "atlas/atlas_data.json").read_text(encoding="utf-8"))
+    with pytest.raises(ValueError, match="Avvertenza dell'atlante"):
+        _read(payload, path)

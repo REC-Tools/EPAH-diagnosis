@@ -92,6 +92,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti auto-euro4` | Quota di auto sotto la classe Euro 4 (ISTAT su dati ACI, 2023): anteprima, fuori dall'atlante; `--file` per un file già scaricato |
 | `epah fonti monogenitori` | Quota di famiglie con un solo genitore (ISTAT, Censimento 2021): anteprima, fuori dall'atlante; `--file` per un file già scaricato |
 | `epah fonti case-singole` | Quota di abitazioni occupate in edifici con un solo alloggio (ISTAT, Censimento 2021): stima, anteprima fuori dall'atlante; `--file` per un file già scaricato |
+| `epah fonti occupati` | Tasso di occupazione tra 20 e 64 anni (ISTAT, Censimento permanente, 2023): solo il tasso, anteprima fuori dall'atlante; `--file` per un file già scaricato |
 | `epah fonti affitto` | **V05-19**, quota di famiglie in affitto 2021 dal pacchetto fonti revisionato (`work/source-review`), solo se la decisione del 24/11/2026 corrisponde ancora ai dati |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).

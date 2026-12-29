@@ -14,6 +14,8 @@ import re
 
 from pypdf import PdfReader
 
+from epah_diagnosis.atlas_observations_v0_4 import check_caution
+
 STATUS = "technical_draft_do_not_publish"
 REQUIRED = {
     "observations.csv", "review.html", "review.pdf", "metadata.json",
@@ -187,6 +189,11 @@ def audit(pack: Path, *, atlas: Path | None = None) -> dict:
             raise ValueError("Partial numerator or denominator")
         if row["missing_reason"] != "" and (row["numerator"] or row["denominator"]):
             raise ValueError("Missing observation has counts")
+
+    if atlas is not None:
+        values = {town["code"]: town["values"] for town in _json(atlas / "atlas_data.json")["municipalities"]}
+        for row in rows:
+            check_caution(row, values[row["municipality_code"]].get(row["indicator_id"]))
 
     html = (pack / "review.html").read_text(encoding="utf-8")
     match = SCRIPT.search(html)
