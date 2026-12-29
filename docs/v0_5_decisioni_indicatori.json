@@ -1021,6 +1021,26 @@
         "Le descrizioni sono scritte a mano dai certificatori: qualche impianto assente può sfuggire.",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "reddito-lavoro",
+      "decisione": "approvato",
+      "scelta": "voce reddito_lavoro_dipendente; verso lower",
+      "voci_approvate": [
+        "reddito_lavoro_dipendente"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Part-time e lavori di pochi mesi abbassano la media: la fonte non li distingue.",
+        "Sovrapposizione parziale con reddito_medio (stesso file MEF).",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }

@@ -27,6 +27,7 @@ schede PDF, nell'atlante, nella Dashboard per Comune, nel CSV delle osservazioni
 | H32_1, quota_affitto, pm10_legna_famiglia, famiglie_monogenitore | famiglie | anteprima |
 | reddito_medio, quota_reddito_pensione | contribuenti | anteprima |
 | pensione_media | pensionati | anteprima |
+| reddito_lavoro_dipendente | lavoratori dipendenti | anteprima |
 | abitazioni_edificio_singolo | abitazioni | anteprima |
 | lavoro_fuori_comune | persone che si spostano per lavoro | anteprima |
 

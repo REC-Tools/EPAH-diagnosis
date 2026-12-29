@@ -36,6 +36,7 @@
     "stress_freddo": {"verso": "contesto", "nota": "giorni di stress da freddo UTCI: celle larghe, non adatte a confrontare Comuni vicini (decisione 2026-12-29)"},
     "lavoro_fuori_comune": {"verso": "contesto", "nota": "chi lavora fuori Comune fra i pendolari per lavoro: dice quanto ci si sposta, non con quale mezzo o a quale costo (decisione 2026-12-29)"},
     "ape_senza_riscaldamento": {"verso": "higher", "nota": "certificati in cui l'impianto di riscaldamento manca: case senza un riscaldamento fisso, anche seconde case o case vuote (decisione 2026-12-29)"},
-    "ape_solare": {"verso": "contesto", "nota": "certificati con fotovoltaico o solare termico: dice quanto è diffuso il solare, non chi ne beneficia (decisione 2026-12-29)"}
+    "ape_solare": {"verso": "contesto", "nota": "certificati con fotovoltaico o solare termico: dice quanto è diffuso il solare, non chi ne beneficia (decisione 2026-12-29)"},
+    "reddito_lavoro_dipendente": {"verso": "lower", "nota": "reddito medio di chi ha uno stipendio: valori bassi = lato meno favorevole (decisione 2026-12-29)"}
   }
 }
