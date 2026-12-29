@@ -344,6 +344,24 @@
       }
     },
     {
+      "indicatore": "case-singole",
+      "descrizione": "abitazioni occupate in edifici con un solo alloggio per Comune (ISTAT, Censimento 2021, online)",
+      "comando_presente": true,
+      "decisione": null,
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva case-singole --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi case-singole --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi case-singole --da \"Nome Cognome\""
+      }
+    },
+    {
       "indicatore": "cers-fervores",
       "descrizione": "Comuni soci fondatori della comunità energetica CERS Fervores (fervores.it, online)",
       "comando_presente": true,
@@ -522,6 +540,48 @@
         "approva": "uv run --locked epah decisioni approva localita --da \"Nome Cognome\" --scelta 'quota di residenti in nuclei abitati, case sparse e località produttive, come contesto' --voci fuori_centro",
         "sospendi": "uv run --locked epah decisioni sospendi localita --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi localita --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "monogenitori",
+      "descrizione": "famiglie con un solo genitore per Comune (ISTAT, Censimento 2021, online)",
+      "comando_presente": true,
+      "decisione": null,
+      "anteprima": {
+        "cartella": "monogenitori-20261229-133354",
+        "creata_utc": "2026-12-29T12:36:09+00:00",
+        "copertura": "27/27",
+        "tabella": "monogenitori_per_comune.csv",
+        "tabella_sha256": "deb353a530a71de5c4159d931a680203167c8181094331f7eb03b59b44756996"
+      },
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva monogenitori --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi monogenitori --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi monogenitori --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "occupati",
+      "descrizione": "tasso di occupazione 20-64 anni per Comune (ISTAT, Censimento permanente, online)",
+      "comando_presente": true,
+      "decisione": null,
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva occupati --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi occupati --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi occupati --da \"Nome Cognome\""
       }
     },
     {

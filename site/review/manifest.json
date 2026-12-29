@@ -7,20 +7,20 @@
   "indicator_slots": 35,
   "reference_atlas_sha256": {
     "atlas_data.json": "2049080a493a283896de881f3501a1f1af304f86f6c867cce73aec4acae7c0e0",
-    "atlas_manifest.json": "abce88b30358b26a79fe1bf0f67721feaae819ab668f9f26fdf87046b166d52a",
+    "atlas_manifest.json": "345435fa086f0fe536c245cd68377f5676b2e22241039efba75e010bd774d5da",
     "municipalities.csv": "64f2bed97f770ea79c12ed3f2381ea56c0a0ce3b31caa9976a6551598cdabf80"
   },
   "outputs_sha256": {
     "catalogo_editoriale.json": "ca3253f898c3af9fccd265954ce8d0cd7248d5a995a32c9ae7ca21a51d5bf350",
-    "evidence_ledger.html": "584d805063fe725d216a31eee63296e59c5b737adfc51a05901caf3c1575c10f",
+    "evidence_ledger.html": "b28035faaa431a47967304f9a224d7674e93a2cf1d40256d3ff69266bee97d6b",
     "evidence_ledger.json": "d3af629f56fc29ba06c6c6c8ee257b75f1c3f575e702097c9def4c3a7742a2cb",
     "indicator_review_template.csv": "b66e70addefc814ebb853155857656df96a0b75c0e99c4af8d77826de612a753",
     "metadata.json": "b0d19ae2542dcb43b9ef874dbaa81b67507fc2e38604967702e8a22cad036d6b",
-    "observations.csv": "ed6a874b2274ddf48b0629af59714735c923516aac3dbe58adb10a9654b2b2ef",
-    "observations_manifest.json": "70983ea1d8601dd8d802968fb33e09aecffc4f63f747e7cb3e2b007bebfce1ba",
+    "observations.csv": "99565e9838a51348aa85fb6236e01b3b35897309ad4633e476dd9d7d12a6a9ac",
+    "observations_manifest.json": "318244c56230dd41b54d9a27b0a319cdb775bfb40d94a2ee1f634d3c635c2766",
     "README_REVIEW.txt": "13aa234af4176fedd106256493a64d3c76f87e25639641faa23e7bad9c3986cd",
-    "review.html": "5d62f41d5365787aef9038835962f2bfc559d678de84837b1ecb4bfb978499f8",
-    "review.pdf": "d3ed63b6c5a0b1785742a235605089711fc42f285382baf49eac54dcddb4d86e"
+    "review.html": "5e28cfa068d476ba6cc8fc13ed110f5961c712a1ce7767e52c0475fa6d980d0f",
+    "review.pdf": "9c14d359c8e5e3da8ad8bab3dae0bdc9a0032e2a1d09282f4e57b914c8f80065"
   },
   "output_hash_scope": "local_run_before_site_preparation"
 }

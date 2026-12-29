@@ -8,7 +8,7 @@
   "pages_per_municipality": 5,
   "combined_book_pages": 135,
   "reference_atlas_data_sha256": "2049080a493a283896de881f3501a1f1af304f86f6c867cce73aec4acae7c0e0",
-  "reference_observations_csv_sha256": "ed6a874b2274ddf48b0629af59714735c923516aac3dbe58adb10a9654b2b2ef",
+  "reference_observations_csv_sha256": "99565e9838a51348aa85fb6236e01b3b35897309ad4633e476dd9d7d12a6a9ac",
   "municipality_codes": [
     "001007",
     "001029",
