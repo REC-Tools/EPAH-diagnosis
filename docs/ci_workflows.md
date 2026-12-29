@@ -27,7 +27,6 @@ senza motivo. Esecuzioni ripetute sulla stessa PR sostituiscono le precedenti.
 | Workflow | Quando | Esito atteso |
 | --- | --- | --- |
 | `source-monitor.yml` | Ogni lunedì e a mano | Se una fonte esterna registrata cambia (per la popolazione ISTAT anche se cambia il contenuto del file), commenta o apre la issue "[Source monitor] External data source needs attention" e il run risulta **fallito di proposito** come avviso |
-| `daily-review.yml` | Dal lunedì al sabato alle 06:30 UTC e a mano | Un revisore automatico (modello di IA) legge il codice: revisione leggera delle ultime 24 ore nei giorni feriali, revisione lunga con i test il sabato. Può aprire una issue con etichetta `daily-review`; non modifica file e non apre PR |
 | `update-mef-income.yml` | 30 aprile e a mano | Propone una PR in bozza con i redditi MEF aggiornati |
 | `update-population-65plus.yml` | 15 aprile e a mano | Propone una PR in bozza con la popolazione 65+ aggiornata |
 
@@ -52,9 +51,6 @@ versione come parametro.
   un'etichetta come `@v4` può essere spostata su altro codice. Un test rifiuta le
   Actions non fissate (`tests/test_workflow_security_v0_6.py`).
 - `.github/dependabot.yml` propone gli aggiornamenti una volta al mese, in una sola PR.
-- `daily-review.yml` non stampa l'output completo del revisore: i log sono pubblici.
-  Se il run fallisce, controllare prima credito e limiti della chiave nella Console
-  Anthropic.
 
 ## Avvisi noti
 
@@ -66,3 +62,5 @@ versione come parametro.
   dall'interfaccia di GitHub.
 
 Il workflow `v04-agent-cycle.yml` (Codex) è stato rimosso a dicembre 2026; le review automatiche di Codex sulle PR si disattivano dalle impostazioni dell'app GitHub, non dal repository.
+
+Anche `daily-review.yml` (revisione automatica giornaliera del codice con un modello di IA) è stato rimosso il 29 dicembre 2026, su decisione del manutentore: tutte le sue 18 esecuzioni erano fallite.

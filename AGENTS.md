@@ -31,8 +31,7 @@ reader and be testable without real local raw data.
   milestone; issues labelled `in-attesa` wait for an external decision.
 - One small draft PR at a time, linked to its issue with `closes #N`.
   The maintainer reviews and merges; agents never merge.
-- The daily review proposes new ideas as issues for the maintainer to accept
-  or close, not as code, and lists the open milestone issues in order.
+- New ideas go in as issues for the maintainer to accept or close, not as code.
 - Decision chain on outputs: CERS FERVORES first, then the partners, then
   EPAH. Climate Alliance (EPAH contractor) does not approve this repository.
 
