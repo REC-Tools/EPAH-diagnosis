@@ -4,12 +4,8 @@ import csv
 import io
 import re
 import unicodedata
-import urllib.request
 import zipfile
 from dataclasses import dataclass
-from pathlib import Path
-
-from .https_open import urlopen
 
 
 PIEMONTE_DISTANCE_MATRIX_URL = (
@@ -190,26 +186,3 @@ def nearest_services_from_zip(
         )
 
     return sorted(best.values(), key=lambda item: item.municipality)
-
-
-def download_piemonte_matrix(
-    url: str = PIEMONTE_DISTANCE_MATRIX_URL,
-) -> bytes:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 EPAH-diagnosis/1.0",
-            "Accept": "application/zip,application/octet-stream,*/*",
-        },
-    )
-    with urlopen(request, timeout=180) as response:
-        return response.read()
-
-
-def read_service_municipalities(path: Path) -> set[str]:
-    with path.open(encoding="utf-8", newline="") as handle:
-        return {
-            row["municipality"].strip()
-            for row in csv.DictReader(handle)
-            if row["municipality"].strip()
-        }

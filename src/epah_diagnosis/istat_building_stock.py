@@ -3,11 +3,8 @@ from __future__ import annotations
 import csv
 import io
 import re
-import urllib.request
 import zipfile
 from dataclasses import dataclass
-
-from .https_open import urlopen
 
 
 CPA_2011_URL = (
@@ -223,19 +220,6 @@ def parse_cpa_zip(payload: bytes) -> list[BuildingStock]:
         )
 
     return _merge_municipal_records(parsed_chunks)
-
-
-def download_cpa_2011(url: str = CPA_2011_URL) -> list[BuildingStock]:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 EPAH-diagnosis/1.0",
-            "Accept": "application/zip,application/octet-stream,*/*",
-        },
-    )
-    with urlopen(request, timeout=120) as response:
-        payload = response.read()
-    return parse_cpa_zip(payload)
 
 
 def filter_by_codes(

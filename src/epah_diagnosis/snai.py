@@ -3,12 +3,9 @@ from __future__ import annotations
 import io
 import re
 import unicodedata
-import urllib.request
 from dataclasses import dataclass
 
 from openpyxl import load_workbook
-
-from .https_open import urlopen
 
 
 SNAI_2020_URL = (
@@ -175,16 +172,6 @@ def parse_snai_workbook(payload: bytes) -> list[SnaiRecord]:
         "No usable SNAI classification table found. "
         + " | ".join(errors[:5])
     )
-
-
-def download_snai(url: str = SNAI_2020_URL) -> list[SnaiRecord]:
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 EPAH-diagnosis/1.0"},
-    )
-    with urlopen(request, timeout=120) as response:
-        payload = response.read()
-    return parse_snai_workbook(payload)
 
 
 def filter_municipalities(

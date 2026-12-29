@@ -4,11 +4,8 @@ import csv
 import io
 import re
 import unicodedata
-import urllib.request
 from collections import defaultdict
 from dataclasses import dataclass
-
-from .https_open import urlopen
 
 
 MIM_ELEMENTS_BASE = (
@@ -67,32 +64,6 @@ def _available_columns(rows: list[dict[str, str]]) -> str:
     return ", ".join(str(key) for key in rows[0].keys())
 
 
-def _download(url: str) -> bytes:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 EPAH-diagnosis/1.0",
-            "Accept": "text/csv,application/octet-stream,*/*",
-        },
-    )
-    with urlopen(request, timeout=180) as response:
-        payload = response.read()
-        content_type = (response.headers.get("Content-Type") or "").casefold()
-
-    prefix = payload[:512].lstrip().lower()
-    if (
-        "text/html" in content_type
-        or prefix.startswith(b"<!doctype html")
-        or prefix.startswith(b"<html")
-    ):
-        raise ValueError(
-            "MIM download returned HTML instead of CSV. "
-            f"Check direct dataset distribution URL: {url}"
-        )
-
-    return payload
-
-
 def _decode_csv(payload: bytes) -> list[dict[str, str]]:
     text = payload.decode("utf-8-sig", errors="replace")
     sample = text[:8192]
@@ -101,16 +72,6 @@ def _decode_csv(payload: bytes) -> list[dict[str, str]]:
     except csv.Error:
         delimiter = ";" if sample.count(";") >= sample.count(",") else ","
     return list(csv.DictReader(io.StringIO(text), delimiter=delimiter))
-
-
-def download_school_registry(url: str = SCHOOL_REGISTRY_URL) -> list[dict[str, str]]:
-    return _decode_csv(_download(url))
-
-
-def download_secondary_pathways(
-    url: str = SECONDARY_PATHWAYS_URL,
-) -> list[dict[str, str]]:
-    return _decode_csv(_download(url))
 
 
 def build_upper_secondary_poles(
