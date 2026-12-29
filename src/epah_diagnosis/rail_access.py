@@ -47,7 +47,3 @@ def load_rail_gateways(path: Path) -> list[RailGateway]:
         raise ValueError("No active rail gateways found in reference snapshot.")
 
     return gateways
-
-
-def station_municipalities(gateways: list[RailGateway]) -> set[str]:
-    return {gateway.municipality for gateway in gateways}

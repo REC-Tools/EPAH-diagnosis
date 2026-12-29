@@ -3,12 +3,9 @@ from __future__ import annotations
 import io
 import re
 import unicodedata
-import urllib.request
 from dataclasses import dataclass
 
 from openpyxl import load_workbook
-
-from .https_open import urlopen
 
 
 ALTITUDE_XLSX_URL = (
@@ -265,16 +262,6 @@ def parse_altitude_workbook(payload: bytes) -> list[AltitudeRecord]:
         "No usable altitude table found in ISTAT workbook. "
         + " | ".join(errors[:5])
     )
-
-
-def download_altitude(url: str = ALTITUDE_XLSX_URL) -> list[AltitudeRecord]:
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 EPAH-diagnosis/1.0"},
-    )
-    with urlopen(request, timeout=120) as response:
-        payload = response.read()
-    return parse_altitude_workbook(payload)
 
 
 def filter_municipalities(
