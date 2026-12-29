@@ -152,12 +152,16 @@ async function main() {
           'Browser source metadata differs from snapshot');
         if (metric.available) {
           available++;
-          for (const img of await page.locator('#graphs img').all()) {
-            await img.scrollIntoViewIfNeeded();
-            await img.evaluate(el => el.decode());
-            assert(await img.evaluate(el => el.naturalWidth > 0 && !!el.alt), 'Image failed or lacks alternative');
-          }
-          assert(await page.locator('#graphs img').count() === 2, 'Missing map/distribution');
+          const drawn = await page.evaluate(() => ({
+            shapes: document.querySelectorAll('#mappa .c[fill]').length,
+            missing: document.querySelectorAll('#mappa .c[fill^="url"]').length,
+            rows: document.querySelectorAll('#punti .r').length,
+            dots: document.querySelectorAll('#punti .r i').length,
+            names: ['mappa','punti'].every(id => !!document.getElementById(id).getAttribute('aria-label'))}));
+          assert(drawn.shapes === 27 && drawn.rows === 27 && drawn.names, 'Map or chart incomplete');
+          const observed = payload.municipalities.filter(town => town.values[metric.id]).length;
+          assert(drawn.dots === observed && drawn.missing === 27 - observed, 'Missing values drawn as data');
+          assert(await page.locator('#graphs a').count() >= 4, 'Missing chart downloads');
           for (const link of await page.locator('#graphs a').all()) {
             const relative = await link.getAttribute('href');
             const response = await page.request.get(base + '/atlas/' + relative);
@@ -165,7 +169,7 @@ async function main() {
           }
         } else {
           absent++;
-          assert(await page.locator('#graphs img').count() === 0, 'Invented chart for missing series');
+          assert(!(await page.locator('#graphs').isVisible()), 'Invented chart for missing series');
           assert(await page.locator('#pending').isVisible(), 'Missing series warning is hidden');
         }
       }
@@ -173,10 +177,8 @@ async function main() {
       if (width === 1280) {
         const numeric = payload.indicators.find(metric => metric.available && metric.unit !== 'categoria');
         await page.locator('#indicator').selectOption(numeric.id);
-        for (const [index, kind] of ['map','distribution'].entries()) {
-          const img = page.locator('#graphs img').nth(index);
-          await img.scrollIntoViewIfNeeded(); await img.evaluate(el => el.decode());
-          await img.screenshot({path:path.join(output, kind + '-png.png')});
+        for (const [kind, selector] of [['map','#mappa'],['distribution','#punti']]) {
+          await page.locator(selector).screenshot({path:path.join(output, kind + '-png.png')});
         }
         const svgPage = await context.newPage();
         await svgPage.goto(base + '/atlas/charts/' + numeric.id + '_map.svg');
@@ -186,9 +188,7 @@ async function main() {
         const category = payload.indicators.find(metric => metric.available && metric.unit === 'categoria');
         if (category) {
           await page.locator('#indicator').selectOption(category.id);
-          const img=page.locator('#graphs img').nth(1);
-          await img.scrollIntoViewIfNeeded(); await img.evaluate(el => el.decode());
-          await img.screenshot({path:path.join(output,'snai-counts.png')});
+          await page.locator('#punti').screenshot({path:path.join(output,'snai-counts.png')});
         }
         await page.locator('#indicator').selectOption(payload.indicators[0].id);
       }

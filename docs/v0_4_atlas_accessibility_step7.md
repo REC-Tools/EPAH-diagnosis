@@ -9,7 +9,7 @@
 - **Ripristina:** pulsante `Mostra tutti i Comuni`, accessibile da tastiera, che azzera i filtri e riporta il focus al campo di ricerca.
 - **Conteggio risultati:** aggiornamento testuale `X Comuni su 27` in una regione `aria-live`. In assenza di risultati viene mostrata una riga informativa, non un grafico vuoto né uno zero inventato.
 - **Tabella semantica:** caption per screen reader, intestazioni `scope="col"`, contenitore orizzontalmente scorrevole e focalizzabile su schermi stretti. Ogni riga può essere raggiunta direttamente dal selettore.
-- **Navigazione e grafici:** link rapido ai filtri, contorni di focus visibili, testi alternativi che rimandano alla tabella, PNG caricati in modo lazy, visualizzazione a colonna singola per la navigazione mobile. Rispetto di `prefers-reduced-motion`.
+- **Navigazione e grafici:** link rapido ai filtri, contorni di focus visibili, testi alternativi che rimandano alla tabella, visualizzazione a colonna singola per la navigazione mobile. Rispetto di `prefers-reduced-motion`.
 - **Dati mancanti:** la dicitura diventa **Non acquisito** invece di `n.d.`, senza trasformare l'assenza in zero.
 
 ## Compatibilità e verifiche

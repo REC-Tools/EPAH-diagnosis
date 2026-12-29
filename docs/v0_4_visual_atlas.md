@@ -48,3 +48,20 @@ I nomi non coprono la mappa né si coprono fra loro, e tutte le mappe hanno la s
 Comune–ente viene da [`v0_6_comuni_unioni.json`](v0_6_comuni_unioni.json). È un
 riferimento amministrativo: non raggruppa i valori e non ordina gli enti. Con i
 codici fittizi dell'esempio sintetico le linee non compaiono.
+
+## Mappa e grafico nella pagina (v0.7)
+
+Dalla v0.7 la pagina dell'atlante disegna direttamente mappa e grafico
+(`src/epah_diagnosis/atlas_charts_v0_7.py`). Le immagini PNG e SVG in `charts/`
+si producono ancora e restano da scaricare sotto la mappa.
+
+- **Collegamento:** scegliere un Comune sulla mappa, nel grafico, nella tabella o nel menu lo evidenzia
+  ovunque e ne scrive valore, anno, Unione Montana e mediana. La scelta resta passando a un altro
+  indicatore; un secondo clic la toglie.
+- **Grafico:** una riga per Comune, in ordine di codice ISTAT, mai per valore. Per gli indicatori
+  a categorie ogni colonna è una categoria, con il numero di Comuni.
+- **Colori:** gli stessi delle immagini. Il dato mancante è tratteggiato sulla mappa e scritto nel grafico.
+- **Tastiera e lettori di schermo:** il menu "Vai direttamente a un Comune" e la tabella danno
+  le stesse informazioni; mappa e grafico rimandano alla tabella.
+
+Valori, mediane e conteggi vengono da `atlas_data.json`: la pagina aggiunge solo contorni e colori.
