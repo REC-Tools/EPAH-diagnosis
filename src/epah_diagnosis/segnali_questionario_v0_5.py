@@ -44,7 +44,7 @@ from pathlib import Path
 import statistics
 import tempfile
 
-from . import convalide_enti_v0_5 as convalide
+from . import autorizzazioni_enti_v0_6 as autorizzazioni
 from .brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
@@ -359,7 +359,7 @@ def _missing_block(result: dict) -> str:
 
 
 @branded
-def render_page(result: dict, *, links: dict[str, str], validations: list[dict] | None = None) -> str:
+def render_page(result: dict, *, links: dict[str, str]) -> str:
     used = result["usati"]
     names = _names(result)
     head = "".join(_head(i, names) for i in used)
@@ -390,7 +390,7 @@ def render_page(result: dict, *, links: dict[str, str], validations: list[dict] 
             .replace("__TABLE__", table).replace("__EXCLUDED__", excluded or "<li>nessuno</li>")
             .replace("__MISSING__", _missing_block(result))
             .replace("__UNSTABLE__", _unstable_block(result)).replace("__BACK__", back)
-            .replace("__CONVALIDE__", convalide.html_block(validations or [])))
+            .replace("__AUTORIZZAZIONI__", autorizzazioni.html_block()))
 
 
 def _remove_previous(atlas_dir: Path) -> None:
@@ -405,7 +405,7 @@ def _remove_previous(atlas_dir: Path) -> None:
 
 
 def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: str | None = None,
-          validations_path: Path = convalide.REGISTER_PATH, versi_path: Path = VERSI_PATH) -> Path:
+          versi_path: Path = VERSI_PATH) -> Path:
     """Write `atlas/segnali.html`, `.csv` and `.json` from `atlas_data.json` (the single source)."""
     payload = json.loads((atlas_dir / "atlas_data.json").read_text(encoding="utf-8"))
     if payload.get("status") != STATUS:
@@ -415,9 +415,7 @@ def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: st
     links = {"Atlante dei 27 Comuni": "index.html"}
     if comuni_href:
         links["Dashboard per Comune"] = comuni_href
-    validations = convalide.load(validations_path)
-    page = render_page(result, links=links,
-                       validations=validations)
+    page = render_page(result, links=links)
     manifest = {
         "schema_version": SCHEMA_VERSION, "status": STATUS, "publication_allowed": False,
         "scientific_approval": False, "no_ranking": True, "no_composite_score": True,
@@ -425,7 +423,7 @@ def build(atlas_dir: Path, *, catalog_path: Path = CATALOG_PATH, comuni_href: st
         "catalogo": "config/indicators.json (interpretation_direction)", "registro_versi": VERSI_LABEL,
         "versi_decisi_da": versi.get("deciso_da", ""), "versi_data": versi.get("data", ""),
         "ordine_tabelle": "codice ISTAT",
-        "convalide": validations, "registro_convalide": convalide.REGISTER_LABEL,
+        "autorizzazioni": autorizzazioni.manifest_entry(),
         **result,
     }
     with tempfile.TemporaryDirectory(prefix=".segnali-", dir=atlas_dir) as temp:
@@ -480,7 +478,7 @@ thead{display:table-header-group}tr,li{break-inside:avoid}
 <p>Bozza tecnica · technical_draft_do_not_publish</p></header>
 <main>
 <p class="banner">__NOTE__</p>
-__CONVALIDE__
+__AUTORIZZAZIONI__
 <h2>Metodo</h2><p>__METHOD__</p>
 <h2>27 Comuni per codice ISTAT</h2>
 __TABLE__
