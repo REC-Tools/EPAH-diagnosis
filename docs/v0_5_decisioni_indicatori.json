@@ -748,6 +748,29 @@
         "Emissioni stimate del 2019, non misure",
         "Con molte seconde case il valore per famiglia può risultare più alto"
       ]
+    },
+    {
+      "indicatore": "ondate-calore-freddo",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [
+        "ondate_calore"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "ondate-calore-freddo-20261207-152804",
+        "tabella_sha256": "711b8c238eb7c3d6ad7cd437990f9773b69a9ee7ac0080543ee5488c62610a5a"
+      },
+      "note": "Ondate di freddo non disponibili per l'Italia",
+      "limiti_aperti": [
+        "Scenario, anno e definizione di ondata sono quelli del file Copernicus scaricato: vanno dichiarati accanto al valore.",
+        "Metodo di passaggio dalla griglia al Comune da confermare.",
+        "Sono proiezioni climatiche, non osservazioni."
+      ]
     }
   ]
 }
