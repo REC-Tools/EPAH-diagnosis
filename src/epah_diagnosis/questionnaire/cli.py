@@ -10,7 +10,7 @@ from ..local_data_folder_v0_5 import DEFAULT_DIR, RESERVED, _check_location, _re
 from ..review_workflow_v0_4 import ROOT
 from .aggregate import aggregate
 from .check import check_file, format_report
-from .kobo import write_form
+from .kobo import read_notice, write_form
 from .page import PAGE_NAME
 from .schema import load_municipalities, load_schema
 from .template import write_template
@@ -48,6 +48,8 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     actions = parser.add_subparsers(dest="action", required=True)
     form = actions.add_parser("modulo", help="Scrive il modulo Excel (XLSForm) da importare in KoboToolbox")
     form.add_argument("--prova", action="store_true", help="Modulo di prova, con l'avviso di usare risposte inventate")
+    form.add_argument("--informativa", type=Path, metavar="FILE",
+                      help="Testo dell'informativa del titolare (.txt o .md); obbligatorio senza --prova")
     model = actions.add_parser("modello", help="Scrive CSV vuoto e codebook in riservato/questionario/")
     check = actions.add_parser("controlla", help="Controlla un CSV esportato dal modulo (sola lettura)")
     agg = actions.add_parser("aggrega", help="Conteggio unico per Comune, a raccolta chiusa, con le celle piccole nascoste")
@@ -59,13 +61,16 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     args = parser.parse_args(argv)
     try:
         if args.action == "modulo":
+            notice = read_notice(args.informativa) if args.informativa else None
             path = write_form(reserved_folder(args.dir, root=root), load_schema(), load_municipalities(),
-                              test=args.prova)
+                              test=args.prova, notice=notice)
             print(f"Modulo pronto: {path}")
             print("In KoboToolbox (server UE): NEW, poi 'Upload an XLSForm'.")
+            if notice is None:
+                print("Al posto dell'informativa c'è uno spazio segnato: il testo si aggiunge con --informativa FILE.")
             if not args.prova:
-                print("ATTENZIONE: non usarlo con le famiglie finché i testi non sono validati e il titolare "
-                      "del trattamento non ha fornito l'informativa, da mostrare prima del consenso.")
+                print("ATTENZIONE: non usarlo con le famiglie finché le domande non sono validate e il titolare "
+                      "del trattamento non ha approvato l'informativa.")
             return 0
         if args.action == "modello":
             folder = reserved_folder(args.dir, root=root)

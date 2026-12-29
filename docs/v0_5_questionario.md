@@ -36,9 +36,20 @@ uv run --locked epah questionario modulo --prova
 
 Scrive in `work/dati-reali/riservato/questionario/` il modulo Excel (XLSForm) da importare in
 KoboToolbox, con testi e codici presi dallo schema. Con `--prova` il titolo e la prima riga
-avvisano di usare risposte inventate. Senza `--prova` manca l'avviso: non usarlo con le famiglie
-finché il gruppo di lavoro non ha validato i testi e il titolare del trattamento non ha fornito
-l'informativa (art. 13 GDPR), da mostrare prima del consenso. Non sovrascrive file esistenti.
+avvisano di usare risposte inventate. Non sovrascrive file esistenti.
+
+Il modulo si apre con l'informativa (art. 13 GDPR) e il consenso; il Comune e le altre domande vengono
+dopo. Finché il testo manca, il modulo di prova mostra uno spazio segnato. Il testo del titolare del
+trattamento si salva in un file `.txt` o `.md` in UTF-8 e si aggiunge così:
+
+```powershell
+uv run --locked epah questionario modulo --informativa work\dati-reali\riservato\questionario\informativa.txt
+```
+
+`--informativa` funziona anche con `--prova`. Senza `--prova` è obbligatoria: il modulo vero non viene
+scritto se manca. Non usarlo comunque con le famiglie finché il gruppo di lavoro non ha validato le
+domande e il titolare non ha approvato l'informativa.
+
 `epah questionario modello` scrive invece un CSV vuoto e il codebook dei codici.
 
 In KoboToolbox:

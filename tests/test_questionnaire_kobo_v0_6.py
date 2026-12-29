@@ -53,15 +53,18 @@ def export(path, *, labels: bool, n: int = 27, groups: bool = False, extra: dict
             return (f"{titles.get(group, 'Comune')}/" if groups else "") + kobo.question_text(q)
         return f"{kobo.GROUP_PREFIX}{group}/{q['id']}" if groups else q["id"]
     note = kobo.TEST_NOTE if labels else kobo.TEST_NOTE_NAME
+    notice = kobo.NOTICE_LABEL if labels else kobo.NOTICE_NAME
+    if groups:
+        notice = f"{titles['consenso'] if labels else kobo.GROUP_PREFIX + 'consenso'}/{notice}"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, delimiter=";", quoting=csv.QUOTE_ALL)
-        writer.writerow([*([note] if test else []), *map(name, QUESTIONS), *SERVICE, *extra])
+        writer.writerow([*([note] if test else []), notice, *map(name, QUESTIONS), *SERVICE, *extra])
         for i in range(n):
             row = answers(i)
             tail = service(i)
             tail[SERVICE.index("_validation_status")] = status.get(i, "")
-            writer.writerow([*([""] if test else []), *(label(q, row[q["id"]]) if labels else row[q["id"]] for q in QUESTIONS),
+            writer.writerow([*([""] if test else []), "", *(label(q, row[q["id"]]) if labels else row[q["id"]] for q in QUESTIONS),
                              *tail, *extra.values()])
     return path
 
@@ -174,15 +177,19 @@ def test_form_matches_the_schema_and_is_not_overwritten(data, capsys):
     book = load_workbook(path)
     survey = [r for r in book["survey"].iter_rows(min_row=2, values_only=True)]
     asked = [r for r in survey if r[0].startswith("select_one ")]
-    assert [(r[1], r[2], r[3]) for r in asked] == [
-        (q["id"], kobo.question_text(q), "yes" if q["required"] else "no") for q in QUESTIONS]
+    in_form = sorted(QUESTIONS, key=lambda q: q["id"] != "consent")
+    assert [q["id"] for q in in_form[:2]] == ["consent", "municipality_istat"]
+    assert [(r[1], r[2], r[4]) for r in asked] == [
+        (q["id"], kobo.question_text(q), "yes" if q["required"] else "no") for q in in_form]
     assert sum(r[0] == "begin_group" for r in survey) == sum(r[0] == "end_group" for r in survey)
     assert survey[0][:3] == ("note", kobo.TEST_NOTE_NAME, kobo.TEST_NOTE)
+    assert [r[1] for r in survey[1:4]] == ["sez_consenso", kobo.NOTICE_NAME, "consent"]
+    assert survey[2][2:4] == (kobo.NOTICE_LABEL, kobo.NOTICE_PLACEHOLDER)
     choices: dict[str, list] = {}
     for list_name, code, text in book["choices"].iter_rows(min_row=2, values_only=True):
         assert isinstance(code, str)
         choices.setdefault(list_name, []).append((code, text))
-    for row, question in zip(asked, QUESTIONS):
+    for row, question in zip(asked, in_form):
         expected = (list(TOWNS.items()) if question["type"] == "municipality"
                     else [(v["value"], v["label_it"]) for v in question["values"]])
         assert choices[row[0].split()[1]] == expected
@@ -199,10 +206,31 @@ def test_counts_of_the_real_form_are_not_marked_as_a_test(data):
     assert not manifest.parent.name.startswith("PROVA")
 
 
-def test_final_form_has_no_test_note_and_warns_about_the_notice(data, capsys):
-    assert qmain(["modulo", "--dir", str(data)]) == 0
+NOTICE = "Titolare: Ente di prova.\nContatto: privacy@example.org\n\nDiritti: accesso, rettifica."
+
+
+def test_final_form_shows_the_notice_before_the_consent(data, tmp_path, capsys):
+    notice = tmp_path / "informativa.txt"
+    notice.write_text(NOTICE + "\n", encoding="utf-8-sig")
+    assert qmain(["modulo", "--dir", str(data), "--informativa", str(notice)]) == 0
     assert "informativa" in capsys.readouterr().out
-    path = data / "riservato" / "questionario" / kobo.FORM_NAME
-    book = load_workbook(path)
-    assert "note" not in [r[0] for r in book["survey"].iter_rows(min_row=2, values_only=True)]
+    book = load_workbook(data / "riservato" / "questionario" / kobo.FORM_NAME)
+    survey = list(book["survey"].iter_rows(min_row=2, values_only=True))
+    assert [r[1] for r in survey[:3]] == ["sez_consenso", kobo.NOTICE_NAME, "consent"]
+    assert [r[2:4] for r in survey if r[0] == "note"] == [(kobo.NOTICE_LABEL, NOTICE)]
     assert "PROVA" not in str(book["settings"]["A2"].value)
+
+
+def test_final_form_without_a_usable_notice_is_not_written(data, tmp_path, capsys):
+    empty, wrong, latin = tmp_path / "vuota.txt", tmp_path / "informativa.docx", tmp_path / "ansi.txt"
+    empty.write_text(" \n", encoding="utf-8")
+    wrong.write_text(NOTICE, encoding="utf-8")
+    latin.write_bytes("finalità".encode("latin-1"))
+    for extra, message in (([], "serve l'informativa"), (["--informativa", str(empty)], "vuoto"),
+                           (["--informativa", str(wrong)], ".txt o .md"),
+                           (["--informativa", str(latin)], "UTF-8"),
+                           (["--informativa", str(tmp_path / "manca.txt")], "non trovato")):
+        with pytest.raises(SystemExit) as stop:
+            qmain(["modulo", "--dir", str(data), *extra])
+        assert stop.value.code == 2 and message in capsys.readouterr().err
+    assert not (data / "riservato" / "questionario" / kobo.FORM_NAME).exists()
