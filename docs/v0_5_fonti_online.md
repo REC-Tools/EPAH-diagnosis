@@ -379,6 +379,24 @@ calore di un appartamento.
 - **Limiti:** la fonte non dice se la casa è isolata, ristrutturata, grande o attaccata ad altre. Le abitazioni non occupate da residenti sono escluse. Non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
+## Occupati tra 20 e 64 anni (anteprima, fuori dall'atlante)
+
+```bash
+uv run --locked epah fonti occupati
+```
+
+Residenti tra 20 e 64 anni che hanno un lavoro, su tutti i residenti della stessa età (`occupati_20_64`).
+Il tasso è calcolato da ISTAT e pubblicato nella tavola comunale `DF_COMP_FRA_IND_MUNICIPAL_01` su
+[IstatData](https://esploradati.istat.it/databrowser/); il comando legge l'anno più recente (2023). Dove
+lavorano meno adulti, meno famiglie possono contare su uno stipendio.
+
+- **Natura del dato:** elaborazione ISTAT sul Censimento permanente. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** la tavola non li pubblica. Nei Comuni più piccoli bastano poche persone per cambiare molto la quota, e il comando non può segnalare quali.
+- **Indice di fragilità:** la stessa tavola contiene l'indice composito ISTAT. Il comando non lo usa.
+- **Verso proposto, da decidere:** `lower`. Si sovrappone in parte a H46 (disoccupati sulle forze di lavoro), che però non conta chi non cerca lavoro.
+- **Limiti:** la fonte non dice quanto si guadagna, quante ore si lavora o con quale contratto. Non misura la povertà energetica.
+- **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
+
 ## Famiglie in affitto 2021 (V05-19, nell'atlante dal 14/12/2026)
 
 ```powershell
