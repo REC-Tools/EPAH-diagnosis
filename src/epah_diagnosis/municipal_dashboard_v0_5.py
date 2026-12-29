@@ -250,7 +250,7 @@ svg.strip{overflow:visible;touch-action:pan-y}svg.strip:focus-visible{outline-of
 #tip strong{display:block;font-size:1rem}#tip span{color:var(--muted)}
 table.vals{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:6px}table.vals th,table.vals td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}table.vals td.n{text-align:right;font-variant-numeric:tabular-nums}details{margin-top:6px;font-size:.9rem}summary{cursor:pointer;color:var(--accent)}
 a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}.card,.panel{border-color:#999}details{display:none}.dot{fill-opacity:.75}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}h2{break-after:avoid}.card,.panel{border-color:#999}details{display:none}.dot{fill-opacity:.75}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (forced-colors:active){.own{fill:Highlight}.dot{fill:GrayText;fill-opacity:1}.med{stroke:CanvasText}.track{stroke:GrayText}}
 </style></head><body>
 <header><h1 id="page-title">__TITLE__</h1><p>Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese</p></header>

@@ -273,3 +273,8 @@ def test_preview_missing_value_is_text_not_zero_and_warnings_use_amber_flag():
     assert "el('p','missing',MISSING)" in page
     assert "'ctx flag'" in page
     assert ".ctx.flag{border-left:4px solid #F9AD32" in page
+
+
+def test_print_keeps_group_headings_with_their_first_cards():
+    printed = dashboard.render(_snapshot()).partition("@media print{")[2].partition("\n")[0]
+    assert "h2{break-after:avoid}" in printed

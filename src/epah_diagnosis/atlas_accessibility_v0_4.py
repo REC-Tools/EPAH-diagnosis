@@ -44,6 +44,8 @@ margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .tablewrap table{min-width:590px}
 .media figure{max-width:100%}
 }
+@media print{.tablewrap{max-height:none;overflow:visible}
+.tablewrap tr{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 </style></head><body><a class="skip-link" href="#indicator">Salta ai filtri dell'atlante</a>""")
     html = _one(html, '<main><section class="intro">',
