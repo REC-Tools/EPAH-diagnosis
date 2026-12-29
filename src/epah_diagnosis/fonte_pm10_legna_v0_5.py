@@ -24,6 +24,7 @@ from . import fonti_output_v0_5 as out
 from .download import fetch
 from .gas_summary_v0_5 import latest_household_run
 from .https_open import urlopen
+from .pochi_casi_v0_9 import THRESHOLD
 
 HELP = "PM10 da riscaldamento a legna per famiglia (inventario IREA, Arpa Piemonte, online)"
 PREFIX = "pm10-legna"
@@ -34,7 +35,7 @@ QUERY_URL = f"{LAYER_URL}/query"
 LICENCE = "CC BY 4.0, come dichiarato nella scheda su dati.gov.it (Arpa Piemonte)"
 FIELD = "p2l"
 HOUSEHOLD_RAW = "ISTAT_famiglie_originale.csv"
-SMALL_FAMILIES = 100
+SMALL_FAMILIES = THRESHOLD
 MAX_BYTES = 20 * 1024 * 1024
 ITEM_ID = "pm10_legna_famiglia"
 NOTE = ("Emissioni stimate da un inventario, non misure della qualità dell'aria. Solo legna, non tutto il "

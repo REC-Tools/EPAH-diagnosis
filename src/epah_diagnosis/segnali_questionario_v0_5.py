@@ -45,6 +45,7 @@ import statistics
 import tempfile
 
 from . import autorizzazioni_enti_v0_6 as autorizzazioni
+from . import pochi_casi_v0_9
 from .brand_v0_5 import branded
 
 STATUS = "technical_draft_do_not_publish"
@@ -60,8 +61,6 @@ PRINT_NOTICE = ("BOZZA TECNICA · dati non validati scientificamente · i segnal
                 "una graduatoria · non misurano la povertà energetica delle famiglie")
 MISSING = "dato mancante"
 UNSTABLE = "⚠ pochi casi"
-# The previews write "Meno di 20 gruppi: quota molto instabile." and similar sentences.
-_FEW_CASES = re.compile(r"[^.:]*\bmeno di \d+[^.]*", re.IGNORECASE)
 CATALOG_PATH = Path(__file__).resolve().parents[2] / "config" / "indicators.json"
 VERSI_PATH = Path(__file__).resolve().parents[2] / "docs" / "v0_5_versi_segnali.json"
 VERSI_LABEL = "docs/v0_5_versi_segnali.json"
@@ -129,7 +128,7 @@ def _cautions(payload: dict, iid: str) -> dict[str, str]:
 
 def few_cases(caution: str) -> str:
     """The sentence of a caution that says the value rests on very few cases, or ''."""
-    found = _FEW_CASES.search(caution)
+    found = pochi_casi_v0_9.SENTENCE.search(caution)
     return found.group().strip() if found else ""
 
 

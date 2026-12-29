@@ -94,6 +94,7 @@ Fonti pubbliche che non richiedono accordi. Compaiono nella dashboard per Comune
 | `epah fonti case-singole` | Quota di abitazioni occupate in edifici con un solo alloggio (ISTAT, Censimento 2021): stima, anteprima fuori dall'atlante; `--file` per un file già scaricato |
 | `epah fonti occupati` | Tasso di occupazione tra 20 e 64 anni (ISTAT, Censimento permanente, 2023): solo il tasso, anteprima fuori dall'atlante; `--file` per un file già scaricato |
 | `epah fonti stress-termico --file FILE` | Giorni di stress da caldo e da freddo all'aperto (UTCI, Copernicus ERA5-HEAT, 2025): celle larghe, pochi valori diversi fra i Comuni; anteprima fuori dall'atlante; il file va scaricato prima |
+| `epah fonti pendolari` | Quota di chi lavora fuori Comune fra i residenti che si spostano ogni giorno per lavoro (ISTAT, Censimento permanente, 2019): anteprima fuori dall'atlante; `--file` per un file già scaricato |
 | `epah fonti affitto` | **V05-19**, quota di famiglie in affitto 2021 dal pacchetto fonti revisionato (`work/source-review`), solo se la decisione del 24/11/2026 corrisponde ancora ai dati |
 
 Dettagli e cautele per ogni fonte: [fonti online](docs/v0_5_fonti_online.md).

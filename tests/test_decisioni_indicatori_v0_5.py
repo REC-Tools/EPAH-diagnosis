@@ -52,7 +52,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
     assert set(dec.indicators()) - NEW_SOURCES <= {"localita", "anziani-80", "frequenza-bus", "gas", "fermate-1km", "istat-famiglie",
                                                  "redditi-mef", "affitto", "pm10-legna", "cers-fervores", "auto-euro4",
                                                  "monogenitori", "case-singole", "occupati",
-                                                 "stress-termico"}
+                                                 "stress-termico", "pendolari"}
     assert NEW_SOURCES <= set(dec.indicators())
     for name, entry in chat.items():
         assert entry["decisione"] == "approvato"

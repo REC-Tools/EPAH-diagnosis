@@ -23,6 +23,7 @@ from pathlib import Path
 from . import fonti_output_v0_5 as out
 from . import istat_sdmx_v0_7 as istat
 from .https_open import urlopen
+from .pochi_casi_v0_9 import THRESHOLD
 
 HELP = "famiglie con un solo genitore per Comune (ISTAT, Censimento 2021, online)"
 PREFIX = "monogenitori"
@@ -35,7 +36,7 @@ ALL_HOUSEHOLDS, ONE_NUCLEUS = "HH", "1FHH"
 # "_1" = the same kind of nucleus living with other residents.
 LONE_PARENTS = ("LONEM", "LONEM_1", "LONEF", "LONEF_1")
 COUPLES = ("COUPF_W_C", "COUPF_W_C_1", "COUPF_WH_C", "COUPF_WH_C_1")
-SMALL_DENOMINATOR = 100  # households, as in `epah fonti istat-famiglie`
+SMALL_DENOMINATOR = THRESHOLD  # households, as in `epah fonti istat-famiglie`
 ITEM_ID = "famiglie_monogenitore"
 NOTE = ("Famiglie con un solo nucleo formato da un genitore con figli, sul totale delle famiglie. I figli possono "
         "essere adulti e la fonte non dice il reddito: non misura la povertà energetica.")

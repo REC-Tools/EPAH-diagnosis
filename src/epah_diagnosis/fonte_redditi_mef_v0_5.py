@@ -34,6 +34,7 @@ from . import fonti_output_v0_5 as out
 from .download import fetch
 from .https_open import urlopen
 from .mef_income import _detect_header, _find_exact_column, _to_float_it, _to_int
+from .pochi_casi_v0_9 import THRESHOLD
 
 HELP = "reddito medio, quota da pensioni e pensione media per Comune (MEF IRPEF, online)"
 PREFIX = "redditi-mef"
@@ -44,7 +45,9 @@ URL_PATTERN = ("https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/
                "Redditi_e_principali_variabili_IRPEF_su_base_comunale_CSV_{year}.zip")
 LICENCE = "CC BY 3.0 IT (Open Data Dichiarazioni, MEF): verificare sulla pagina dell'anno scaricato."
 DEFAULT_YEAR = "2024"
-SMALL_TAXPAYERS = 100  # below this a mean or a share moves a lot with a few declarations
+SMALL_TAXPAYERS = THRESHOLD  # below this a mean or a share moves a lot with a few declarations
+# Older than the common rule: the atlas applies 100 (`pochi_casi_v0_9`). Changing it here would
+# change the approved table and its fingerprint, and drop these indicators until re-registered.
 SMALL_PENSIONERS = 50
 MAX_BYTES = 200 * 1024 * 1024
 USER_AGENT = "EPAH-diagnosis/0.6"

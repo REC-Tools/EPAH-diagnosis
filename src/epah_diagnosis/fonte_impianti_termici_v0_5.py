@@ -38,6 +38,7 @@ from pathlib import Path
 
 from . import fonti_output_v0_5 as out
 from . import https_open
+from .pochi_casi_v0_9 import THRESHOLD_PLANTS
 from .review_workflow_v0_4 import ROOT
 
 HELP = "gruppi termici CIT Piemonte: quota gasolio/GPL, solidi, almeno 20 anni (online)"
@@ -210,10 +211,11 @@ def build_values(fuel_rows: list[dict], age_rows: list[dict], year: str) -> tupl
         oil_lpg = diesel + lpg
         detail = f"su {total} gruppi con combustibile indicato; {other} in olio/policombustibile/termica/altro"
         if total:
-            cells = {"CIT01": out.item(_pct(oil_lpg, total), f"{oil_lpg} {detail}", year, flag=total < 20,
-                                       note="Meno di 20 gruppi: quota molto instabile." if total < 20 else ""),
-                     "CIT02": out.item(_pct(solid, total), f"{solid} {detail}", year, flag=total < 20,
-                                       note="Meno di 20 gruppi: quota molto instabile." if total < 20 else "")}
+            few = f"Meno di {THRESHOLD_PLANTS} gruppi: quota molto instabile." if total < THRESHOLD_PLANTS else ""
+            cells = {"CIT01": out.item(_pct(oil_lpg, total), f"{oil_lpg} {detail}", year, flag=total < THRESHOLD_PLANTS,
+                                       note=few),
+                     "CIT02": out.item(_pct(solid, total), f"{solid} {detail}", year, flag=total < THRESHOLD_PLANTS,
+                                       note=few)}
         else:
             zero = out.item("", "0 gruppi nella fonte", year, note="Nessun gruppo nella fonte: quota non "
                             "calcolabile (non vale zero).", flag=True)
@@ -233,9 +235,10 @@ def build_values(fuel_rows: list[dict], age_rows: list[dict], year: str) -> tupl
             low, high = _pct(certain, known), _pct(certain + ambiguous, known)
             cell = out.item(f"almeno {low}", f"{certain} su {known} gruppi con classe di installazione; "
                             f"tra {low} e {high} contando i {ambiguous} della classe a cavallo della soglia",
-                            year, flag=ambiguous > 0 or known < 20,
+                            year, flag=ambiguous > 0 or known < THRESHOLD_PLANTS,
                             note=("Classe di installazione a cavallo dei 20 anni: valore minimo. "
-                                  if ambiguous else "") + ("Meno di 20 gruppi. " if known < 20 else ""))
+                                  if ambiguous else "") + (f"Meno di {THRESHOLD_PLANTS} gruppi. "
+                                                             if known < THRESHOLD_PLANTS else ""))
         else:
             cell = out.item("", "0 gruppi nella fonte", year, note="Nessun gruppo nella fonte: quota non "
                             "calcolabile (non vale zero).", flag=True)
