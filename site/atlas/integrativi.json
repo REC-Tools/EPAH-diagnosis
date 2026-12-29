@@ -27,7 +27,20 @@
     "quota_affitto",
     "pensione_media",
     "fuori_centro",
-    "pm10_legna_famiglia"
+    "pm10_legna_famiglia",
+    "auto_sotto_euro4",
+    "famiglie_monogenitore",
+    "abitazioni_edificio_singolo",
+    "occupati_20_64",
+    "stress_caldo",
+    "stress_freddo"
   ],
-  "non_acquisiti": []
+  "non_acquisiti": [
+    {
+      "id": "lavoro_fuori_comune",
+      "nome": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
+      "comando": "epah fonti pendolari",
+      "motivo": "nessuna anteprima completa in work/fonti"
+    }
+  ]
 }

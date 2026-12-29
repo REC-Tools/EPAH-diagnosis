@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 945,
+  "observations": 1107,
   "municipalities": 27,
   "indicators": [
     {
@@ -285,6 +285,54 @@
       "municipalities": 27,
       "reference_periods": [
         "2019"
+      ]
+    },
+    {
+      "indicator_id": "auto_sotto_euro4",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2023"
+      ]
+    },
+    {
+      "indicator_id": "famiglie_monogenitore",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
+      ]
+    },
+    {
+      "indicator_id": "abitazioni_edificio_singolo",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2021"
+      ]
+    },
+    {
+      "indicator_id": "occupati_20_64",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2023"
+      ]
+    },
+    {
+      "indicator_id": "stress_caldo",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2025"
+      ]
+    },
+    {
+      "indicator_id": "stress_freddo",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2025"
       ]
     }
   ],

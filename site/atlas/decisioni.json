@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "9cdd6f63980e4f23cbaedd4bd849e780f56eb8b0697fa062883fc29ce640c2bc",
+  "registro_sha256": "1f4197214c7dce4d24328ef487071dd76d062300afd83d478146304c12670d80",
   "autorizzazioni": {
     "in_attesa": [
       "CERS FERVORES",
@@ -329,13 +329,37 @@
       "indicatore": "auto-euro4",
       "descrizione": "auto sotto la classe Euro 4 per Comune (ISTAT su dati ACI, online)",
       "comando_presente": true,
-      "decisione": null,
-      "anteprima": null,
-      "impronta": "non registrata",
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-29",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Un'auto vecchia non indica da sola una difficoltà economica.",
+          "La fonte non pubblica i conteggi: nei Comuni piccoli poche auto spostano molto la quota.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "auto-euro4-20261229-141810",
+          "tabella_sha256": "ea90709e76b9451e3cac8f5f250cd76db07ec4b1f602952317b41a68595fea93"
+        }
+      },
+      "anteprima": {
+        "cartella": "auto-euro4-20261229-141810",
+        "creata_utc": "2026-12-29T13:18:19+00:00",
+        "copertura": "27/27",
+        "tabella": "auto_euro4_per_comune.csv",
+        "tabella_sha256": "ea90709e76b9451e3cac8f5f250cd76db07ec4b1f602952317b41a68595fea93"
+      },
+      "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Un%27auto%20vecchia%20non%20indica%20da%20sola%20una%20difficolt%C3%A0%20economica.%0ALa%20fonte%20non%20pubblica%20i%20conteggi%3A%20nei%20Comuni%20piccoli%20poche%20auto%20spostano%20molto%20la%20quota.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Un%27auto%20vecchia%20non%20indica%20da%20sola%20una%20difficolt%C3%A0%20economica.%0ALa%20fonte%20non%20pubblica%20i%20conteggi%3A%20nei%20Comuni%20piccoli%20poche%20auto%20spostano%20molto%20la%20quota.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20auto-euro4%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Un%27auto%20vecchia%20non%20indica%20da%20sola%20una%20difficolt%C3%A0%20economica.%0ALa%20fonte%20non%20pubblica%20i%20conteggi%3A%20nei%20Comuni%20piccoli%20poche%20auto%20spostano%20molto%20la%20quota.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
       },
       "comandi": {
         "approva": "uv run --locked epah decisioni approva auto-euro4 --da \"Nome Cognome\"",
@@ -347,13 +371,37 @@
       "indicatore": "case-singole",
       "descrizione": "abitazioni occupate in edifici con un solo alloggio per Comune (ISTAT, Censimento 2021, online)",
       "comando_presente": true,
-      "decisione": null,
-      "anteprima": null,
-      "impronta": "non registrata",
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-29",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "La fonte non dice se la casa è isolata, ristrutturata o attaccata ad altre.",
+          "Conteggi stimati da ISTAT, anno 2021.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "case-singole-20261229-141839",
+          "tabella_sha256": "fb9f3d558667174ff0a5df8d470bf0f3d4023683d284cd03d7e94eca768b23f5"
+        }
+      },
+      "anteprima": {
+        "cartella": "case-singole-20261229-141839",
+        "creata_utc": "2026-12-29T13:19:00+00:00",
+        "copertura": "27/27",
+        "tabella": "case_singole_per_comune.csv",
+        "tabella_sha256": "fb9f3d558667174ff0a5df8d470bf0f3d4023683d284cd03d7e94eca768b23f5"
+      },
+      "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=La%20fonte%20non%20dice%20se%20la%20casa%20%C3%A8%20isolata%2C%20ristrutturata%20o%20attaccata%20ad%20altre.%0AConteggi%20stimati%20da%20ISTAT%2C%20anno%202021.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=La%20fonte%20non%20dice%20se%20la%20casa%20%C3%A8%20isolata%2C%20ristrutturata%20o%20attaccata%20ad%20altre.%0AConteggi%20stimati%20da%20ISTAT%2C%20anno%202021.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20case-singole%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=La%20fonte%20non%20dice%20se%20la%20casa%20%C3%A8%20isolata%2C%20ristrutturata%20o%20attaccata%20ad%20altre.%0AConteggi%20stimati%20da%20ISTAT%2C%20anno%202021.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
       },
       "comandi": {
         "approva": "uv run --locked epah decisioni approva case-singole --da \"Nome Cognome\"",
@@ -546,19 +594,37 @@
       "indicatore": "monogenitori",
       "descrizione": "famiglie con un solo genitore per Comune (ISTAT, Censimento 2021, online)",
       "comando_presente": true,
-      "decisione": null,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-29",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "I figli possono essere adulti e il reddito non è noto.",
+          "Anno 2021.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "monogenitori-20261229-141819",
+          "tabella_sha256": "deb353a530a71de5c4159d931a680203167c8181094331f7eb03b59b44756996"
+        }
+      },
       "anteprima": {
-        "cartella": "monogenitori-20261229-133354",
-        "creata_utc": "2026-12-29T12:36:09+00:00",
+        "cartella": "monogenitori-20261229-141819",
+        "creata_utc": "2026-12-29T13:18:38+00:00",
         "copertura": "27/27",
         "tabella": "monogenitori_per_comune.csv",
         "tabella_sha256": "deb353a530a71de5c4159d931a680203167c8181094331f7eb03b59b44756996"
       },
-      "impronta": "non registrata",
+      "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=I%20figli%20possono%20essere%20adulti%20e%20il%20reddito%20non%20%C3%A8%20noto.%0AAnno%202021.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=I%20figli%20possono%20essere%20adulti%20e%20il%20reddito%20non%20%C3%A8%20noto.%0AAnno%202021.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20monogenitori%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=I%20figli%20possono%20essere%20adulti%20e%20il%20reddito%20non%20%C3%A8%20noto.%0AAnno%202021.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
       },
       "comandi": {
         "approva": "uv run --locked epah decisioni approva monogenitori --da \"Nome Cognome\"",
@@ -570,13 +636,37 @@
       "indicatore": "occupati",
       "descrizione": "tasso di occupazione 20-64 anni per Comune (ISTAT, Censimento permanente, online)",
       "comando_presente": true,
-      "decisione": null,
-      "anteprima": null,
-      "impronta": "non registrata",
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-29",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Sovrapposizione parziale con H46 (disoccupati sulle forze di lavoro).",
+          "La fonte non pubblica i conteggi: nei Comuni piccoli poche persone spostano molto la quota.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "occupati-20261229-141900",
+          "tabella_sha256": "74bd0bb7a564230dcd8affdf0a4c49906df7e1abc3c96d3ecd413ad0548fd73f"
+        }
+      },
+      "anteprima": {
+        "cartella": "occupati-20261229-141900",
+        "creata_utc": "2026-12-29T13:21:03+00:00",
+        "copertura": "27/27",
+        "tabella": "occupati_per_comune.csv",
+        "tabella_sha256": "74bd0bb7a564230dcd8affdf0a4c49906df7e1abc3c96d3ecd413ad0548fd73f"
+      },
+      "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC",
-        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no",
-        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20respinto&indicator=altro&decision=respinto&atlas=no"
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Sovrapposizione%20parziale%20con%20H46%20%28disoccupati%20sulle%20forze%20di%20lavoro%29.%0ALa%20fonte%20non%20pubblica%20i%20conteggi%3A%20nei%20Comuni%20piccoli%20poche%20persone%20spostano%20molto%20la%20quota.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Sovrapposizione%20parziale%20con%20H46%20%28disoccupati%20sulle%20forze%20di%20lavoro%29.%0ALa%20fonte%20non%20pubblica%20i%20conteggi%3A%20nei%20Comuni%20piccoli%20poche%20persone%20spostano%20molto%20la%20quota.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20occupati%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Sovrapposizione%20parziale%20con%20H46%20%28disoccupati%20sulle%20forze%20di%20lavoro%29.%0ALa%20fonte%20non%20pubblica%20i%20conteggi%3A%20nei%20Comuni%20piccoli%20poche%20persone%20spostano%20molto%20la%20quota.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
       },
       "comandi": {
         "approva": "uv run --locked epah decisioni approva occupati --da \"Nome Cognome\"",
@@ -655,6 +745,41 @@
         "approva": "uv run --locked epah decisioni approva patto-sindaci --da \"Nome Cognome\"",
         "sospendi": "uv run --locked epah decisioni sospendi patto-sindaci --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi patto-sindaci --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "pendolari",
+      "descrizione": "chi lavora fuori Comune fra i pendolari per lavoro (ISTAT, Censimento permanente, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-29",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "chat",
+        "scelta": "voce lavoro_fuori_comune; verso contesto",
+        "voci_approvate": [
+          "lavoro_fuori_comune"
+        ],
+        "atlante": true,
+        "limiti_aperti": [
+          "Anno 2019, prima della pandemia.",
+          "La fonte non dice mezzo, distanza e costo del viaggio.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": null
+      },
+      "anteprima": null,
+      "impronta": "non registrata",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pendolari%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=voce%20lavoro_fuori_comune%3B%20verso%20contesto&items=lavoro_fuori_comune&limits=Anno%202019%2C%20prima%20della%20pandemia.%0ALa%20fonte%20non%20dice%20mezzo%2C%20distanza%20e%20costo%20del%20viaggio.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pendolari%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Anno%202019%2C%20prima%20della%20pandemia.%0ALa%20fonte%20non%20dice%20mezzo%2C%20distanza%20e%20costo%20del%20viaggio.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pendolari%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Anno%202019%2C%20prima%20della%20pandemia.%0ALa%20fonte%20non%20dice%20mezzo%2C%20distanza%20e%20costo%20del%20viaggio.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva pendolari --da \"Nome Cognome\" --scelta 'voce lavoro_fuori_comune; verso contesto' --voci lavoro_fuori_comune",
+        "sospendi": "uv run --locked epah decisioni sospendi pendolari --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi pendolari --da \"Nome Cognome\""
       }
     },
     {
@@ -742,6 +867,49 @@
         "approva": "uv run --locked epah decisioni approva redditi-mef --da \"Nome Cognome\" --scelta 'reddito complessivo medio per contribuente (verso lower), quota del reddito da pensioni (contesto) e reddito medio da pensione (verso lower)' --voci reddito_medio quota_reddito_pensione pensione_media",
         "sospendi": "uv run --locked epah decisioni sospendi redditi-mef --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi redditi-mef --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "stress-termico",
+      "descrizione": "giorni di stress da caldo e da freddo UTCI per Comune (Copernicus ERA5-HEAT, da file)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-29",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Nel 2025 le celle dei 27 Comuni hanno solo tre valori diversi; la quota non si vede.",
+          "Clima esterno, non comfort in casa.",
+          "Le ondate di calore dell'atlante sono proiezioni: non vanno confrontate.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "stress-termico-20261229-142458",
+          "tabella_sha256": "3bc3aa9325fb91adfa995e5df5183948fdcb9badd30e5aa1aaae32910c25e27a"
+        }
+      },
+      "anteprima": {
+        "cartella": "stress-termico-20261229-142458",
+        "creata_utc": "2026-12-29T13:25:00+00:00",
+        "copertura": "27/27",
+        "tabella": "stress_termico_per_comune.csv",
+        "tabella_sha256": "3bc3aa9325fb91adfa995e5df5183948fdcb9badd30e5aa1aaae32910c25e27a"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20stress-termico%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Nel%202025%20le%20celle%20dei%2027%20Comuni%20hanno%20solo%20tre%20valori%20diversi%3B%20la%20quota%20non%20si%20vede.%0AClima%20esterno%2C%20non%20comfort%20in%20casa.%0ALe%20ondate%20di%20calore%20dell%27atlante%20sono%20proiezioni%3A%20non%20vanno%20confrontate.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20stress-termico%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Nel%202025%20le%20celle%20dei%2027%20Comuni%20hanno%20solo%20tre%20valori%20diversi%3B%20la%20quota%20non%20si%20vede.%0AClima%20esterno%2C%20non%20comfort%20in%20casa.%0ALe%20ondate%20di%20calore%20dell%27atlante%20sono%20proiezioni%3A%20non%20vanno%20confrontate.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20stress-termico%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Nel%202025%20le%20celle%20dei%2027%20Comuni%20hanno%20solo%20tre%20valori%20diversi%3B%20la%20quota%20non%20si%20vede.%0AClima%20esterno%2C%20non%20comfort%20in%20casa.%0ALe%20ondate%20di%20calore%20dell%27atlante%20sono%20proiezioni%3A%20non%20vanno%20confrontate.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva stress-termico --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi stress-termico --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi stress-termico --da \"Nome Cognome\""
       }
     },
     {
@@ -1067,6 +1235,48 @@
       {
         "id": "pm10_legna_famiglia",
         "name": "PM10 da riscaldamento a legna, per famiglia",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "auto_sotto_euro4",
+        "name": "Auto sotto la classe Euro 4",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "famiglie_monogenitore",
+        "name": "Famiglie con un solo genitore (2021)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "abitazioni_edificio_singolo",
+        "name": "Abitazioni in edifici con un solo alloggio (2021)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "occupati_20_64",
+        "name": "Occupati tra 20 e 64 anni",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "stress_caldo",
+        "name": "Giorni di stress da caldo (UTCI oltre 26 °C)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "stress_freddo",
+        "name": "Giorni di stress da freddo (UTCI sotto 9 °C)",
         "available": true,
         "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"

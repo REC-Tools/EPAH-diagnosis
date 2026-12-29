@@ -809,6 +809,144 @@
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
       }
+    },
+    {
+      "id": "auto_sotto_euro4",
+      "name": "Auto sotto la classe Euro 4",
+      "unit": "% delle auto circolanti",
+      "family": "Servizi",
+      "description": "Indicatore da fonte aperta (epah fonti auto-euro4), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di autovetture sotto la classe Euro 4 sul totale delle auto circolanti. Un'auto vecchia non indica da sola una difficoltà economica: non misura la povertà energetica. La fonte non pubblica il numero di auto: nei Comuni piccoli poche auto possono spostare molto la quota.",
+      "source": "ISTAT, A misura di Comune, su dati ACI, 2023 · epah fonti auto-euro4 · anteprima auto-euro4-20261229-141810",
+      "available": true,
+      "years": [
+        "2023"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti auto-euro4)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Auto sotto la classe Euro 4 (% delle auto circolanti); indicatore da fonte aperta, gruppo Servizi.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti auto-euro4'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "famiglie_monogenitore",
+      "name": "Famiglie con un solo genitore (2021)",
+      "unit": "% delle famiglie (2021)",
+      "family": "Demografia",
+      "description": "Indicatore da fonte aperta (epah fonti monogenitori), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Famiglie con un solo nucleo formato da un genitore con figli, sul totale delle famiglie. I figli possono essere adulti e la fonte non dice il reddito: non misura la povertà energetica.",
+      "source": "ISTAT, Censimento permanente, famiglie per tipologia, 2021 · epah fonti monogenitori · anteprima monogenitori-20261229-141819",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti monogenitori)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Famiglie con un solo genitore (2021) (% delle famiglie (2021)); indicatore da fonte aperta, gruppo Demografia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti monogenitori'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Demografia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "abitazioni_edificio_singolo",
+      "name": "Abitazioni in edifici con un solo alloggio (2021)",
+      "unit": "% delle abitazioni occupate (2021)",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti case-singole), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Abitazioni occupate da residenti che sono l'unico alloggio dell'edificio, sul totale di quelle occupate da residenti. In genere disperdono più calore di un appartamento, ma la fonte non dice se sono isolate o ristrutturate: non misura la povertà energetica. Conteggi stimati da ISTAT.",
+      "source": "ISTAT, Censimento permanente, abitazioni per tipo di edificio, 2021 · epah fonti case-singole · anteprima case-singole-20261229-141839",
+      "available": true,
+      "years": [
+        "2021"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti case-singole)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Abitazioni in edifici con un solo alloggio (2021) (% delle abitazioni occupate (2021)); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti case-singole'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "occupati_20_64",
+      "name": "Occupati tra 20 e 64 anni",
+      "unit": "% dei residenti tra 20 e 64 anni",
+      "family": "Economia",
+      "description": "Indicatore da fonte aperta (epah fonti occupati), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Residenti tra 20 e 64 anni che hanno un lavoro, su tutti i residenti della stessa età. Non dice quanto guadagnano, né se il lavoro è stabile o a tempo pieno: non misura la povertà energetica. La fonte non pubblica i conteggi: nei Comuni più piccoli bastano poche persone per cambiare molto la quota.",
+      "source": "ISTAT, tasso di occupazione 20-64 anni, elaborazione sul Censimento permanente, 2023 · epah fonti occupati · anteprima occupati-20261229-141900",
+      "available": true,
+      "years": [
+        "2023"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti occupati)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Occupati tra 20 e 64 anni (% dei residenti tra 20 e 64 anni); indicatore da fonte aperta, gruppo Economia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti occupati'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Economia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "stress_caldo",
+      "name": "Giorni di stress da caldo (UTCI oltre 26 °C)",
+      "unit": "giorni all'anno",
+      "family": "Clima",
+      "description": "Indicatore da fonte aperta (epah fonti stress-termico), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Giorni dell'anno in cui la temperatura percepita massima supera 26 °C, soglia dello stress moderato. Temperatura percepita all'aperto (indice UTCI), stimata su celle di circa 20 x 28 km: più Comuni hanno lo stesso valore e le differenze di quota non si vedono. Descrive il clima esterno, non il comfort in casa: non misura la povertà energetica.",
+      "source": "Copernicus C3S, ERA5-HEAT (derived-utci-historical 1.1), statistiche annuali, 2025 · epah fonti stress-termico · anteprima stress-termico-20261229-142458",
+      "available": true,
+      "years": [
+        "2025"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti stress-termico)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Giorni di stress da caldo (UTCI oltre 26 °C) (giorni all'anno); indicatore da fonte aperta, gruppo Clima.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti stress-termico'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "stress_freddo",
+      "name": "Giorni di stress da freddo (UTCI sotto 9 °C)",
+      "unit": "giorni all'anno",
+      "family": "Clima",
+      "description": "Indicatore da fonte aperta (epah fonti stress-termico), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Giorni dell'anno in cui la temperatura percepita minima, di solito notturna, scende sotto 9 °C, soglia dello stress lieve. Temperatura percepita all'aperto (indice UTCI), stimata su celle di circa 20 x 28 km: più Comuni hanno lo stesso valore e le differenze di quota non si vedono. Descrive il clima esterno, non il comfort in casa: non misura la povertà energetica.",
+      "source": "Copernicus C3S, ERA5-HEAT (derived-utci-historical 1.1), statistiche annuali, 2025 · epah fonti stress-termico · anteprima stress-termico-20261229-142458",
+      "available": true,
+      "years": [
+        "2025"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti stress-termico)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Giorni di stress da freddo (UTCI sotto 9 °C) (giorni all'anno); indicatore da fonte aperta, gruppo Clima.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti stress-termico'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
     }
   ],
   "semantic_only": true,

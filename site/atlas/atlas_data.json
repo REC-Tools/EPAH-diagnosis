@@ -937,6 +937,168 @@
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false
       }
+    },
+    {
+      "id": "auto_sotto_euro4",
+      "name": "Auto sotto la classe Euro 4",
+      "unit": "% delle auto circolanti",
+      "family": "Servizi",
+      "description": "Indicatore da fonte aperta (epah fonti auto-euro4), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota di autovetture sotto la classe Euro 4 sul totale delle auto circolanti. Un'auto vecchia non indica da sola una difficoltà economica: non misura la povertà energetica. La fonte non pubblica il numero di auto: nei Comuni piccoli poche auto possono spostare molto la quota.",
+      "source": "ISTAT, A misura di Comune, su dati ACI, 2023 · epah fonti auto-euro4 · anteprima auto-euro4-20261229-141810",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2023"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti auto-euro4",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti auto-euro4)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Auto sotto la classe Euro 4 (% delle auto circolanti); indicatore da fonte aperta, gruppo Servizi.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti auto-euro4'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "famiglie_monogenitore",
+      "name": "Famiglie con un solo genitore (2021)",
+      "unit": "% delle famiglie (2021)",
+      "family": "Demografia",
+      "description": "Indicatore da fonte aperta (epah fonti monogenitori), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Famiglie con un solo nucleo formato da un genitore con figli, sul totale delle famiglie. I figli possono essere adulti e la fonte non dice il reddito: non misura la povertà energetica.",
+      "source": "ISTAT, Censimento permanente, famiglie per tipologia, 2021 · epah fonti monogenitori · anteprima monogenitori-20261229-141819",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2021"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti monogenitori",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti monogenitori)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Famiglie con un solo genitore (2021) (% delle famiglie (2021)); indicatore da fonte aperta, gruppo Demografia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti monogenitori'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Demografia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "abitazioni_edificio_singolo",
+      "name": "Abitazioni in edifici con un solo alloggio (2021)",
+      "unit": "% delle abitazioni occupate (2021)",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti case-singole), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Abitazioni occupate da residenti che sono l'unico alloggio dell'edificio, sul totale di quelle occupate da residenti. In genere disperdono più calore di un appartamento, ma la fonte non dice se sono isolate o ristrutturate: non misura la povertà energetica. Conteggi stimati da ISTAT.",
+      "source": "ISTAT, Censimento permanente, abitazioni per tipo di edificio, 2021 · epah fonti case-singole · anteprima case-singole-20261229-141839",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2021"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti case-singole",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti case-singole)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Abitazioni in edifici con un solo alloggio (2021) (% delle abitazioni occupate (2021)); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti case-singole'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "occupati_20_64",
+      "name": "Occupati tra 20 e 64 anni",
+      "unit": "% dei residenti tra 20 e 64 anni",
+      "family": "Economia",
+      "description": "Indicatore da fonte aperta (epah fonti occupati), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Residenti tra 20 e 64 anni che hanno un lavoro, su tutti i residenti della stessa età. Non dice quanto guadagnano, né se il lavoro è stabile o a tempo pieno: non misura la povertà energetica. La fonte non pubblica i conteggi: nei Comuni più piccoli bastano poche persone per cambiare molto la quota.",
+      "source": "ISTAT, tasso di occupazione 20-64 anni, elaborazione sul Censimento permanente, 2023 · epah fonti occupati · anteprima occupati-20261229-141900",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2023"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti occupati",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti occupati)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Occupati tra 20 e 64 anni (% dei residenti tra 20 e 64 anni); indicatore da fonte aperta, gruppo Economia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti occupati'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Economia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "stress_caldo",
+      "name": "Giorni di stress da caldo (UTCI oltre 26 °C)",
+      "unit": "giorni all'anno",
+      "family": "Clima",
+      "description": "Indicatore da fonte aperta (epah fonti stress-termico), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Giorni dell'anno in cui la temperatura percepita massima supera 26 °C, soglia dello stress moderato. Temperatura percepita all'aperto (indice UTCI), stimata su celle di circa 20 x 28 km: più Comuni hanno lo stesso valore e le differenze di quota non si vedono. Descrive il clima esterno, non il comfort in casa: non misura la povertà energetica.",
+      "source": "Copernicus C3S, ERA5-HEAT (derived-utci-historical 1.1), statistiche annuali, 2025 · epah fonti stress-termico · anteprima stress-termico-20261229-142458",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2025"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti stress-termico",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti stress-termico)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Giorni di stress da caldo (UTCI oltre 26 °C) (giorni all'anno); indicatore da fonte aperta, gruppo Clima.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti stress-termico'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "stress_freddo",
+      "name": "Giorni di stress da freddo (UTCI sotto 9 °C)",
+      "unit": "giorni all'anno",
+      "family": "Clima",
+      "description": "Indicatore da fonte aperta (epah fonti stress-termico), approvato per l'atlante dal manutentore il 2026-12-29. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Giorni dell'anno in cui la temperatura percepita minima, di solito notturna, scende sotto 9 °C, soglia dello stress lieve. Temperatura percepita all'aperto (indice UTCI), stimata su celle di circa 20 x 28 km: più Comuni hanno lo stesso valore e le differenze di quota non si vedono. Descrive il clima esterno, non il comfort in casa: non misura la povertà energetica.",
+      "source": "Copernicus C3S, ERA5-HEAT (derived-utci-historical 1.1), statistiche annuali, 2025 · epah fonti stress-termico · anteprima stress-termico-20261229-142458",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2025"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti stress-termico",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti stress-termico)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Giorni di stress da freddo (UTCI sotto 9 °C) (giorni all'anno); indicatore da fonte aperta, gruppo Clima.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti stress-termico'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
     }
   ],
   "municipalities": [
@@ -1102,7 +1264,9 @@
         "pensione_media": {
           "value": 23176.82,
           "year": "2024",
-          "detail": "2.132.267 € su 92 contribuenti con reddito da pensione"
+          "detail": "2.132.267 € su 92 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (92): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 17.5,
@@ -1113,6 +1277,36 @@
           "value": 23.83,
           "year": "2019",
           "detail": "3,4 t nel 2019 su 142 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 30.5419,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 5.594405594405594,
+          "year": "2021",
+          "detail": "8 su 143 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 29.832167832167826,
+          "year": "2021",
+          "detail": "circa 43 su 143 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 67.42,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -1181,7 +1375,9 @@
           "year": "2026-12-04",
           "numerator": "60",
           "denominator": "87",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (87): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 49.57,
@@ -1193,7 +1389,9 @@
         "APE_A": {
           "value": 13.793103448275861,
           "year": "2026-12-04",
-          "detail": "12 su 87 APE validi"
+          "detail": "12 su 87 APE validi",
+          "note": "Meno di 100 certificati APE validi (87): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 87.6923076923077,
@@ -1290,6 +1488,36 @@
           "value": 13.88,
           "year": "2019",
           "detail": "4,1 t nel 2019 su 297 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 30.5618,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 12.32876712328767,
+          "year": "2021",
+          "detail": "36 su 292 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 44.25347222222222,
+          "year": "2021",
+          "detail": "circa 127 su 288 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 69.73,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 99.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -1358,7 +1586,9 @@
           "year": "2026-12-04",
           "numerator": "54",
           "denominator": "73",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (73): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 70.07,
@@ -1370,7 +1600,9 @@
         "APE_A": {
           "value": 9.58904109589041,
           "year": "2026-12-04",
-          "detail": "7 su 73 APE validi"
+          "detail": "7 su 73 APE validi",
+          "note": "Meno di 100 certificati APE validi (73): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 88.0,
@@ -1456,7 +1688,9 @@
         "pensione_media": {
           "value": 23058.21,
           "year": "2024",
-          "detail": "2.167.472 € su 94 contribuenti con reddito da pensione"
+          "detail": "2.167.472 € su 94 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (94): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 56.993006993006986,
@@ -1467,6 +1701,36 @@
           "value": 26.09,
           "year": "2019",
           "detail": "3,8 t nel 2019 su 144 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 28.5068,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 8.108108108108109,
+          "year": "2021",
+          "detail": "12 su 148 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 59.26896551724138,
+          "year": "2021",
+          "detail": "circa 86 su 145 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 66.21,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -1645,6 +1909,36 @@
           "value": 7.8,
           "year": "2019",
           "detail": "34,4 t nel 2019 su 4406 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 26.4822,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 12.409747292418773,
+          "year": "2021",
+          "detail": "550 su 4.432 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 32.22390804597701,
+          "year": "2021",
+          "detail": "circa 1.402 su 4.350 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 72.51,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 99.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -1824,6 +2118,36 @@
           "value": 19.61,
           "year": "2019",
           "detail": "4,9 t nel 2019 su 248 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 34.8243,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 12.653061224489795,
+          "year": "2021",
+          "detail": "31 su 245 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 63.550000000000004,
+          "year": "2021",
+          "detail": "circa 153 su 240 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 68.92,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 99.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -1873,11 +2197,15 @@
         },
         "H50": {
           "value": 0.0,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 residenti tra 25 e 64 anni (82): valore poco stabile.",
+          "flag": true
         },
         "H46": {
           "value": 3.16,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 persone nella forza lavoro (circa 84): valore poco stabile.",
+          "flag": true
         },
         "H03": {
           "value": 4521.9,
@@ -1991,7 +2319,9 @@
         "pensione_media": {
           "value": 24330.35,
           "year": "2024",
-          "detail": "1.265.178 € su 52 contribuenti con reddito da pensione"
+          "detail": "1.265.178 € su 52 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (52): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 25.157232704402517,
@@ -2002,6 +2332,36 @@
           "value": 30.63,
           "year": "2019",
           "detail": "3,3 t nel 2019 su 107 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 12.5,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 7.766990291262135,
+          "year": "2021",
+          "detail": "8 su 103 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 26.205882352941178,
+          "year": "2021",
+          "detail": "circa 27 su 102 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 82.95,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 42.56,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 330.97,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -2055,7 +2415,9 @@
         },
         "H46": {
           "value": 10.56,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 persone nella forza lavoro (circa 95): valore poco stabile.",
+          "flag": true
         },
         "H03": {
           "value": 3263.6,
@@ -2070,7 +2432,9 @@
           "year": "2026-12-04",
           "numerator": "43",
           "denominator": "56",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (56): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 61.84,
@@ -2082,7 +2446,9 @@
         "APE_A": {
           "value": 3.571428571428571,
           "year": "2026-12-04",
-          "detail": "2 su 56 APE validi"
+          "detail": "2 su 56 APE validi",
+          "note": "Meno di 100 certificati APE validi (56): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 91.11111111111111,
@@ -2168,7 +2534,9 @@
         "pensione_media": {
           "value": 22611.94,
           "year": "2024",
-          "detail": "1.424.552 € su 63 contribuenti con reddito da pensione"
+          "detail": "1.424.552 € su 63 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (63): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 58.87445887445888,
@@ -2179,6 +2547,36 @@
           "value": 20.06,
           "year": "2019",
           "detail": "2,2 t nel 2019 su 111 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 23.1788,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 15.04424778761062,
+          "year": "2021",
+          "detail": "17 su 113 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 50.531531531531535,
+          "year": "2021",
+          "detail": "circa 56 su 111 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 62.02,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 99.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -2247,7 +2645,9 @@
           "year": "2026-12-04",
           "numerator": "43",
           "denominator": "58",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (58): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 57.93,
@@ -2259,7 +2659,9 @@
         "APE_A": {
           "value": 8.620689655172415,
           "year": "2026-12-04",
-          "detail": "5 su 58 APE validi"
+          "detail": "5 su 58 APE validi",
+          "note": "Meno di 100 certificati APE validi (58): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 85.9375,
@@ -2345,7 +2747,9 @@
         "pensione_media": {
           "value": 22581.61,
           "year": "2024",
-          "detail": "1.625.876 € su 72 contribuenti con reddito da pensione"
+          "detail": "1.625.876 € su 72 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (72): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 52.916666666666664,
@@ -2356,6 +2760,36 @@
           "value": 16.95,
           "year": "2019",
           "detail": "2,1 t nel 2019 su 121 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 36.1111,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 9.322033898305085,
+          "year": "2021",
+          "detail": "11 su 118 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 59.025862068965516,
+          "year": "2021",
+          "detail": "circa 68 su 116 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 70.45,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 99.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -2424,7 +2858,9 @@
           "year": "2026-12-04",
           "numerator": "56",
           "denominator": "76",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (76): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 65.32,
@@ -2437,7 +2873,7 @@
           "value": 7.894736842105263,
           "year": "2026-12-04",
           "detail": "6 su 76 APE validi",
-          "note": "1 certificati in quarantena (dati non validi) esclusi dal conteggio.",
+          "note": "Meno di 100 certificati APE validi (76): valore poco stabile. 1 certificati in quarantena (dati non validi) esclusi dal conteggio.",
           "flag": true
         },
         "CIT01": {
@@ -2526,7 +2962,9 @@
         "pensione_media": {
           "value": 23547.82,
           "year": "2024",
-          "detail": "2.166.399 € su 92 contribuenti con reddito da pensione"
+          "detail": "2.166.399 € su 92 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (92): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 19.230769230769234,
@@ -2537,6 +2975,36 @@
           "value": 19.04,
           "year": "2019",
           "detail": "3,0 t nel 2019 su 155 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 34.2857,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 7.006369426751593,
+          "year": "2021",
+          "detail": "11 su 157 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 54.92903225806452,
+          "year": "2021",
+          "detail": "circa 85 su 155 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 68.28,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 99.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -2713,6 +3181,36 @@
           "value": 5.65,
           "year": "2019",
           "detail": "25,2 t nel 2019 su 4460 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 25.6395,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 12.819937135159407,
+          "year": "2021",
+          "detail": "571 su 4.454 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 20.306333180357964,
+          "year": "2021",
+          "detail": "circa 885 su 4.358 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 69.49,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 80.76,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 293.56,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -2891,6 +3389,36 @@
           "value": 8.14,
           "year": "2019",
           "detail": "12,1 t nel 2019 su 1481 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 29.695,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 13.055181695827725,
+          "year": "2021",
+          "detail": "194 su 1.486 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 30.962406015037597,
+          "year": "2021",
+          "detail": "circa 453 su 1.463 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 67.79,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -3057,7 +3585,9 @@
         "pensione_media": {
           "value": 18749.2,
           "year": "2024",
-          "detail": "1.818.672 € su 97 contribuenti con reddito da pensione"
+          "detail": "1.818.672 € su 97 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (97): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 35.483870967741936,
@@ -3068,6 +3598,36 @@
           "value": 32.84,
           "year": "2019",
           "detail": "4,8 t nel 2019 su 146 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 29.3839,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 11.486486486486488,
+          "year": "2021",
+          "detail": "17 su 148 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 49.12925170068027,
+          "year": "2021",
+          "detail": "circa 72 su 147 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 72.5,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 68.14,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 305.72,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -3077,11 +3637,15 @@
       "values": {
         "population_65_plus": {
           "value": 45.45,
-          "year": "2026"
+          "year": "2026",
+          "note": "Meno di 100 residenti (44): valore poco stabile.",
+          "flag": true
         },
         "income_vulnerability": {
           "value": 18.75,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 contribuenti (32): valore poco stabile.",
+          "flag": true
         },
         "old_building_stock": {
           "value": 99.23,
@@ -3113,15 +3677,21 @@
         },
         "H47": {
           "value": 6.82,
-          "year": "2026-01-01"
+          "year": "2026-01-01",
+          "note": "Meno di 100 residenti (44): valore poco stabile.",
+          "flag": true
         },
         "H50": {
           "value": 11.11,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 residenti tra 25 e 64 anni (18): valore poco stabile.",
+          "flag": true
         },
         "H46": {
           "value": 12.99,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 persone nella forza lavoro (circa 12): valore poco stabile.",
+          "flag": true
         },
         "H03": {
           "value": 2303.36,
@@ -3136,7 +3706,9 @@
           "year": "2026-12-04",
           "numerator": "18",
           "denominator": "21",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (21): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 90.88,
@@ -3148,7 +3720,9 @@
         "APE_A": {
           "value": 4.761904761904762,
           "year": "2026-12-04",
-          "detail": "1 su 21 APE validi"
+          "detail": "1 su 21 APE validi",
+          "note": "Meno di 100 certificati APE validi (21): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 66.66666666666666,
@@ -3207,7 +3781,8 @@
           "value": 33.3,
           "year": "2021",
           "detail": "14 su 42 residenti oltre 1 km; 31 su 44 sezioni",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
+          "note": "Meno di 100 residenti (42): valore poco stabile. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio.",
+          "flag": true
         },
         "H32_1": {
           "value": 70.0,
@@ -3241,14 +3816,14 @@
           "value": 14.460577777777777,
           "year": "2021",
           "detail": "3,904356 famiglie in affitto su 27 (censimento 2021)",
-          "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.",
+          "note": "Meno di 100 famiglie (27): valore poco stabile. Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.",
           "flag": true
         },
         "pensione_media": {
           "value": 18575.44,
           "year": "2024",
           "detail": "334.358 € su 18 contribuenti con reddito da pensione",
-          "note": "meno di 50 pensionati: valore instabile",
+          "note": "meno di 100 pensionati: valore instabile",
           "flag": true
         },
         "fuori_centro": {
@@ -3264,6 +3839,40 @@
           "detail": "1,5 t nel 2019 su 27 famiglie (2020)",
           "note": "Meno di 100 famiglie: valore poco stabile.",
           "flag": true
+        },
+        "auto_sotto_euro4": {
+          "value": 21.875,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 11.11111111111111,
+          "year": "2021",
+          "detail": "3 su 27 famiglie",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 60.7037037037037,
+          "year": "2021",
+          "detail": "circa 16 su 27 abitazioni occupate da residenti",
+          "note": "meno di 100 abitazioni: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "occupati_20_64": {
+          "value": 55.0,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -3428,6 +4037,36 @@
           "value": 12.83,
           "year": "2019",
           "detail": "2,9 t nel 2019 su 224 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 28.7791,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 11.637931034482758,
+          "year": "2021",
+          "detail": "27 su 232 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 51.8421052631579,
+          "year": "2021",
+          "detail": "circa 118 su 228 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 73.93,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.31,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 327.71,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -3592,6 +4231,36 @@
           "value": 16.83,
           "year": "2019",
           "detail": "12,5 t nel 2019 su 740 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 22.3007,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 10.6353591160221,
+          "year": "2021",
+          "detail": "77 su 724 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 26.419444444444444,
+          "year": "2021",
+          "detail": "circa 190 su 720 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 75.8,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "media di 3 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "media di 3 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -3601,11 +4270,15 @@
       "values": {
         "population_65_plus": {
           "value": 44.33,
-          "year": "2026"
+          "year": "2026",
+          "note": "Meno di 100 residenti (97): valore poco stabile.",
+          "flag": true
         },
         "income_vulnerability": {
           "value": 36.26,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 contribuenti (91): valore poco stabile.",
+          "flag": true
         },
         "old_building_stock": {
           "value": 96.34,
@@ -3637,15 +4310,21 @@
         },
         "H47": {
           "value": 0.0,
-          "year": "2026-01-01"
+          "year": "2026-01-01",
+          "note": "Meno di 100 residenti (97): valore poco stabile.",
+          "flag": true
         },
         "H50": {
           "value": 4.08,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 residenti tra 25 e 64 anni (49): valore poco stabile.",
+          "flag": true
         },
         "H46": {
           "value": 3.26,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile.",
+          "flag": true
         },
         "H03": {
           "value": 2918.04,
@@ -3660,7 +4339,9 @@
           "year": "2026-12-04",
           "numerator": "54",
           "denominator": "67",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (67): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 87.83,
@@ -3672,7 +4353,9 @@
         "APE_A": {
           "value": 0.0,
           "year": "2026-12-04",
-          "detail": "0 su 67 APE validi"
+          "detail": "0 su 67 APE validi",
+          "note": "Meno di 100 certificati APE validi (67): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 76.19047619047619,
@@ -3760,13 +4443,15 @@
         "quota_affitto": {
           "value": 8.075390909090908,
           "year": "2021",
-          "detail": "6,218051 famiglie in affitto su 77 (censimento 2021)"
+          "detail": "6,218051 famiglie in affitto su 77 (censimento 2021)",
+          "note": "Meno di 100 famiglie (77): valore poco stabile.",
+          "flag": true
         },
         "pensione_media": {
           "value": 21206.56,
           "year": "2024",
           "detail": "954.295 € su 45 contribuenti con reddito da pensione",
-          "note": "meno di 50 pensionati: valore instabile",
+          "note": "meno di 100 pensionati: valore instabile",
           "flag": true
         },
         "fuori_centro": {
@@ -3780,6 +4465,40 @@
           "detail": "2,9 t nel 2019 su 77 famiglie (2020)",
           "note": "Meno di 100 famiglie: valore poco stabile.",
           "flag": true
+        },
+        "auto_sotto_euro4": {
+          "value": 31.1828,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 9.090909090909092,
+          "year": "2021",
+          "detail": "7 su 77 famiglie",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 21.26388888888889,
+          "year": "2021",
+          "detail": "circa 15 su 72 abitazioni occupate da residenti",
+          "note": "meno di 100 abitazioni: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "occupati_20_64": {
+          "value": 71.19,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -3956,6 +4675,36 @@
           "value": 12.51,
           "year": "2019",
           "detail": "4,1 t nel 2019 su 329 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 23.3969,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 10.876132930513595,
+          "year": "2021",
+          "detail": "36 su 331 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 50.97546012269939,
+          "year": "2021",
+          "detail": "circa 166 su 326 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 72.66,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 98.63,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.35,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -4117,6 +4866,36 @@
           "value": 7.94,
           "year": "2019",
           "detail": "12,1 t nel 2019 su 1518 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 29.5335,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 11.624834874504623,
+          "year": "2021",
+          "detail": "176 su 1.514 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 22.955525606469003,
+          "year": "2021",
+          "detail": "circa 341 su 1.484 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 69.84,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 46.17,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 326.87,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -4185,7 +4964,9 @@
           "year": "2026-12-04",
           "numerator": "49",
           "denominator": "80",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (80): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 46.97,
@@ -4197,7 +4978,9 @@
         "APE_A": {
           "value": 13.750000000000002,
           "year": "2026-12-04",
-          "detail": "11 su 80 APE validi"
+          "detail": "11 su 80 APE validi",
+          "note": "Meno di 100 certificati APE validi (80): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 51.85185185185185,
@@ -4293,6 +5076,36 @@
           "value": 18.88,
           "year": "2019",
           "detail": "6,6 t nel 2019 su 351 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 27.2401,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 12.215909090909092,
+          "year": "2021",
+          "detail": "43 su 352 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 38.495652173913044,
+          "year": "2021",
+          "detail": "circa 133 su 345 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 76.38,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 61.32,
+          "year": "2025",
+          "detail": "media di 4 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 312.28,
+          "year": "2025",
+          "detail": "media di 4 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -4361,7 +5174,9 @@
           "year": "2026-12-04",
           "numerator": "73",
           "denominator": "83",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (83): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 54.12,
@@ -4373,7 +5188,9 @@
         "APE_A": {
           "value": 2.4096385542168677,
           "year": "2026-12-04",
-          "detail": "2 su 83 APE validi"
+          "detail": "2 su 83 APE validi",
+          "note": "Meno di 100 certificati APE validi (83): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 84.21052631578947,
@@ -4470,6 +5287,36 @@
           "value": 21.42,
           "year": "2019",
           "detail": "4,9 t nel 2019 su 231 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 32.9016,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 9.565217391304348,
+          "year": "2021",
+          "detail": "22 su 230 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 45.96818181818181,
+          "year": "2021",
+          "detail": "circa 101 su 220 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 63.92,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -4479,11 +5326,15 @@
       "values": {
         "population_65_plus": {
           "value": 48.84,
-          "year": "2026"
+          "year": "2026",
+          "note": "Meno di 100 residenti (43): valore poco stabile.",
+          "flag": true
         },
         "income_vulnerability": {
           "value": 41.46,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 contribuenti (41): valore poco stabile.",
+          "flag": true
         },
         "old_building_stock": {
           "value": 96.31,
@@ -4515,15 +5366,21 @@
         },
         "H47": {
           "value": 0.0,
-          "year": "2026-01-01"
+          "year": "2026-01-01",
+          "note": "Meno di 100 residenti (43): valore poco stabile.",
+          "flag": true
         },
         "H50": {
           "value": 0.0,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 residenti tra 25 e 64 anni (23): valore poco stabile.",
+          "flag": true
         },
         "H46": {
           "value": 9.67,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 persone nella forza lavoro (circa 15): valore poco stabile.",
+          "flag": true
         },
         "H03": {
           "value": 3513.42,
@@ -4538,7 +5395,9 @@
           "year": "2026-12-04",
           "numerator": "68",
           "denominator": "74",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (74): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 93.01,
@@ -4550,7 +5409,9 @@
         "APE_A": {
           "value": 1.3513513513513513,
           "year": "2026-12-04",
-          "detail": "1 su 74 APE validi"
+          "detail": "1 su 74 APE validi",
+          "note": "Meno di 100 certificati APE validi (74): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 50.0,
@@ -4603,7 +5464,8 @@
           "value": 0.0,
           "year": "2021",
           "detail": "0 su 49 residenti oltre 1 km; 68 su 93 sezioni",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
+          "note": "Meno di 100 residenti (49): valore poco stabile. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio.",
+          "flag": true
         },
         "H32_1": {
           "value": 89.7,
@@ -4637,14 +5499,14 @@
           "value": 9.127238636363636,
           "year": "2021",
           "detail": "4,015985 famiglie in affitto su 44 (censimento 2021)",
-          "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.",
+          "note": "Meno di 100 famiglie (44): valore poco stabile. Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione.",
           "flag": true
         },
         "pensione_media": {
           "value": 18287.77,
           "year": "2024",
           "detail": "475.482 € su 26 contribuenti con reddito da pensione",
-          "note": "meno di 50 pensionati: valore instabile",
+          "note": "meno di 100 pensionati: valore instabile",
           "flag": true
         },
         "fuori_centro": {
@@ -4660,6 +5522,40 @@
           "detail": "2,2 t nel 2019 su 42 famiglie (2020)",
           "note": "Meno di 100 famiglie: valore poco stabile.",
           "flag": true
+        },
+        "auto_sotto_euro4": {
+          "value": 40.0,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 2.272727272727273,
+          "year": "2021",
+          "detail": "1 su 44 famiglie",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 45.36363636363637,
+          "year": "2021",
+          "detail": "circa 20 su 44 abitazioni occupate da residenti",
+          "note": "meno di 100 abitazioni: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "occupati_20_64": {
+          "value": 79.17,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -4838,6 +5734,36 @@
           "value": 9.39,
           "year": "2019",
           "detail": "10,6 t nel 2019 su 1128 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 22.961,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 15.035587188612098,
+          "year": "2021",
+          "detail": "169 su 1.124 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 34.617059891107075,
+          "year": "2021",
+          "detail": "circa 381 su 1.102 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 71.21,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 81.7,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 292.66,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -5015,6 +5941,36 @@
           "value": 41.03,
           "year": "2019",
           "detail": "7,4 t nel 2019 su 180 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 27.6699,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 9.090909090909092,
+          "year": "2021",
+          "detail": "16 su 176 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 44.23837209302326,
+          "year": "2021",
+          "detail": "circa 76 su 172 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 63.33,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -5083,7 +6039,9 @@
           "year": "2026-12-04",
           "numerator": "29",
           "denominator": "45",
-          "universe": "valid_residential_ape_certificates"
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (45): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 42.2,
@@ -5095,7 +6053,9 @@
         "APE_A": {
           "value": 8.88888888888889,
           "year": "2026-12-04",
-          "detail": "4 su 45 APE validi"
+          "detail": "4 su 45 APE validi",
+          "note": "Meno di 100 certificati APE validi (45): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 39.473684210526315,
@@ -5182,7 +6142,9 @@
         "pensione_media": {
           "value": 22764.86,
           "year": "2024",
-          "detail": "2.094.367 € su 92 contribuenti con reddito da pensione"
+          "detail": "2.094.367 € su 92 contribuenti con reddito da pensione",
+          "note": "Meno di 100 pensionati (92): valore poco stabile.",
+          "flag": true
         },
         "fuori_centro": {
           "value": 64.24581005586593,
@@ -5193,6 +6155,36 @@
           "value": 15.53,
           "year": "2019",
           "detail": "2,6 t nel 2019 su 167 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 24.8344,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 13.609467455621301,
+          "year": "2021",
+          "detail": "23 su 169 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 46.976190476190474,
+          "year": "2021",
+          "detail": "circa 79 su 168 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 74.44,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 48.22,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 324.9,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -5369,6 +6361,36 @@
           "value": 14.81,
           "year": "2019",
           "detail": "6,9 t nel 2019 su 463 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 23.2659,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 10.920770877944326,
+          "year": "2021",
+          "detail": "51 su 467 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 34.2363238512035,
+          "year": "2021",
+          "detail": "circa 156 su 457 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 70.51,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -5545,6 +6567,36 @@
           "value": 8.75,
           "year": "2019",
           "detail": "11,7 t nel 2019 su 1339 famiglie (2020)"
+        },
+        "auto_sotto_euro4": {
+          "value": 21.3883,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 12.264860797592174,
+          "year": "2021",
+          "detail": "163 su 1.329 famiglie"
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 37.89392774788624,
+          "year": "2021",
+          "detail": "circa 493 su 1.301 abitazioni occupate da residenti"
+        },
+        "occupati_20_64": {
+          "value": 72.23,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 99.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 276.0,
+          "year": "2025",
+          "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     },
@@ -5554,11 +6606,15 @@
       "values": {
         "population_65_plus": {
           "value": 28.41,
-          "year": "2026"
+          "year": "2026",
+          "note": "Meno di 100 residenti (88): valore poco stabile.",
+          "flag": true
         },
         "income_vulnerability": {
           "value": 37.93,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 contribuenti (87): valore poco stabile.",
+          "flag": true
         },
         "old_building_stock": {
           "value": 90.25,
@@ -5590,15 +6646,21 @@
         },
         "H47": {
           "value": 5.68,
-          "year": "2026-01-01"
+          "year": "2026-01-01",
+          "note": "Meno di 100 residenti (88): valore poco stabile.",
+          "flag": true
         },
         "H50": {
           "value": 0.0,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 residenti tra 25 e 64 anni (50): valore poco stabile.",
+          "flag": true
         },
         "H46": {
           "value": 4.72,
-          "year": "2024"
+          "year": "2024",
+          "note": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile.",
+          "flag": true
         },
         "H03": {
           "value": 4626.48,
@@ -5680,7 +6742,8 @@
           "value": 2.2,
           "year": "2021",
           "detail": "2 su 90 residenti oltre 1 km; 108 su 149 sezioni",
-          "note": "Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
+          "note": "Meno di 100 residenti (90): valore poco stabile. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio.",
+          "flag": true
         },
         "H32_1": {
           "value": 73.0,
@@ -5714,14 +6777,14 @@
           "value": 15.613536923076923,
           "year": "2021",
           "detail": "10,148799 famiglie in affitto su 65 (censimento 2021)",
-          "note": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.",
+          "note": "Meno di 100 famiglie (65): valore poco stabile. Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione.",
           "flag": true
         },
         "pensione_media": {
           "value": 16623.18,
           "year": "2024",
           "detail": "648.304 € su 39 contribuenti con reddito da pensione",
-          "note": "meno di 50 pensionati: valore instabile",
+          "note": "meno di 100 pensionati: valore instabile",
           "flag": true
         },
         "fuori_centro": {
@@ -5737,11 +6800,52 @@
           "detail": "5,0 t nel 2019 su 68 famiglie (2020)",
           "note": "Meno di 100 famiglie: valore poco stabile.",
           "flag": true
+        },
+        "auto_sotto_euro4": {
+          "value": 27.957,
+          "year": "2023",
+          "detail": "delle auto circolanti nel 2023"
+        },
+        "famiglie_monogenitore": {
+          "value": 15.384615384615385,
+          "year": "2021",
+          "detail": "10 su 65 famiglie",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "abitazioni_edificio_singolo": {
+          "value": 31.8,
+          "year": "2021",
+          "detail": "circa 21 su 65 abitazioni occupate da residenti",
+          "note": "meno di 100 abitazioni: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "occupati_20_64": {
+          "value": 75.86,
+          "year": "2023",
+          "detail": "dei residenti tra 20 e 64 anni"
+        },
+        "stress_caldo": {
+          "value": 45.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "stress_freddo": {
+          "value": 328.0,
+          "year": "2025",
+          "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         }
       }
     }
   ],
-  "open_indicators_not_acquired": [],
+  "open_indicators_not_acquired": [
+    {
+      "id": "lavoro_fuori_comune",
+      "nome": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
+      "comando": "epah fonti pendolari",
+      "motivo": "nessuna anteprima completa in work/fonti"
+    }
+  ],
   "editorial_catalog_version": "0.4-editorial-crosswalk-1",
   "schema_version": "0.4-technical-atlas",
   "map_boundaries": {
@@ -6323,6 +7427,102 @@
         ]
       },
       "pm10_legna_famiglia": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "auto_sotto_euro4": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "famiglie_monogenitore": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "abitazioni_edificio_singolo": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "occupati_20_64": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "stress_caldo": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "stress_freddo": {
         "png": [
           "001134",
           "001073",
@@ -7878,6 +9078,264 @@
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
         "median_unweighted_descriptive": 18.88,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "auto_sotto_euro4": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 27.957,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "famiglie_monogenitore": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 11.486486486486488,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "abitazioni_edificio_singolo": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 44.23837209302326,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "occupati_20_64": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 70.51,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "stress_caldo": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 46.17,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "stress_freddo": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 326.87,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

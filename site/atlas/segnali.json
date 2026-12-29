@@ -272,6 +272,50 @@
       "soglia": 21191.37,
       "comuni_con_valore": 27,
       "conta_con": null
+    },
+    {
+      "id": "auto_sotto_euro4",
+      "nome": "Auto sotto la classe Euro 4",
+      "origine": "fonte aperta: auto-euro4",
+      "unita": "% delle auto circolanti",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 30.55185,
+      "comuni_con_valore": 27,
+      "conta_con": null
+    },
+    {
+      "id": "famiglie_monogenitore",
+      "nome": "Famiglie con un solo genitore (2021)",
+      "origine": "fonte aperta: monogenitori",
+      "unita": "% delle famiglie (2021)",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 12.531404258454284,
+      "comuni_con_valore": 27,
+      "conta_con": null
+    },
+    {
+      "id": "abitazioni_edificio_singolo",
+      "nome": "Abitazioni in edifici con un solo alloggio (2021)",
+      "origine": "fonte aperta: case-singole",
+      "unita": "% delle abitazioni occupate (2021)",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 50.75349582711546,
+      "comuni_con_valore": 27,
+      "conta_con": null
+    },
+    {
+      "id": "occupati_20_64",
+      "nome": "Occupati tra 20 e 64 anni",
+      "origine": "fonte aperta: occupati",
+      "unita": "% dei residenti tra 20 e 64 anni",
+      "verso": "lower",
+      "fonte_verso": "registro dei versi",
+      "soglia": 68.035,
+      "comuni_con_valore": 27,
+      "conta_con": null
     }
   ],
   "esclusi": [
@@ -351,6 +395,18 @@
       "id": "pm10_legna_famiglia",
       "nome": "PM10 da riscaldamento a legna, per famiglia",
       "origine": "fonte aperta: pm10-legna",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "stress_caldo",
+      "nome": "Giorni di stress da caldo (UTCI oltre 26 °C)",
+      "origine": "fonte aperta: stress-termico",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "stress_freddo",
+      "nome": "Giorni di stress da freddo (UTCI sotto 9 °C)",
+      "origine": "fonte aperta: stress-termico",
       "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
     }
   ],
@@ -446,11 +502,28 @@
         },
         "pensione_media": {
           "valore": 23176.82,
+          "segnale": false,
+          "avvertenza": "Meno di 100 pensionati (92): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 30.5419,
           "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 5.594405594405594,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 29.832167832167826,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 67.42,
+          "segnale": true
         }
       },
-      "segnali": 3,
-      "con_dato": 21
+      "segnali": 4,
+      "con_dato": 25
     },
     {
       "codice": "001029",
@@ -490,11 +563,13 @@
         },
         "H05": {
           "valore": 68.97,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (87): valore poco stabile."
         },
         "APE_A": {
           "valore": 13.793103448275861,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (87): valore poco stabile."
         },
         "CIT01": {
           "valore": 87.6923076923077,
@@ -544,10 +619,26 @@
         "pensione_media": {
           "valore": 21870.68,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 30.5618,
+          "segnale": true
+        },
+        "famiglie_monogenitore": {
+          "valore": 12.32876712328767,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 44.25347222222222,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 69.73,
+          "segnale": false
         }
       },
-      "segnali": 4,
-      "con_dato": 21
+      "segnali": 5,
+      "con_dato": 25
     },
     {
       "codice": "001052",
@@ -587,11 +678,13 @@
         },
         "H05": {
           "valore": 73.97,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (73): valore poco stabile."
         },
         "APE_A": {
           "valore": 9.58904109589041,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (73): valore poco stabile."
         },
         "CIT01": {
           "valore": 88.0,
@@ -640,11 +733,28 @@
         },
         "pensione_media": {
           "valore": 23058.21,
+          "segnale": false,
+          "avvertenza": "Meno di 100 pensionati (94): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 28.5068,
           "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 8.108108108108109,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 59.26896551724138,
+          "segnale": true
+        },
+        "occupati_20_64": {
+          "valore": 66.21,
+          "segnale": true
         }
       },
-      "segnali": 4,
-      "con_dato": 21
+      "segnali": 6,
+      "con_dato": 25
     },
     {
       "codice": "001066",
@@ -739,10 +849,26 @@
         "pensione_media": {
           "valore": 23069.91,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 26.4822,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 12.409747292418773,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 32.22390804597701,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 72.51,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 25
     },
     {
       "codice": "001067",
@@ -837,10 +963,26 @@
         "pensione_media": {
           "valore": 21180.12,
           "segnale": true
+        },
+        "auto_sotto_euro4": {
+          "valore": 34.8243,
+          "segnale": true
+        },
+        "famiglie_monogenitore": {
+          "valore": 12.653061224489795,
+          "segnale": true
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 63.550000000000004,
+          "segnale": true
+        },
+        "occupati_20_64": {
+          "valore": 68.92,
+          "segnale": false
         }
       },
-      "segnali": 9,
-      "con_dato": 21
+      "segnali": 12,
+      "con_dato": 25
     },
     {
       "codice": "001073",
@@ -872,11 +1014,13 @@
         },
         "H50": {
           "valore": 0.0,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 residenti tra 25 e 64 anni (82): valore poco stabile."
         },
         "H46": {
           "valore": 3.16,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 persone nella forza lavoro (circa 84): valore poco stabile."
         },
         "H05": {
           "valore": 43.04,
@@ -933,11 +1077,28 @@
         },
         "pensione_media": {
           "valore": 24330.35,
+          "segnale": false,
+          "avvertenza": "Meno di 100 pensionati (52): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 12.5,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 7.766990291262135,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 26.205882352941178,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 82.95,
           "segnale": false
         }
       },
       "segnali": 5,
-      "con_dato": 21
+      "con_dato": 25
     },
     {
       "codice": "001079",
@@ -973,15 +1134,18 @@
         },
         "H46": {
           "valore": 10.56,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 persone nella forza lavoro (circa 95): valore poco stabile."
         },
         "H05": {
           "valore": 76.79,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (56): valore poco stabile."
         },
         "APE_A": {
           "valore": 3.571428571428571,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (56): valore poco stabile."
         },
         "CIT01": {
           "valore": 91.11111111111111,
@@ -1030,11 +1194,28 @@
         },
         "pensione_media": {
           "valore": 22611.94,
+          "segnale": false,
+          "avvertenza": "Meno di 100 pensionati (63): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 23.1788,
           "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 15.04424778761062,
+          "segnale": true
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 50.531531531531535,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 62.02,
+          "segnale": true
         }
       },
-      "segnali": 8,
-      "con_dato": 21
+      "segnali": 10,
+      "con_dato": 25
     },
     {
       "codice": "001084",
@@ -1074,11 +1255,13 @@
         },
         "H05": {
           "valore": 74.14,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (58): valore poco stabile."
         },
         "APE_A": {
           "valore": 8.620689655172415,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (58): valore poco stabile."
         },
         "CIT01": {
           "valore": 85.9375,
@@ -1127,11 +1310,28 @@
         },
         "pensione_media": {
           "valore": 22581.61,
+          "segnale": false,
+          "avvertenza": "Meno di 100 pensionati (72): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 36.1111,
+          "segnale": true
+        },
+        "famiglie_monogenitore": {
+          "valore": 9.322033898305085,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 59.025862068965516,
+          "segnale": true
+        },
+        "occupati_20_64": {
+          "valore": 70.45,
           "segnale": false
         }
       },
-      "segnali": 4,
-      "con_dato": 21
+      "segnali": 6,
+      "con_dato": 25
     },
     {
       "codice": "001091",
@@ -1171,12 +1371,13 @@
         },
         "H05": {
           "valore": 73.68,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (76): valore poco stabile."
         },
         "APE_A": {
           "valore": 7.894736842105263,
           "segnale": false,
-          "avvertenza": "1 certificati in quarantena (dati non validi) esclusi dal conteggio."
+          "avvertenza": "Meno di 100 certificati APE validi (76): valore poco stabile. 1 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
         "CIT01": {
           "valore": 80.0,
@@ -1226,11 +1427,28 @@
         },
         "pensione_media": {
           "valore": 23547.82,
+          "segnale": false,
+          "avvertenza": "Meno di 100 pensionati (92): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 34.2857,
+          "segnale": true
+        },
+        "famiglie_monogenitore": {
+          "valore": 7.006369426751593,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 54.92903225806452,
+          "segnale": true
+        },
+        "occupati_20_64": {
+          "valore": 68.28,
           "segnale": false
         }
       },
-      "segnali": 6,
-      "con_dato": 21
+      "segnali": 8,
+      "con_dato": 25
     },
     {
       "codice": "001098",
@@ -1324,10 +1542,26 @@
         "pensione_media": {
           "valore": 22951.52,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 25.6395,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 12.819937135159407,
+          "segnale": true
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 20.306333180357964,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 69.49,
+          "segnale": false
         }
       },
-      "segnali": 2,
-      "con_dato": 21
+      "segnali": 3,
+      "con_dato": 25
     },
     {
       "codice": "001107",
@@ -1422,10 +1656,26 @@
         "pensione_media": {
           "valore": 23205.69,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 29.695,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 13.055181695827725,
+          "segnale": true
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 30.962406015037597,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 67.79,
+          "segnale": true
         }
       },
-      "segnali": 2,
-      "con_dato": 21
+      "segnali": 4,
+      "con_dato": 25
     },
     {
       "codice": "001108",
@@ -1518,11 +1768,28 @@
         },
         "pensione_media": {
           "valore": 18749.2,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 pensionati (97): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 29.3839,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 11.486486486486488,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 49.12925170068027,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 72.5,
+          "segnale": false
         }
       },
       "segnali": 8,
-      "con_dato": 21
+      "con_dato": 25
     },
     {
       "codice": "001121",
@@ -1530,11 +1797,13 @@
       "celle": {
         "population_65_plus": {
           "valore": 45.45,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 residenti (44): valore poco stabile."
         },
         "income_vulnerability": {
           "valore": 18.75,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 contribuenti (32): valore poco stabile."
         },
         "old_building_stock": {
           "valore": 99.23,
@@ -1554,19 +1823,23 @@
         },
         "H50": {
           "valore": 11.11,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 residenti tra 25 e 64 anni (18): valore poco stabile."
         },
         "H46": {
           "valore": 12.99,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 persone nella forza lavoro (circa 12): valore poco stabile."
         },
         "H05": {
           "valore": 85.71,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (21): valore poco stabile."
         },
         "APE_A": {
           "valore": 4.761904761904762,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (21): valore poco stabile."
         },
         "CIT01": {
           "valore": 66.66666666666666,
@@ -1601,7 +1874,8 @@
         },
         "H27": {
           "valore": 33.3,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 residenti (42): valore poco stabile. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "reddito_medio": {
           "valore": 22213.5,
@@ -1616,16 +1890,34 @@
         "quota_affitto": {
           "valore": 14.460577777777777,
           "segnale": false,
-          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
+          "avvertenza": "Meno di 100 famiglie (27): valore poco stabile. Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
         },
         "pensione_media": {
           "valore": 18575.44,
           "segnale": true,
-          "avvertenza": "meno di 50 pensionati: valore instabile"
+          "avvertenza": "meno di 100 pensionati: valore instabile"
+        },
+        "auto_sotto_euro4": {
+          "valore": 21.875,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 11.11111111111111,
+          "segnale": false,
+          "avvertenza": "meno di 100 famiglie: la quota cambia molto con pochi casi"
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 60.7037037037037,
+          "segnale": true,
+          "avvertenza": "meno di 100 abitazioni: la quota cambia molto con pochi casi"
+        },
+        "occupati_20_64": {
+          "valore": 55.0,
+          "segnale": true
         }
       },
-      "segnali": 16,
-      "con_dato": 21
+      "segnali": 18,
+      "con_dato": 25
     },
     {
       "codice": "001133",
@@ -1719,10 +2011,26 @@
         "pensione_media": {
           "valore": 23582.71,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 28.7791,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 11.637931034482758,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 51.8421052631579,
+          "segnale": true
+        },
+        "occupati_20_64": {
+          "valore": 73.93,
+          "segnale": false
         }
       },
-      "segnali": 2,
-      "con_dato": 19
+      "segnali": 3,
+      "con_dato": 23
     },
     {
       "codice": "001134",
@@ -1816,10 +2124,26 @@
         "pensione_media": {
           "valore": 22285.31,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 22.3007,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 10.6353591160221,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 26.419444444444444,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 75.8,
+          "segnale": false
         }
       },
       "segnali": 2,
-      "con_dato": 19
+      "con_dato": 23
     },
     {
       "codice": "001165",
@@ -1827,11 +2151,13 @@
       "celle": {
         "population_65_plus": {
           "valore": 44.33,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 residenti (97): valore poco stabile."
         },
         "income_vulnerability": {
           "valore": 36.26,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 contribuenti (91): valore poco stabile."
         },
         "old_building_stock": {
           "valore": 96.34,
@@ -1851,19 +2177,23 @@
         },
         "H50": {
           "valore": 4.08,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 residenti tra 25 e 64 anni (49): valore poco stabile."
         },
         "H46": {
           "valore": 3.26,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile."
         },
         "H05": {
           "valore": 80.6,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (67): valore poco stabile."
         },
         "APE_A": {
           "valore": 0.0,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (67): valore poco stabile."
         },
         "CIT01": {
           "valore": 76.19047619047619,
@@ -1910,16 +2240,35 @@
         },
         "quota_affitto": {
           "valore": 8.075390909090908,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 famiglie (77): valore poco stabile."
         },
         "pensione_media": {
           "valore": 21206.56,
           "segnale": false,
-          "avvertenza": "meno di 50 pensionati: valore instabile"
+          "avvertenza": "meno di 100 pensionati: valore instabile"
+        },
+        "auto_sotto_euro4": {
+          "valore": 31.1828,
+          "segnale": true
+        },
+        "famiglie_monogenitore": {
+          "valore": 9.090909090909092,
+          "segnale": false,
+          "avvertenza": "meno di 100 famiglie: la quota cambia molto con pochi casi"
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 21.26388888888889,
+          "segnale": false,
+          "avvertenza": "meno di 100 abitazioni: la quota cambia molto con pochi casi"
+        },
+        "occupati_20_64": {
+          "valore": 71.19,
+          "segnale": false
         }
       },
-      "segnali": 12,
-      "con_dato": 21
+      "segnali": 13,
+      "con_dato": 25
     },
     {
       "codice": "001187",
@@ -2013,10 +2362,26 @@
         "pensione_media": {
           "valore": 24079.76,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 23.3969,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 10.876132930513595,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 50.97546012269939,
+          "segnale": true
+        },
+        "occupati_20_64": {
+          "valore": 72.66,
+          "segnale": false
         }
       },
-      "segnali": 1,
-      "con_dato": 21
+      "segnali": 2,
+      "con_dato": 25
     },
     {
       "codice": "001199",
@@ -2110,10 +2475,26 @@
         "pensione_media": {
           "valore": 22709.11,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 29.5335,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 11.624834874504623,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 22.955525606469003,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 69.84,
+          "segnale": false
         }
       },
       "segnali": 1,
-      "con_dato": 18
+      "con_dato": 22
     },
     {
       "codice": "001206",
@@ -2153,11 +2534,13 @@
         },
         "H05": {
           "valore": 61.25,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (80): valore poco stabile."
         },
         "APE_A": {
           "valore": 13.750000000000002,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (80): valore poco stabile."
         },
         "CIT01": {
           "valore": 51.85185185185185,
@@ -2207,10 +2590,26 @@
         "pensione_media": {
           "valore": 21202.62,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 27.2401,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 12.215909090909092,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 38.495652173913044,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 76.38,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 25
     },
     {
       "codice": "001207",
@@ -2250,11 +2649,13 @@
         },
         "H05": {
           "valore": 87.95,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (83): valore poco stabile."
         },
         "APE_A": {
           "valore": 2.4096385542168677,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (83): valore poco stabile."
         },
         "CIT01": {
           "valore": 84.21052631578947,
@@ -2304,10 +2705,26 @@
         "pensione_media": {
           "valore": 22811.24,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 32.9016,
+          "segnale": true
+        },
+        "famiglie_monogenitore": {
+          "valore": 9.565217391304348,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 45.96818181818181,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 63.92,
+          "segnale": true
         }
       },
-      "segnali": 7,
-      "con_dato": 21
+      "segnali": 9,
+      "con_dato": 25
     },
     {
       "codice": "001212",
@@ -2315,11 +2732,13 @@
       "celle": {
         "population_65_plus": {
           "valore": 48.84,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 residenti (43): valore poco stabile."
         },
         "income_vulnerability": {
           "valore": 41.46,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 contribuenti (41): valore poco stabile."
         },
         "old_building_stock": {
           "valore": 96.31,
@@ -2339,19 +2758,23 @@
         },
         "H50": {
           "valore": 0.0,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 residenti tra 25 e 64 anni (23): valore poco stabile."
         },
         "H46": {
           "valore": 9.67,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 persone nella forza lavoro (circa 15): valore poco stabile."
         },
         "H05": {
           "valore": 91.89,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (74): valore poco stabile."
         },
         "APE_A": {
           "valore": 1.3513513513513513,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (74): valore poco stabile."
         },
         "CIT01": {
           "valore": 50.0,
@@ -2386,7 +2809,8 @@
         },
         "H27": {
           "valore": 0.0,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 residenti (49): valore poco stabile. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "reddito_medio": {
           "valore": 17270.9,
@@ -2401,16 +2825,34 @@
         "quota_affitto": {
           "valore": 9.127238636363636,
           "segnale": false,
-          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
+          "avvertenza": "Meno di 100 famiglie (44): valore poco stabile. Residuo originale famiglie totali − (proprietà + affitto + altro) = -0.000001, conservato senza correzione."
         },
         "pensione_media": {
           "valore": 18287.77,
           "segnale": true,
-          "avvertenza": "meno di 50 pensionati: valore instabile"
+          "avvertenza": "meno di 100 pensionati: valore instabile"
+        },
+        "auto_sotto_euro4": {
+          "valore": 40.0,
+          "segnale": true
+        },
+        "famiglie_monogenitore": {
+          "valore": 2.272727272727273,
+          "segnale": false,
+          "avvertenza": "meno di 100 famiglie: la quota cambia molto con pochi casi"
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 45.36363636363637,
+          "segnale": false,
+          "avvertenza": "meno di 100 abitazioni: la quota cambia molto con pochi casi"
+        },
+        "occupati_20_64": {
+          "valore": 79.17,
+          "segnale": false
         }
       },
-      "segnali": 13,
-      "con_dato": 20
+      "segnali": 14,
+      "con_dato": 24
     },
     {
       "codice": "001216",
@@ -2505,10 +2947,26 @@
         "pensione_media": {
           "valore": 23704.25,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 22.961,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 15.035587188612098,
+          "segnale": true
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 34.617059891107075,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 71.21,
+          "segnale": false
         }
       },
-      "segnali": 0,
-      "con_dato": 21
+      "segnali": 1,
+      "con_dato": 25
     },
     {
       "codice": "001224",
@@ -2602,10 +3060,26 @@
         "pensione_media": {
           "valore": 16845.38,
           "segnale": true
+        },
+        "auto_sotto_euro4": {
+          "valore": 27.6699,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 9.090909090909092,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 44.23837209302326,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 63.33,
+          "segnale": true
         }
       },
-      "segnali": 15,
-      "con_dato": 21
+      "segnali": 16,
+      "con_dato": 25
     },
     {
       "codice": "001238",
@@ -2645,11 +3119,13 @@
         },
         "H05": {
           "valore": 64.44,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (45): valore poco stabile."
         },
         "APE_A": {
           "valore": 8.88888888888889,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (45): valore poco stabile."
         },
         "CIT01": {
           "valore": 39.473684210526315,
@@ -2699,11 +3175,28 @@
         },
         "pensione_media": {
           "valore": 22764.86,
+          "segnale": false,
+          "avvertenza": "Meno di 100 pensionati (92): valore poco stabile."
+        },
+        "auto_sotto_euro4": {
+          "valore": 24.8344,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 13.609467455621301,
+          "segnale": true
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 46.976190476190474,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 74.44,
           "segnale": false
         }
       },
-      "segnali": 1,
-      "con_dato": 21
+      "segnali": 2,
+      "con_dato": 25
     },
     {
       "codice": "001267",
@@ -2797,10 +3290,26 @@
         "pensione_media": {
           "valore": 20963.71,
           "segnale": true
+        },
+        "auto_sotto_euro4": {
+          "valore": 23.2659,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 10.920770877944326,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 34.2363238512035,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 70.51,
+          "segnale": false
         }
       },
       "segnali": 4,
-      "con_dato": 21
+      "con_dato": 25
     },
     {
       "codice": "001287",
@@ -2894,10 +3403,26 @@
         "pensione_media": {
           "valore": 23100.61,
           "segnale": false
+        },
+        "auto_sotto_euro4": {
+          "valore": 21.3883,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 12.264860797592174,
+          "segnale": false
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 37.89392774788624,
+          "segnale": false
+        },
+        "occupati_20_64": {
+          "valore": 72.23,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 21
+      "con_dato": 25
     },
     {
       "codice": "001288",
@@ -2905,11 +3430,13 @@
       "celle": {
         "population_65_plus": {
           "valore": 28.41,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 residenti (88): valore poco stabile."
         },
         "income_vulnerability": {
           "valore": 37.93,
-          "segnale": true
+          "segnale": true,
+          "avvertenza": "Meno di 100 contribuenti (87): valore poco stabile."
         },
         "old_building_stock": {
           "valore": 90.25,
@@ -2929,11 +3456,13 @@
         },
         "H50": {
           "valore": 0.0,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 residenti tra 25 e 64 anni (50): valore poco stabile."
         },
         "H46": {
           "valore": 4.72,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile."
         },
         "H05": {
           "valore": 93.58,
@@ -2974,7 +3503,8 @@
         },
         "H27": {
           "valore": 2.2,
-          "segnale": false
+          "segnale": false,
+          "avvertenza": "Meno di 100 residenti (90): valore poco stabile. Indicatore descrittivo di accessibilità, non misura la povertà energetica. Distanza in linea retta dal punto della sezione, non a piedi; le fermate non indicano la frequenza del servizio."
         },
         "reddito_medio": {
           "valore": 33400.02,
@@ -2989,16 +3519,34 @@
         "quota_affitto": {
           "valore": 15.613536923076923,
           "segnale": false,
-          "avvertenza": "Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
+          "avvertenza": "Meno di 100 famiglie (65): valore poco stabile. Residuo originale famiglie totali − (proprietà + affitto + altro) = 0.000001, conservato senza correzione."
         },
         "pensione_media": {
           "valore": 16623.18,
           "segnale": true,
-          "avvertenza": "meno di 50 pensionati: valore instabile"
+          "avvertenza": "meno di 100 pensionati: valore instabile"
+        },
+        "auto_sotto_euro4": {
+          "valore": 27.957,
+          "segnale": false
+        },
+        "famiglie_monogenitore": {
+          "valore": 15.384615384615385,
+          "segnale": true,
+          "avvertenza": "meno di 100 famiglie: la quota cambia molto con pochi casi"
+        },
+        "abitazioni_edificio_singolo": {
+          "valore": 31.8,
+          "segnale": false,
+          "avvertenza": "meno di 100 abitazioni: la quota cambia molto con pochi casi"
+        },
+        "occupati_20_64": {
+          "valore": 75.86,
+          "segnale": false
         }
       },
-      "segnali": 12,
-      "con_dato": 21
+      "segnali": 13,
+      "con_dato": 25
     }
   ]
 }
