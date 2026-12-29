@@ -25,6 +25,8 @@ SCHEMA_VERSION = "0.5-local-data-inventory-1"
 STATUS = "technical_draft_do_not_publish"
 DEFAULT_DIR = Path("work/dati-reali")
 RESERVED = "riservato"
+# Template filled in by hand: read by `epah fonti patto-sindaci`, never by the run.
+PATTO_DIR = "patto-sindaci"
 # Aggregated questionnaire counts (no row-level data); written by ``epah questionario aggrega``.
 AGGREGATE_DIR = "questionario-aggregato"
 # Files the v0.3/v0.4 atlas builders read directly from the pilot bundle root.
@@ -176,7 +178,7 @@ def inventory(folder: Path = DEFAULT_DIR, *, root: Path = ROOT) -> dict:
                 item["sha256"] = None
     reserved = target / RESERVED
     reserved_count = _count_reserved(reserved)
-    known = {s.folder for s in SLOTS} | {RESERVED, AGGREGATE_DIR}
+    known = {s.folder for s in SLOTS} | {RESERVED, AGGREGATE_DIR, PATTO_DIR}
     unknown = sorted(p.name for p in target.iterdir()
                      if p.name not in known and not p.name.startswith(".")
                      and p.name not in _IGNORED_NAMES)
@@ -193,6 +195,7 @@ def inventory(folder: Path = DEFAULT_DIR, *, root: Path = ROOT) -> dict:
             "pending": [s["folder"] for s in slots
                         if not s["required"] and s["state"] in ("assente", "vuota")],
             "reserved_files": reserved_count, "unrecognised_entries": unknown,
+            "patto_sindaci_folder": (target / PATTO_DIR).is_dir(),
             "fingerprint": fingerprint}
 
 
@@ -239,6 +242,8 @@ def format_inventory(report: dict) -> str:
             lines.append(f"   -> {s['problem']}")
     lines += ["", f"Materiale riservato (GDPR): {report['reserved_files']} file, "
               "esclusi dalla catena e non elencati"]
+    if report.get("patto_sindaci_folder"):
+        lines.append(f"{PATTO_DIR}/: raccolta a mano di 'epah fonti patto-sindaci', non usata dalla run")
     if report["unrecognised_entries"]:
         lines.append("Elementi non riconosciuti (ignorati): "
                      + ", ".join(report["unrecognised_entries"]))
