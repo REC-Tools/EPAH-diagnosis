@@ -39,15 +39,12 @@ I grafici numerici v0.4 riportano tutti i **27 nomi** su righe separate, in ordi
 
 Il nuovo atlante v0.4 conserva gli stessi dati e grafici, ma aggiunge ricerca anche senza accenti, selezione diretta del Comune, conteggi dei risultati annunciabili, intestazioni tabellari semantiche e scorrimento su schermi piccoli. I test automatici non sostituiscono verifiche manuali su browser e lettori di schermo. [Guida Step 7](v0_4_atlas_accessibility_step7.md).
 
-## Confini degli enti della candidatura (v0.6)
+## Enti della candidatura
 
-Nelle mappe tematiche dell'atlante una linea scura segna il confine di ciascun
-ente della candidatura EPAH (le cinque Unioni Montane e il Comune di Cuorgnè),
-con il nome scritto su due righe nello spazio libero più vicino e collegato da una linea breve.
-I nomi non coprono la mappa né si coprono fra loro, e tutte le mappe hanno la stessa dimensione. L'abbinamento
+Dalla v0.7 le mappe dell'atlante non disegnano più i confini delle Unioni Montane. L'abbinamento
 Comune–ente viene da [`v0_6_comuni_unioni.json`](v0_6_comuni_unioni.json). È un
 riferimento amministrativo: non raggruppa i valori e non ordina gli enti. Con i
-codici fittizi dell'esempio sintetico le linee non compaiono.
+codici fittizi dell'esempio sintetico non compare.
 
 ## Mappa e grafico nella pagina (v0.7)
 
@@ -63,6 +60,9 @@ si producono ancora e restano da scaricare sotto la mappa.
 - **Colori:** gli stessi delle immagini. Il dato mancante è tratteggiato sulla mappa e scritto nel grafico.
 - **Unioni Montane:** sulla mappa non sono disegnate, né nella pagina né nelle immagini: i loro bordi
   si confondevano con la lettura dei colori. L'Unione è scritta accanto al Comune scelto.
+  Il menu "Evidenzia un'Unione Montana" rende grigi gli altri Comuni solo quando lo si usa e vale per
+  tutti gli indicatori. Scala dei colori e mediana restano quelle dei 27 Comuni; nessun valore è
+  calcolato per Unione.
 - **Tastiera e lettori di schermo:** il menu "Vai direttamente a un Comune" e la tabella danno
   le stesse informazioni; mappa e grafico rimandano alla tabella.
 

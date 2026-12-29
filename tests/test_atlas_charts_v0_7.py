@@ -53,9 +53,18 @@ def test_unione_is_written_for_the_chosen_comune_and_never_outlined():
     assert "disegno.enti[code]" in page and "Confini delle" not in page
 
 
+def test_unione_menu_greys_the_others_without_touching_values():
+    _, page = _page(unioni.for_codes(sorted(CODES)))
+    assert '<label for="scelta-unione">' in page and '<option value="">Nessuna</option>' in page
+    assert "$('unione').classList.toggle('hidden',!unioni.length)" in page  # no register, no menu
+    assert charts.OUTSIDE not in brand.SEQUENTIAL and f"'{charts.OUTSIDE}','Altri Comuni'" in page
+    greys = charts._SCRIPT[charts._SCRIPT.index("function sfuma("):charts._SCRIPT.index("// The text above")]
+    assert "valori" not in greys and "median" not in greys
+
+
 def test_chart_never_sorts_by_value():
     script = charts._SCRIPT
-    assert ".sort(" not in script
+    assert script.count(".sort(") == 1 and "const unioni=[...new Set(Object.values(disegno.enti))]" in script  # names only
     assert "for(const r of data.municipalities){const riga=" in script
     assert "dato mancante" in script
 
