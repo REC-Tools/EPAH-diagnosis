@@ -26,6 +26,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
+from epah_diagnosis.atlas_observations_v0_4 import check_caution
 from epah_diagnosis.review_pack_v0_4 import STATUS, _sha
 from epah_diagnosis.editorial_catalog_v0_4 import snapshot
 from epah_diagnosis.evidence_ledger_v0_4 import FILES
@@ -149,6 +150,7 @@ def _read(payload: dict, csv_path: Path) -> tuple[list[dict], list[dict], dict[s
             raise ValueError("Invalid indicator availability status")
         if bool(row["numerator"]) != bool(row["denominator"]):
             raise ValueError("Incomplete observation counts")
+        check_caution(row, original)
         by_code[code][mid] = row
     if any(set(data) != set(ids) for data in by_code.values()) or len(by_code) != 27:
         raise ValueError("Every municipality requires all indicator slots")
@@ -190,12 +192,14 @@ def _draw_values_page(c: canvas.Canvas, town: dict, rows: list[tuple], *, page: 
     _para(c, "Comune", 298, top, 100, size=7.8, leading=10, bold=True, color=MUTED)
     top = _para(c, "Tra i Comuni: minimo · mediana · massimo", 402, top, WIDTH - 444,
                 size=7.8, leading=9.4, bold=True, color=MUTED) - 4
-    for (theme, label, detail, value, comparison), strip in zip(rows, strips or [None] * len(rows), strict=True):
+    for (theme, label, detail, note, value, comparison), strip in zip(rows, strips or [None] * len(rows), strict=True):
         if theme:
             top = _para(c, theme, 42, top - 3, WIDTH - 84, size=11, leading=14, bold=True, color=NAVY) - 3
         start = top
         left = _para(c, label, 42, start - 3, 248, size=8.8, leading=10.6, bold=True)
         left = _para(c, detail, 42, left - 1, 248, size=7.2, leading=8.8, color=MUTED)
+        if note:
+            left = _para(c, note, 42, left - 1, 248, size=7.2, leading=8.8, bold=True)
         middle = _para(c, value, 298, start - 3, 98, size=10.2, leading=12.4, bold=True)
         below = start - 3
         if strip:

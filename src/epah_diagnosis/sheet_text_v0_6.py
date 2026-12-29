@@ -137,14 +137,23 @@ def detail_text(row: dict) -> str:
     return " · ".join(parts)
 
 
-def value_pages(records: list[dict], summaries: dict[str, dict]) -> list[list[tuple[str, str, str, str, str]]]:
-    """Per page, rows of (theme heading or '', name, detail, value, comparison)."""
+def caution_text(row: dict) -> str:
+    """Printed caution of a value flagged by its source; other notes stay in the CSV and the atlas."""
+    if row.get("note_flag") != "true":
+        return ""
+    # The PDF font has no typographic minus sign.
+    note = (row.get("note") or "valore da leggere con cautela.").replace("\u2212", "-")
+    return "Attenzione: " + note
+
+
+def value_pages(records: list[dict], summaries: dict[str, dict]) -> list[list[tuple[str, str, str, str, str, str]]]:
+    """Per page, rows of (theme heading or '', name, detail, caution or '', value, comparison)."""
     rows = ordered(records)
     pages = []
     for start in range(0, len(rows), VALUE_ROWS):
         previous, page = None, []
         for theme, row in rows[start:start + VALUE_ROWS]:
-            page.append(("" if theme == previous else theme, row["indicator_name"], detail_text(row),
+            page.append(("" if theme == previous else theme, row["indicator_name"], detail_text(row), caution_text(row),
                          shown_value(row), comparison_text(row, summaries[row["indicator_id"]])))
             previous = theme
         pages.append(page)
