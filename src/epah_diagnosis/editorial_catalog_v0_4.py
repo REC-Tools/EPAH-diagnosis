@@ -188,12 +188,15 @@ def annotate_v04(indicators: list[dict]) -> list[dict]:
     items = registry_items()
     check_layout([item.get("id") for item in indicators], items=items)
     enriched = deepcopy(indicators)
+    declared = {item["id"]: item for item in items}
     for item in enriched:
         if (not all(isinstance(item.get(key), str) and item[key].strip()
                     for key in ("id", "name", "unit", "family", "source", "description"))
                 or item.get("available") not in (True, False)):
             raise ValueError(f"Incomplete original indicator metadata for {item.get('id')}")
         item["editorial"] = editorial_entry(item["id"], items=items)
+        item["data_nature"] = declared[item["id"]]["natura"]
+        item["spatial_detail"] = declared[item["id"]]["dettaglio"]
         item["editorial"]["provenance_class"] = (
             "historical_pilot_technical" if item["id"] in CANONICAL
             else "candidate_technical_not_canonical" if item["id"] in CATALOG

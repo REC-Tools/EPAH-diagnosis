@@ -23,6 +23,7 @@ COLUMNS = (
     "family", "reference_period", "value", "unit", "source",
     "evidence_status", "source_preview_sha256", "numerator", "denominator",
     "universe", "geography_version", "missing_reason", "note", "note_flag",
+    "data_nature", "spatial_detail",
     "human_review_status", "publication_allowed", "scientific_approval", "evidence_ledger",
 )
 
@@ -119,6 +120,7 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
     rows, summary = [], []
     for metric in metrics:
         mid = metric["id"]
+        nature = {key: metric.get(key, "") for key in ("data_nature", "spatial_detail")}
         is_available = metric["available"]
         found = [towns[code]["values"].get(mid) for code in sorted(names)]
         present = sum(x is not None for x in found)
@@ -184,7 +186,7 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
                 "universe": candidate.get("universe", ""), "geography_version": "",
                 "missing_reason": ("" if observation is not None else
                                    "no_source_record" if is_available else "not_acquired"),
-                **caution(observation),
+                **caution(observation), **nature,
                 "human_review_status": "not_approved", "publication_allowed": "false",
                 "scientific_approval": "false", "evidence_ledger": "evidence_ledger.json",
             })
@@ -199,6 +201,10 @@ def build(atlas_dir: Path, registry: Path, out_dir: Path, *,
                         "reference_periods": sorted(periods)})
     ledger = derive(data, rows, _sha(atlas_file),
                     manifest.get("input_evidence", {}), candidate_receipts)
+    if data.get("schema_version") == "0.4-technical-atlas":
+        for metric in metrics:
+            if not metric.get("data_nature") or not metric.get("spatial_detail"):
+                raise ValueError(f"{metric['id']}: natura del dato o dettaglio territoriale non dichiarati nell'atlante")
     if any((atlas_dir / name).exists() for name in FILES):
         if not all(name in manifest["output_sha256"] for name in FILES):
             raise ValueError("Atlas evidence ledger is not fully bound to manifest")

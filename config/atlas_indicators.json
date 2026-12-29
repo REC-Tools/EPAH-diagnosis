@@ -18,7 +18,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "income_vulnerability",
@@ -28,7 +30,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "old_building_stock",
@@ -38,7 +42,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "sezione di censimento"
     },
     {
       "id": "heating_degree_days",
@@ -48,7 +54,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "norma",
+      "dettaglio": "Comune"
     },
     {
       "id": "mean_altitude",
@@ -58,7 +66,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "dea_accessibility",
@@ -68,7 +78,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "upper_secondary_accessibility",
@@ -78,7 +90,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "rail_accessibility",
@@ -88,7 +102,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "snai_classification",
@@ -98,7 +114,9 @@
       "tipo": "categorical",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "elenco amministrativo",
+      "dettaglio": "Comune"
     },
     {
       "id": "H47",
@@ -108,7 +126,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "H50",
@@ -118,7 +138,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "H46",
@@ -128,7 +150,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "H03",
@@ -138,7 +162,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": null
+      "verso": null,
+      "natura": "stima",
+      "dettaglio": "cella di griglia"
     },
     {
       "id": "H04",
@@ -148,7 +174,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": null
+      "verso": null,
+      "natura": "stima",
+      "dettaglio": "cella di griglia"
     },
     {
       "id": "H05",
@@ -158,7 +186,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "ADD-HOUSING-01",
@@ -168,7 +198,9 @@
       "tipo": "numeric",
       "origine": "nucleo_v0_4",
       "comando": null,
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "sezione di censimento"
     },
     {
       "id": "APE_A",
@@ -178,7 +210,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti ape-ab",
-      "verso": "lower"
+      "verso": "lower",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "CIT01",
@@ -188,7 +222,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti impianti-termici",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "CIT02",
@@ -198,7 +234,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti impianti-termici",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "CIT03",
@@ -208,7 +246,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti impianti-termici",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "ondate_calore",
@@ -218,7 +258,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti ondate-calore-freddo",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "proiezione",
+      "dettaglio": "cella di griglia"
     },
     {
       "id": "ATA",
@@ -228,7 +270,9 @@
       "tipo": "categorical",
       "origine": "fonte_aperta",
       "comando": "epah fonti tensione-abitativa",
-      "verso": "categoria"
+      "verso": "categoria",
+      "natura": "elenco amministrativo",
+      "dettaglio": "Comune"
     },
     {
       "id": "ADA",
@@ -238,7 +282,9 @@
       "tipo": "categorical",
       "origine": "fonte_aperta",
       "comando": "epah fonti tensione-abitativa",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "elenco amministrativo",
+      "dettaglio": "Comune"
     },
     {
       "id": "degurba",
@@ -248,7 +294,9 @@
       "tipo": "categorical",
       "origine": "fonte_aperta",
       "comando": "epah fonti urbanizzazione",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "elenco amministrativo",
+      "dettaglio": "Comune"
     },
     {
       "id": "H28",
@@ -258,7 +306,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti frequenza-bus",
-      "verso": "lower"
+      "verso": "lower",
+      "natura": "misura",
+      "dettaglio": "punto"
     },
     {
       "id": "H12",
@@ -268,7 +318,9 @@
       "tipo": "categorical",
       "origine": "fonte_aperta",
       "comando": "epah fonti gas",
-      "verso": "categoria"
+      "verso": "categoria",
+      "natura": "elenco amministrativo",
+      "dettaglio": "Comune"
     },
     {
       "id": "H27",
@@ -278,7 +330,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti fermate-1km",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "stima",
+      "dettaglio": "sezione di censimento"
     },
     {
       "id": "H32_1",
@@ -288,7 +342,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti istat-famiglie",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "reddito_medio",
@@ -298,7 +354,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti redditi-mef",
-      "verso": "lower"
+      "verso": "lower",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "quota_reddito_pensione",
@@ -308,7 +366,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti redditi-mef",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "quota_80_piu",
@@ -318,7 +378,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti anziani-80",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "quota_affitto",
@@ -328,7 +390,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti affitto",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "pensione_media",
@@ -338,7 +402,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti redditi-mef",
-      "verso": "lower"
+      "verso": "lower",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "fuori_centro",
@@ -348,7 +414,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti localita",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "sezione di censimento"
     },
     {
       "id": "pm10_legna_famiglia",
@@ -358,7 +426,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti pm10-legna",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "auto_sotto_euro4",
@@ -368,7 +438,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti auto-euro4",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "famiglie_monogenitore",
@@ -378,7 +450,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti monogenitori",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "misura",
+      "dettaglio": "Comune"
     },
     {
       "id": "abitazioni_edificio_singolo",
@@ -388,7 +462,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti case-singole",
-      "verso": "higher"
+      "verso": "higher",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "occupati_20_64",
@@ -398,7 +474,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti occupati",
-      "verso": "lower"
+      "verso": "lower",
+      "natura": "stima",
+      "dettaglio": "Comune"
     },
     {
       "id": "stress_caldo",
@@ -408,7 +486,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti stress-termico",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "stima",
+      "dettaglio": "cella di griglia"
     },
     {
       "id": "stress_freddo",
@@ -418,7 +498,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti stress-termico",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "stima",
+      "dettaglio": "cella di griglia"
     },
     {
       "id": "lavoro_fuori_comune",
@@ -428,7 +510,9 @@
       "tipo": "numeric",
       "origine": "fonte_aperta",
       "comando": "epah fonti pendolari",
-      "verso": "contesto"
+      "verso": "contesto",
+      "natura": "misura",
+      "dettaglio": "Comune"
     }
   ]
 }
