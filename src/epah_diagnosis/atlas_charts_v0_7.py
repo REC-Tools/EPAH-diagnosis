@@ -4,7 +4,8 @@ Choosing a Comune on the map, in the chart, in the table or in the menu marks it
 everywhere. The page reads the values it already embeds: this module only adds
 the outlines and the colours, which are those of the PNG/SVG files (still
 produced, now only to download). Comuni stay in ISTAT-code order, never by
-value; a missing value is hatched grey, never zero.
+value; a missing value is hatched grey, never zero. On request, the other
+Comuni turn grey to show one Unione Montana: no value is grouped or recomputed.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from epah_diagnosis.release_artifacts import SNAI_COLORS
 from epah_diagnosis.thematic_map_labels_v0_4 import MapLabel
 
 WIDTH = 900
+OUTSIDE = "#E9EBEF"  # neutral: a paler blue would read as a low value
 
 
 def drawing(geography: dict, labels: list[MapLabel], enti: dict[str, str] | None) -> dict:
@@ -73,6 +75,8 @@ _CSS = f"""
 align-content:start;margin:0 -8px 14px;padding:8px;background:#fff;border-bottom:1px solid {brand.LINE}}}
 #lettura strong{{font-size:1.25rem;color:{brand.NAVY}}}#lettura b{{font-size:1.25rem;color:{brand.INK}}}
 #lettura span{{color:{brand.MUTED}}}#lettura small{{flex-basis:100%;font-size:.89rem;color:{brand.MUTED}}}
+.unione{{margin:0 0 12px}}.unione select{{width:auto;max-width:100%}}
+#mappa .fuori{{fill:{OUTSIDE}}}#punti .fuori:not(.on)>*{{opacity:.35}}#rows .fuori:not(.on) td{{color:{brand.MUTED};background:#fff}}
 .vista{{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}}
 .vista figure{{margin:0;min-width:0}}#mappa{{display:block;width:100%;height:auto}}
 #mappa .c{{stroke:#fff;stroke-width:1.4;stroke-linejoin:round;cursor:pointer}}
@@ -109,13 +113,14 @@ background:{brand.BLUE};box-shadow:0 0 0 2px #fff}}
 #rows tr.on td{{background:#DCE8FF}}#rows tr{{cursor:pointer}}
 @media(max-width:780px){{.vista{{grid-template-columns:minmax(0,1fr);gap:22px}}#lettura{{top:66px;}}#lettura strong,#lettura b{{font-size:1.1rem}}
 .punti{{--nome:150px;font-size:12.5px}}#mappa text{{display:none}}}}
-@media print{{#lettura,.scarica{{display:none}}.vista{{grid-template-columns:1.1fr 1fr;gap:14px;break-inside:avoid}}
+@media print{{#lettura,.scarica,.unione{{display:none}}.vista{{grid-template-columns:1.1fr 1fr;gap:14px;break-inside:avoid}}
 #mappa path{{print-color-adjust:exact;-webkit-print-color-adjust:exact}}.legenda{{font-size:8pt}}
 .punti{{--nome:112px;font-size:7.5pt;line-height:3.1mm}}.punti .r{{height:3.1mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .punti .t i{{top:.55mm;width:2mm;height:2mm;margin-left:-1mm}}.punti .asse{{height:3.6mm}}.punti .classi{{height:auto}}}}
 """
 
-_MARKUP = """<div id="graphs"><div id="lettura"></div><div class="vista">
+_MARKUP = """<div id="graphs"><p class="unione" id="unione"><label for="scelta-unione">Evidenzia un’Unione Montana</label>
+<select id="scelta-unione"><option value="">Nessuna</option></select></p><div id="lettura"></div><div class="vista">
 <figure><svg id="mappa" role="img"></svg><figcaption class="legenda" id="legenda"></figcaption></figure>
 <figure class="punti" id="punti" role="img"></figure></div><p class="scarica" id="scarica"></p></div>"""
 
@@ -152,7 +157,7 @@ mappa.setAttribute('aria-label','Mappa dei 27 Comuni: '+item.name+'.'+altro);$('
 const legenda=$('legenda'),voce=(cls,sfondo,t)=>{const s=el('span'),e=el('em',cls);if(sfondo)e.style.background=sfondo;s.append(e,t);return s},voci=el('div');legenda.replaceChildren();
 if(classi)for(const k of classi)if(conteggi[k])voci.append(voce('',coloreClasse(k),nomeClasse(k)));
 if(!classi){const barra=el('div','scala'),capi=el('div','capi');barra.id='barra';capi.append(el('span','',numero(lo)),el('span','',conUnita(hi,item)));legenda.append(barra,capi)}
-if(mancanti)voci.append(voce('manca','','Dato mancante ('+mancanti+')'));legenda.append(voci);
+if(mancanti)voci.append(voce('manca','','Dato mancante ('+mancanti+')'));const altri=voce('','__OUTSIDE__','Altri Comuni');altri.id='altri';voci.append(altri);legenda.append(voci);
 const punti=$('punti'),corpo=el('div','corpo'),righe=el('div'),griglia=el('div','g'),sopra=el('div','asse'),sotto=el('div','asse');
 const a100=p=>(p*100).toFixed(2)+'%',segna=(p,cls)=>{const i=el('i',cls);i.style.left=a100(p);griglia.append(i)};
 if(classi){sopra.classList.add('classi');sopra.style.gridTemplateColumns='repeat('+classi.length+',minmax(0,1fr))';for(const k of classi){const stretto=classi.length>3,s=el('span','',stretto?k:nomeClasse(k));s.append(el('br'),el('strong','',conteggi[k]+(stretto?'':conteggi[k]===1?' Comune':' Comuni')));sopra.append(s)}segni.forEach(p=>segna(p))}
@@ -174,8 +179,14 @@ const menu=document.querySelector('#epah-bozza a[href$="comuni.html"]');if(menu)
 if(disegno.enti[code])pezzi.push(disegno.enti[code].startsWith('Unione')?disegno.enti[code]:'Fuori dalle Unioni Montane');if(v)pezzi.push('Anno: '+v.year);
 if(typeof ora.mediana==='number')pezzi.push('Mediana dei Comuni con valore: '+conUnita(ora.mediana,ora.item));if(v&&v.flag)pezzi.push('Da leggere con cautela: vedi la nota nella tabella');
 lettura.append(el('small','',pezzi.join('. ')+'.'))}
+// One Unione Montana at a time, only on request: the others turn grey, their values stay readable.
+const unioni=[...new Set(Object.values(disegno.enti))].filter(e=>e.startsWith('Unione')).sort((a,b)=>a.localeCompare(b,'it-IT')),sceltaUnione=$('scelta-unione');
+for(const e of unioni){const o=el('option','',e);o.value=e;sceltaUnione.append(o)}
+$('unione').classList.toggle('hidden',!unioni.length);sceltaUnione.addEventListener('change',sfuma);
+function sfuma(){const u=sceltaUnione.value,fuori=c=>!!u&&disegno.enti[c]!==u;for(const c in forme)forme[c].classList.toggle('fuori',fuori(c));
+for(const x of document.querySelectorAll('#punti .r,#rows tr'))x.classList.toggle('fuori',fuori(codice(x)));const altri=$('altri');if(altri)altri.classList.toggle('hidden',!u)}
 // The text above the map keeps the height of its longest version: otherwise the rows would move under the pointer.
-function altezza(){const n=$('lettura');n.style.minHeight='';let alto=0;for(const r of data.municipalities){evidenzia(r.code);alto=Math.max(alto,n.offsetHeight)}n.style.minHeight=alto+'px';evidenzia(scelto())}
+function altezza(){sfuma();const n=$('lettura');n.style.minHeight='';let alto=0;for(const r of data.municipalities){evidenzia(r.code);alto=Math.max(alto,n.offsetHeight)}n.style.minHeight=alto+'px';evidenzia(scelto())}
 {let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!==largo){largo=innerWidth;altezza()}})}
 const codice=t=>{const x=t.closest('[data-c],#rows tr');return x?x.dataset.c||x.id.replace('comune-',''):''};
 for(const zona of [mappa,$('punti'),$('rows')]){zona.addEventListener('pointerover',ev=>{if(ev.pointerType==='mouse')evidenzia(codice(ev.target)||scelto())});
@@ -183,4 +194,4 @@ zona.addEventListener('pointerleave',()=>evidenzia(scelto()));
 zona.addEventListener('click',ev=>{const c=codice(ev.target);if(!c||String(getSelection()))return;const menu=$('municipality-choice');menu.value=menu.value===c?'':c;
 if($('search').value){$('search').value='';draw()}else evidenzia(scelto());
 const riga=$('comune-'+c),area=document.querySelector('.tablewrap');if(zona!==$('rows')&&riga&&menu.value)area.scrollTop=riga.offsetTop-area.clientHeight/2})}
-""".replace("__INK__", brand.INK)
+""".replace("__INK__", brand.INK).replace("__OUTSIDE__", OUTSIDE)
