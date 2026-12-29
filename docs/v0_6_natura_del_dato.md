@@ -70,6 +70,8 @@ cella di griglia o punto. Il valore mostrato è sempre riferito al Comune.
 | Giorni di stress da caldo (UTCI oltre 26 °C) (`stress_caldo`) | stima | cella di griglia | rianalisi meteorologica, griglia di 0,25° |
 | Giorni di stress da freddo (UTCI sotto 9 °C) (`stress_freddo`) | stima | cella di griglia | rianalisi meteorologica, griglia di 0,25° |
 | Chi lavora fuori Comune, fra i pendolari per lavoro (2019) (`lavoro_fuori_comune`) | misura | Comune | conteggio del Censimento permanente |
+| Case certificate senza impianto di riscaldamento (`ape_senza_riscaldamento`) | misura | Comune | conteggio dei certificati registrati |
+| Case certificate con fotovoltaico o solare termico (`ape_solare`) | misura | Comune | conteggio dei certificati registrati |
 
 Senza i due campi, o con un valore non ammesso, il registro non si carica e la run si ferma.
 Cambiare una riga è una decisione del manutentore: si aggiornano insieme registro e tabella.

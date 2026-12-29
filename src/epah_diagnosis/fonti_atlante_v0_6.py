@@ -60,6 +60,9 @@ NUMERIC = {
     "stress_freddo": (("stress_freddo_giorni",), None, "giorni all'anno"),
     "lavoro_fuori_comune": (("pendolari_lavoro_fuori",), "pendolari_lavoro",
                             "% di chi si sposta ogni giorno per lavoro (2019)"),
+    "ape_senza_riscaldamento": (("ape_senza_riscaldamento_n",), "ape_residenziali_validi",
+                                "% dei certificati APE validi"),
+    "ape_solare": (("ape_solare_n",), "ape_residenziali_validi", "% dei certificati APE validi"),
 }
 # Categorical items with a machine column: column and {code in the column: label}.
 CATEGORICAL = {

@@ -999,6 +999,28 @@
         "La fonte non pubblica i conteggi: nei Comuni piccoli poche persone spostano molto la quota.",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "ape-impianti",
+      "decisione": "approvato",
+      "scelta": "voce ape_senza_riscaldamento: verso higher; voce ape_solare: verso contesto",
+      "voci_approvate": [
+        "ape_senza_riscaldamento",
+        "ape_solare"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-29",
+      "origine": "chat",
+      "dati_verificati": null,
+      "note": "Ingresso nell'atlante e verso di lettura decisi in chat. Impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "limiti_aperti": [
+        "Riguarda i certificati, non tutte le case; comprende seconde case e case vuote.",
+        "Una stufa può non risultare nel certificato.",
+        "Le descrizioni sono scritte a mano dai certificatori: qualche impianto assente può sfuggire.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }
