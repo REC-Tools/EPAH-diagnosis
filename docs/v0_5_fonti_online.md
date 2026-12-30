@@ -88,6 +88,10 @@ la data di riferimento è quella della fotografia, non uno stock storico. Se un
 Comune non ha certificati validi il comando si ferma senza inventare zeri.
 `--run` riusa un'acquisizione già fatta.
 
+**Locana e Levone (30/12/2026).** Fino a questa data erano "dato mancante": tre certificati di altri Comuni
+portavano per errore il loro codice catastale, e il programma scartava tutti i certificati con quel codice. Ora
+scarta solo i tre che non tornano. Le fotografie APE scaricate prima vanno rifatte.
+
 ## H03/H04: gradi-giorno climatici da ARPA NWIOI (slot `h03/` e `h04/`)
 
 ```powershell
@@ -487,7 +491,7 @@ sui certificati residenziali validi:
 - **Natura del dato:** misura, conteggio dei certificati registrati. **Dettaglio:** Comune.
 - **Numeratore e denominatore:** riportati nella tabella. Contano i certificati residenziali, attivi e non scaduti il giorno dello scarico. Sotto 100 certificati il valore è segnalato.
 - **Più impianti:** un certificato conta come "senza riscaldamento" solo se tutti i suoi impianti invernali sono assenti. Se nessuna riga parla di riscaldamento, il certificato resta fuori dal conto.
-- **Comune:** si legge dal codice catastale, perché in pochi certificati il nome del Comune è sbagliato.
+- **Comune:** nome e codice catastale devono indicare lo stesso Comune. Nei pochi certificati in cui non coincidono (6 su circa 7.400 il 30/12/2026) il certificato è escluso, senza indovinare.
 - **Verso di lettura (deciso il 29/12/2026):** `higher` per le case senza riscaldamento, `contesto` per il solare.
 - **Limiti:** il certificato serve soprattutto per vendere o affittare, quindi non rappresenta tutte le case. Molte senza riscaldamento possono essere seconde case o case vuote, e una stufa può non risultare. Le descrizioni sono scritte a mano: chi scrive solo "impianto simulato" non è contato. Non misura la povertà energetica.
 - **Riservatezza:** il comando non chiede indirizzi né particelle. Il file originale con i codici dei certificati resta in `work/fonti/`, fuori da Git.

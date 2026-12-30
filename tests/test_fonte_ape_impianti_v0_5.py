@@ -22,7 +22,8 @@ ABSENT = "Impianto simulato in quanto assente"
 
 def _rows(certificate, *systems, town="A221", **changes):
     """One row per (service, fuel, type of system)."""
-    base = {"id_certificato": certificate, "codice_comune_catastale": town, "flg_residenziale": "S", "flg_attivo": 1,
+    base = {"id_certificato": certificate, "codice_comune_catastale": town,
+            "desc_comune": {"A221": "ALPETTE", "B003": "BORGIALLO"}[town], "flg_residenziale": "S", "flg_attivo": 1,
             "data_scadenza": VALID, **changes}
     return [{**base, "internalId": f"{certificate}-{n}", "serv_ener": service, "combustibile": fuel,
              "tipo_impianto": kind} for n, (service, fuel, kind) in enumerate(systems)]
@@ -81,6 +82,13 @@ def test_rows_of_one_certificate_that_disagree_are_left_out(tmp_path):
     manifest, rows = _run(tmp_path, SAMPLE + mixed)
     assert rows["001007"]["ape_residenziali_validi"] == "4"
     assert manifest["certificates_left_out"]["dati_incoerenti"] == 1
+
+
+def test_a_certificate_with_name_and_code_of_two_comuni_is_left_out(tmp_path):
+    wrong = [*_rows("x", MISSING, desc_comune="BORGIALLO"), *_rows("y", MISSING, desc_comune=None)]
+    manifest, rows = _run(tmp_path, SAMPLE + wrong)
+    assert rows["001007"]["ape_residenziali_validi"] == "4" and rows["001029"]["ape_residenziali_validi"] == "1"
+    assert manifest["certificates_left_out"]["nome_e_codice_diversi"] == 2
 
 
 def test_reads_every_page_without_addresses_and_replays_the_saved_file(tmp_path, monkeypatch):

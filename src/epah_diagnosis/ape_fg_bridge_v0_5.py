@@ -9,7 +9,7 @@ Counts come from certificates the acquisition marks `eligible` (residential
 flag S, active, not expired, valid class and dates). The residential filter is
 the producer's flag and stays unverified, as the atlas requires. A municipality
 with no eligible certificate becomes an explicit gap ("dato mancante", never a
-zero): maintainer decision of 2026-12-03 for Levone and Locana. The run stops
+zero): maintainer decision of 2026-12-03. The run stops
 only if a gap has counts (inconsistent source) or every municipality is a gap.
 Candidate preview only, no ranking.
 """

@@ -302,7 +302,8 @@ def audit(run):
         rebuilt = strict_json((replay_dir / "run.json").read_bytes())
         for name in outputs:
             if (run / name).read_bytes() != (replay_dir / name).read_bytes():
-                raise ValueError("Offline replay differs from saved review outputs")
+                raise ValueError("Offline replay differs from saved review outputs: edited files, or a run "
+                                 "acquired with earlier rules (APE before 2026-12-30). Acquire it again")
         if index != len(archived) or rebuilt != manifest:
             raise ValueError("Offline replay differs from the acquisition receipt")
     return 0

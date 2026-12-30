@@ -16,7 +16,7 @@ def _json(path: Path, value: dict) -> None:
                     encoding="utf-8", newline="\n")
 
 
-# Two fictional Comuni without H05, as Levone and Locana in the real data
+# Two fictional Comuni without H05
 # (no valid residential APE): every output must show "dato mancante", never zero.
 PARTIAL_INDICATOR = "H05"
 MISSING_CODES = ("001026", "001027")

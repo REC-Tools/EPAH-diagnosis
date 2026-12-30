@@ -47,8 +47,7 @@ synthetic-example-01/
    e associazioni dei codici sono fittizi, da non unire a fonti reali.
 2. `atlas/atlas_data.json` dichiara `synthetic_fixture: true`: 16 slot,
    13 serie disponibili e H03/H04/ADD-HOUSING-01 assenti. H05 c'è per 25 Comuni
-   su 27: Synthetic Comune 26 e 27 sono senza dato, come Levone e Locana nei dati
-   reali, così ogni uscita mostra «dato mancante» e non zero (test
+   su 27: Synthetic Comune 26 e 27 sono senza dato, così ogni uscita mostra «dato mancante» e non zero (test
    `tests/test_partial_series_v0_5.py`). Sono scelte della dimostrazione, non lo
    stato delle acquisizioni territoriali reali.
 3. `review/observations.csv` contiene 432 slot, compresi zero e assenze:
