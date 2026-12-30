@@ -236,7 +236,7 @@
       "data": "2026-12-14",
       "origine": "chat",
       "dati_verificati": null,
-      "note": "H28 tra gli indicatori approvati dall'Unione Montana il 2026-12-09; verso di lettura lower. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "note": "Verso di lettura lower. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
       "limiti_aperti": [
         "Un solo giorno feriale tipo: non rappresenta sabato, festivi né periodo non scolastico.",
         "Il feed regionale esclude alcuni contratti: 'nessuna fermata' o 'fermate senza corse' non dimostrano l'assenza di servizio.",
@@ -256,7 +256,7 @@
       "data": "2026-12-14",
       "origine": "chat",
       "dati_verificati": null,
-      "note": "Verso: categoria, segnale per 'Comune non in gas'; Comune assente dalla fonte = dato mancante. Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "note": "Verso: categoria, segnale per 'Comune non in gas'; Comune assente dalla fonte = dato mancante. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
       "limiti_aperti": [
         "'Non indicato dalla fonte' non dimostra l'assenza di rete.",
         "La dichiarazione 'COMUNE NON IN GAS' è della fonte regionale, non verificata sul campo."
@@ -275,7 +275,7 @@
       "data": "2026-12-14",
       "origine": "chat",
       "dati_verificati": null,
-      "note": "Verso: higher. Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "note": "Verso: higher. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
       "limiti_aperti": [
         "Distanza in linea retta dal punto della sezione di censimento, non a piedi.",
         "Le fermate non indicano frequenza né orari (per quelli vedi H28).",
@@ -295,7 +295,7 @@
       "data": "2026-12-14",
       "origine": "chat",
       "dati_verificati": null,
-      "note": "Verso: contesto (nell'atlante, non nella pagina Segnali). Tra gli indicatori approvati dall'Unione Montana il 2026-12-09. Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
+      "note": "Verso: contesto (nell'atlante, non nella pagina Segnali). Definizione approvata in chat; impronta dei dati da registrare con `epah decisioni approva` sul PC.",
       "limiti_aperti": [
         "Non indica l'età: non sono necessariamente anziani soli.",
         "Con meno di 100 famiglie la percentuale è fragile."

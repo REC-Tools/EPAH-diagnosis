@@ -41,18 +41,20 @@ vera togliere gli export di prova dalla cartella.
 
 ## 1. Lo schema
 
-Schema versionato: `src/epah_diagnosis/questionnaire/schema_v0_3.json`. Ogni domanda ha
+Schema versionato: `src/epah_diagnosis/questionnaire/schema_v0_4.json`. Ogni domanda ha
 identificativo, testo italiano, tipo, valori ammessi, obbligatorietà e un flag "sensibile".
 Sezioni: abitazione (tipo, periodo, superficie, riscaldamento e combustibile, isolamento),
 comfort termico (caldo e fresco, impostazione EU-SILC), arretrati sulle bollette, fascia di
 spesa energetica, composizione della famiglia (fasce, presenza di ≥65 e 0–11 anni), reddito
 (facoltativo) e consenso. Non esistono campi liberi: niente nome, indirizzo, telefono, e-mail.
-Il Comune è il codice ISTAT a 6 cifre di `data/municipalities.csv`.
+Il Comune è il codice ISTAT a 6 cifre di `data/municipalities.csv`. Ingria, Noasca, Ribordone e Valprato Soana
+hanno meno di 100 residenti (ISTAT, 1 gennaio 2026): nel modulo sono una voce sola, `sotto_100`, perché l'insieme
+delle risposte potrebbe far riconoscere una famiglia.
 
 I testi delle domande e le fasce sono una proposta tecnica: vanno validati dal gruppo di
 lavoro prima di costruire il modulo.
 
-Dalla versione 0.3 le domande su casa calda e casa fresca sono in positivo e senza anno di riferimento, gli
+Dalla versione 0.4 i quattro Comuni più piccoli sono una voce sola. Dalla versione 0.3 le domande su casa calda e casa fresca sono in positivo e senza anno di riferimento, gli
 arretrati sono Sì / No, e a tutte e tre si può rispondere "Preferisco non rispondere". Dalla versione 0.2 dello schema il sistema di riscaldamento e il combustibile principali restano a risposta
 unica, seguiti da due domande a scelta multipla sugli altri sistemi e sugli altri combustibili usati. "Nessun
 altro" si può scegliere solo da solo. Gli export dei moduli di prova precedenti non hanno queste domande e non
@@ -113,7 +115,7 @@ uv run --locked epah questionario controlla work\dati-reali\riservato\questionar
 uv run --locked epah questionario aggrega  work\dati-reali\riservato\questionario\export.csv
 ```
 
-`controlla` è di sola lettura e verifica: intestazioni e schema, valori ammessi, codici ISTAT,
+`controlla` è di sola lettura e verifica: intestazioni e schema, valori ammessi, codici dei Comuni,
 consenso "yes" in ogni riga, identificativi duplicati, colonne non previste. Una colonna che
 somiglia a nome, e-mail, telefono, indirizzo o codice fiscale, o una cella con forma di e-mail,
 telefono o codice fiscale, dà **BLOCKED**. Le colonne di servizio di KoboToolbox (identificativo, data,
@@ -135,7 +137,7 @@ delle celle. Con `--json` l'esito è leggibile da altri strumenti.
 
 **Un conteggio per tutta l'area.** L'obiettivo è di circa 100 risposte nei 27 Comuni, senza un minimo per
 Comune: divise per Comune resterebbero quasi tutte nascoste. Per questo `aggrega` conta l'area intera e di ogni
-Comune dice solo quante risposte sono arrivate. Con molte risposte per Comune si può usare invece
+Comune, o del gruppo dei più piccoli, dice solo quante risposte sono arrivate. Con molte risposte per Comune si può usare invece
 `aggrega --per-comune`, che scrive `conteggi_per_comune.csv`: i due conteggi non si fanno mai insieme, perché
 dalla differenza si ricaverebbero le risposte di poche famiglie.
 
@@ -173,8 +175,8 @@ stare dentro `riservato/`: altrimenti i comandi si fermano.
 - **Dove stanno i file.** I dati riga per riga restano in `work/dati-reali/riservato/`, esclusa
   da Git. `epah dati inventario` conta i file di `riservato/` senza elencarne nomi o contenuti
   e `epah outputs run` non li legge. Non vanno in e-mail, GitHub, chat o servizi di IA.
-- **Conservazione.** Fissare con il titolare un termine (per esempio la chiusura dell'attività
-  di diagnosi) e cancellare allora le esportazioni e il modulo online, conservando solo gli
+- **Conservazione.** Fissare con il titolare un termine breve dopo la chiusura della raccolta, verificati i
+  conteggi, e cancellare allora le esportazioni e il modulo online, conservando solo gli
   aggregati. Il software non cancella nulla da solo.
 - **Aggregati.** Anche i conteggi sono bozza tecnica: non pubblicarli senza la revisione del
   gruppo di lavoro.

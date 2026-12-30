@@ -15,10 +15,10 @@ from epah_diagnosis.questionnaire import aggregate as agg
 from epah_diagnosis.questionnaire import check as chk
 from epah_diagnosis.questionnaire.cli import main as qmain
 from epah_diagnosis.questionnaire.disclosure import suppress
-from epah_diagnosis.questionnaire.schema import columns, load_municipalities, load_schema
+from epah_diagnosis.questionnaire.schema import columns, load_municipalities, load_places, load_schema
 
 SCHEMA = load_schema()
-CODES = sorted(load_municipalities())
+CODES = sorted(load_places(SCHEMA))
 
 
 def fake_row(i: int, code: str, rng: random.Random) -> dict:
@@ -56,7 +56,7 @@ def export(data):
 
 
 def test_schema_has_required_sections_and_no_free_text():
-    assert SCHEMA["schema_version"] == "0.3"
+    assert SCHEMA["schema_version"] == "0.4"
     assert {s["id"] for s in SCHEMA["sections"]} >= {
         "abitazione", "comfort_termico", "morosita", "spesa_energetica", "famiglia", "reddito", "consenso"}
     for q in SCHEMA["questions"]:
@@ -69,10 +69,10 @@ def test_schema_has_required_sections_and_no_free_text():
 def test_modello_writes_template_and_codebook_without_overwriting(data, capsys):
     assert qmain(["modello", "--dir", str(data)]) == 0
     target = data / "riservato" / "questionario"
-    header = (target / "modello_questionario_v0_3.csv").read_text(encoding="utf-8").strip().split(",")
+    header = (target / "modello_questionario_v0_4.csv").read_text(encoding="utf-8").strip().split(",")
     assert header == columns(SCHEMA)
-    book = (target / "codebook_questionario_v0_3.md").read_text(encoding="utf-8")
-    assert "can_keep_warm" in book and "001007" in book and "Sì" in book
+    book = (target / "codebook_questionario_v0_4.md").read_text(encoding="utf-8")
+    assert "can_keep_warm" in book and "001007" in book and "sotto_100" in book and "Sì" in book
     with pytest.raises(SystemExit) as error:
         qmain(["modello", "--dir", str(data)])
     assert error.value.code == 2 and "non sovrascritti" in capsys.readouterr().err
@@ -173,7 +173,7 @@ def test_aggregate_writes_outside_riservato_with_manifest(export, data):
     out = done["folder"]
     assert out == data / "questionario-aggregato" / "20261203-100000"
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "0.3" and manifest["n_responses"] == 12
+    assert manifest["schema_version"] == "0.4" and manifest["n_responses"] == 12
     import hashlib
     assert manifest["input_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert manifest["suppression_rule"]["cell_min"] == 5
@@ -313,17 +313,17 @@ def area_run(data, sizes):
 
 
 def test_the_default_count_covers_the_whole_area_and_no_single_town(data):
-    folder_, read = area_run(data, [4] * 24 + [12, 9])
+    folder_, read = area_run(data, [4] * 22 + [12, 9])
     counts = read("conteggi_area.csv")
     assert {r["istat_code"] for r in counts} == {"area"} and not (folder_ / "conteggi_per_comune.csv").exists()
     consent_free = [r for r in counts if r["domanda_id"] == "has_65_plus"]
-    assert sum(int(r["conteggio"]) for r in consent_free) == 4 * 24 + 21
+    assert sum(int(r["conteggio"]) for r in consent_free) == 4 * 22 + 21
     sample = {r["istat_code"]: r["n_risposte"] for r in read("campione_per_comune.csv")}
-    assert sample["area"] == "117" and sample[CODES[24]] == "12" and sample[CODES[0]] == sample[CODES[25]] == "<10"
+    assert sample["area"] == "109" and sample[CODES[22]] == "12" and sample[CODES[0]] == sample[CODES[23]] == "<10"
     page = (folder_ / "conteggi.html").read_text(encoding="utf-8")
     assert "Area dei 27 Comuni" in page and "Da dove arrivano le risposte" in page
     manifest = json.loads((folder_ / "manifest.json").read_text(encoding="utf-8"))
-    assert (manifest["scope"], manifest["n_responses"]) == ("area", 117)
+    assert (manifest["scope"], manifest["n_responses"]) == ("area", 109)
 
 
 def test_a_small_area_has_no_counts(data):
@@ -333,7 +333,7 @@ def test_a_small_area_has_no_counts(data):
 
 
 def test_the_only_town_below_the_threshold_cannot_be_found_by_subtraction(data):
-    _, read = area_run(data, [12, 7] + [11] + [13] * 24)
+    _, read = area_run(data, [12, 7] + [11] + [13] * 21)
     sample = {r["istat_code"]: r["n_risposte"] for r in read("campione_per_comune.csv")}
     assert (sample[CODES[1]], sample[CODES[2]], sample[CODES[0]]) == ("<10", "n.d.", "12")
 
@@ -343,3 +343,29 @@ def test_counts_by_town_and_of_the_area_are_never_both_made(data):
     with pytest.raises(SystemExit):
         qmain(["aggrega", "--per-comune", "--dir", str(data)])
     assert len(list((data / "questionario-aggregato").iterdir())) == 1
+
+
+SMALL = {"001121": "Ingria", "001165": "Noasca", "001212": "Ribordone", "001288": "Valprato Soana"}
+
+
+def test_the_towns_below_100_residents_are_one_answer():
+    towns, places = load_municipalities(), load_places(SCHEMA)
+    assert len(towns) == 27 and len(places) == 24
+    assert set(towns) - set(places) == set(SMALL)
+    assert places["sotto_100"] == "Comune sotto i 100 residenti (Ingria, Noasca, Ribordone, Valprato Soana)"
+    assert {towns[code] for code in SMALL} == set(SMALL.values())
+
+
+@pytest.mark.parametrize("code", sorted(SMALL))
+def test_a_town_below_100_residents_is_refused_by_the_check(data, code):
+    path = write_csv(data / "riservato" / "small.csv", [fake_row(1, code, random.Random(1))])
+    result = chk.check_file(path)
+    assert result["status"] == "BLOCKED" and "Comune" in result["errors"][0]
+    assert not any(name in " ".join(result["errors"]) for name in (code, *SMALL.values()))
+
+
+def test_a_group_with_an_unknown_town_is_refused():
+    schema = json.loads(json.dumps(SCHEMA))
+    next(q for q in schema["questions"] if q["type"] == "municipality")["groups"][0]["municipalities"].append("999999")
+    with pytest.raises(ValueError, match="999999"):
+        load_places(schema)

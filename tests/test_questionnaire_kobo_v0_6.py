@@ -11,10 +11,10 @@ from epah_diagnosis import local_data_folder_v0_5 as folder
 from epah_diagnosis.questionnaire import kobo
 from epah_diagnosis.questionnaire.check import check_file, format_report
 from epah_diagnosis.questionnaire.cli import main as qmain
-from epah_diagnosis.questionnaire.schema import columns, load_municipalities, load_schema
+from epah_diagnosis.questionnaire.schema import columns, load_places, load_schema
 
 SCHEMA = load_schema()
-TOWNS = load_municipalities()
+TOWNS = load_places(load_schema())
 QUESTIONS = [q for q in SCHEMA["questions"] if q["type"] != "id"]
 # Service columns and order of a real export (EU server, December 2026).
 SERVICE = ["_id", "_uuid", "_submission_time", "_validation_status", "_status", "_submitted_by",
@@ -23,7 +23,7 @@ SERVICE = ["_id", "_uuid", "_submission_time", "_validation_status", "_status", 
 
 def answers(i: int) -> dict[str, str]:
     """Codes for response i; together the responses use every code of every question."""
-    row = {q["id"]: (sorted(TOWNS)[i % 27] if q["type"] == "municipality"
+    row = {q["id"]: (sorted(TOWNS)[i % len(TOWNS)] if q["type"] == "municipality"
                      else q["values"][i % len(q["values"])]["value"]) for q in QUESTIONS}
     if i % 3 == 1:
         row["income_band"] = ""

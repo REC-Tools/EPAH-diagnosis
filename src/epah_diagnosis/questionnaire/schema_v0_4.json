@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.4",
   "status": "technical_draft_do_not_publish",
   "description_it": "Schema del questionario famiglie EPAH per Sinergie in Canavese. Nessun campo libero, nessun nome, indirizzo, telefono o e-mail. Bozza tecnica: il testo delle domande va validato dal gruppo di lavoro.",
   "wording_note_it": "Le domande su comfort termico e arretrati richiamano l'impostazione EU-SILC; la formulazione definitiva va confermata prima dell'uso.",
@@ -51,10 +51,17 @@
     {
       "id": "municipality_istat",
       "section": "gestione",
-      "text_it": "Comune di residenza (codice ISTAT a 6 cifre)",
+      "text_it": "Comune di residenza (codice ISTAT a 6 cifre, oppure il codice del gruppo di Comuni)",
       "type": "municipality",
       "required": true,
-      "sensitive": false
+      "sensitive": false,
+      "groups": [
+        {
+          "value": "sotto_100",
+          "label_it": "Comune sotto i 100 residenti (Ingria, Noasca, Ribordone, Valprato Soana)",
+          "municipalities": ["001121", "001165", "001212", "001288"]
+        }
+      ]
     },
     {
       "id": "consent",

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .schema import NONE
 
-FORM_NAME = "modulo_kobotoolbox_v0_3.xlsx"
+FORM_NAME = "modulo_kobotoolbox_v0_4.xlsx"
 MUNICIPALITY_TEXT = "In quale Comune vive la famiglia?"
 TEST_NOTE = "PROVA: inserire solo risposte inventate."
 TEST_NOTE_NAME = "avviso_prova"

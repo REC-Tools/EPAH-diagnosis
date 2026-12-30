@@ -6,4 +6,4 @@ codebook, validates a CSV export and produces
 small-cell-suppressed per-municipality counts. Row-level data never leaves
 ``work/dati-reali/riservato/``. Counts are descriptive, not prevalence.
 """
-SCHEMA_VERSION = "0.3"
+SCHEMA_VERSION = "0.4"

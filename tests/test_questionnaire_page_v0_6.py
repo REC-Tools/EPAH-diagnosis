@@ -11,11 +11,11 @@ import pytest
 
 from epah_diagnosis.questionnaire import aggregate as agg
 from epah_diagnosis.questionnaire.page import PAGE_NAME, TOWNS_PER_TABLE, render
-from epah_diagnosis.questionnaire.schema import load_municipalities, load_schema
+from epah_diagnosis.questionnaire.schema import load_places, load_schema
 from test_questionnaire_kobo_v0_6 import export as kobo_export
 from test_questionnaire_v0_5 import data, fake_row, write_csv  # noqa: F401
 
-TOWNS = load_municipalities()
+TOWNS = load_places(load_schema())
 CODES = sorted(TOWNS)
 
 
