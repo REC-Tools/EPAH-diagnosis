@@ -111,6 +111,22 @@ def test_cards_show_every_command_with_state_preview_and_fingerprint(tmp_path):
     assert by_name["urbanizzazione"]["impronta"] == "non registrata" and by_name["patto-sindaci"]["decisione"] is None
 
 
+def test_each_indicator_is_one_row_with_a_readable_name(tmp_path):
+    fonti, registry, atlas = _setup(tmp_path)
+    page = pan.build(atlas, fonti, decisions_path=registry).read_text(encoding="utf-8")
+    rows = {name: re.search(r"<summary>(.*?)</summary>", card, re.S)[1] for name, card in _cards(page).items()}
+    assert page.count('<details class="riga">') == len(rows)
+    for name, row in rows.items():
+        assert "epah " not in row and "online" not in row and "--file" not in row, name
+    assert "approvato" in rows["ape-ab"] and "cambiati" in rows["ape-ab"]
+    assert "nessuna" in rows["patto-sindaci"] and "gli stessi" in rows["impianti-termici"]
+    record = {"name": "x", "help": "V05-19: quota di famiglie (ISTAT 2021) (online)", "entry": None}
+    assert pan.readable_name(record, {}) == "Quota di famiglie"
+    record["entry"] = {"voci_approvate": ["A", "B"]}
+    assert pan.readable_name(record, {"A": "Uno", "B": "Due"}) == "Uno; Due"
+    assert pan.readable_name(record, {"A": "Uno"}) == "Quota di famiglie"
+
+
 def test_prefill_links_use_form_ids_and_dropdown_options(tmp_path):
     fonti, registry, atlas = _setup(tmp_path)
     page = pan.build(atlas, fonti, decisions_path=registry).read_text(encoding="utf-8")
