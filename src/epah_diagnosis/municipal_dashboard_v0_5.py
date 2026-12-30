@@ -223,7 +223,7 @@ def build(atlas_dir: Path, out_path: Path, sheets_dir: Path | None = None,
 _TEMPLATE = r"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:">
 <meta name="robots" content="noindex,nofollow">
 <title>__TITLE__</title>
 <style>

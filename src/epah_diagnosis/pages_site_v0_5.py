@@ -26,10 +26,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
+from . import site_shell_v0_7 as shell
 from .directory_publication import _rename_with_retry, publish_directory
 from .local_runs_v0_5 import SUCCESS, is_synthetic, read_receipt
 from .provenance import sha256_file
 from .public_content import in_reserved_folder, pdf_text, questionnaire_problems, text_problems
+from .site_home_v0_7 import PACKAGE_PAGE
 
 MARKER = ".epah-site.json"
 SITE_MANIFEST = "site-manifest.json"
@@ -54,59 +56,25 @@ CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 
        "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'")
 # Absolute paths that would reveal the maintainer's PC (raw or JSON-escaped).
 LOCAL_PATH = re.compile(r"[A-Za-z]:(?:\\\\|\\|/)(?:Users|Documents and Settings)\b|/(?:home|Users)/[^/\s\"']+/")
-BANNER_ID = "epah-bozza"
+BANNER_ID = shell.BAR_ID
 
 
-# A <style> instead of style="" attributes, so that phones can get their own rules.
-# The id selectors beat the global styles of the host pages. The links must never
-# get `display` here: the print CSS of the Signals page hides them
-# with `#epah-bozza a{display:none}`, which comes earlier in that page.
-# scroll-padding-top keeps the target of an in-page link below the sticky bar.
-_BANNER_STYLE = (
-    "<style>"
-    "html{scroll-padding-top:78px}"
-    f"#{BANNER_ID}{{position:sticky;top:0;z-index:9999;box-sizing:border-box;margin:0;padding:8px 14px;"
-    "background:#F9AD32;color:#242438;border-bottom:2px solid #083B4C;font:14px/1.4 system-ui,sans-serif;"
-    "text-align:left;display:flex;flex-wrap:wrap;gap:4px 16px}"
-    f"#{BANNER_ID} strong{{display:block;margin:0;padding:0;font:inherit;font-weight:700;color:inherit}}"
-    f"#{BANNER_ID} nav{{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}}"
-    f"#{BANNER_ID} a{{color:#0D47A1;font-weight:600}}"
-    f'#{BANNER_ID} a[aria-current="page"]{{font-weight:800;text-decoration:underline;text-decoration-thickness:3px}}'
-    # The host pages' amber or ochre focus outlines hardly show on the amber bar,
-    # and the atlas sets its own with !important. Offset 0: the phone menu clips.
-    f"#{BANNER_ID} a:focus-visible{{outline:2px solid #083B4C!important;outline-offset:0!important}}"
-    "@media (max-width:600px){"
-    f"#{BANNER_ID}{{padding:5px 10px;font-size:12px;gap:2px}}"
-    # All the pages must be visible: the longest label is shortened and the menu may wrap.
-    f"#{BANNER_ID} nav{{width:100%;min-width:0;gap:0 14px}}"
-    f"#{BANNER_ID} a{{white-space:nowrap;padding:5px 0}}#{BANNER_ID} nav span{{display:none}}"
-    "}"
-    # On paper the bar stays (the notice must be visible) but the menu is useless.
-    f"@media print{{#{BANNER_ID}{{position:static;margin-bottom:8px;-webkit-print-color-adjust:exact;"
-    f"print-color-adjust:exact}}#{BANNER_ID} nav{{display:none}}}}"
-    "</style>"
-)
-
-
-def _banner(prefix: str, decisioni: bool = False, segnali: bool = False, current: str = "") -> str:
-    """The bar and its style; `current` is the page path relative to the site."""
+def _banner(site: Path, current: str) -> str:
+    """The shared bar for the page `current` (path relative to the site), linking only to pages that exist."""
     # The open-source indicators are inside the atlas (v0.6): no separate link for
     # atlas/integrativi.html, which stays only as a pointer for old links.
-    pages = [("index.html", "Home"), ("atlas/index.html", "27 Comuni"), ("comuni.html", "Singolo Comune")]
-    if decisioni:
-        pages.append(("atlas/decisioni.html", "Decisioni"))
-    if segnali:
-        pages.append(("atlas/segnali.html", "Segnali<span> per il questionario</span>"))
-    mark = ' aria-current="page"'  # outside the f-string: Python 3.11
-    links = "".join(
-        f'<a href="{prefix}{page}"{mark if page == current else ""}>{label}</a>'
-        for page, label in pages)
-    # No nested <div>: _add_welcome takes the first </div> as the end of the bar.
-    return (
-        f'{_BANNER_STYLE}<div id="{BANNER_ID}">'
-        "<strong>BOZZA TECNICA · dati non validati scientificamente, non usare per decisioni</strong>"
-        f'<nav aria-label="Pagine del sito">{links}</nav></div>'
-    )
+    prefix = "../" * current.count("/")
+    links = [("index.html", "Home", ""), ("atlas/index.html", "27 Comuni", ""), ("comuni.html", "Singolo Comune", "")]
+    if (site / "atlas" / "decisioni.html").is_file():
+        links.append(("atlas/decisioni.html", "Decisioni", ""))
+    if (site / "atlas" / "segnali.html").is_file():
+        links.append(("atlas/segnali.html", "Segnali<span> per il questionario</span>", ""))
+    has_map = (site / PACKAGE_PAGE).is_file()  # else the package page is the home
+    if has_map:
+        links += [(PACKAGE_PAGE, "Documenti", ""),
+                  (f"{PACKAGE_PAGE}#{WELCOME_ID}", "English", ' lang="en" hreflang="en"')]
+    return shell.bar([(prefix + href, label, extra) for href, label, extra in links], current,
+                     home=has_map and current == "index.html")
 
 
 class _BannerCounter(HTMLParser):
@@ -168,13 +136,14 @@ def _add_banner(path: Path, site: Path) -> None:
     text = path.read_text(encoding="utf-8")
     if _banner_count(text) > 0:
         return
-    relative = path.relative_to(site)
-    banner = _banner("../" * (len(relative.parts) - 1), (site / "atlas" / "decisioni.html").is_file(),
-                     (site / "atlas" / "segnali.html").is_file(), relative.as_posix())
+    banner = _banner(site, path.relative_to(site).as_posix())
     # Without <body> (allowed in HTML) the bar goes after the head elements: before
     # the doctype it would switch the browser to its legacy layout.
     match = re.search(r"<body[^>]*>", text, re.IGNORECASE) or _HEAD_ELEMENTS.match(text)
     text = text[:match.end()] + banner + text[match.end():]
+    closing = re.search(r"(?:</body>\s*)?(?:</html>)?\s*$", text, re.IGNORECASE)
+    end = max(closing.start(), match.end() + len(banner))
+    text = text[:end] + shell.foot() + text[end:]
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
@@ -299,7 +268,7 @@ def _welcome(site: Path) -> str:
 def _add_welcome(home: Path, site: Path) -> None:
     """Put the welcome block at the top of the page content (start of <main>, else after the bar)."""
     text = home.read_text(encoding="utf-8")
-    if WELCOME_ID in text:
+    if f'id="{WELCOME_ID}"' in text:  # the menu also names it, as a link
         return
     block = _welcome(site)
     match = re.search(r"<main[^>]*>", text, re.IGNORECASE)
@@ -313,7 +282,7 @@ def _add_welcome(home: Path, site: Path) -> None:
 
 def _set_home(site: Path) -> Path:
     """Write the map home and return the page with the inventory of the run."""
-    from .site_home_v0_7 import PACKAGE_PAGE, render
+    from .site_home_v0_7 import render
 
     home, package_page = site / "index.html", site / PACKAGE_PAGE
     page = render(site)

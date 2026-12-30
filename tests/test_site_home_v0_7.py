@@ -78,6 +78,8 @@ def test_package_page_keeps_inventory_welcome_and_manifests(tmp_path):
     assert "inventario" in package and 'href="site-manifest.json"' in package
     assert package.count(f'id="{site.WELCOME_ID}"') == 1 and site.WELCOME_ID in page
     assert f'href="{home.PACKAGE_PAGE}#{site.WELCOME_ID}" lang="en"' in page
+    assert f'href="{home.PACKAGE_PAGE}" aria-current="page"' in package  # same menu, own page marked
+    assert "body>header{" in package and "body>header{" not in page  # the home has its own header
     assert site._banner_count(page) == site._banner_count(package) == 1
     assert "Content-Security-Policy" in page
     # A second preparation gives the same pages.

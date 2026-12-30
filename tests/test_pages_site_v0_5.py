@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -217,18 +218,17 @@ def test_only_the_link_to_the_current_page_is_marked(tmp_path, page, href):
 def test_bar_style_keeps_anchors_visible_and_every_page_in_the_phone_menu(tmp_path):
     _site_pages(tmp_path)
     text = (tmp_path / "index.html").read_text(encoding="utf-8")
-    css = re.search(r"<style>(.*?)</style>(?=<div id=)", text, re.DOTALL)[1]
+    css = site.shell._BAR_CSS
+    assert css in text
     wide, phone = css.split("@media (max-width:600px)")
-    # One rule for every width, not lower than the bar measured at 390 px (74 px).
-    assert int(re.search(r"html\{scroll-padding-top:(\d+)px\}", wide)[1]) >= 75
+    # One rule for every width, not lower than the bar measured at 390 px (88 px).
+    assert int(re.search(r"html\{scroll-padding-top:(\d+)px\}", wide)[1]) >= 89
     assert "scroll-padding-top" not in phone
-    # The host pages draw an amber focus outline, invisible on the amber bar.
     # !important: the atlas has `:focus-visible{outline:...!important}`.
-    assert ("#epah-bozza a:focus-visible{outline:2px solid #083B4C!important;"
-            "outline-offset:0!important}") in wide
+    assert "#epah-bozza a:focus-visible{outline:3px solid #F9AD32!important;" in wide
     menu = re.search(r"#epah-bozza nav\{([^}]*)\}", phone)[1]
     assert "nowrap" not in menu and "overflow" not in menu and "flex-wrap:wrap" in wide  # nothing cut off
-    assert "#epah-bozza nav span{display:none}" in phone and "Segnali<span> per il questionario</span>" in text
+    assert "#epah-bozza span{display:none}" in phone and "Segnali<span> per il questionario</span>" in text
     assert "position:sticky;top:0;z-index:9999" in wide
     # Segnali prints without links: no rule on the links may set `display`.
     assert not re.search(r"#epah-bozza a[^{]*\{[^}]*display", css)
@@ -573,6 +573,24 @@ def test_bar_and_policy_follow_the_doctype_in_a_page_without_body(tmp_path):
 
 def test_bar_prints_the_notice_without_the_menu():
     from epah_diagnosis import pages_site_v0_5 as pages
-    printed = pages._BANNER_STYLE[pages._BANNER_STYLE.index("@media print"):]
+    printed = pages.shell._BAR_CSS[pages.shell._BAR_CSS.index("@media print"):]
     assert "position:static" in printed and f"#{pages.BANNER_ID} nav{{display:none}}" in printed
     assert f"#{pages.BANNER_ID}{{display:none" not in printed
+
+
+def test_every_page_has_the_same_bar_typefaces_and_footer(tmp_path):
+    _site_pages(tmp_path, "review/review.html")
+    for page in tmp_path.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        assert text.count(f'<footer id="{site.shell.FOOT_ID}">') == 1 and text.endswith("</footer></body></html>")
+        assert text.count("@font-face") == 2 and "body>header{background:#083B4C" in text
+    # The shell is for the screen: paper keeps the notice and the page's own look.
+    assert site.shell._PAGE_CSS.startswith("@media screen{") and site.shell._PAGE_CSS.endswith("}}}")
+    assert f"@media print{{#{site.shell.FOOT_ID}{{display:none}}}}" in site.shell._FOOT_CSS
+
+
+def test_pages_with_their_own_policy_let_the_embedded_typefaces_load():
+    from epah_diagnosis import municipal_dashboard_v0_5, pannello_decisioni_v0_5, segnali_questionario_v0_5
+    for module in (municipal_dashboard_v0_5, pannello_decisioni_v0_5, segnali_questionario_v0_5):
+        policy = re.search(r'Content-Security-Policy" content="([^"]+)"', Path(module.__file__).read_text("utf-8"))[1]
+        assert "font-src data:" in policy and "http" not in policy

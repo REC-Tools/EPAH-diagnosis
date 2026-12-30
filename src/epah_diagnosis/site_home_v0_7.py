@@ -2,24 +2,22 @@
 
 It only opens pages that already exist: no indicator value is shown or drawn, so
 the map says where a Comune is and never how it compares. Used by
-`pages_site_v0_5.prepare`, which keeps the package page of the run as
-`documenti.html`. `render` returns None when the run is not about the 27 mapped
+`pages_site_v0_5.prepare`, which adds the shared bar, menu and footer
+(`site_shell_v0_7`) and keeps the package page of the run as `documenti.html`. `render` returns None when the run is not about the 27 mapped
 Comuni (test fixtures): the site then keeps the package page as its home.
 """
 from __future__ import annotations
 
-from base64 import b64encode
 import html
 import json
 import math
 from pathlib import Path
 
-from . import brand_v0_5 as brand, unioni_v0_6 as unioni
+from . import unioni_v0_6 as unioni
 from .sheet_graphics_v0_7 import boundaries
 from .sheet_text_v0_6 import THEME_ORDER, THEMES
 
 PACKAGE_PAGE = "documenti.html"  # the former home, with the full inventory of the run
-_ASSETS = Path(__file__).parent / "assets"
 _WIDTH = 900
 _UNION = "Unione Montana "
 # (heading, [(page, label, note)]); a page is linked only if the site has it.
@@ -89,10 +87,6 @@ def _documents(site: Path) -> str:
     return "".join(parts)
 
 
-def _font(name: str) -> str:
-    return b64encode((_ASSETS / name).read_bytes()).decode("ascii")
-
-
 def render(site: Path) -> str | None:
     """The page for a site folder that already has `atlas/` and `comuni.html`."""
     payload = json.loads((site / "atlas" / "atlas_data.json").read_text(encoding="utf-8"))
@@ -106,9 +100,6 @@ def render(site: Path) -> str | None:
     indicators = [item for item in payload["indicators"] if item["available"]]
     page = _TEMPLATE
     for token, value in {
-        "__MONTSERRAT__": _font("montserrat-latin-wght-normal.woff2"),
-        "__OPEN_SANS__": _font("open-sans-latin-wght-normal.woff2"),
-        "__LOGO__": b64encode(brand.LOGO.read_bytes()).decode("ascii"),
         "__VB__": view, "__N__": str(len(indicators)), "__PATHS__": paths,
         "__GROUPS__": _groups(names, bodies, group), "__THEMES__": _themes(indicators),
         "__DOCS__": _documents(site),
@@ -121,22 +112,13 @@ _TEMPLATE = r"""<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EPAH Diagnosis: i 27 Comuni di Sinergie in Canavese</title>
 <style>
-/* Montserrat, Copyright 2024 The Montserrat.Git Project Authors; Open Sans, Copyright 2020 The Open Sans
-   Project Authors. SIL Open Font License 1.1, https://openfontlicense.org */
-@font-face{font-family:Montserrat;font-weight:100 900;src:url(data:font/woff2;base64,__MONTSERRAT__) format("woff2")}
-@font-face{font-family:"Open Sans";font-weight:300 800;src:url(data:font/woff2;base64,__OPEN_SANS__) format("woff2")}
 :root{color-scheme:light;--petrol:#083B4C;--land:#3F7587;--ink:#242438;--blue:#0D47A1;--amber:#F9AD32;--line:#D1D9F1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Open Sans","Segoe UI",sans-serif}
 h1,h2,h3{font-family:Montserrat,"Segoe UI",sans-serif;line-height:1.15;margin:0}
 .in{max-width:1240px;margin:auto;padding:0 24px}
-#epah-bozza{background:var(--amber);font-size:14px;font-weight:700;padding:7px 0;position:sticky;top:0;z-index:9;border-bottom:2px solid var(--petrol)}
-html{scroll-padding-top:52px}
 .top{background:var(--petrol);color:#fff}
 .top a{color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px;font-size:15px}
-nav strong{font:700 17px Montserrat,sans-serif;margin-right:auto}
-nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;align-items:start;padding-block:20px 44px}
 h1{font-size:clamp(30px,3.6vw,44px);font-weight:700;text-wrap:balance}
 .lead{margin:12px 0 20px;color:#DCE8EC;max-width:46ch}
@@ -170,19 +152,15 @@ main a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px
 .docs{background:#F2F6FF}
 .doc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:20px}
 .doc h3{font-size:17px;color:var(--petrol)}.doc li{padding:5px 0}.doc small{display:block;font-size:14px;color:#4A5B70}
-footer{background:var(--petrol);color:#DCE8EC;font-size:14px}
-footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding-block:24px}
-footer img{width:auto;height:48px;background:#fff;border-radius:4px;padding:2px 6px}footer p{margin:0;flex:1 1 320px}footer a{color:#fff}
+body #epah-piede{margin:0}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:8px 32px}.map{grid-row:2}.pick{display:contents}.intro{grid-row:1}.find{grid-row:3}
 .temi{grid-template-columns:repeat(2,minmax(0,1fr))}.doc{grid-template-columns:minmax(0,1fr);gap:20px}}
-@media(max-width:560px){.in{padding:0 16px}nav strong{flex:1 0 100%}nav{gap:0 18px}nav a{padding:10px 0}.temi{grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){.in{padding:0 16px}.temi{grid-template-columns:minmax(0,1fr)}
 .enti li{grid-template-columns:minmax(0,1fr);gap:0}.enti a{padding:9px 0}#nome{font-size:21px;height:50px}.band{padding-block:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{@page{margin:12mm}#epah-bozza{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,footer{background:#fff;color:var(--ink)}.top a,.lead,.credit,.enti h2,footer,footer a{color:var(--ink)}.find label,.find input,nav a,#nome{display:none}svg path{fill:#D1D9F1;stroke:#fff}.map{max-width:420px}.band{padding-block:20px}#indicatori{break-before:page}.docs{break-inside:avoid;background:#fff}.doc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{@page{margin:12mm}.top{background:#fff;color:var(--ink)}.top a,.lead,.credit,.enti h2{color:var(--ink)}.find label,.find input,#nome{display:none}svg path{fill:#D1D9F1;stroke:#fff}.map{max-width:420px}.band{padding-block:20px}#indicatori{break-before:page}.docs{break-inside:avoid;background:#fff}.doc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
-<div id="epah-bozza"><div class="in">BOZZA TECNICA: dati non validati scientificamente, non usare per decisioni</div></div>
 <header class="top"><div class="in">
-<nav aria-label="Pagine del sito"><strong>EPAH Diagnosis</strong><a href="#comuni">Comuni</a><a href="#indicatori">Indicatori</a><a href="#documenti">Documenti</a><a href="documenti.html#epah-benvenuto" lang="en" hreflang="en">English</a></nav>
 <div class="hero" id="comuni">
 <div class="pick"><div class="intro"><h1>I 27 Comuni di Sinergie in Canavese</h1>
 <p class="lead">__N__ indicatori su persone, case, clima e servizi. Descrivono il territorio: non misurano la povertà energetica delle famiglie e non formano una classifica.</p></div>
@@ -196,7 +174,6 @@ footer img{width:auto;height:48px;background:#fff;border-radius:4px;padding:2px 
 <div class="in band" id="indicatori"><h2>Parti da un indicatore</h2><p>Ogni indicatore ha una mappa, un grafico e la tabella dei 27 Comuni, con fonte e anno. Un dato mancante non vale zero.</p><div class="temi">__THEMES__</div></div>
 <div class="docs"><div class="in band" id="documenti"><h2>Documenti e dati</h2><div class="doc">
 __DOCS__</div></div></div></main>
-<footer><div class="in"><img width="504" height="108" src="data:image/png;base64,__LOGO__" alt="EU Energy Poverty Advisory Hub, Technical Assistance"><p>CERS Fervores, Comunità Energetica Rinnovabile e Solidale. Assistenza tecnica EPAH 26-IT-Unione-TA26, Sinergie in Canavese.</p></div></footer>
 <script>{
 const all=[...document.querySelectorAll('[data-c]')],nome=document.getElementById('nome'),start=[...nome.childNodes].map(n=>n.cloneNode(true));
 const cerca=document.getElementById('cerca'),esito=document.getElementById('esito');

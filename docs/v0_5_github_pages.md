@@ -5,11 +5,15 @@ Il sito pubblica l'ultima run riuscita sul PC: una pagina iniziale con la mappa,
 
 Sono **bozze tecniche senza approvazione scientifica**: la pubblicazione è una
 scelta del manutentore. Ogni pagina ha in alto una barra "BOZZA TECNICA" con i
-collegamenti (nella pagina iniziale il menu è sotto la barra) Home · 27 Comuni · Singolo Comune, più "Decisioni" quando esiste la pagina
+collegamenti Home · 27 Comuni · Singolo Comune, più "Decisioni" quando esiste la pagina
 `atlas/decisioni.html` ([decisioni sugli indicatori](v0_5_decisioni_indicatori.md#dal-sito-pagina-decisioni))
 e "Segnali per il questionario" quando esiste la pagina `atlas/segnali.html`
 ([segnali per scegliere i Comuni del questionario](v0_5_segnali_questionario.md)).
 La preparazione si blocca se una pagina non ha la barra, o ne ha più di una.
+
+Barra, menu, caratteri, intestazione e piè di pagina sono uguali in tutte le pagine: li aggiunge
+`site_shell_v0_7.py` durante `epah sito prepara`. Valgono solo a schermo. La stampa e le pagine della run
+sul PC tengono l'aspetto di [`brand_v0_5.py`](v0_4_identita_visiva.md).
 
 Finché il sito è una bozza, ogni pagina chiede ai motori di ricerca di non mostrarla
 (`noindex,nofollow`, scelta del manutentore del 2026-12-29). Chi ha il collegamento la apre
