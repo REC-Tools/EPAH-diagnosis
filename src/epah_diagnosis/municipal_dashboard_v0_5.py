@@ -272,7 +272,7 @@ a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:h
 __INTEGRATIVI__
 __DECISIONI__
 <section class="panel controls" aria-label="Scelta del Comune">
-<div id="ente-box" hidden><label for="ente">Ente della candidatura</label><select id="ente"></select></div>
+<div id="ente-box" hidden><label for="ente">Unione Montana</label><select id="ente"></select></div>
 <div><label for="town">Comune</label><select id="town"></select></div>
 <div class="noprint" style="flex:0 1 auto;display:flex;gap:8px;flex-wrap:wrap">
 <button id="download" type="button">Scarica CSV del Comune</button>
@@ -413,7 +413,7 @@ function draw(code){
   const town=data.municipalities.find(t=>t.code===code)||sorted[0];
   if(town.ente&&$('ente').value&&$('ente').value!==town.ente){$('ente').value=town.ente;fillTowns()}
   $('town').value=town.code;$('town-name').textContent=town.name+' · ISTAT '+town.code;
-  $('ente-name').hidden=!town.ente;$('ente-name').textContent=town.ente?'Ente della candidatura: '+town.ente:'';
+  $('ente-name').hidden=!town.ente;$('ente-name').textContent=town.ente?enteLabel(town.ente):'';
   const sheet=$('sheet');sheet.replaceChildren();
   if(town.sheet){const a=el('a',null,'Apri la scheda PDF del Comune');a.href=town.sheet;sheet.append(a)}
   let p=0,m=0,q=0;const groups=$('groups');groups.replaceChildren();const fam=new Map();
@@ -457,10 +457,11 @@ function downloadCsv(){
 const sorted=[...data.municipalities].sort((a,b)=>a.name.localeCompare(b.name,'it-IT'));
 // Filter by Unione: it only narrows the list; cards and context keep all Comuni.
 const enti=[...new Set(data.municipalities.map(t=>t.ente).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'it-IT'));
+const enteLabel=e=>e.startsWith('Unione')?e:'Fuori dalle Unioni Montane';
 function fillTowns(){const f=$('ente').value,sel=$('town');sel.replaceChildren();
   for(const t of sorted)if(!f||t.ente===f){const o=el('option',null,t.name+' · '+t.code);o.value=t.code;sel.append(o)}}
 if(enti.length){$('ente-box').hidden=false;const all=el('option',null,'Tutti i '+data.municipalities.length+' Comuni');all.value='';$('ente').append(all);
-  for(const e of enti){const n=data.municipalities.filter(t=>t.ente===e).length;const o=el('option',null,e+' ('+n+')');o.value=e;$('ente').append(o)}}
+  for(const e of enti){const n=data.municipalities.filter(t=>t.ente===e).length;const o=el('option',null,enteLabel(e)+' ('+n+')');o.value=e;$('ente').append(o)}}
 fillTowns();
 $('ente').addEventListener('change',()=>{fillTowns();draw($('town').value)});
 (function legend(){const L=$('legend');

@@ -2,7 +2,7 @@
 
 <img src="src/epah_diagnosis/assets/epah_technical_assistance.png" alt="EU Energy Poverty Advisory Hub · Technical Assistance" width="260">
 
-Assistenza tecnica EPAH **26-IT-Unione-TA26**: capofila CERS FERVORES, partner Enercade e Unione Montana Valli Orco e Soana, con le Unioni Montane Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra e il Comune di Cuorgnè ([enti del progetto e approvazione](docs/v0_6_enti_progetto.md)). I loghi non sono coperti dalla licenza MIT: vedi [la nota](src/epah_diagnosis/assets/NOTICE.md).
+Assistenza tecnica EPAH **26-IT-Unione-TA26**: capofila CERS FERVORES, partner Enercade e Unione Montana Valli Orco e Soana, con le Unioni Montane Alto Canavese, Gran Paradiso, Val Gallenca e Valle Sacra ([enti del progetto e approvazione](docs/v0_6_enti_progetto.md)). I loghi non sono coperti dalla licenza MIT: vedi [la nota](src/epah_diagnosis/assets/NOTICE.md).
 
 ![versione](https://img.shields.io/badge/software-v0.6.1-17324d) ![perimetro](https://img.shields.io/badge/perimetro-27%20Comuni-0b6e8a) ![stato](https://img.shields.io/badge/output-bozza%20tecnica%2C%20non%20validata-a66a2c)
 
