@@ -29,7 +29,8 @@ l'ultima voce per indicatore; le voci precedenti restano come storia.
 
 La pagina `atlas/decisioni.html` ("Decisioni sugli indicatori", link
 "Decisioni" nella barra del sito, nella Dashboard per Comune e nella pagina
-"Indicatori da fonti aperte") mostra per ogni comando `epah fonti` l'ultima decisione (data,
+"Indicatori da fonti aperte") ha una riga per indicatore, con nome leggibile, decisione, data, presenza
+nell'atlante e stato dei dati. Aprendo la riga si vedono il comando `epah fonti`, l'ultima decisione (data,
 chi, scelta, voci ammesse, atlante, limiti aperti), l'ultima anteprima e se la
 tabella attuale coincide con l'impronta registrata (uguale / diversa / non
 registrata). Il sito è statico e **non scrive nel registro**: i pulsanti

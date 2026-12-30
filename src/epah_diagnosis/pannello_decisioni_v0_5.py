@@ -13,6 +13,8 @@ fingerprint recorded with the decision, and offers two ways to decide:
 - the exact `epah decisioni` command to copy and run on the PC, which is the
   only way the register changes.
 
+Each indicator is one row, with a readable name; the rest opens on request.
+
 All the indicators of the atlas (the v0.4 core and, since v0.6, the
 open-source indicators approved for it) are shown read-only from
 `atlas_data.json`: their status does not change here. Decisions
@@ -190,7 +192,7 @@ def collect(fonti_dir: Path | None, decisions_path: Path) -> tuple[list[dict], b
     present = decisions_path.is_file()
     entries = decisioni.latest(decisioni.load(decisions_path))
     prefixes = decisioni.indicators()
-    texts = helps()
+    texts = {**fonti_registry.BUILTIN_HELP, **{name: text for name, text in helps().items() if text}}
     if fonti_dir is not None and not Path(fonti_dir).is_dir():
         fonti_dir = None
     records = []
@@ -258,7 +260,36 @@ def _preview_block(record: dict, fonti_given: bool) -> str:
             f'<dd><span class="fp {css}">{_e(FINGERPRINT[level])}</span></dd></dl>')
 
 
-def _card(record: dict, form: dict, fonti_given: bool) -> str:
+# Short form of FINGERPRINT for the row; the full sentence is in the details.
+_DATA_STATE = {"uguale": "gli stessi", "diversa": "cambiati", "non registrata": "non registrati",
+               "non verificabile": "non verificabili"}
+
+
+def readable_name(record: dict, names: dict[str, str]) -> str:
+    """Atlas names of the approved items, else the command description without technical remarks."""
+    items = (record["entry"] or {}).get("voci_approvate") or []
+    if items and all(item in names for item in items):
+        return "; ".join(names[item] for item in items)
+    text = re.sub(r"^[A-Z]\d+(?:-\d+)?(?:/[A-Z]\d+)?(?: candidata)?: ", "", record["help"])
+    while (shorter := re.sub(r"\s*\([^()]*\)$", "", text)) != text:
+        text = shorter
+    text = re.sub(r" per Comune$", "", text) or record["name"]
+    return text[0].upper() + text[1:]
+
+
+def _row(record: dict, names: dict[str, str]) -> str:
+    entry = record["entry"]
+    state = entry["decisione"] if entry else "nessuna"
+    cells = (("Decisione", f'<strong class="tag {_e(state)}">{_e(state)}</strong>'),
+             ("Data", _e(entry["data"] if entry else "–")),
+             ("Nell'atlante", ("sì" if entry["atlante"] else "no") if entry else "–"),
+             ("Dati rispetto alla decisione", _e(_DATA_STATE[record["fingerprint"]]) if entry else "–"))
+    return (f'<summary><span class="nome">{_e(readable_name(record, names))}</span>'
+            + "".join(f'<span><span class="et">{_e(label)}: </span>{value}</span>' for label, value in cells)
+            + "</summary>")
+
+
+def _card(record: dict, form: dict, fonti_given: bool, names: dict[str, str] | None = None) -> str:
     name, entry = record["name"], record["entry"]
     anchor = "dec-" + re.sub(r"[^a-z0-9-]", "-", name.lower())
     buttons = "".join(
@@ -272,8 +303,9 @@ def _card(record: dict, form: dict, fonti_given: bool) -> str:
         f'<button type="button" class="copy" data-target="cmd-{_e(cid)}">Copia</button></div>'
         for cid, text, label in commands)
     absent = "" if record["known"] else ' <span class="meta">(comando assente in questa versione)</span>'
-    return (f'<article class="card" id="{_e(anchor)}"><h3><code>epah fonti {_e(name)}</code>{absent}</h3>'
-            f'<p class="help">{_e(record["help"] or "Descrizione non disponibile.")}</p>'
+    return (f'<article class="card" id="{_e(anchor)}"><details class="riga">{_row(record, names or {})}<div class="dentro">'
+            f'<p class="help">{_e(record["help"] or "Descrizione non disponibile.")} '
+            f'<span class="meta">Comando: <code>epah fonti {_e(name)}</code></span>{absent}</p>'
             f"{_decision_block(entry)}{_preview_block(record, fonti_given)}"
             '<div class="actions"><p class="meta">Decidere su GitHub: si apre il modulo "Decisione su un '
             "indicatore\" già compilato, da controllare, completare con chi decide e inviare. "
@@ -281,7 +313,7 @@ def _card(record: dict, form: dict, fonti_given: bool) -> str:
             f'<div class="buttons">{buttons}</div></div>'
             '<details class="pc"><summary>Oppure dal PC</summary>'
             '<p class="meta">Sostituire "Nome Cognome"; il comando mostra un riepilogo e chiede conferma.</p>'
-            f"{pc}</details></article>")
+            f"{pc}</details></div></details></article>")
 
 
 def _core_section(found: dict | None) -> str:
@@ -300,11 +332,11 @@ def _core_section(found: dict | None) -> str:
                     f"<td><code>{_e(item['evidence'])}</code></td></tr>")
     synthetic = ('<p class="meta"><strong>ESEMPIO SINTETICO:</strong> indicatori e conteggi fittizi.</p>'
                  if found["synthetic"] else "")
-    return (head + synthetic + '<div class="scroll"><table class="vals"><caption>'
+    return (head + synthetic + '<details><summary>Mostra la tabella</summary><div class="scroll"><table class="vals"><caption>'
             f'{len(found["indicators"])} indicatori nell\'ordine '
             "dell'atlante (non di valore)</caption><thead><tr><th scope=\"col\">Id</th><th scope=\"col\">Nome</th>"
             '<th scope="col">Disponibile</th><th scope="col">Comuni con valore</th><th scope="col">Evidenza</th>'
-            "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div></section>")
+            "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div></details></section>")
 
 
 @branded
@@ -321,11 +353,10 @@ def render_page(records: list[dict], *, registry_present: bool, core_found: dict
     warn = (f'<p class="banner">Impronta dei dati diversa per: {_e(", ".join(differ))}. La tabella attuale non '
             "è quella esaminata alla decisione: ricontrollare con <code>epah decisioni mostra</code>.</p>"
             if differ else "")
-    cards = "".join(_card(r, form, fonti_given) for r in records)
-    nav = "".join(f'<li><a href="#dec-{_e(re.sub(r"[^a-z0-9-]", "-", r["name"].lower()))}">{_e(r["name"])}</a></li>'
-                  for r in records)
+    names = {item["id"]: item["name"] for item in (core_found or {}).get("indicators", [])}
+    cards = "".join(_card(r, form, fonti_given, names) for r in records)
     back = " · ".join(f'<a href="{_e(href)}">{_e(text)}</a>' for text, href in links.items())
-    return (_TEMPLATE.replace("__STATE__", _e(state)).replace("__WARN__", warn).replace("__NAV__", nav)
+    return (_TEMPLATE.replace("__STATE__", _e(state)).replace("__WARN__", warn)
             .replace("__CARDS__", cards).replace("__CORE__", _core_section(core_found))
             .replace("__BACK__", back).replace("__REGISTRY__", _e(REGISTRY_LABEL))
             .replace("__AUTORIZZAZIONI__", autorizzazioni.html_block()))
@@ -430,29 +461,44 @@ button.copy{padding:4px 12px;font:inherit;cursor:pointer}
 .scroll{overflow-x:auto}table.vals{width:100%;font-size:.85rem;margin-top:8px}
 table.vals caption{text-align:left;font-size:.85rem;padding:4px 0}
 table.vals th,table.vals td{text-align:left;padding:4px 6px;vertical-align:top}td.n{white-space:nowrap}
-nav ul{columns:2 260px;margin:6px 0;padding-left:20px}
+.elenco{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.elenco .card{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0;margin:0}.elenco .card:last-child{border-bottom:0}
+.testa,.riga>summary{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px 96px 128px;gap:12px;align-items:center;padding:10px 16px 10px 36px}
+.testa{background:var(--pale);font-size:.85rem;font-weight:600;border-bottom:1px solid var(--line);align-items:end}
+.riga{margin:0;font-size:.95rem}.riga>summary{position:relative;font-weight:400;list-style:none}.riga>summary::-webkit-details-marker{display:none}
+.riga>summary::before{content:"";position:absolute;left:16px;top:18px;width:7px;height:7px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(-45deg)}.riga[open]>summary::before{transform:rotate(45deg)}
+.riga>summary:hover,.riga[open]>summary{background:var(--pale)}.nome{font-weight:600}
+.tag{font-weight:600}.tag.sospeso,.tag.nessuna{color:var(--muted)}.tag.respinto{text-decoration:line-through}
+.et{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dentro{padding:6px 16px 14px 36px}
+@media (max-width:760px){.testa{display:none}.riga>summary{display:flex;flex-wrap:wrap;gap:0 14px;font-size:.9rem;color:var(--muted)}.nome{flex:1 0 100%;font-size:1rem;color:var(--ink)}.et{position:static;clip-path:none}
+.dentro{padding-left:16px}.dentro dl{grid-template-columns:minmax(0,1fr)}.dentro dd{margin-bottom:6px;overflow-wrap:anywhere}}
 #copied{min-height:1.2em}
-@media print{.buttons,.copy{display:none}details{display:block}}
+@media print{.buttons,.copy,.actions,.pc,.riga>summary::before{display:none}.elenco .card{break-inside:avoid}.testa,.riga>summary{padding-left:8px}}
 </style></head><body>
 <header><h1>Decisioni sugli indicatori</h1><p>Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese · atlante dei 27 Comuni</p></header>
 <main>
 <p class="banner"><strong>BOZZA TECNICA · dati non validati, non usare per decisioni.</strong> Decisioni tecniche del manutentore, non approvazione scientifica. Nessuna classifica, nessun punteggio, nessuna prevalenza di povertà energetica.</p>
-<section class="panel"><h2 style="margin-top:0">Come si decide</h2>
-<p>Questa pagina non scrive nel registro (<code>__REGISTRY__</code>): il sito è statico. I pulsanti <strong>Approva</strong>, <strong>Sospendi</strong> e <strong>Respingi</strong> aprono su GitHub il modulo "Decisione su un indicatore" già compilato, da controllare e inviare. La decisione vale quando il manutentore la registra sul PC con <code>epah decisioni</code> (blocco "Oppure dal PC") e salva il registro nel repository.</p>
 <p class="meta">__STATE__</p>
+<details class="panel" id="come-si-decide"><summary>Come si registra una decisione (per chi cura il progetto)</summary>
+<p>Questa pagina non scrive nel registro (<code>__REGISTRY__</code>): il sito è statico. I pulsanti <strong>Approva</strong>, <strong>Sospendi</strong> e <strong>Respingi</strong> aprono su GitHub il modulo "Decisione su un indicatore" già compilato, da controllare e inviare. La decisione vale quando il manutentore la registra sul PC con <code>epah decisioni</code> (blocco "Oppure dal PC") e salva il registro nel repository.</p>
+</details>
 <p class="meta">__BACK__</p>
-<p id="copied" class="meta" role="status" aria-live="polite"></p>
-</section>
 __WARN__
 __AUTORIZZAZIONI__
-<section aria-labelledby="nuovi"><h2 id="nuovi">Nuovi indicatori (epah fonti)</h2>
-<nav aria-label="Indicatori"><ul>__NAV__</ul></nav>
-__CARDS__
+<section aria-labelledby="nuovi"><h2 id="nuovi">Indicatori da fonti aperte</h2>
+<p class="meta">Un indicatore per riga: aprirlo per vedere scelta, limiti e dati esaminati. "Dati rispetto alla decisione" dice se la tabella attuale è ancora quella esaminata.</p>
+<div class="elenco"><div class="testa" aria-hidden="true"><span>Indicatore</span><span>Decisione</span><span>Data</span><span>Nell'atlante</span><span>Dati rispetto alla decisione</span></div>
+__CARDS__</div>
+<p id="copied" class="meta" role="status" aria-live="polite"></p>
 </section>
 __CORE__
 </main>
 <script>
 (function(){
+  // A link to one indicator (#dec-…) opens its row.
+  function apri(){var c=location.hash.indexOf('#dec-')===0&&document.getElementById(location.hash.slice(1));if(c)c.querySelector('details').open=true}
+  addEventListener('hashchange',apri);apri();
   var status=document.getElementById('copied');
   function say(t){status.textContent=t;}
   function select(el){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
