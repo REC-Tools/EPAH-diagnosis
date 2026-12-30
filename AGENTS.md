@@ -41,10 +41,9 @@ reader and be testable without real local raw data.
 - Never: KPI status, the data/GDPR protocol, internal technical-assistance
   documents, reviewer material or anything about individual households.
   Those live on the project's SharePoint, not in issues, PRs or files here.
-- Decisions already recorded and citable in public: on 2026-12-09 the
-  Unione Montana approved the indicators, the data protocol and the method
-  for choosing the Comuni for the household questionnaire (confirmed in
-  writing). The hotspot page waits for the Unione Montana's criteria.
+- No approval by the project bodies is recorded yet: the official acts of
+  all the Unioni Montane, and then of CERS FERVORES, are awaited. Never
+  present a body as having approved. The hotspot page waits for the Unione Montana's criteria.
 
 ## Fixed scientific and security constraints
 - All territorial artifacts remain technical drafts without scientific
