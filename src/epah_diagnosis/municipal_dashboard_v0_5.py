@@ -58,6 +58,9 @@ def validate_snapshot(payload: dict) -> None:
 
 def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None = None,
               unioni: dict[str, str] | None = None) -> str:
+    from .frasi_indicatori_v0_7 import load as load_sentences
+
+    sentences = load_sentences()
     keep_indicator = ("id", "name", "unit", "family", "source", "description",
                       "available", "count", "years")
     data = {
@@ -68,7 +71,8 @@ def _embedded(payload: dict, sheet_links: dict[str, str], previews: dict | None 
                         "role": (item.get("editorial") or {}).get("role"),
                         "population": (item.get("editorial") or {}).get("population_reference"),
                         "meaning": (item.get("editorial") or {}).get("operational_meaning"),
-                        "limit": (item.get("editorial") or {}).get("interpretation_limit")}
+                        "limit": (item.get("editorial") or {}).get("interpretation_limit"),
+                        "sentence": sentences.get(item.get("id"))}
                        for item in payload["indicators"]],
         "municipalities": [{"code": t["code"], "name": t["name"],
                             "values": t.get("values", {}),
@@ -224,7 +228,7 @@ _TEMPLATE = r"""<!doctype html>
 <title>__TITLE__</title>
 <style>
 :root{--ink:__INK__;--muted:__MUTED__;--line:__LINE__;--bg:__PALE__;--warn:__AMBER_BG__;--accent:__BLUE__;--sel:__BLUE__;--med:__NAVY__;--dot:__MUTED__;--surface:__SURFACE__;--pale:__PALE__}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}[hidden]{display:none!important}
 header{background:var(--ink);color:#fff;padding:24px 16px}header p{margin:4px 0 0;opacity:.9}
 main{max-width:1040px;margin:0 auto;padding:16px}h1{margin:0;font-size:1.7rem}h2{font-size:1.2rem;margin:28px 0 8px}
 .banner{background:var(--warn);border-left:5px solid __AMBER__;padding:12px 16px;margin:16px 0}
@@ -236,10 +240,14 @@ button{width:auto;cursor:pointer;background:var(--ink);color:#fff;border-color:v
 .summary{display:flex;flex-wrap:wrap;gap:12px}.summary div{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
 .summary strong{display:block;font-size:1.6rem}
 #temi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}#temi a{padding:7px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}#temi a:hover{border-color:var(--accent)}
+.frase{margin:0 0 6px;font-size:.92rem}.frase span{color:var(--muted)}
+.due{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed}.due th,.due td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.due thead th{border-bottom:2px solid var(--line)}.due col:first-child{width:40%}.due tbody th{font-weight:600}.due tbody th p{font-weight:400}.due td b{font-size:1.1rem}.due td.med{color:var(--muted)}
 details.tema{margin:0;font-size:1rem}.tema>summary{display:flex;align-items:center;gap:10px;margin:28px 0 8px;list-style:none;color:var(--ink)}.tema>summary::-webkit-details-marker{display:none}
 .tema>summary h2{margin:0}.tema>summary::before{content:"";width:9px;height:9px;margin:0 3px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);flex:none}.tema[open]>summary::before{transform:rotate(45deg)}
 .tema>summary span{color:var(--muted);font-size:.9rem}
-@media (max-width:640px){.summary{gap:8px}.summary div{flex:1 1 0;padding:8px;font-size:.8rem;line-height:1.3}.summary strong{font-size:1.25rem}
+@media (max-width:640px){.due thead{position:static}.due,.due tbody,.due thead,.due tr{display:block}.due tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}.due colgroup{display:none}.due th,.due td{border:0;padding:6px 10px}.due tbody th{grid-column:1/-1;padding-top:12px}.due thead th:first-child{display:none}
+.summary{gap:8px}.summary div{flex:1 1 0;padding:8px;font-size:.8rem;line-height:1.3}.summary strong{font-size:1.25rem}
 .tema{border-bottom:1px solid var(--line)}.tema>summary{margin:0;padding:14px 0}.tema>.cards{padding-bottom:16px}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;break-inside:avoid}
@@ -256,7 +264,7 @@ svg.strip{overflow:visible;touch-action:pan-y}svg.strip:focus-visible{outline-of
 #tip strong{display:block;font-size:1rem}#tip span{color:var(--muted)}
 table.vals{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:6px}table.vals th,table.vals td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}table.vals td.n{text-align:right;font-variant-numeric:tabular-nums}details{margin-top:6px;font-size:.9rem}summary{cursor:pointer;color:var(--accent)}
 a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}h2{break-after:avoid}details:not(.tema){display:none}.tema>summary{margin:10px 0 2px}.tema>summary::before{display:none}
+@media print{header{background:none;color:#000;padding:0}.controls,.noprint,#temi{display:none}.frase{font-size:7.5pt;line-height:1.3;margin:0}.due{font-size:9pt}.due .meta,.due .ctx{font-size:7.5pt;margin:0;line-height:1.3}.due td b{font-size:10pt}.due th,.due td{padding:5px 8px}.due tr{break-inside:avoid}#tip{display:none!important}body{background:#fff}h2{break-after:avoid}details:not(.tema){display:none}.tema>summary{margin:10px 0 2px}.tema>summary::before{display:none}
 .banner{margin:6px 0;padding:6px 10px}h2{font-size:12pt;margin:10px 0 2px}.panel{padding:8px 12px;margin:8px 0}.legend{margin:4px 0}
 .summary{gap:8px}.summary div{padding:4px 10px}.summary strong{font-size:13pt}
 .cards{display:block}.card{display:grid;grid-template-columns:36% 22% 1fr;column-gap:12px;align-items:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0}
@@ -274,15 +282,17 @@ __DECISIONI__
 <section class="panel controls" aria-label="Scelta del Comune">
 <div id="ente-box" hidden><label for="ente">Unione Montana</label><select id="ente"></select></div>
 <div><label for="town">Comune</label><select id="town"></select></div>
+<div><label for="town-b">Confronta con</label><select id="town-b"></select></div>
 <div class="noprint" style="flex:0 1 auto;display:flex;gap:8px;flex-wrap:wrap">
-<button id="download" type="button">Scarica CSV del Comune</button>
+<button id="download" type="button">Scarica CSV</button>
 <button id="print" type="button" class="secondary">Stampa</button></div>
 </section>
 <section aria-labelledby="town-name">
 <h2 id="town-name"></h2>
 <p id="ente-name" class="meta" hidden></p>
 <p id="sheet" class="meta"></p>
-<div class="summary" role="status" aria-live="polite">
+<p id="confronto-nota" class="meta" hidden>I due Comuni sono in ordine di codice ISTAT. La tabella affianca i valori: non dice quale Comune sta meglio, e una differenza può dipendere da territorio, età o pochi casi.</p>
+<div id="riepilogo" class="summary" role="status" aria-live="polite">
 <div><strong id="n-present">0</strong>indicatori con valore</div>
 <div><strong id="n-missing">0</strong>senza valore per questo Comune</div>
 <div><strong id="n-pending">0</strong>serie non ancora acquisite</div></div>
@@ -390,7 +400,7 @@ function caution(box,v){
   else if(v.note)box.append(el('p','ctx','Nota: '+v.note));
 }
 function card(item,town){
-  const c=el('article','card');c.append(el('h3',null,item.name));
+  const c=el('article','card');c.append(el('h3',null,item.name));if(item.sentence)c.append(sentence(item));
   const v=town.values[item.id];
   if(!item.available){c.append(el('p','missing','Serie non ancora acquisita'));c.append(el('p','meta','Nessun Comune ha un valore per questo indicatore.'))}
   else if(!present(v)){c.append(el('p','missing','Dato mancante per questo Comune'));c.append(el('p','meta','Il dato manca: non equivale a zero.'))}
@@ -409,25 +419,45 @@ const stretto=matchMedia('(max-width:640px)'),aperti=new Set(),chiusi=new Set();
 let daChiudere=[];
 addEventListener('beforeprint',()=>{daChiudere=[...document.querySelectorAll('.tema:not([open])')];for(const d of daChiudere)d.open=true});
 addEventListener('afterprint',()=>{for(const d of daChiudere)d.open=false;daChiudere=[]});
-function draw(code){
+function shownValue(item,v){return numeric(v)?fmt.format(v.value)+unitOf(item):present(v)?String(v.value):null}
+// Two Comuni side by side: left to right by ISTAT code, no difference, no winner.
+function table2(items,towns){
+  const t=el('table','due'),cg=el('colgroup'),head=el('tr'),body=el('tbody'),th=el('thead');
+  for(let i=0;i<4;i++)cg.append(el('col'));
+  for(const h of['Indicatore',...towns.map(x=>x.name),'Mediana dei Comuni']){const c=el('th',null,h);c.scope='col';head.append(c)}
+  th.append(head);t.append(cg,th,body);
+  for(const item of items){const tr=el('tr'),h=el('th',null,item.name);h.scope='row';if(item.sentence)h.append(sentence(item));tr.append(h);
+    for(const x of towns){const v=x.values[item.id],s=shownValue(item,v),td=el('td');
+      td.append(s===null?el('span','missing',item.available?MISSING:'non acquisito'):el('b',null,s));
+      if(s!==null)td.append(el('p','meta','Periodo: '+(v.year||'n.d.')));if(v&&v.flag)td.append(el('p','ctx flag','Attenzione: '+(v.note||'valore da leggere con cautela.')));tr.append(td)}
+    const vals=data.municipalities.map(x=>x.values[item.id]).filter(numeric).map(v=>v.value);
+    tr.append(el('td','med',vals.length>1&&item.unit!=='categoria'?fmt.format(median(vals))+unitOf(item):'–'));body.append(tr)}
+  return t;
+}
+function sentence(item){const p=el('p','frase',item.sentence.misura+' ');p.append(el('span',null,item.sentence.non_dice));return p}
+function draw(hash){
+  let [code,codeB]=hash.split('+');
   const town=data.municipalities.find(t=>t.code===code)||sorted[0];
   if(town.ente&&$('ente').value&&$('ente').value!==town.ente){$('ente').value=town.ente;fillTowns()}
-  $('town').value=town.code;$('town-name').textContent=town.name+' · ISTAT '+town.code;
-  $('ente-name').hidden=!town.ente;$('ente-name').textContent=town.ente?enteLabel(town.ente):'';
+  const other=codeB!==town.code&&data.municipalities.find(t=>t.code===codeB)||null,both=other?[town,other].sort(byCode):[town];
+  $('town').value=town.code;fillOther(town.code,other?other.code:'');
+  $('town-name').textContent=other?both.map(t=>t.name).join(' e '):town.name+' · ISTAT '+town.code;
+  for(const id of['riepilogo','legend'])$(id).hidden=!!other;$('confronto-nota').hidden=!other;
+  $('ente-name').hidden=!both.some(t=>t.ente);$('ente-name').textContent=other?both.map(t=>t.name+': '+(t.ente?enteLabel(t.ente):'n.d.')).join(' · '):town.ente?enteLabel(town.ente):'';
   const sheet=$('sheet');sheet.replaceChildren();
-  if(town.sheet){const a=el('a',null,'Apri la scheda PDF del Comune');a.href=town.sheet;sheet.append(a)}
+  for(const t of both)if(t.sheet){if(sheet.firstChild)sheet.append(' · ');const a=el('a',null,other?'Scheda PDF di '+t.name:'Apri la scheda PDF del Comune');a.href=t.sheet;sheet.append(a)}
   let p=0,m=0,q=0;const groups=$('groups');groups.replaceChildren();const fam=new Map();
   for(const item of data.indicators){if(!item.available)q++;else if(present(town.values[item.id]))p++;else m++;
     const f=item.family||'Altro';if(!fam.has(f))fam.set(f,[]);fam.get(f).push(item)}
   $('temi').replaceChildren();
-  [...fam].forEach(([f,items],n)=>{const d=el('details','tema'),s=el('summary'),g=el('div','cards');d.id='tema-'+(n+1);d.open=aperti.has(f)||(!stretto.matches||n===0)&&!chiusi.has(f);
-    s.append(el('h2',null,f),el('span',null,items.length===1?'1 indicatore':items.length+' indicatori'));for(const i of items)g.append(card(i,town));d.append(s,g);groups.append(d);
+  [...fam].forEach(([f,items],n)=>{const d=el('details','tema'),s=el('summary'),g=other?table2(items,both):el('div','cards');d.id='tema-'+(n+1);d.open=aperti.has(f)||(!stretto.matches||n===0)&&!chiusi.has(f);
+    s.append(el('h2',null,f),el('span',null,items.length===1?'1 indicatore':items.length+' indicatori'));if(!other)for(const i of items)g.append(card(i,town));d.append(s,g);groups.append(d);
     s.addEventListener('click',()=>{(d.open?chiusi:aperti).add(f);(d.open?aperti:chiusi).delete(f)});
     const a=el('a',null,f);a.href='#'+d.id;a.addEventListener('click',ev=>{ev.preventDefault();d.open=true;aperti.add(f);chiusi.delete(f);d.scrollIntoView();s.focus({preventScroll:true})});$('temi').append(a)});
-  drawPreviews(town);
+  drawPreviews(town);if(other)$('previews').hidden=true;
   $('n-present').textContent=p;$('n-missing').textContent=m;$('n-pending').textContent=q;
-  document.title=town.name+' · '+$('page-title').textContent;
-  if(location.hash.slice(1)!==town.code)history.replaceState(null,'','#'+town.code);
+  document.title=both.map(t=>t.name).join(' e ')+' · '+$('page-title').textContent;
+  const now=town.code+(other?'+'+other.code:'');if(location.hash.slice(1)!==now)history.replaceState(null,'','#'+now);
 }
 function drawPreviews(town){
   const box=$('preview-cards');box.replaceChildren();const pv=data.previews;
@@ -445,14 +475,14 @@ function drawPreviews(town){
 }
 function csvCell(s){s=String(s??'');return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function downloadCsv(){
-  const town=data.municipalities.find(t=>t.code===$('town').value);
+  const towns=[$('town').value,$('town-b').value].filter(Boolean).sort().map(c=>data.municipalities.find(t=>t.code===c));
   const rows=[['codice_istat','comune','indicatore_id','indicatore','valore','unita','periodo','disponibilita','fonte','stato','dettaglio','nota','segnala']];
-  for(const i of data.indicators){const v=town.values[i.id];
+  for(const town of towns){for(const i of data.indicators){const v=town.values[i.id];
     rows.push([town.code,town.name,i.id,i.name,present(v)?v.value:'',i.unit,present(v)?v.year:'',!i.available?'serie_non_acquisita':present(v)?'valore_presente':'non_acquisito_per_comune',i.source,data.status,v?.detail??'',v?.note??'',v?.flag?'True':''])}
   if(data.previews)for(const it of (data.previews.by_code[town.code]||[]))
-    rows.push([town.code,town.name,it.id,it.label,it.value,'',it.year,'anteprima_fonte_online',it.source,data.status,it.detail??'',it.note??'',it.flag?'True':'']);
+    rows.push([town.code,town.name,it.id,it.label,it.value,'',it.year,'anteprima_fonte_online',it.source,data.status,it.detail??'',it.note??'',it.flag?'True':'']);}
   const blob=new Blob(['﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
-  const a=el('a');a.href=URL.createObjectURL(blob);a.download='epah_'+town.code+'_bozza_tecnica.csv';document.body.append(a);a.click();a.remove();
+  const a=el('a');a.href=URL.createObjectURL(blob);a.download='epah_'+towns.map(t=>t.code).join('_')+'_bozza_tecnica.csv';document.body.append(a);a.click();a.remove();
 }
 const sorted=[...data.municipalities].sort((a,b)=>a.name.localeCompare(b.name,'it-IT'));
 // Filter by Unione: it only narrows the list; cards and context keep all Comuni.
@@ -462,15 +492,18 @@ function fillTowns(){const f=$('ente').value,sel=$('town');sel.replaceChildren()
   for(const t of sorted)if(!f||t.ente===f){const o=el('option',null,t.name+' · '+t.code);o.value=t.code;sel.append(o)}}
 if(enti.length){$('ente-box').hidden=false;const all=el('option',null,'Tutti i '+data.municipalities.length+' Comuni');all.value='';$('ente').append(all);
   for(const e of enti){const n=data.municipalities.filter(t=>t.ente===e).length;const o=el('option',null,enteLabel(e)+' ('+n+')');o.value=e;$('ente').append(o)}}
+function fillOther(code,chosen){const sel=$('town-b');sel.replaceChildren();const none=el('option',null,'Nessun altro Comune');none.value='';sel.append(none);
+  for(const t of sorted)if(t.code!==code){const o=el('option',null,t.name+' · '+t.code);o.value=t.code;sel.append(o)}sel.value=chosen}
+const chosen=()=>draw($('town').value+($('town-b').value?'+'+$('town-b').value:''));
 fillTowns();
-$('ente').addEventListener('change',()=>{fillTowns();draw($('town').value)});
+$('ente').addEventListener('change',()=>{fillTowns();chosen()});
 (function legend(){const L=$('legend');
   const key=(shape,text)=>{const sp=el('span');const g=svg('svg',{viewBox:'0 0 18 18','aria-hidden':'true'});g.append(shape);sp.append(g,document.createTextNode(text));L.append(sp)};
   key(svg('circle',{cx:9,cy:9,r:7,class:'own'}),'Comune scelto');
   key(svg('circle',{cx:9,cy:9,r:4,class:'dot'}),'Altri Comuni con un valore');
   key(svg('line',{x1:9,x2:9,y1:2,y2:16,class:'med'}),'Mediana non ponderata')})();
 $('synthetic').hidden=!data.synthetic_fixture;
-$('town').addEventListener('change',e=>draw(e.target.value));
+for(const id of['town','town-b'])$(id).addEventListener('change',chosen);
 window.addEventListener('hashchange',()=>draw(location.hash.slice(1)));
 $('download').addEventListener('click',downloadCsv);$('print').addEventListener('click',()=>window.print());
 draw(location.hash.slice(1));

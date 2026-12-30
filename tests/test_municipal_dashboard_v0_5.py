@@ -292,3 +292,11 @@ def test_page_shows_no_internal_label_to_the_reader():
     text = page[:page.index('<script id="data"')]  # what is written in the page, before data and code
     assert text.count("<script") == 0 and "</main>" in text
     assert "technical_draft" not in text and "epah fonti" not in text and "snapshot" not in text
+
+
+def test_two_comuni_side_by_side_without_a_winner():
+    page = dashboard.render(_snapshot())
+    assert 'id="town-b"' in page and "Nessun altro Comune" in page
+    assert "[town,other].sort(byCode)" in page  # ISTAT order, whichever was chosen first
+    assert "non dice quale Comune sta meglio" in page
+    assert not any(word in page.lower() for word in ("differenza:", "migliore di", "peggiore di"))

@@ -14,6 +14,7 @@ import json
 from pyproj import Transformer
 
 from epah_diagnosis import brand_v0_5 as brand
+from epah_diagnosis import frasi_indicatori_v0_7 as frasi
 from epah_diagnosis.atlas_accessibility_v0_4 import _one
 from epah_diagnosis.cartography import RENDER_CRS, _polygons
 from epah_diagnosis.fonti_atlante_v0_6 import CATEGORY_COLORS
@@ -50,6 +51,7 @@ def drawing(geography: dict, labels: list[MapLabel], enti: dict[str, str] | None
         "scala": list(brand.SEQUENTIAL),
         "snai": SNAI_COLORS,
         "categorie": list(CATEGORY_COLORS),
+        "frasi": frasi.load(),
     }
 
 
@@ -59,6 +61,14 @@ def add_charts(html: str, geography: dict, labels: list[MapLabel], enti: dict[st
     data = data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     html = _one(html, "</style></head><body>", _CSS + "</style></head><body>")
     html = _one(html, '<div id="graphs" class="media"></div>', _MARKUP)
+    # The plain sentence first; the technical notes stay one click away and are always printed.
+    html = _one(html, '<p id="indicator-note" class="note"></p><p id="source-note" class="note"></p>'
+                      '<p id="editorial-note" class="note"></p>',
+                '<p id="frase"></p><p id="source-note" class="note"></p><details id="definizione">'
+                '<summary>Definizione e limiti</summary><p id="indicator-note" class="note"></p>'
+                '<p id="editorial-note" class="note"></p></details>')
+    html = _one(html, "$('indicator-note').textContent=item.description;",
+                "frase(item);$('indicator-note').textContent=item.description;")
     html = _one(html, '<script type="application/json" id="data">',
                 f'<script type="application/json" id="disegno">{data}</script>'
                 '<script type="application/json" id="data">')
@@ -77,6 +87,8 @@ align-content:start;margin:0 -8px 14px;padding:8px;background:#fff;border-bottom
 #lettura span{{color:{brand.MUTED}}}#lettura small{{flex-basis:100%;font-size:.89rem;color:{brand.MUTED}}}
 .unione{{margin:0 0 12px}}.unione select{{width:auto;max-width:100%}}
 #mappa .fuori{{fill:{OUTSIDE}}}#punti .fuori:not(.on)>*{{opacity:.35}}#rows .fuori:not(.on) td{{color:{brand.MUTED};background:#fff}}
+#frase{{font-size:1.1rem;max-width:70ch;margin:8px 0}}#frase span{{color:{brand.MUTED}}}#definizione summary{{cursor:pointer;color:{brand.BLUE};font-size:.95rem}}
+@media print{{#frase{{font-size:9.5pt;margin:2px 0;max-width:none}}#definizione summary{{display:none}}#definizione .note,#source-note{{margin:2px 0;font-size:8pt;line-height:1.3}}}}
 .vista{{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}}
 .vista figure{{margin:0;min-width:0}}#mappa{{display:block;width:100%;height:auto}}
 #mappa .c{{stroke:#fff;stroke-width:1.4;stroke-linejoin:round;cursor:pointer}}
@@ -142,6 +154,8 @@ function colore(t){const s=disegno.scala,p=t*(s.length-1),i=Math.min(Math.floor(
 const a=h(s[i]),b=h(s[i+1]);return 'rgb('+a.map((x,k)=>Math.round(x+(b[k]-x)*(p-i))).join(',')+')'}
 function tacche(lo,hi){const grezzo=(hi-lo)/4,base=10**Math.floor(Math.log10(grezzo)),passo=[1,2,2.5,5,10].find(k=>k*base>=grezzo)*base;
 const out=[];for(let k=Math.floor(lo/passo+1e-9);k<=Math.ceil(hi/passo-1e-9);k++)out.push(+(k*passo).toPrecision(12));return out}
+function frase(item){const f=disegno.frasi[item.id],p=$('frase');p.replaceChildren();p.classList.toggle('hidden',!f);if(f)p.append(f.misura+' ',el('span','',f.non_dice))}
+{const d=$('definizione');let chiusa=false;addEventListener('beforeprint',()=>{chiusa=!d.open;d.open=true});addEventListener('afterprint',()=>{if(chiusa)d.open=false})}
 function disegna(item){const valori={};for(const r of data.municipalities)if(r.values[item.id])valori[r.code]=r.values[item.id].value;
 const profilo=((data.distribution_policy||{}).chart_profiles||{})[item.id]||{},mancanti=data.municipalities.length-Object.keys(valori).length;
 const conteggi=profilo.category_counts||profilo.snai_class_counts,classi=conteggi?Object.keys(conteggi):null;

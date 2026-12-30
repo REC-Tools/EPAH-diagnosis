@@ -28,6 +28,8 @@ acquisiti nel manifest dell'atlante ([dettagli](v0_5_atlante_integrativi.md)).
    (`numeric` o `categorical`), `origine: "fonte_aperta"`, `comando: "epah fonti NOME"`,
    `verso` uguale al registro dei versi, `natura` e `dettaglio` ([valori ammessi](v0_6_natura_del_dato.md),
    da aggiungere anche alla tabella di quella pagina).
+   Nella stessa PR va una voce in `docs/v0_7_frasi_indicatori.json`: `misura` (che cosa misura) e `non_dice`
+   (che cosa non dice), una frase breve ciascuna, senza sigle. Un test blocca l'indicatore senza frase.
 5. **Valori.** Se la fonte scrive colonne numeriche (numeratore/denominatore) o una colonna di
    classe, aggiungere la voce a `NUMERIC` o `CATEGORICAL` in `src/epah_diagnosis/fonti_atlante_v0_6.py`;
    altrimenti si legge il valore mostrato (`<id>_valore`).

@@ -18,6 +18,8 @@ CODES = {f["properties"]["municipality_code"] for f in GEOGRAPHY["features"]}
 
 def _page(enti=None, payload=None) -> tuple[str, str]:
     before = accessibility.enhance_atlas_html(atlas._atlas_html(payload or _snapshot(27)))
+    note = '<p id="source-note" class="note"></p>'  # the v0.4 page adds the editorial note here
+    before = before.replace(note, note + '<p id="editorial-note" class="note"></p>')
     return before, charts.add_charts(before, GEOGRAPHY, select_map_labels(GEOGRAPHY), enti)
 
 
@@ -49,7 +51,7 @@ def test_unione_is_written_for_the_chosen_comune_and_never_outlined():
     # Maintainer decision (2026-12-29): the outlines were misleading over the colours of an indicator.
     _, page = _page(unioni.for_codes(sorted(CODES)))
     assert set(json.loads(_json(page, "disegno"))) == {
-        "vista", "comuni", "enti", "nomi", "scala", "snai", "categorie"}
+        "vista", "comuni", "enti", "nomi", "scala", "snai", "categorie", "frasi"}
     assert "disegno.enti[code]" in page and "Confini delle" not in page
 
 
@@ -78,3 +80,11 @@ def test_changed_template_is_refused():
     before, after = _page()
     with pytest.raises(ValueError):
         charts.add_charts(after, GEOGRAPHY, [], None)
+
+
+def test_plain_sentence_comes_first_and_definition_opens_for_print():
+    _, page = _page()
+    assert page.index('id="frase"') < page.index('id="source-note"') < page.index('<details id="definizione">')
+    assert page.index('<details id="definizione">') < page.index('id="indicator-note"') < page.index('id="editorial-note"')
+    assert "addEventListener('beforeprint'" in page
+    assert json.loads(_json(page, "disegno"))["frasi"]["APE_A"]["misura"]

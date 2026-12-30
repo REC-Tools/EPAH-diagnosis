@@ -1,0 +1,194 @@
+{
+  "schema_version": "0.7-frasi-indicatori-1",
+  "descrizione": "Una frase semplice per ogni indicatore: che cosa misura e che cosa non dice. Accompagna la definizione tecnica, che resta quella del catalogo e delle fonti, e non la sostituisce.",
+  "frasi": {
+    "population_65_plus": {
+      "misura": "Quante persone su cento hanno 65 anni o più.",
+      "non_dice": "Non dice come vivono, né quanta energia usano."
+    },
+    "income_vulnerability": {
+      "misura": "Quante persone su cento, tra chi presenta la dichiarazione dei redditi, dichiarano fino a 15.000 euro all'anno.",
+      "non_dice": "Conta le persone, non le famiglie: chi ha un reddito basso può vivere con chi ne ha uno alto."
+    },
+    "old_building_stock": {
+      "misura": "Quanti edifici residenziali su cento sono stati costruiti prima del 1981.",
+      "non_dice": "Non dice se sono stati isolati o ristrutturati dopo."
+    },
+    "heating_degree_days": {
+      "misura": "Quanto è freddo il Comune secondo la norma che regola il riscaldamento: più il numero è alto, più è freddo.",
+      "non_dice": "È un valore fissato per legge nel 1993, non il freddo misurato in questi anni."
+    },
+    "mean_altitude": {
+      "misura": "A che altezza sul mare si trova in media il territorio del Comune.",
+      "non_dice": "Un valore più alto o più basso non è di per sé meglio o peggio."
+    },
+    "dea_accessibility": {
+      "misura": "Quanti minuti d'auto servono, secondo una stima, per arrivare al più vicino Comune con un ospedale dotato di pronto soccorso attrezzato (DEA).",
+      "non_dice": "Non è il tempo dell'ambulanza né quello con i mezzi pubblici."
+    },
+    "upper_secondary_accessibility": {
+      "misura": "Quanti minuti d'auto servono, secondo una stima, per arrivare a una scuola superiore.",
+      "non_dice": "Non è il tempo del viaggio in autobus e non dice quali indirizzi di studio ci sono."
+    },
+    "rail_accessibility": {
+      "misura": "Quanti minuti d'auto servono, secondo una stima, per arrivare alla ferrovia.",
+      "non_dice": "Non dice quanti treni passano né se ci si arriva senza auto."
+    },
+    "snai_classification": {
+      "misura": "Quanto il Comune è vicino o lontano dai servizi principali, con una lettera da A (polo) a F (ultraperiferico).",
+      "non_dice": "È una classe della politica nazionale per le aree interne, non un voto."
+    },
+    "H47": {
+      "misura": "Quante persone su cento hanno da 0 a 11 anni.",
+      "non_dice": "Non dice come vivono le famiglie con bambini."
+    },
+    "H50": {
+      "misura": "Quanti adulti su cento, tra 25 e 64 anni, non hanno la licenza media.",
+      "non_dice": "Il titolo di studio non dice se una famiglia fatica a pagare l'energia."
+    },
+    "H46": {
+      "misura": "Quante persone su cento cercano lavoro, tra chi lavora e chi lo cerca, dai 15 anni in su.",
+      "non_dice": "Non conta chi non lavora e non cerca lavoro."
+    },
+    "H03": {
+      "misura": "Quanto freddo ha fatto nel 2025, calcolato dalle temperature di ogni giorno: più il numero è alto, più è stato freddo.",
+      "non_dice": "È una stima del clima esterno, non dei consumi delle case."
+    },
+    "H04": {
+      "misura": "Quanto caldo ha fatto nel 2025, calcolato dalle temperature di ogni giorno: più il numero è alto, più è stato caldo.",
+      "non_dice": "Non conta le ondate di calore né i consumi dei condizionatori."
+    },
+    "H05": {
+      "misura": "Quanti certificati energetici di abitazioni su cento sono in classe F o G, le due peggiori.",
+      "non_dice": "Riguarda solo le case con un certificato valido, non tutte le case."
+    },
+    "ADD-HOUSING-01": {
+      "misura": "Quante abitazioni su cento non sono abitate da residenti.",
+      "non_dice": "Non vuol dire che siano vuote, seconde case o case da affittare."
+    },
+    "APE_A": {
+      "misura": "Quanti certificati energetici di abitazioni su cento sono nelle classi migliori, da A1 ad A4.",
+      "non_dice": "Riguarda solo le case con un certificato valido, non tutte le case."
+    },
+    "CIT01": {
+      "misura": "Quanti impianti di riscaldamento registrati su cento vanno a gasolio o GPL.",
+      "non_dice": "Conta gli impianti registrati, non le famiglie: una casa può averne più d'uno o nessuno."
+    },
+    "CIT02": {
+      "misura": "Quanti impianti di riscaldamento registrati su cento vanno a legna, pellet o altri combustibili solidi.",
+      "non_dice": "Non dice se è l'unico modo di scaldare la casa."
+    },
+    "CIT03": {
+      "misura": "Quanti impianti di riscaldamento registrati su cento hanno di sicuro almeno 20 anni.",
+      "non_dice": "Un impianto vecchio non è per forza inefficiente. Il valore vero può essere più alto."
+    },
+    "ondate_calore": {
+      "misura": "Quanti giorni di ondata di calore all'anno prevedono i modelli del clima.",
+      "non_dice": "È una previsione su trent'anni, non un conteggio di giorni già avvenuti."
+    },
+    "ATA": {
+      "misura": "Se il Comune è nell'elenco nazionale di quelli dove è più difficile trovare casa.",
+      "non_dice": "È una classificazione amministrativa del 2003: non dice quanto costano gli affitti."
+    },
+    "ADA": {
+      "misura": "In quale classe di disagio abitativo la Regione ha messo il Comune nel 2019.",
+      "non_dice": "È una classificazione amministrativa: non misura le condizioni delle singole famiglie."
+    },
+    "degurba": {
+      "misura": "Se per Eurostat il Comune è una città, una piccola città o un'area rurale.",
+      "non_dice": "Descrive il territorio, non le condizioni di chi ci vive."
+    },
+    "H28": {
+      "misura": "Quante corse di autobus passano in un'ora nel Comune, in un normale giorno feriale tra le 6 e le 20.",
+      "non_dice": "Vale l'orario programmato di un solo giorno: non dice dove portano gli autobus."
+    },
+    "H12": {
+      "misura": "Se nel Comune c'è la rete del gas, secondo la Regione.",
+      "non_dice": "Non dice quante case sono allacciate."
+    },
+    "H27": {
+      "misura": "Quante persone su cento abitano a più di un chilometro, in linea d'aria, da una fermata dell'autobus.",
+      "non_dice": "La strada a piedi può essere più lunga, e una fermata vicina può avere poche corse."
+    },
+    "H32_1": {
+      "misura": "Quante famiglie su cento sono formate da una sola persona.",
+      "non_dice": "Non dice l'età: non sono per forza anziani soli."
+    },
+    "reddito_medio": {
+      "misura": "Quanto dichiara in media, in un anno, chi presenta la dichiarazione dei redditi.",
+      "non_dice": "È una media: nei Comuni piccoli pochi redditi alti la spostano molto."
+    },
+    "quota_reddito_pensione": {
+      "misura": "Quanta parte dei redditi dichiarati nel Comune arriva dalle pensioni.",
+      "non_dice": "Dipende soprattutto da quanti anziani ci sono, non da quanto sono alte le pensioni."
+    },
+    "quota_80_piu": {
+      "misura": "Quante persone su cento hanno 80 anni o più.",
+      "non_dice": "Non dice se vivono sole o se hanno bisogno di aiuto."
+    },
+    "quota_affitto": {
+      "misura": "Quante famiglie su cento vivevano in affitto nel 2021.",
+      "non_dice": "È un dato del 2021 e non dice quanto costano gli affitti."
+    },
+    "pensione_media": {
+      "misura": "Quanto riceve in media di pensione, in un anno e al lordo delle tasse, chi la dichiara.",
+      "non_dice": "Le pensioni che non si dichiarano, come quelle esenti, non ci sono."
+    },
+    "fuori_centro": {
+      "misura": "Quante persone su cento abitano in case sparse o piccoli nuclei, fuori dai centri abitati.",
+      "non_dice": "Dice quanto è dispersa la popolazione, non quali servizi mancano."
+    },
+    "pm10_legna_famiglia": {
+      "misura": "Quante polveri sottili produce in un anno il riscaldamento a legna, diviso per le famiglie residenti.",
+      "non_dice": "È una stima, non una misura dell'aria. Molte seconde case possono far salire il valore."
+    },
+    "auto_sotto_euro4": {
+      "misura": "Quante auto su cento sono di una classe più vecchia della Euro 4.",
+      "non_dice": "Un'auto vecchia non vuol dire da sola una difficoltà economica."
+    },
+    "famiglie_monogenitore": {
+      "misura": "Quante famiglie su cento erano formate da un solo genitore con figli, nel 2021.",
+      "non_dice": "I figli possono essere adulti, e il dato non dice il reddito."
+    },
+    "abitazioni_edificio_singolo": {
+      "misura": "Quante case abitate su cento sono l'unico alloggio del loro edificio, nel 2021.",
+      "non_dice": "Non dice se sono isolate bene o male."
+    },
+    "occupati_20_64": {
+      "misura": "Quante persone su cento, tra 20 e 64 anni, hanno un lavoro.",
+      "non_dice": "Non dice quanto guadagnano né se il lavoro è stabile."
+    },
+    "stress_caldo": {
+      "misura": "Quanti giorni all'anno la temperatura percepita all'aperto supera i 26 gradi.",
+      "non_dice": "Descrive il clima esterno di una zona ampia, non il caldo dentro le case."
+    },
+    "stress_freddo": {
+      "misura": "Quanti giorni all'anno la temperatura percepita all'aperto scende sotto i 9 gradi.",
+      "non_dice": "Descrive il clima esterno di una zona ampia, non il freddo dentro le case."
+    },
+    "ape_senza_riscaldamento": {
+      "misura": "Quanti certificati energetici di abitazioni su cento dichiarano che manca l'impianto di riscaldamento.",
+      "non_dice": "Possono essere seconde case o case vuote, e una stufa può non risultare."
+    },
+    "ape_solare": {
+      "misura": "Quanti certificati energetici di abitazioni su cento riportano pannelli fotovoltaici o solari termici.",
+      "non_dice": "Non dice quanta energia producono, e riguarda solo le case con un certificato valido."
+    },
+    "reddito_lavoro_dipendente": {
+      "misura": "Quanto dichiara in media, in un anno e al lordo delle tasse, chi ha un reddito da lavoro dipendente.",
+      "non_dice": "Chi lavora part-time o pochi mesi abbassa la media: non è lo stipendio a tempo pieno."
+    },
+    "famiglie_soli_stranieri": {
+      "misura": "Quante famiglie su cento sono formate solo da persone con cittadinanza straniera.",
+      "non_dice": "Non dice nulla su reddito, casa o bollette."
+    },
+    "lavoro_fuori_comune": {
+      "misura": "Quante persone su cento, tra chi si sposta ogni giorno per lavoro, lavorano in un altro Comune.",
+      "non_dice": "Non dice quanto è lungo il viaggio né con quale mezzo si fa."
+    },
+    "copertura_fibra": {
+      "misura": "Quanta parte delle aree in cui è divisa la mappa del Comune è raggiunta dalla fibra ottica fino a casa.",
+      "non_dice": "Conta le aree, non le famiglie, e non dice chi ha un abbonamento."
+    }
+  }
+}

@@ -87,3 +87,13 @@ non compare.
 
 Gli indicatori sono divisi in temi che si aprono e si chiudono, con un indice in alto. Sul telefono all'inizio
 è aperto solo il primo; la scelta di chi legge resta passando a un altro Comune. In stampa ci sono sempre tutti.
+
+## Frasi semplici e confronto tra due Comuni (v0.7)
+
+Sotto il nome di ogni indicatore una frase dice che cosa misura e che cosa non dice. I testi sono in
+[`v0_7_frasi_indicatori.json`](v0_7_frasi_indicatori.json) e compaiono anche nell'atlante; non sostituiscono
+definizione, fonte e limiti, che restano un clic sotto.
+
+Il menu "Confronta con" affianca un secondo Comune: valori, periodo, avvertenze e mediana dei Comuni. L'ordine è
+sempre quello del codice ISTAT, non c'è una colonna con la differenza e la pagina non dice quale Comune sta meglio.
+Il CSV contiene entrambi e il link si può condividere (`comuni.html#001007+001066`).
