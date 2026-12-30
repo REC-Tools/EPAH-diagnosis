@@ -73,6 +73,7 @@ cella di griglia o punto. Il valore mostrato è sempre riferito al Comune.
 | Case certificate senza impianto di riscaldamento (`ape_senza_riscaldamento`) | misura | Comune | conteggio dei certificati registrati |
 | Case certificate con fotovoltaico o solare termico (`ape_solare`) | misura | Comune | conteggio dei certificati registrati |
 | Reddito medio da lavoro dipendente (`reddito_lavoro_dipendente`) | misura | Comune | dichiarazioni IRPEF |
+| Famiglie di soli stranieri (`famiglie_soli_stranieri`) | misura | Comune | Censimento permanente |
 
 Senza i due campi, o con un valore non ammesso, il registro non si carica e la run si ferma.
 Cambiare una riga è una decisione del manutentore: si aggiornano insieme registro e tabella.

@@ -512,6 +512,24 @@ pensioni e altri redditi; questa voce guarda solo chi ha uno stipendio.
 - **Limiti:** euro lordi all'anno. Part-time e lavori di pochi mesi abbassano la media e la fonte non li distingue. Non misura la povertà energetica.
 - **Licenza:** quella di `redditi-mef`.
 
+## Famiglie di soli stranieri (nell'atlante dal 29/12/2026)
+
+```bash
+uv run --locked epah fonti famiglie-straniere
+```
+
+Quota di famiglie in cui tutti i componenti sono stranieri, sul totale delle famiglie al 31 dicembre
+(`famiglie_soli_stranieri`), dal file "3 Famiglie" di
+[ISTAT, A misura di Comune](https://www.istat.it/statistica-sperimentale/aggiornamento-degli-indicatori-del-sistema-informativo-a-misura-di-comune/).
+Il comando legge l'anno più recente (2023 al 29/12/2026); `--anno` ne sceglie un altro.
+
+- **A che cosa serve:** a scegliere lingue e canali per raggiungere le famiglie.
+- **Natura del dato:** misura, Censimento permanente. **Dettaglio:** Comune.
+- **Numeratore e denominatore:** la fonte pubblica la quota e il totale delle famiglie, non il numeratore. Sotto 100 famiglie il valore è segnalato.
+- **Verso di lettura (deciso il 29/12/2026):** `contesto`, quindi non entra nei Segnali.
+- **Limiti:** non dice nulla su reddito, casa, bollette o lingua parlata e non indica di per sé un disagio. Non misura la povertà energetica.
+- **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
+
 ## File scaricati a metà
 
 Se la connessione cade durante lo scarico, il comando si ferma con `BLOCKED` e la frase `file incompleto`,
