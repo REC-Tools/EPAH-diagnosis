@@ -395,12 +395,10 @@
       "family": "Edifici",
       "description": "Quota fra soli APE residenziali validi forniti nella fonte, non fra tutte le abitazioni.",
       "source": "Piemonte SICEE/SIPEE o SIAPE · fonte da verificare",
-      "available": true,
-      "count": 25,
-      "years": [
-        "2026-12-04"
-      ],
-      "evidence": "technical_v0_4_candidate_unreviewed",
+      "available": false,
+      "count": 0,
+      "years": [],
+      "evidence": "not_available",
       "editorial": {
         "role": "proxy_prestazione_edilizia_candidato",
         "population_reference": "Solo attestati APE residenziali validi nell'export filtrato",
@@ -447,12 +445,12 @@
       "name": "APE residenziali validi in classe A4–A1 (migliori di B)",
       "unit": "% dei certificati APE validi",
       "family": "Edifici",
-      "description": "Indicatore da fonte aperta (epah fonti ape-ab), approvato per l'atlante dal manutentore il 2026-12-07 (scelta: solo A4–A1 (classe B esclusa)). Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Lettura \"higher than B\" = B esclusa. Descrive certificati APE, non abitazioni: un edificio può averne più d'uno e molte abitazioni non ne hanno. Filtro residenziale del produttore (flag S) non verificato; solo APE validi alla data della fotografia. Approssima l'indicatore aggiuntivo EPAH \"EPC bands of dwelling higher than B\" (Handbook 1, Facilities/Housing). Decisione aperta del gruppo di lavoro: \"higher than B\" esclude o include la classe B? Per questo sono mostrate entrambe le quote. Bozza tecnica, nessuna graduatoria.",
-      "source": "Regione Piemonte, APE (SICEE) tramite epah sources acquire ape · epah fonti ape-ab · anteprima ape-ab-20261207-150920",
+      "description": "Indicatore da fonte aperta (epah fonti ape-ab), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Lettura \"higher than B\" = B esclusa. Descrive certificati APE, non abitazioni: un edificio può averne più d'uno e molte abitazioni non ne hanno. Filtro residenziale del produttore (flag S) non verificato; solo APE validi alla data della fotografia. Approssima l'indicatore aggiuntivo EPAH \"EPC bands of dwelling higher than B\" (Handbook 1, Facilities/Housing). Decisione del manutentore del 2026-12-07 (registro docs/v0_5_decisioni_indicatori.json): si usa solo la quota A4–A1, classe B esclusa (lettura letterale di \"higher than B\"); la quota A4–B resta calcolata nella tabella solo per trasparenza e non è approvata. Bozza tecnica, nessuna graduatoria.",
+      "source": "Regione Piemonte, APE (SICEE) tramite epah sources acquire ape · epah fonti ape-ab · anteprima ape-ab-20261230-125904",
       "available": true,
-      "count": 25,
+      "count": 27,
       "years": [
-        "2026-12-04"
+        "2026-12-30"
       ],
       "evidence": "technical_open_source_approved_unreviewed",
       "origin": "fonte_aperta",
@@ -1181,6 +1179,151 @@
       },
       "data_nature": "stima",
       "spatial_detail": "cella di griglia"
+    },
+    {
+      "id": "ape_senza_riscaldamento",
+      "name": "Case certificate senza impianto di riscaldamento",
+      "unit": "% dei certificati APE validi",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti ape-impianti), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Riguarda i certificati energetici residenziali validi, non tutte le case: il certificato serve soprattutto per vendere o affittare. Il certificatore ha dichiarato che l'impianto di riscaldamento manca. Può trattarsi di seconde case o case vuote, e una stufa può non risultare: non misura la povertà energetica.",
+      "source": "Regione Piemonte, certificati energetici (SIPEE), dati degli impianti, 30/12/2026 · epah fonti ape-impianti · anteprima ape-impianti-20261230-121512",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2026"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti ape-impianti",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti ape-impianti)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Case certificate senza impianto di riscaldamento (% dei certificati APE validi); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti ape-impianti'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
+    },
+    {
+      "id": "ape_solare",
+      "name": "Case certificate con fotovoltaico o solare termico",
+      "unit": "% dei certificati APE validi",
+      "family": "Edifici",
+      "description": "Indicatore da fonte aperta (epah fonti ape-impianti), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Riguarda i certificati energetici residenziali validi, non tutte le case: il certificato serve soprattutto per vendere o affittare. Conta quelli con pannelli fotovoltaici o solare termico. Non dice quanta energia producono né chi ne beneficia: non misura la povertà energetica.",
+      "source": "Regione Piemonte, certificati energetici (SIPEE), dati degli impianti, 30/12/2026 · epah fonti ape-impianti · anteprima ape-impianti-20261230-121512",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2026"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti ape-impianti",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti ape-impianti)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Case certificate con fotovoltaico o solare termico (% dei certificati APE validi); indicatore da fonte aperta, gruppo Edifici.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti ape-impianti'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Edifici",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
+    },
+    {
+      "id": "reddito_lavoro_dipendente",
+      "name": "Reddito medio da lavoro dipendente",
+      "unit": "€ all'anno per lavoratore dipendente",
+      "family": "Economia",
+      "description": "Indicatore da fonte aperta (epah fonti reddito-lavoro), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Reddito da lavoro dipendente e assimilati diviso per le persone che lo dichiarano, euro lordi all'anno. Part-time e lavori di pochi mesi abbassano la media: non è lo stipendio di chi lavora a tempo pieno tutto l'anno. Non misura la povertà energetica.",
+      "source": "MEF, Dipartimento delle Finanze, Redditi e principali variabili IRPEF su base comunale, anno d'imposta 2024 · epah fonti reddito-lavoro · anteprima reddito-lavoro-20261230-131337",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2024"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti reddito-lavoro",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti reddito-lavoro)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Reddito medio da lavoro dipendente (€ all'anno per lavoratore dipendente); indicatore da fonte aperta, gruppo Economia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti reddito-lavoro'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Economia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
+    },
+    {
+      "id": "famiglie_soli_stranieri",
+      "name": "Famiglie di soli stranieri",
+      "unit": "% delle famiglie",
+      "family": "Demografia",
+      "description": "Indicatore da fonte aperta (epah fonti famiglie-straniere), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Famiglie in cui tutti i componenti hanno cittadinanza straniera, sul totale delle famiglie. Serve a capire in quali lingue e con quali canali raggiungere le famiglie. Non dice nulla su reddito, casa o bollette e non misura la povertà energetica.",
+      "source": "ISTAT, A misura di Comune, Censimento permanente, 2023 · epah fonti famiglie-straniere · anteprima famiglie-straniere-20261230-131409",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2023"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti famiglie-straniere",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti famiglie-straniere)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Famiglie di soli stranieri (% delle famiglie); indicatore da fonte aperta, gruppo Demografia.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti famiglie-straniere'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Demografia",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
+    },
+    {
+      "id": "copertura_fibra",
+      "name": "Copertura della fibra FTTH",
+      "unit": "% delle celle della mappa AGCOM",
+      "family": "Servizi",
+      "description": "Indicatore da fonte aperta (epah fonti fibra), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Quota delle celle della mappa AGCOM raggiunte dalla fibra fino a casa (FTTH). Conta aree, non famiglie, e non dice chi ha un abbonamento. I valori dal 2024 non si confrontano con gli anni prima. Non misura la povertà energetica. La fonte pubblica solo la percentuale, senza i conteggi.",
+      "source": "ISTAT, A misura di Comune, su dati AGCOM, 2024 · epah fonti fibra · anteprima fibra-20261230-131502",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2024"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti fibra",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti fibra)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Copertura della fibra FTTH (% delle celle della mappa AGCOM); indicatore da fonte aperta, gruppo Servizi.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti fibra'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Servizi",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      },
+      "data_nature": "stima",
+      "spatial_detail": "Comune"
     }
   ],
   "municipalities": [
@@ -1244,13 +1387,6 @@
           "value": 91.03,
           "year": "2025"
         },
-        "H05": {
-          "value": 78.0,
-          "year": "2026-12-04",
-          "numerator": "78",
-          "denominator": "100",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 82.49,
           "year": "2023-12-31",
@@ -1259,9 +1395,11 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 1.0,
-          "year": "2026-12-04",
-          "detail": "1 su 100 APE validi"
+          "value": 1.0101010101010102,
+          "year": "2026-12-30",
+          "detail": "1 su 99 APE validi",
+          "note": "Meno di 100 certificati APE validi (99): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 14.772727272727273,
@@ -1389,6 +1527,37 @@
           "value": 328.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 30.303030303030305,
+          "year": "2026",
+          "detail": "30 su 99 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 1.0101010101010102,
+          "year": "2026",
+          "detail": "1 su 99 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 23765.96,
+          "year": "2024",
+          "detail": "2.020.107 € su 85 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 2.0,
+          "year": "2023",
+          "detail": "di 150 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 66.4773,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -1452,15 +1621,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 68.97,
-          "year": "2026-12-04",
-          "numerator": "60",
-          "denominator": "87",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (87): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 49.57,
           "year": "2023-12-31",
@@ -1469,10 +1629,10 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 13.793103448275861,
-          "year": "2026-12-04",
-          "detail": "12 su 87 APE validi",
-          "note": "Meno di 100 certificati APE validi (87): valore poco stabile.",
+          "value": 13.953488372093023,
+          "year": "2026-12-30",
+          "detail": "12 su 86 APE validi",
+          "note": "Meno di 100 certificati APE validi (86): valore poco stabile.",
           "flag": true
         },
         "CIT01": {
@@ -1600,6 +1760,35 @@
           "value": 276.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 32.55813953488372,
+          "year": "2026",
+          "detail": "28 su 86 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 10.465116279069768,
+          "year": "2026",
+          "detail": "9 su 86 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 23446.94,
+          "year": "2024",
+          "detail": "5.275.561 € su 225 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 12.585,
+          "year": "2023",
+          "detail": "di 294 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 15.5378,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -1663,15 +1852,6 @@
           "value": 91.03,
           "year": "2025"
         },
-        "H05": {
-          "value": 73.97,
-          "year": "2026-12-04",
-          "numerator": "54",
-          "denominator": "73",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (73): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 70.07,
           "year": "2023-12-31",
@@ -1681,7 +1861,7 @@
         },
         "APE_A": {
           "value": 9.58904109589041,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "7 su 73 APE validi",
           "note": "Meno di 100 certificati APE validi (73): valore poco stabile.",
           "flag": true
@@ -1813,6 +1993,35 @@
           "value": 328.0,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 50.68493150684932,
+          "year": "2026",
+          "detail": "37 su 73 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 6.8493150684931505,
+          "year": "2026",
+          "detail": "5 su 73 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 25036.59,
+          "year": "2024",
+          "detail": "2.528.696 € su 101 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 2.1429,
+          "year": "2023",
+          "detail": "di 140 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 17.0213,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -1876,13 +2085,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 48.5,
-          "year": "2026-12-04",
-          "numerator": "761",
-          "denominator": "1569",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 28.71,
           "year": "2023-12-31",
@@ -1891,9 +2093,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 9.81516889738687,
-          "year": "2026-12-04",
-          "detail": "154 su 1569 APE validi",
+          "value": 9.795134443021766,
+          "year": "2026-12-30",
+          "detail": "153 su 1562 APE validi",
           "note": "2 certificati in quarantena (dati non validi) esclusi dal conteggio.",
           "flag": true
         },
@@ -2021,6 +2223,31 @@
           "value": 276.0,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 14.084507042253522,
+          "year": "2026",
+          "detail": "220 su 1562 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 9.218950064020486,
+          "year": "2026",
+          "detail": "144 su 1562 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 24548.29,
+          "year": "2024",
+          "detail": "94.731.834 € su 3.859 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 9.0687,
+          "year": "2023",
+          "detail": "di 4.499 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 26.1788,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -2084,13 +2311,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 67.44,
-          "year": "2026-12-04",
-          "numerator": "87",
-          "denominator": "129",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 73.25,
           "year": "2023-12-31",
@@ -2100,7 +2320,7 @@
         },
         "APE_A": {
           "value": 6.2015503875969,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "8 su 129 APE validi",
           "note": "1 certificati in quarantena (dati non validi) esclusi dal conteggio.",
           "flag": true
@@ -2230,6 +2450,31 @@
           "value": 276.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 41.86046511627907,
+          "year": "2026",
+          "detail": "54 su 129 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 6.976744186046512,
+          "year": "2026",
+          "detail": "9 su 129 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 22425.03,
+          "year": "2024",
+          "detail": "3.206.779 € su 143 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 5.3061,
+          "year": "2023",
+          "detail": "di 245 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 26.3158,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -2297,13 +2542,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 43.04,
-          "year": "2026-12-04",
-          "numerator": "68",
-          "denominator": "158",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 89.23,
           "year": "2023-12-31",
@@ -2312,9 +2550,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 6.962025316455696,
-          "year": "2026-12-04",
-          "detail": "11 su 158 APE validi"
+          "value": 7.096774193548387,
+          "year": "2026-12-30",
+          "detail": "11 su 155 APE validi"
         },
         "CIT01": {
           "value": 90.2654867256637,
@@ -2444,6 +2682,35 @@
           "value": 330.97,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 23.870967741935484,
+          "year": "2026",
+          "detail": "37 su 155 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 1.935483870967742,
+          "year": "2026",
+          "detail": "3 su 155 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 31387.78,
+          "year": "2024",
+          "detail": "1.694.940 € su 54 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 1.0309,
+          "year": "2023",
+          "detail": "di 97 famiglie al 31/12/2023",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "copertura_fibra": {
+          "value": 21.8274,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -2509,15 +2776,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 76.79,
-          "year": "2026-12-04",
-          "numerator": "43",
-          "denominator": "56",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (56): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 61.84,
           "year": "2023-12-31",
@@ -2527,7 +2785,7 @@
         },
         "APE_A": {
           "value": 3.571428571428571,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "2 su 56 APE validi",
           "note": "Meno di 100 certificati APE validi (56): valore poco stabile.",
           "flag": true
@@ -2659,6 +2917,37 @@
           "value": 276.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 37.5,
+          "year": "2026",
+          "detail": "21 su 56 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 5.357142857142857,
+          "year": "2026",
+          "detail": "3 su 56 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 23527.92,
+          "year": "2024",
+          "detail": "1.694.010 € su 72 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 15.3153,
+          "year": "2023",
+          "detail": "di 111 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 20.979,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -2722,15 +3011,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 74.14,
-          "year": "2026-12-04",
-          "numerator": "43",
-          "denominator": "58",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (58): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 57.93,
           "year": "2023-12-31",
@@ -2740,7 +3020,7 @@
         },
         "APE_A": {
           "value": 8.620689655172415,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "5 su 58 APE validi",
           "note": "Meno di 100 certificati APE validi (58): valore poco stabile.",
           "flag": true
@@ -2872,6 +3152,37 @@
           "value": 276.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 43.103448275862064,
+          "year": "2026",
+          "detail": "25 su 58 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 1.7241379310344827,
+          "year": "2026",
+          "detail": "1 su 58 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 24829.88,
+          "year": "2024",
+          "detail": "2.135.370 € su 86 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 5.1724,
+          "year": "2023",
+          "detail": "di 116 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 25.4902,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -2935,15 +3246,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 73.68,
-          "year": "2026-12-04",
-          "numerator": "56",
-          "denominator": "76",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (76): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 65.32,
           "year": "2023-12-31",
@@ -2952,10 +3254,10 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 7.894736842105263,
-          "year": "2026-12-04",
-          "detail": "6 su 76 APE validi",
-          "note": "Meno di 100 certificati APE validi (76): valore poco stabile. 1 certificati in quarantena (dati non validi) esclusi dal conteggio.",
+          "value": 8.0,
+          "year": "2026-12-30",
+          "detail": "6 su 75 APE validi",
+          "note": "Meno di 100 certificati APE validi (75): valore poco stabile. 1 certificati in quarantena (dati non validi) esclusi dal conteggio.",
           "flag": true
         },
         "CIT01": {
@@ -3087,6 +3389,35 @@
           "value": 276.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 33.33333333333333,
+          "year": "2026",
+          "detail": "25 su 75 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 8.0,
+          "year": "2026",
+          "detail": "6 su 75 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 21173.4,
+          "year": "2024",
+          "detail": "2.667.848 € su 126 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 15.7233,
+          "year": "2023",
+          "detail": "di 159 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 51.5625,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -3150,13 +3481,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 50.63,
-          "year": "2026-12-04",
-          "numerator": "843",
-          "denominator": "1665",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 31.05,
           "year": "2023-12-31",
@@ -3165,9 +3489,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 6.366366366366366,
-          "year": "2026-12-04",
-          "detail": "106 su 1665 APE validi"
+          "value": 6.404833836858007,
+          "year": "2026-12-30",
+          "detail": "106 su 1655 APE validi"
         },
         "CIT01": {
           "value": 10.772626931567329,
@@ -3293,6 +3617,31 @@
           "value": 293.56,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 11.540785498489425,
+          "year": "2026",
+          "detail": "191 su 1655 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 8.519637462235648,
+          "year": "2026",
+          "detail": "141 su 1655 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 24170.27,
+          "year": "2024",
+          "detail": "88.245.671 € su 3.651 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 8.8334,
+          "year": "2023",
+          "detail": "di 4.483 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 28.1496,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -3356,13 +3705,6 @@
           "value": 107.39,
           "year": "2025"
         },
-        "H05": {
-          "value": 66.95,
-          "year": "2026-12-04",
-          "numerator": "318",
-          "denominator": "475",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 40.5,
           "year": "2023-12-31",
@@ -3371,9 +3713,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 3.7894736842105265,
-          "year": "2026-12-04",
-          "detail": "18 su 475 APE validi"
+          "value": 3.829787234042553,
+          "year": "2026-12-30",
+          "detail": "18 su 470 APE validi"
         },
         "CIT01": {
           "value": 9.880239520958083,
@@ -3501,6 +3843,31 @@
           "value": 328.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 17.659574468085108,
+          "year": "2026",
+          "detail": "83 su 470 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 7.659574468085106,
+          "year": "2026",
+          "detail": "36 su 470 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 27590.4,
+          "year": "2024",
+          "detail": "31.646.184 € su 1.147 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 6.5629,
+          "year": "2023",
+          "detail": "di 1.478 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 40.5376,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -3564,13 +3931,6 @@
           "value": 91.03,
           "year": "2025"
         },
-        "H05": {
-          "value": 55.22,
-          "year": "2026-12-04",
-          "numerator": "74",
-          "denominator": "134",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 84.76,
           "year": "2023-12-31",
@@ -3579,9 +3939,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 16.417910447761194,
-          "year": "2026-12-04",
-          "detail": "22 su 134 APE validi"
+          "value": 16.541353383458645,
+          "year": "2026-12-30",
+          "detail": "22 su 133 APE validi"
         },
         "CIT01": {
           "value": 80.58252427184466,
@@ -3710,6 +4070,33 @@
           "value": 305.72,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 28.57142857142857,
+          "year": "2026",
+          "detail": "38 su 133 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 16.541353383458645,
+          "year": "2026",
+          "detail": "22 su 133 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 20818.06,
+          "year": "2024",
+          "detail": "1.790.353 € su 86 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 1.3986,
+          "year": "2023",
+          "detail": "di 143 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 20.3774,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -3783,15 +4170,6 @@
           "value": 91.03,
           "year": "2025"
         },
-        "H05": {
-          "value": 85.71,
-          "year": "2026-12-04",
-          "numerator": "18",
-          "denominator": "21",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (21): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 90.88,
           "year": "2023-12-31",
@@ -3801,7 +4179,7 @@
         },
         "APE_A": {
           "value": 4.761904761904762,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "1 su 21 APE validi",
           "note": "Meno di 100 certificati APE validi (21): valore poco stabile.",
           "flag": true
@@ -3955,6 +4333,39 @@
           "value": 328.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 66.66666666666666,
+          "year": "2026",
+          "detail": "14 su 21 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 4.761904761904762,
+          "year": "2026",
+          "detail": "1 su 21 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 25931.0,
+          "year": "2024",
+          "detail": "285.241 € su 11 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 6.8966,
+          "year": "2023",
+          "detail": "di 29 famiglie al 31/12/2023",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "copertura_fibra": {
+          "value": 10.4478,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -4024,6 +4435,13 @@
           "numerator": "223",
           "denominator": "453",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 0.0,
+          "year": "2026-12-30",
+          "detail": "0 su 66 APE validi",
+          "note": "Meno di 100 certificati APE validi (66): valore poco stabile.",
+          "flag": true
         },
         "CIT01": {
           "value": 7.333333333333333,
@@ -4149,6 +4567,35 @@
           "value": 327.71,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 31.818181818181817,
+          "year": "2026",
+          "detail": "21 su 66 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 6.0606060606060606,
+          "year": "2026",
+          "detail": "4 su 66 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 26302.52,
+          "year": "2024",
+          "detail": "4.839.663 € su 184 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 5.9322,
+          "year": "2023",
+          "detail": "di 236 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 63.8298,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -4218,6 +4665,11 @@
           "numerator": "2397",
           "denominator": "3098",
           "universe": "census_dwellings_2023"
+        },
+        "APE_A": {
+          "value": 2.3255813953488373,
+          "year": "2026-12-30",
+          "detail": "11 su 473 APE validi"
         },
         "CIT01": {
           "value": 32.58426966292135,
@@ -4343,6 +4795,31 @@
           "value": 328.0,
           "year": "2025",
           "detail": "media di 3 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 46.51162790697674,
+          "year": "2026",
+          "detail": "220 su 473 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 1.4799154334038054,
+          "year": "2026",
+          "detail": "7 su 473 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 23741.37,
+          "year": "2024",
+          "detail": "10.826.066 € su 456 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 3.0726,
+          "year": "2023",
+          "detail": "di 716 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 46.1738,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -4416,15 +4893,6 @@
           "value": 6.86,
           "year": "2025"
         },
-        "H05": {
-          "value": 80.6,
-          "year": "2026-12-04",
-          "numerator": "54",
-          "denominator": "67",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (67): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 87.83,
           "year": "2023-12-31",
@@ -4434,7 +4902,7 @@
         },
         "APE_A": {
           "value": 0.0,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "0 su 67 APE validi",
           "note": "Meno di 100 certificati APE validi (67): valore poco stabile.",
           "flag": true
@@ -4581,6 +5049,39 @@
           "value": 328.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 62.68656716417911,
+          "year": "2026",
+          "detail": "42 su 67 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 4.477611940298507,
+          "year": "2026",
+          "detail": "3 su 67 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 22246.82,
+          "year": "2024",
+          "detail": "734.145 € su 33 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 5.4054,
+          "year": "2023",
+          "detail": "di 74 famiglie al 31/12/2023",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "copertura_fibra": {
+          "value": 19.8529,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -4644,13 +5145,6 @@
           "value": 196.05,
           "year": "2025"
         },
-        "H05": {
-          "value": 57.89,
-          "year": "2026-12-04",
-          "numerator": "66",
-          "denominator": "114",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 33.33,
           "year": "2023-12-31",
@@ -4660,7 +5154,7 @@
         },
         "APE_A": {
           "value": 13.157894736842104,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "15 su 114 APE validi"
         },
         "CIT01": {
@@ -4787,6 +5281,31 @@
           "value": 276.35,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 21.929824561403507,
+          "year": "2026",
+          "detail": "25 su 114 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 17.543859649122805,
+          "year": "2026",
+          "detail": "20 su 114 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 27568.1,
+          "year": "2024",
+          "detail": "7.636.363 € su 277 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 3.0488,
+          "year": "2023",
+          "detail": "di 328 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 43.6782,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -4850,13 +5369,6 @@
           "value": 91.03,
           "year": "2025"
         },
-        "H05": {
-          "value": 67.53,
-          "year": "2026-12-04",
-          "numerator": "391",
-          "denominator": "579",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 57.65,
           "year": "2023-12-31",
@@ -4865,9 +5377,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 4.317789291882556,
-          "year": "2026-12-04",
-          "detail": "25 su 579 APE validi",
+          "value": 4.47227191413238,
+          "year": "2026-12-30",
+          "detail": "25 su 559 APE validi",
           "note": "3 certificati in quarantena (dati non validi) esclusi dal conteggio.",
           "flag": true
         },
@@ -4978,6 +5490,31 @@
           "value": 326.87,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 23.792486583184257,
+          "year": "2026",
+          "detail": "133 su 559 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 3.7567084078711988,
+          "year": "2026",
+          "detail": "21 su 559 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 23163.7,
+          "year": "2024",
+          "detail": "25.109.450 € su 1.084 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 6.8484,
+          "year": "2023",
+          "detail": "di 1.504 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 39.7089,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -5041,15 +5578,6 @@
           "value": 107.39,
           "year": "2025"
         },
-        "H05": {
-          "value": 61.25,
-          "year": "2026-12-04",
-          "numerator": "49",
-          "denominator": "80",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (80): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 46.97,
           "year": "2023-12-31",
@@ -5058,10 +5586,10 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 13.750000000000002,
-          "year": "2026-12-04",
-          "detail": "11 su 80 APE validi",
-          "note": "Meno di 100 certificati APE validi (80): valore poco stabile.",
+          "value": 13.924050632911392,
+          "year": "2026-12-30",
+          "detail": "11 su 79 APE validi",
+          "note": "Meno di 100 certificati APE validi (79): valore poco stabile.",
           "flag": true
         },
         "CIT01": {
@@ -5188,6 +5716,35 @@
           "value": 312.28,
           "year": "2025",
           "detail": "media di 4 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 32.91139240506329,
+          "year": "2026",
+          "detail": "26 su 79 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 17.72151898734177,
+          "year": "2026",
+          "detail": "14 su 79 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 26665.08,
+          "year": "2024",
+          "detail": "6.932.922 € su 260 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 1.4663,
+          "year": "2023",
+          "detail": "di 341 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 24.2321,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -5251,15 +5808,6 @@
           "value": 107.39,
           "year": "2025"
         },
-        "H05": {
-          "value": 87.95,
-          "year": "2026-12-04",
-          "numerator": "73",
-          "denominator": "83",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (83): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 54.12,
           "year": "2023-12-31",
@@ -5269,7 +5817,7 @@
         },
         "APE_A": {
           "value": 2.4096385542168677,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "2 su 83 APE validi",
           "note": "Meno di 100 certificati APE validi (83): valore poco stabile.",
           "flag": true
@@ -5399,6 +5947,35 @@
           "value": 328.0,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 59.036144578313255,
+          "year": "2026",
+          "detail": "49 su 83 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 3.614457831325301,
+          "year": "2026",
+          "detail": "3 su 83 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 27658.85,
+          "year": "2024",
+          "detail": "4.314.781 € su 156 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 8.1897,
+          "year": "2023",
+          "detail": "di 232 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 32.8313,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -5472,15 +6049,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 91.89,
-          "year": "2026-12-04",
-          "numerator": "68",
-          "denominator": "74",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (74): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 93.01,
           "year": "2023-12-31",
@@ -5490,7 +6058,7 @@
         },
         "APE_A": {
           "value": 1.3513513513513513,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "1 su 74 APE validi",
           "note": "Meno di 100 certificati APE validi (74): valore poco stabile.",
           "flag": true
@@ -5638,6 +6206,39 @@
           "value": 328.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 56.75675675675676,
+          "year": "2026",
+          "detail": "42 su 74 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 0.0,
+          "year": "2026",
+          "detail": "0 su 74 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 15331.36,
+          "year": "2024",
+          "detail": "168.645 € su 11 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 0.0,
+          "year": "2023",
+          "detail": "di 45 famiglie al 31/12/2023",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "copertura_fibra": {
+          "value": 26.4865,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -5701,13 +6302,6 @@
           "value": 196.05,
           "year": "2025"
         },
-        "H05": {
-          "value": 61.38,
-          "year": "2026-12-04",
-          "numerator": "205",
-          "denominator": "334",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 27.37,
           "year": "2023-12-31",
@@ -5716,9 +6310,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 6.58682634730539,
-          "year": "2026-12-04",
-          "detail": "22 su 334 APE validi",
+          "value": 6.646525679758309,
+          "year": "2026-12-30",
+          "detail": "22 su 331 APE validi",
           "note": "4 certificati in quarantena (dati non validi) esclusi dal conteggio.",
           "flag": true
         },
@@ -5846,6 +6440,31 @@
           "value": 292.66,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 14.285714285714285,
+          "year": "2026",
+          "detail": "47 su 329 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 7.598784194528875,
+          "year": "2026",
+          "detail": "25 su 329 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 27320.93,
+          "year": "2024",
+          "detail": "25.517.752 € su 934 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 6.7841,
+          "year": "2023",
+          "detail": "di 1.135 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 36.0335,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -5909,13 +6528,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 83.44,
-          "year": "2026-12-04",
-          "numerator": "136",
-          "denominator": "163",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 87.15,
           "year": "2023-12-31",
@@ -5924,9 +6536,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 1.2269938650306749,
-          "year": "2026-12-04",
-          "detail": "2 su 163 APE validi"
+          "value": 1.2345679012345678,
+          "year": "2026-12-30",
+          "detail": "2 su 162 APE validi"
         },
         "CIT01": {
           "value": 90.17857142857143,
@@ -6053,6 +6665,33 @@
           "value": 328.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 70.98765432098766,
+          "year": "2026",
+          "detail": "115 su 162 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 1.8518518518518516,
+          "year": "2026",
+          "detail": "3 su 162 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 18165.51,
+          "year": "2024",
+          "detail": "1.707.558 € su 94 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 5.2023,
+          "year": "2023",
+          "detail": "di 173 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 0.0,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -6116,15 +6755,6 @@
           "value": 91.03,
           "year": "2025"
         },
-        "H05": {
-          "value": 64.44,
-          "year": "2026-12-04",
-          "numerator": "29",
-          "denominator": "45",
-          "universe": "valid_residential_ape_certificates",
-          "note": "Meno di 100 certificati APE validi (45): valore poco stabile.",
-          "flag": true
-        },
         "ADD-HOUSING-01": {
           "value": 42.2,
           "year": "2023-12-31",
@@ -6134,7 +6764,7 @@
         },
         "APE_A": {
           "value": 8.88888888888889,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "4 su 45 APE validi",
           "note": "Meno di 100 certificati APE validi (45): valore poco stabile.",
           "flag": true
@@ -6267,6 +6897,35 @@
           "value": 324.9,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 22.22222222222222,
+          "year": "2026",
+          "detail": "10 su 45 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "ape_solare": {
+          "value": 13.333333333333334,
+          "year": "2026",
+          "detail": "6 su 45 certificati residenziali validi",
+          "note": "meno di 100 certificati: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 22554.08,
+          "year": "2024",
+          "detail": "3.586.099 € su 159 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 2.4242,
+          "year": "2023",
+          "detail": "di 165 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 20.0,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -6330,13 +6989,6 @@
           "value": 91.03,
           "year": "2025"
         },
-        "H05": {
-          "value": 80.82,
-          "year": "2026-12-04",
-          "numerator": "177",
-          "denominator": "219",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 65.38,
           "year": "2023-12-31",
@@ -6345,9 +6997,9 @@
           "universe": "census_dwellings_2023"
         },
         "APE_A": {
-          "value": 3.1963470319634704,
-          "year": "2026-12-04",
-          "detail": "7 su 219 APE validi"
+          "value": 3.211009174311927,
+          "year": "2026-12-30",
+          "detail": "7 su 218 APE validi"
         },
         "CIT01": {
           "value": 16.27906976744186,
@@ -6473,6 +7125,31 @@
           "value": 328.0,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 43.57798165137615,
+          "year": "2026",
+          "detail": "95 su 218 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 2.7522935779816518,
+          "year": "2026",
+          "detail": "6 su 218 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 21487.0,
+          "year": "2024",
+          "detail": "7.413.016 € su 345 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 4.1304,
+          "year": "2023",
+          "detail": "di 460 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 24.1597,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -6536,13 +7213,6 @@
           "value": 196.05,
           "year": "2025"
         },
-        "H05": {
-          "value": 50.22,
-          "year": "2026-12-04",
-          "numerator": "225",
-          "denominator": "448",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 33.5,
           "year": "2023-12-31",
@@ -6552,7 +7222,7 @@
         },
         "APE_A": {
           "value": 12.723214285714285,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "57 su 448 APE validi"
         },
         "CIT01": {
@@ -6679,6 +7349,31 @@
           "value": 276.0,
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 15.625,
+          "year": "2026",
+          "detail": "70 su 448 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 15.178571428571427,
+          "year": "2026",
+          "detail": "68 su 448 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 31045.7,
+          "year": "2024",
+          "detail": "35.547.330 € su 1.145 persone con reddito da lavoro dipendente"
+        },
+        "famiglie_soli_stranieri": {
+          "value": 4.5386,
+          "year": "2023",
+          "detail": "di 1.322 famiglie al 31/12/2023"
+        },
+        "copertura_fibra": {
+          "value": 0.1126,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     },
@@ -6752,13 +7447,6 @@
           "value": 0.0,
           "year": "2025"
         },
-        "H05": {
-          "value": 93.58,
-          "year": "2026-12-04",
-          "numerator": "102",
-          "denominator": "109",
-          "universe": "valid_residential_ape_certificates"
-        },
         "ADD-HOUSING-01": {
           "value": 93.09,
           "year": "2023-12-31",
@@ -6768,7 +7456,7 @@
         },
         "APE_A": {
           "value": 0.9174311926605505,
-          "year": "2026-12-04",
+          "year": "2026-12-30",
           "detail": "1 su 109 APE validi"
         },
         "CIT01": {
@@ -6916,6 +7604,35 @@
           "value": 328.0,
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
+        },
+        "ape_senza_riscaldamento": {
+          "value": 73.39449541284404,
+          "year": "2026",
+          "detail": "80 su 109 certificati residenziali validi"
+        },
+        "ape_solare": {
+          "value": 0.9174311926605505,
+          "year": "2026",
+          "detail": "1 su 109 certificati residenziali validi"
+        },
+        "reddito_lavoro_dipendente": {
+          "value": 22456.72,
+          "year": "2024",
+          "detail": "561.418 € su 25 persone con reddito da lavoro dipendente",
+          "note": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi",
+          "flag": true
+        },
+        "famiglie_soli_stranieri": {
+          "value": 1.4493,
+          "year": "2023",
+          "detail": "di 69 famiglie al 31/12/2023",
+          "note": "meno di 100 famiglie: la quota cambia molto con pochi casi",
+          "flag": true
+        },
+        "copertura_fibra": {
+          "value": 0.0,
+          "year": "2024",
+          "detail": "delle celle della mappa AGCOM nel 2024"
         }
       }
     }
@@ -7173,22 +7890,6 @@
         ]
       },
       "H04": {
-        "png": [
-          "001134",
-          "001073",
-          "001224",
-          "001165",
-          "001288"
-        ],
-        "svg": [
-          "001134",
-          "001073",
-          "001224",
-          "001165",
-          "001288"
-        ]
-      },
-      "H05": {
         "png": [
           "001134",
           "001073",
@@ -7605,6 +8306,86 @@
         ]
       },
       "stress_freddo": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "ape_senza_riscaldamento": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "ape_solare": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "reddito_lavoro_dipendente": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "famiglie_soli_stranieri": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "copertura_fibra": {
         "png": [
           "001134",
           "001073",
@@ -8236,52 +9017,6 @@
         "publication_allowed": false,
         "status": "technical_draft_do_not_publish"
       },
-      "H05": {
-        "category": "numeric",
-        "municipalities": 27,
-        "municipality_order": [
-          "001007",
-          "001029",
-          "001052",
-          "001066",
-          "001067",
-          "001073",
-          "001079",
-          "001084",
-          "001091",
-          "001098",
-          "001107",
-          "001108",
-          "001121",
-          "001133",
-          "001134",
-          "001165",
-          "001187",
-          "001199",
-          "001206",
-          "001207",
-          "001212",
-          "001216",
-          "001224",
-          "001238",
-          "001267",
-          "001287",
-          "001288"
-        ],
-        "display_order_rule": "ascending_ISTAT_code_not_value",
-        "names_displayed": 27,
-        "median_unweighted_descriptive": 68.97,
-        "municipalities_with_value": 25,
-        "missing_municipalities": [
-          "001133",
-          "001134"
-        ],
-        "snai_class_counts": null,
-        "same_values_as_atlas": true,
-        "scientific_approval": false,
-        "publication_allowed": false,
-        "status": "technical_draft_do_not_publish"
-      },
       "ADD-HOUSING-01": {
         "category": "numeric",
         "municipalities": 27,
@@ -8359,12 +9094,9 @@
         ],
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
-        "median_unweighted_descriptive": 6.366366366366366,
-        "municipalities_with_value": 25,
-        "missing_municipalities": [
-          "001133",
-          "001134"
-        ],
+        "median_unweighted_descriptive": 6.2015503875969,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
         "snai_class_counts": null,
         "same_values_as_atlas": true,
         "scientific_approval": false,
@@ -9418,6 +10150,221 @@
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
         "median_unweighted_descriptive": 326.87,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "ape_senza_riscaldamento": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 32.91139240506329,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "ape_solare": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 6.0606060606060606,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "reddito_lavoro_dipendente": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 23765.96,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "famiglie_soli_stranieri": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 5.2023,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "copertura_fibra": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 25.4902,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

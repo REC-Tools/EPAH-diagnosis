@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 1107,
+  "observations": 1242,
   "municipalities": 27,
   "indicators": [
     {
@@ -121,11 +121,9 @@
     },
     {
       "indicator_id": "H05",
-      "available": true,
-      "municipalities": 25,
-      "reference_periods": [
-        "2026-12-04"
-      ]
+      "available": false,
+      "municipalities": 0,
+      "reference_periods": []
     },
     {
       "indicator_id": "ADD-HOUSING-01",
@@ -138,9 +136,9 @@
     {
       "indicator_id": "APE_A",
       "available": true,
-      "municipalities": 25,
+      "municipalities": 27,
       "reference_periods": [
-        "2026-12-04"
+        "2026-12-30"
       ]
     },
     {
@@ -333,6 +331,46 @@
       "municipalities": 27,
       "reference_periods": [
         "2025"
+      ]
+    },
+    {
+      "indicator_id": "ape_senza_riscaldamento",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2026"
+      ]
+    },
+    {
+      "indicator_id": "ape_solare",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2026"
+      ]
+    },
+    {
+      "indicator_id": "reddito_lavoro_dipendente",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
+      ]
+    },
+    {
+      "indicator_id": "famiglie_soli_stranieri",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2023"
+      ]
+    },
+    {
+      "indicator_id": "copertura_fibra",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2024"
       ]
     }
   ],
