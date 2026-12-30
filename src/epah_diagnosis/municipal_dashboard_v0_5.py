@@ -235,6 +235,12 @@ button{width:auto;cursor:pointer;background:var(--ink);color:#fff;border-color:v
 :focus-visible{outline:3px solid __AMBER__;outline-offset:2px}
 .summary{display:flex;flex-wrap:wrap;gap:12px}.summary div{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
 .summary strong{display:block;font-size:1.6rem}
+#temi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}#temi a{padding:7px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}#temi a:hover{border-color:var(--accent)}
+details.tema{margin:0;font-size:1rem}.tema>summary{display:flex;align-items:center;gap:10px;margin:28px 0 8px;list-style:none;color:var(--ink)}.tema>summary::-webkit-details-marker{display:none}
+.tema>summary h2{margin:0}.tema>summary::before{content:"";width:9px;height:9px;margin:0 3px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);flex:none}.tema[open]>summary::before{transform:rotate(45deg)}
+.tema>summary span{color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.summary{gap:8px}.summary div{flex:1 1 0;padding:8px;font-size:.8rem;line-height:1.3}.summary strong{font-size:1.25rem}
+.tema{border-bottom:1px solid var(--line)}.tema>summary{margin:0;padding:14px 0}.tema>.cards{padding-bottom:16px}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;break-inside:avoid}
 .card h3{font-size:1rem;margin:0 0 6px}.value{font-size:1.5rem;font-weight:700}.missing{color:var(--ink);font-weight:700;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:inline-block}
@@ -250,7 +256,7 @@ svg.strip{overflow:visible;touch-action:pan-y}svg.strip:focus-visible{outline-of
 #tip strong{display:block;font-size:1rem}#tip span{color:var(--muted)}
 table.vals{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:6px}table.vals th,table.vals td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}table.vals td.n{text-align:right;font-variant-numeric:tabular-nums}details{margin-top:6px;font-size:.9rem}summary{cursor:pointer;color:var(--accent)}
 a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}h2{break-after:avoid}details{display:none}
+@media print{header{background:none;color:#000;padding:0}.controls,.noprint{display:none}#tip{display:none!important}body{background:#fff}h2{break-after:avoid}details:not(.tema){display:none}.tema>summary{margin:10px 0 2px}.tema>summary::before{display:none}
 .banner{margin:6px 0;padding:6px 10px}h2{font-size:12pt;margin:10px 0 2px}.panel{padding:8px 12px;margin:8px 0}.legend{margin:4px 0}
 .summary{gap:8px}.summary div{padding:4px 10px}.summary strong{font-size:13pt}
 .cards{display:block}.card{display:grid;grid-template-columns:36% 22% 1fr;column-gap:12px;align-items:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0}
@@ -281,16 +287,16 @@ __DECISIONI__
 <div><strong id="n-missing">0</strong>senza valore per questo Comune</div>
 <div><strong id="n-pending">0</strong>serie non ancora acquisite</div></div>
 <p class="legend" id="legend" aria-label="Legenda dei grafici"></p>
+<nav id="temi" class="noprint" aria-label="Temi"></nav>
 <div id="groups"></div>
 <section id="previews" hidden aria-labelledby="previews-title">
 <h2 id="previews-title">Anteprime da fonti online</h2>
-<p class="banner"><strong>Da revisionare.</strong> Valori preparati con <code>epah fonti</code> da fonti pubbliche che non sono (ancora) indicatori dell'atlante: gli indicatori da fonti aperte approvati per l'atlante compaiono sopra, con gli altri. Restano bozze tecniche, senza approvazione scientifica, da non sommare agli altri indicatori.</p>
+<p class="banner"><strong>Da revisionare.</strong> Valori preparati con programmi del progetto da fonti pubbliche che non sono (ancora) indicatori dell'atlante: gli indicatori da fonti aperte approvati per l'atlante compaiono sopra, con gli altri. Restano bozze tecniche, senza approvazione scientifica, da non sommare agli altri indicatori.</p>
 <div id="preview-cards" class="cards"></div>
-<p id="preview-sources" class="meta"></p></section>
+<details><summary>Provenienza delle anteprime</summary><p id="preview-sources" class="meta"></p></details></section>
 </section>
 <section class="panel"><h2>Come leggere la pagina</h2>
-<p>Il pallino blu, più grande, è il Comune scelto; i punti grigio-azzurro sono gli altri Comuni con un valore; la tacca verticale blu scuro è la mediana non ponderata. Passando il mouse su un punto (o usando le frecce della tastiera dopo aver selezionato il grafico) compaiono nome del Comune e valore; i Comuni sono scorsi in ordine di codice ISTAT, non di valore. La posizione serve solo come contesto: per alcuni indicatori (altitudine, tempi di accesso) un valore alto non indica di per sé maggiore vulnerabilità, e nessun valore va letto come soglia di rischio. Il filtro per ente (Unione Montana o Comune) restringe solo l'elenco dei Comuni: mediana, minimo, massimo e punti restano calcolati su tutti i Comuni.</p>
-<p class="meta">Schema <code id="schema"></code> · stato <code>technical_draft_do_not_publish</code></p></section>
+<p>Il pallino blu, più grande, è il Comune scelto; i punti grigio-azzurro sono gli altri Comuni con un valore; la tacca verticale blu scuro è la mediana non ponderata. Passando il mouse su un punto (o usando le frecce della tastiera dopo aver selezionato il grafico) compaiono nome del Comune e valore; i Comuni sono scorsi in ordine di codice ISTAT, non di valore. La posizione serve solo come contesto: per alcuni indicatori (altitudine, tempi di accesso) un valore alto non indica di per sé maggiore vulnerabilità, e nessun valore va letto come soglia di rischio. Il filtro per ente (Unione Montana o Comune) restringe solo l'elenco dei Comuni: mediana, minimo, massimo e punti restano calcolati su tutti i Comuni.</p></section>
 </main>
 <div id="tip" role="tooltip"></div><p id="tip-live" class="sr-only" aria-live="polite"></p>
 <script id="data" type="application/json">__DATA__</script>
@@ -386,7 +392,7 @@ function caution(box,v){
 function card(item,town){
   const c=el('article','card');c.append(el('h3',null,item.name));
   const v=town.values[item.id];
-  if(!item.available){c.append(el('p','missing','Serie non ancora acquisita'));c.append(el('p','meta','Nessun Comune ha un valore per questo indicatore nello snapshot.'))}
+  if(!item.available){c.append(el('p','missing','Serie non ancora acquisita'));c.append(el('p','meta','Nessun Comune ha un valore per questo indicatore.'))}
   else if(!present(v)){c.append(el('p','missing','Dato mancante per questo Comune'));c.append(el('p','meta','Il dato manca: non equivale a zero.'))}
   else{
     const shown=numeric(v)?fmt.format(v.value)+(item.unit&&item.unit!=='categoria'?' '+item.unit:''):String(v.value);
@@ -397,6 +403,12 @@ function card(item,town){
   for(const[label,text]of[['Significato',item.meaning||item.description],['Universo',item.population],['Fonte',item.source],['Limite',item.limit]])if(text)d.append(el('p','meta',label+': '+text));
   c.append(d);return c;
 }
+// On a phone only the first theme starts open; what the reader opens or closes stays so for the next Comune.
+const stretto=matchMedia('(max-width:640px)'),aperti=new Set(),chiusi=new Set();
+// Paper gets every theme, then the page goes back as it was.
+let daChiudere=[];
+addEventListener('beforeprint',()=>{daChiudere=[...document.querySelectorAll('.tema:not([open])')];for(const d of daChiudere)d.open=true});
+addEventListener('afterprint',()=>{for(const d of daChiudere)d.open=false;daChiudere=[]});
 function draw(code){
   const town=data.municipalities.find(t=>t.code===code)||sorted[0];
   if(town.ente&&$('ente').value&&$('ente').value!==town.ente){$('ente').value=town.ente;fillTowns()}
@@ -407,7 +419,11 @@ function draw(code){
   let p=0,m=0,q=0;const groups=$('groups');groups.replaceChildren();const fam=new Map();
   for(const item of data.indicators){if(!item.available)q++;else if(present(town.values[item.id]))p++;else m++;
     const f=item.family||'Altro';if(!fam.has(f))fam.set(f,[]);fam.get(f).push(item)}
-  for(const[f,items]of fam){groups.append(el('h2',null,f));const g=el('div','cards');for(const i of items)g.append(card(i,town));groups.append(g)}
+  $('temi').replaceChildren();
+  [...fam].forEach(([f,items],n)=>{const d=el('details','tema'),s=el('summary'),g=el('div','cards');d.id='tema-'+(n+1);d.open=aperti.has(f)||(!stretto.matches||n===0)&&!chiusi.has(f);
+    s.append(el('h2',null,f),el('span',null,items.length===1?'1 indicatore':items.length+' indicatori'));for(const i of items)g.append(card(i,town));d.append(s,g);groups.append(d);
+    s.addEventListener('click',()=>{(d.open?chiusi:aperti).add(f);(d.open?aperti:chiusi).delete(f)});
+    const a=el('a',null,f);a.href='#'+d.id;a.addEventListener('click',ev=>{ev.preventDefault();d.open=true;aperti.add(f);chiusi.delete(f);d.scrollIntoView();s.focus({preventScroll:true})});$('temi').append(a)});
   drawPreviews(town);
   $('n-present').textContent=p;$('n-missing').textContent=m;$('n-pending').textContent=q;
   document.title=town.name+' · '+$('page-title').textContent;
@@ -452,7 +468,7 @@ $('ente').addEventListener('change',()=>{fillTowns();draw($('town').value)});
   key(svg('circle',{cx:9,cy:9,r:7,class:'own'}),'Comune scelto');
   key(svg('circle',{cx:9,cy:9,r:4,class:'dot'}),'Altri Comuni con un valore');
   key(svg('line',{x1:9,x2:9,y1:2,y2:16,class:'med'}),'Mediana non ponderata')})();
-$('synthetic').hidden=!data.synthetic_fixture;$('schema').textContent=data.schema_version;
+$('synthetic').hidden=!data.synthetic_fixture;
 $('town').addEventListener('change',e=>draw(e.target.value));
 window.addEventListener('hashchange',()=>draw(location.hash.slice(1)));
 $('download').addEventListener('click',downloadCsv);$('print').addEventListener('click',()=>window.print());

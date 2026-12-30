@@ -64,7 +64,7 @@ BANNER_ID = "epah-bozza"
 # scroll-padding-top keeps the target of an in-page link below the sticky bar.
 _BANNER_STYLE = (
     "<style>"
-    "html{scroll-padding-top:72px}"
+    "html{scroll-padding-top:78px}"
     f"#{BANNER_ID}{{position:sticky;top:0;z-index:9999;box-sizing:border-box;margin:0;padding:8px 14px;"
     "background:#F9AD32;color:#242438;border-bottom:2px solid #083B4C;font:14px/1.4 system-ui,sans-serif;"
     "text-align:left;display:flex;flex-wrap:wrap;gap:4px 16px}"
@@ -77,9 +77,9 @@ _BANNER_STYLE = (
     f"#{BANNER_ID} a:focus-visible{{outline:2px solid #083B4C!important;outline-offset:0!important}}"
     "@media (max-width:600px){"
     f"#{BANNER_ID}{{padding:5px 10px;font-size:12px;gap:2px}}"
-    # min-width:0 lets the menu scroll sideways instead of widening the page.
-    f"#{BANNER_ID} nav{{flex-wrap:nowrap;overflow-x:auto;width:100%;min-width:0;gap:12px;padding:3px 2px}}"
-    f"#{BANNER_ID} a{{white-space:nowrap}}"
+    # All the pages must be visible: the longest label is shortened and the menu may wrap.
+    f"#{BANNER_ID} nav{{width:100%;min-width:0;gap:0 14px}}"
+    f"#{BANNER_ID} a{{white-space:nowrap;padding:5px 0}}#{BANNER_ID} nav span{{display:none}}"
     "}"
     # On paper the bar stays (the notice must be visible) but the menu is useless.
     f"@media print{{#{BANNER_ID}{{position:static;margin-bottom:8px;-webkit-print-color-adjust:exact;"
@@ -96,7 +96,7 @@ def _banner(prefix: str, decisioni: bool = False, segnali: bool = False, current
     if decisioni:
         pages.append(("atlas/decisioni.html", "Decisioni"))
     if segnali:
-        pages.append(("atlas/segnali.html", "Segnali per il questionario"))
+        pages.append(("atlas/segnali.html", "Segnali<span> per il questionario</span>"))
     mark = ' aria-current="page"'  # outside the f-string: Python 3.11
     links = "".join(
         f'<a href="{prefix}{page}"{mark if page == current else ""}>{label}</a>'
