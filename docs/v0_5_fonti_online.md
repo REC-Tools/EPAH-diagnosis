@@ -228,8 +228,7 @@ sembravano serviti meglio (Locana: 91 partenze, 18 corse). Le partenze restano n
 `partenze_giorno`. **Decisione del manutentore (14/12/2026):** il valore mostrato è il numero di
 corse all'ora nella fascia 06:00-20:00 (corse divise per 14 ore), il verso di lettura è
 `lower` (poche corse = lato meno favorevole) e H28 entra nell'atlante; i Comuni senza
-partenze nel feed sono **dato mancante**, non zero. H28 è tra gli indicatori approvati
-dall'Unione Montana il 9/12/2026.
+partenze nel feed sono **dato mancante**, non zero.
 
 | Voce | Contenuto |
 | --- | --- |
