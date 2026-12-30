@@ -18,7 +18,7 @@ from ..local_data_folder_v0_5 import AGGREGATE_DIR, RESERVED
 from .check import check_file
 from .disclosure import CELL_MIN, HIDDEN, suppress, suppress_multiple
 from .page import PAGE_NAME, render
-from .schema import NONE, NOT_ANSWERED, answer_questions, load_municipalities, load_schema
+from .schema import NONE, NOT_ANSWERED, answer_questions, count_towns, load_places, load_schema
 
 MUNICIPALITY_MIN = 10
 BELOW_MIN = f"<{MUNICIPALITY_MIN}"
@@ -72,7 +72,7 @@ def build_tables(records: list[dict], schema: dict, municipalities: dict[str, st
     groups = [(code, name, [r for r in records if r["municipality_istat"] == code])
               for code, name in sorted(municipalities.items())]
     if area:
-        groups.insert(0, (AREA, f"Area dei {len(municipalities)} Comuni", records))
+        groups.insert(0, (AREA, f"Area dei {count_towns(schema, municipalities)} Comuni", records))
     for code, name, mine in groups:
         enough = len(mine) >= MUNICIPALITY_MIN
         sample.append([code, name, *((len(mine), "ok") if enough else (BELOW_MIN, INSUFFICIENT))])
@@ -111,7 +111,7 @@ def aggregate(file: Path, data_dir: Path, *, schema: dict | None = None,
     ``test`` marks invented answers whose form no longer carries the test note.
     """
     schema = schema or load_schema()
-    municipalities = municipalities if municipalities is not None else load_municipalities()
+    municipalities = municipalities if municipalities is not None else load_places(schema)
     result = check_file(file, schema=schema, municipalities=municipalities)
     if result["status"] != "OK":
         raise ValueError("Il file non supera il controllo: eseguire 'epah questionario controlla'")
