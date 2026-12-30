@@ -82,3 +82,8 @@ contiene Cuorgnè, che non aderisce a un'Unione. L'abbinamento Comune–ente è 
 verificare. Il filtro non cambia valori, mediane né contesto, che restano
 calcolati su tutti i 27 Comuni; nell'esempio sintetico (codici fittizi) il menu
 non compare.
+
+## Temi e telefono (v0.7)
+
+Gli indicatori sono divisi in temi che si aprono e si chiudono, con un indice in alto. Sul telefono all'inizio
+è aperto solo il primo; la scelta di chi legge resta passando a un altro Comune. In stampa ci sono sempre tutti.

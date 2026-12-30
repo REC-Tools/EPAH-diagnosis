@@ -66,8 +66,7 @@ VERSI_PATH = Path(__file__).resolve().parents[2] / "docs" / "v0_5_versi_segnali.
 VERSI_LABEL = "docs/v0_5_versi_segnali.json"
 VERSI_SCHEMA = "0.5-versi-segnali-1"
 DIRECTIONS = ("higher", "lower", "categoria")
-METHOD = ("Il verso di ogni indicatore (da che parte sta il lato meno favorevole) viene dal catalogo "
-          "config/indicators.json e, per gli altri, dal registro docs/v0_5_versi_segnali.json. Un Comune ha un "
+METHOD = ("Per ogni indicatore è registrato da che parte sta il lato meno favorevole (il suo verso). Un Comune ha un "
           "segnale se il suo valore è nel quarto meno favorevole dei Comuni con un valore: pari o superiore al "
           "terzo quartile quando il lato sfavorevole è quello alto, pari o inferiore al primo quartile quando è "
           "quello basso (metodo 'inclusive'); per gli indicatori a categorie, se il Comune è in una categoria "
@@ -474,7 +473,7 @@ thead{display:table-header-group}tr,li{break-inside:avoid}
 }
 </style></head><body>
 <header><h1>Segnali per scegliere i Comuni del questionario</h1>
-<p>Bozza tecnica · technical_draft_do_not_publish</p></header>
+<p>Assistenza tecnica EPAH 26-IT-Unione-TA26 · Sinergie in Canavese</p></header>
 <main>
 <p class="banner">__NOTE__</p>
 __AUTORIZZAZIONI__

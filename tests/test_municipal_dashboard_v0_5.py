@@ -278,3 +278,17 @@ def test_preview_missing_value_is_text_not_zero_and_warnings_use_amber_flag():
 def test_print_keeps_group_headings_with_their_first_cards():
     printed = dashboard.render(_snapshot()).partition("@media print{")[2].partition("\n")[0]
     assert "h2{break-after:avoid}" in printed
+
+
+def test_themes_fold_on_phones_and_all_print():
+    page = dashboard.render(_snapshot())
+    assert "(!stretto.matches||n===0)" in page and 'id="temi"' in page
+    assert "addEventListener('beforeprint'" in page and "addEventListener('afterprint'" in page
+    assert "details:not(.tema){display:none}" in page
+
+
+def test_page_shows_no_internal_label_to_the_reader():
+    page = dashboard.render(_snapshot())
+    text = page[:page.index('<script id="data"')]  # what is written in the page, before data and code
+    assert text.count("<script") == 0 and "</main>" in text
+    assert "technical_draft" not in text and "epah fonti" not in text and "snapshot" not in text

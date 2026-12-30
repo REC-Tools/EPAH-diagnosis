@@ -214,20 +214,21 @@ def test_only_the_link_to_the_current_page_is_marked(tmp_path, page, href):
     assert bar.count("aria-current") == len(marked)
 
 
-def test_bar_style_keeps_anchors_visible_and_menu_on_one_line_on_phones(tmp_path):
+def test_bar_style_keeps_anchors_visible_and_every_page_in_the_phone_menu(tmp_path):
     _site_pages(tmp_path)
     text = (tmp_path / "index.html").read_text(encoding="utf-8")
     css = re.search(r"<style>(.*?)</style>(?=<div id=)", text, re.DOTALL)[1]
     wide, phone = css.split("@media (max-width:600px)")
-    # One rule for every width, not lower than the bar measured at 390 px (70.4 px).
-    assert int(re.search(r"html\{scroll-padding-top:(\d+)px\}", wide)[1]) >= 71
+    # One rule for every width, not lower than the bar measured at 390 px (74 px).
+    assert int(re.search(r"html\{scroll-padding-top:(\d+)px\}", wide)[1]) >= 75
     assert "scroll-padding-top" not in phone
     # The host pages draw an amber focus outline, invisible on the amber bar.
     # !important: the atlas has `:focus-visible{outline:...!important}`.
     assert ("#epah-bozza a:focus-visible{outline:2px solid #083B4C!important;"
             "outline-offset:0!important}") in wide
     menu = re.search(r"#epah-bozza nav\{([^}]*)\}", phone)[1]
-    assert "flex-wrap:nowrap" in menu and "overflow-x:auto" in menu
+    assert "nowrap" not in menu and "overflow" not in menu and "flex-wrap:wrap" in wide  # nothing cut off
+    assert "#epah-bozza nav span{display:none}" in phone and "Segnali<span> per il questionario</span>" in text
     assert "position:sticky;top:0;z-index:9999" in wide
     # Segnali prints without links: no rule on the links may set `display`.
     assert not re.search(r"#epah-bozza a[^{]*\{[^}]*display", css)

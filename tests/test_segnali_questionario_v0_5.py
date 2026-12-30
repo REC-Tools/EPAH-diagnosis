@@ -67,7 +67,7 @@ def test_signals_mark_least_favourable_quarter_only_for_directed_indicators(tmp_
 
     text = page.read_text(encoding="utf-8")
     assert "dato mancante" in text and "Anziani &lt;65+&gt;" in text
-    assert "technical_draft_do_not_publish" in text
+    assert "technical_draft_do_not_publish" not in text  # internal label: the reader has the draft notice
     assert not re.search(r"(?i)punteggio totale|classifica dei comuni|totale segnali", text)
     assert not LOCAL.search(text)
 
