@@ -1,8 +1,7 @@
 # CLI unificata EPAH Diagnosis (fase 1)
 
-La CLI `epah` organizza i comandi già esistenti. Non implementa nuove
-trasformazioni dei dati, non aggira le procedure QA e non promuove righe
-nella matrice canonica. È supportata da un **checkout installato in modalità
+La CLI `epah` raccoglie i comandi del progetto. Non aggira le procedure QA
+e non promuove righe nella matrice canonica. È supportata da un **checkout installato in modalità
 editable**: i builder esistenti rimangono in `scripts/`.
 
 Preparazione (Python 3.11 e uv installati):
@@ -12,11 +11,18 @@ uv sync --python 3.11 --locked --group dev
 uv run --locked epah --help
 ```
 
-`epah --help` elenca i comandi in tre gruppi: **uso quotidiano** (`dati`,
-`outputs`, `dashboard`, `examples`), **[controlli]** e **[storico v0.1-v0.2]**
-(`build`, `report`, `sheets`, `analysis`, `review-pack`, `audit`). I comandi
-storici restano tutti funzionanti; l'etichetta indica solo che non fanno parte
-del percorso corrente descritto nel [README](../README.md).
+`epah --help` elenca i comandi in tre gruppi:
+
+- **uso quotidiano**: `aggiorna`, `dati`, `questionario`, `fonti`, `decisioni`,
+  `outputs`, `dashboard`, `report`, `sito`, `runs`, `examples`;
+- **[controlli]**: `status`, `sources`, `data`, `local`, `methodology`,
+  `pipeline`, `replay`, `cit`;
+- **[storico v0.1-v0.2]**: `build`, `sheets`, `analysis`, `review-pack`, `audit`.
+
+I comandi storici restano tutti funzionanti; l'etichetta indica solo che non
+fanno parte del percorso corrente descritto nel [README](../README.md). Anche
+`epah report v0.2` e `epah dashboard v0.2` sono storici: l'uso quotidiano è
+`epah report controlla`, `epah report testi` e `epah dashboard comuni`.
 
 ## Consultazione e controlli (senza modificare dati)
 
@@ -83,7 +89,9 @@ validità metodologica o approvazione istituzionale.
 
 ## Limitazioni e fasi successive
 
-Questa CLI non automatizza download, finalizer o approvazioni umane.
+I download partono solo con comandi espliciti, per esempio `epah fonti`
+([fonti online](v0_5_fonti_online.md)), `epah aggiorna --con-fonti` ed
+`epah sources acquire`. La CLI non automatizza finalizer o approvazioni umane.
 Tali passaggi rimangono nello schema **originale → prepare → QA → review
 documentata → finalize → PR protetta**. La versione 0.2 CIT in quarantena
 non viene pubblicata tramite questa CLI.

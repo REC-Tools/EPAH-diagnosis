@@ -29,6 +29,13 @@ Per i flussi completi vedere la [guida operativa](../docs/operational_guide.md) 
 | `build_v0_4_review_pack.py` | Fascicolo HTML/CSV/PDF coerente dallo stesso atlante |
 | `build_v0_4_output_hub.py` | **Step 2**: portale offline + sintesi PDF (2 pagine fino a 20 indicatori, poi +1 ogni 20) + atlante, fascicolo e schede |
 | `build_v0_4_municipal_sheets.py` | **Step 3**: 27 schede comunali A4 di 2 pagine (3 o più oltre i 16 indicatori) e volume unico (54 pagine con 16) |
+| `build_v0_4_municipality_locator.py` | Mappa A4 di posizione dei 27 Comuni, senza valori ([guida](../docs/v0_4_locator_map.md)) |
+| `export_v0_4_atlas_observations.py` | Esporta le osservazioni di un atlante verificato in formato lungo ([guida](../docs/v0_4_observation_export.md)) |
+| `audit_v0_4_output_quality.py` | Audit del fascicolo: hash, coerenza HTML/CSV, struttura dei PDF ([guida](../docs/v0_4_output_quality.md)) |
+| `check_v0_4_browser.js` | Controllo del portale in Chromium, richiede Node e Playwright ([guida](../docs/v0_4_end_to_end_qa_step9.md)) |
+| `validate_v0_4_sources.py` | Verifica offline delle evidenze H03/H04 e H05 ([guida](../docs/v0_4_source_validation.md)) |
+| `audit_utci_heat_source.py` | Audit della fonte UTCI ([guida](../docs/v0_4_utci_heat_source_audit.md)) |
+| `build_map_boundaries_v0_6.py` | Rigenera i confini usati solo per disegnare le mappe; richiede Shapely ([guida](../docs/geography.md)) |
 | `review_sheets_batch.py` | Facoltativo: secondo lettore delle schede con la Batch API (`invia` / `risultati`), vedi `docs/v0_6_revisore_schede.md` |
 
 ## 2. Prodotti v0.2 (richiamati anche dalla CLI `epah`)
@@ -74,6 +81,8 @@ nella storia git; la prossima release userà un workflow unico parametrico.
 | `check_documentation.py`, `check_framework.py`, `check_municipality_registry.py`, `check_sources.py` | Link della documentazione, catalogo, registro dei 27 Comuni, fonti |
 | `check_pr_data_guard.py`, `check_source_csv_checkout.py` | Protezione dei dati nelle PR, integrità dei CSV su Windows |
 | `check_public_content.py` | Prima di un commit: cerca chiavi, dati personali e file del questionario fra i file versionati |
+| `smoke_daily_commands.py` | Prova dei comandi quotidiani su una copia temporanea con dati sintetici ([guida](../docs/ci_workflows.md)) |
+| `v0_4_agent_cycle.py`, `v0_4_agent_no_api.py` | Ciclo di agente v0.4: controlli preliminari, senza chiamare modelli ([storico](../docs/v0_4_agent_review_step10.md), [senza API](../docs/v0_4_agent_no_api.md)) |
 | `audit_repository_hygiene.py`, `audit_local_artifacts.py` | Inventario non distruttivo di script e file locali |
 | `report_completeness.py`, `export_completeness.py` | Completezza della matrice |
 | `migrate_legacy_indicator_ids.py`, `migrate_matrix_preview.py` | Migrazioni storiche: **non** usare sulla matrice attuale |
