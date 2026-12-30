@@ -39,7 +39,7 @@ I grafici numerici v0.4 riportano tutti i **27 nomi** su righe separate, in ordi
 
 Il nuovo atlante v0.4 conserva gli stessi dati e grafici, ma aggiunge ricerca anche senza accenti, selezione diretta del Comune, conteggi dei risultati annunciabili, intestazioni tabellari semantiche e scorrimento su schermi piccoli. I test automatici non sostituiscono verifiche manuali su browser e lettori di schermo. [Guida Step 7](v0_4_atlas_accessibility_step7.md).
 
-## Enti della candidatura
+## Unioni Montane
 
 Dalla v0.7 le mappe dell'atlante non disegnano più i confini delle Unioni Montane. L'abbinamento
 Comune–ente viene da [`v0_6_comuni_unioni.json`](v0_6_comuni_unioni.json). È un

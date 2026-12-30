@@ -1,12 +1,12 @@
 {
   "schema_version": "0.6-comuni-unioni-1",
-  "descrizione": "Ente locale della candidatura EPAH a cui appartiene ciascuno dei 27 Comuni (Unione Montana, o il Comune stesso se non aderisce a un'Unione). Serve solo a filtrare la Dashboard per Comune: non cambia valori, mediane né contesto, che restano calcolati sui 27 Comuni.",
+  "descrizione": "Unione Montana a cui appartiene ciascuno dei 27 Comuni, o il Comune stesso se non aderisce a un'Unione. Serve solo a filtrare la Dashboard per Comune: non cambia valori, mediane né contesto, che restano calcolati sui 27 Comuni.",
   "aggiornato": "2026-12-20",
   "note": [
     "Sparone: indicato con l'Unione Montana Valli Orco e Soana su indicazione del manutentore (20/12/2026); lo statuto 2024 dell'Unione Montana Gran Paradiso lo elencava tra i propri Comuni.",
     "Valperga: Unione Montana Val Gallenca su indicazione del manutentore (20/12/2026).",
     "Unione Montana Valle Sacra: composizione da verificare con lo statuto vigente.",
-    "Cuorgnè non aderisce a un'Unione Montana: compare come Comune di Cuorgnè."
+    "Cuorgnè non aderisce a un'Unione Montana: compare come Comune di Cuorgnè. È uno dei 27 Comuni, non un partner del progetto."
   ],
   "comuni": [
     {
