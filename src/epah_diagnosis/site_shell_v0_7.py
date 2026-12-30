@@ -80,20 +80,24 @@ _FOOT_CSS = (
 )
 
 
-def bar(links: list[tuple[str, str, str]], current: str = "", *, home: bool = False) -> str:
-    """Style, notice and menu; `links` are (address, label, extra attributes)."""
+def bar(links: list[tuple[str, str, str]], current: str = "", *, home: bool = False,
+        italian: bool = False) -> str:
+    """Style, notice and menu; `links` are (address, label, extra attributes).
+
+    `italian` marks the language of the bar on a page written in another one.
+    """
     menu = "".join(
         f'<a href="{href}"{extra}{MARK if page == current else ""}>{label}</a>'
         for href, label, extra, page in ((*link, link[0].replace("../", "")) for link in links))
     # No nested <div>: the welcome block takes the first </div> as the end of the bar.
     return (
         f"<style>{_fonts()}{_BAR_CSS}{'' if home else _PAGE_CSS}{_FOOT_CSS}</style>"
-        f'<div id="{BAR_ID}">'
+        f'<div id="{BAR_ID}"{MARK_IT if italian else ""}>'
         "<strong>BOZZA TECNICA · dati non validati<span> scientificamente</span>, non usare per decisioni</strong>"
         f'<nav aria-label="Pagine del sito">{menu}</nav></div>')
 
 
-MARK = ' aria-current="page"'
+MARK, MARK_IT = ' aria-current="page"', ' lang="it"'
 
 
 def foot() -> str:

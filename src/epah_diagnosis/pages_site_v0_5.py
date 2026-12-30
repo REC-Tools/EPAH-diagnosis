@@ -26,7 +26,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
-from . import site_shell_v0_7 as shell
+from . import english_page_v0_7 as english, site_shell_v0_7 as shell
 from .directory_publication import _rename_with_retry, publish_directory
 from .local_runs_v0_5 import SUCCESS, is_synthetic, read_receipt
 from .provenance import sha256_file
@@ -71,10 +71,11 @@ def _banner(site: Path, current: str) -> str:
         links.append(("atlas/segnali.html", "Segnali<span> per il questionario</span>", ""))
     has_map = (site / PACKAGE_PAGE).is_file()  # else the package page is the home
     if has_map:
-        links += [(PACKAGE_PAGE, "Documenti", ""),
-                  (f"{PACKAGE_PAGE}#{WELCOME_ID}", "English", ' lang="en" hreflang="en"')]
+        links.append((PACKAGE_PAGE, "Documenti", ""))
+    if (site / english.PAGE).is_file():
+        links.append((english.PAGE, "English", ' lang="en" hreflang="en"'))
     return shell.bar([(prefix + href, label, extra) for href, label, extra in links], current,
-                     home=has_map and current == "index.html")
+                     home=has_map and current == "index.html", italian=current == english.PAGE)
 
 
 class _BannerCounter(HTMLParser):
@@ -171,6 +172,7 @@ _DESCRIPTIONS = {
     "atlas/decisioni.html": "Stato delle decisioni tecniche sugli indicatori",
     "atlas/segnali.html": "Gli indicatori dei 27 Comuni affiancati, senza punteggio né graduatoria",
     "sheets/index.html": "Una scheda PDF per ciascuno dei 27 Comuni",
+    english.PAGE: "Indicators for the 27 municipalities of Sinergie in Canavese, in English",
     "documenti.html": "Documenti, dati e registri del pacchetto EPAH Diagnosis",
 }
 
@@ -421,6 +423,9 @@ def prepare(run_dir: Path, site_dir: Path, *, repo_root: Path, fonti_dir: Path |
         shutil.copytree(hub, stage)
         build(stage / "atlas", stage / "comuni.html", stage / "sheets", fonti_dir, run_dir=run_dir)
         package_page = _set_home(stage)
+        page = english.render(stage) if package_page.name == PACKAGE_PAGE else None
+        if page is not None:
+            (stage / english.PAGE).write_text(page, encoding="utf-8", newline="\n")
         for path in stage.rglob("*"):
             if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
                 _strip_local_paths(path, roots)

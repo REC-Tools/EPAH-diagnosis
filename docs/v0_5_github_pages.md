@@ -21,6 +21,12 @@ normalmente. È una richiesta, non una protezione, e non si può scrivere dentro
 Per togliere la richiesta si modificano `ROBOTS` e il suo controllo in `pages_site_v0_5.py` e le quattro
 pagine che la scrivono da sole. `epah sito prepara` aggiunge anche icona e descrizione delle pagine.
 
+## Pagina in inglese
+`english.html` (`english_page_v0_7.py`) mostra tutti gli indicatori di un Comune alla volta, con la mediana, l'anno
+e la fonte. I valori sono quelli di `atlas/atlas_data.json`; nomi, unità e frasi stanno in
+[`v0_7_indicators_en.json`](v0_7_indicators_en.json) e hanno lo stesso significato dei testi italiani. Un indicatore
+senza traduzione compare in italiano. Mappe, grafici, note tecniche e schede PDF restano in italiano.
+
 ## Pagina iniziale
 La pagina iniziale (`site_home_v0_7.py`) apre le altre pagine da tre punti:
 
