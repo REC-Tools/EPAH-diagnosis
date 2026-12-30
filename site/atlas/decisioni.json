@@ -13,11 +13,11 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "1f4197214c7dce4d24328ef487071dd76d062300afd83d478146304c12670d80",
+  "registro_sha256": "e3dbc73e796611bf579a8270ea3c202189608f5bb62c6928bfcf04a6f2b74134",
   "autorizzazioni": {
     "in_attesa": [
-      "CERS FERVORES",
-      "le altre Unioni Montane (Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra)",
+      "tutte le Unioni Montane (Valli Orco e Soana, Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra)",
+      "CERS FERVORES, dopo le Unioni Montane",
       "Enercade srl"
     ],
     "nota": "Le autorizzazioni saranno date tramite procedimenti ufficiali. Nel frattempo le uscite restano bozze tecniche, senza approvazione scientifica."
@@ -291,38 +291,81 @@
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-07",
+        "data": "2026-12-30",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
         "origine": "comando",
-        "scelta": "solo A4–A1 (classe B esclusa)",
+        "scelta": "",
         "voci_approvate": [
           "APE_A"
         ],
         "atlante": true,
         "limiti_aperti": [],
         "dati_verificati": {
-          "cartella": "ape-ab-20261207-150920",
-          "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913"
+          "cartella": "ape-ab-20261230-125904",
+          "tabella_sha256": "4ac311c8bd787abaa63f9758d22354e127327a6c62e438292a07f7c8f53d2679"
         }
       },
       "anteprima": {
-        "cartella": "ape-ab-20261207-150920",
-        "creata_utc": "2026-12-07T14:09:20+00:00",
-        "copertura": "25/27",
+        "cartella": "ape-ab-20261230-125904",
+        "creata_utc": "2026-12-30T11:59:04+00:00",
+        "copertura": "27/27",
         "tabella": "ape_ab_per_comune.csv",
-        "tabella_sha256": "7278f9a8c5c7dc361569a3cf2fe82309f00289a98e91a61608561937491e7913"
+        "tabella_sha256": "4ac311c8bd787abaa63f9758d22354e127327a6c62e438292a07f7c8f53d2679"
       },
       "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20approvato&indicator=ape-ab&decision=approvato&atlas=s%C3%AC&choice=solo%20A4%E2%80%93A1%20%28classe%20B%20esclusa%29&items=APE_A",
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20approvato&indicator=ape-ab&decision=approvato&atlas=s%C3%AC&items=APE_A",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20sospeso&indicator=ape-ab&decision=sospeso&atlas=no",
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-ab%3A%20respinto&indicator=ape-ab&decision=respinto&atlas=no"
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva ape-ab --da \"Nome Cognome\" --scelta 'solo A4–A1 (classe B esclusa)' --voci APE_A",
+        "approva": "uv run --locked epah decisioni approva ape-ab --da \"Nome Cognome\" --voci APE_A",
         "sospendi": "uv run --locked epah decisioni sospendi ape-ab --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi ape-ab --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "ape-impianti",
+      "descrizione": "certificati energetici di case senza impianto di riscaldamento o con solare (Regione Piemonte, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-30",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Riguarda i certificati, non tutte le case; comprende seconde case e case vuote.",
+          "Una stufa può non risultare nel certificato.",
+          "Le descrizioni sono scritte a mano dai certificatori: qualche impianto assente può sfuggire.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "ape-impianti-20261230-121512",
+          "tabella_sha256": "07fb1e0e383f6eeeb34fd0cea1759cdf4639949ee35fbc7fe5b4da4679293f88"
+        }
+      },
+      "anteprima": {
+        "cartella": "ape-impianti-20261230-121512",
+        "creata_utc": "2026-12-30T11:18:20+00:00",
+        "copertura": "27/27",
+        "tabella": "ape_impianti_per_comune.csv",
+        "tabella_sha256": "07fb1e0e383f6eeeb34fd0cea1759cdf4639949ee35fbc7fe5b4da4679293f88"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-impianti%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Riguarda%20i%20certificati%2C%20non%20tutte%20le%20case%3B%20comprende%20seconde%20case%20e%20case%20vuote.%0AUna%20stufa%20pu%C3%B2%20non%20risultare%20nel%20certificato.%0ALe%20descrizioni%20sono%20scritte%20a%20mano%20dai%20certificatori%3A%20qualche%20impianto%20assente%20pu%C3%B2%20sfuggire.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-impianti%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Riguarda%20i%20certificati%2C%20non%20tutte%20le%20case%3B%20comprende%20seconde%20case%20e%20case%20vuote.%0AUna%20stufa%20pu%C3%B2%20non%20risultare%20nel%20certificato.%0ALe%20descrizioni%20sono%20scritte%20a%20mano%20dai%20certificatori%3A%20qualche%20impianto%20assente%20pu%C3%B2%20sfuggire.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20ape-impianti%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Riguarda%20i%20certificati%2C%20non%20tutte%20le%20case%3B%20comprende%20seconde%20case%20e%20case%20vuote.%0AUna%20stufa%20pu%C3%B2%20non%20risultare%20nel%20certificato.%0ALe%20descrizioni%20sono%20scritte%20a%20mano%20dai%20certificatori%3A%20qualche%20impianto%20assente%20pu%C3%B2%20sfuggire.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva ape-impianti --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi ape-impianti --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi ape-impianti --da \"Nome Cognome\""
       }
     },
     {
@@ -502,6 +545,90 @@
         "approva": "uv run --locked epah decisioni approva decessi-stagionali --da \"Nome Cognome\" --senza-atlante",
         "sospendi": "uv run --locked epah decisioni sospendi decessi-stagionali --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi decessi-stagionali --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "famiglie-straniere",
+      "descrizione": "famiglie composte solo da stranieri per Comune (ISTAT, Censimento permanente, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-30",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Non indica di per sé un disagio: solo contesto, fuori dai Segnali.",
+          "La fonte pubblica la quota e il totale delle famiglie, non il numeratore.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "famiglie-straniere-20261230-131409",
+          "tabella_sha256": "e5a68f97a73ac577b217848b4ea4f14f50c0606523af8be2557d9b3412e651a5"
+        }
+      },
+      "anteprima": {
+        "cartella": "famiglie-straniere-20261230-131409",
+        "creata_utc": "2026-12-30T12:14:42+00:00",
+        "copertura": "27/27",
+        "tabella": "famiglie_straniere_per_comune.csv",
+        "tabella_sha256": "e5a68f97a73ac577b217848b4ea4f14f50c0606523af8be2557d9b3412e651a5"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20famiglie-straniere%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Non%20indica%20di%20per%20s%C3%A9%20un%20disagio%3A%20solo%20contesto%2C%20fuori%20dai%20Segnali.%0ALa%20fonte%20pubblica%20la%20quota%20e%20il%20totale%20delle%20famiglie%2C%20non%20il%20numeratore.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20famiglie-straniere%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Non%20indica%20di%20per%20s%C3%A9%20un%20disagio%3A%20solo%20contesto%2C%20fuori%20dai%20Segnali.%0ALa%20fonte%20pubblica%20la%20quota%20e%20il%20totale%20delle%20famiglie%2C%20non%20il%20numeratore.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20famiglie-straniere%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Non%20indica%20di%20per%20s%C3%A9%20un%20disagio%3A%20solo%20contesto%2C%20fuori%20dai%20Segnali.%0ALa%20fonte%20pubblica%20la%20quota%20e%20il%20totale%20delle%20famiglie%2C%20non%20il%20numeratore.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva famiglie-straniere --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi famiglie-straniere --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi famiglie-straniere --da \"Nome Cognome\""
+      }
+    },
+    {
+      "indicatore": "fibra",
+      "descrizione": "copertura della fibra FTTH per Comune (ISTAT su dati AGCOM, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-30",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Conta celle della mappa, non famiglie né abbonamenti.",
+          "I valori dal 2024 non sono confrontabili con il 2022 e il 2023.",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "fibra-20261230-131502",
+          "tabella_sha256": "53555592d888a1c074b64e783c0e519a3aebc4fbdca2f30992c4ba2e814bd7c9"
+        }
+      },
+      "anteprima": {
+        "cartella": "fibra-20261230-131502",
+        "creata_utc": "2026-12-30T12:15:57+00:00",
+        "copertura": "27/27",
+        "tabella": "fibra_per_comune.csv",
+        "tabella_sha256": "53555592d888a1c074b64e783c0e519a3aebc4fbdca2f30992c4ba2e814bd7c9"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fibra%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Conta%20celle%20della%20mappa%2C%20non%20famiglie%20n%C3%A9%20abbonamenti.%0AI%20valori%20dal%202024%20non%20sono%20confrontabili%20con%20il%202022%20e%20il%202023.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fibra%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Conta%20celle%20della%20mappa%2C%20non%20famiglie%20n%C3%A9%20abbonamenti.%0AI%20valori%20dal%202024%20non%20sono%20confrontabili%20con%20il%202022%20e%20il%202023.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20fibra%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Conta%20celle%20della%20mappa%2C%20non%20famiglie%20n%C3%A9%20abbonamenti.%0AI%20valori%20dal%202024%20non%20sono%20confrontabili%20con%20il%202022%20e%20il%202023.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva fibra --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi fibra --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi fibra --da \"Nome Cognome\""
       }
     },
     {
@@ -870,6 +997,48 @@
       }
     },
     {
+      "indicatore": "reddito-lavoro",
+      "descrizione": "reddito medio da lavoro dipendente per Comune (MEF IRPEF, online)",
+      "comando_presente": true,
+      "decisione": {
+        "decisione": "approvato",
+        "data": "2026-12-30",
+        "approvato_da": "Tommaso Ferrucci",
+        "ruolo": "manutentore",
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
+        "atlante": true,
+        "limiti_aperti": [
+          "Part-time e lavori di pochi mesi abbassano la media: la fonte non li distingue.",
+          "Sovrapposizione parziale con reddito_medio (stesso file MEF).",
+          "Non misura la povertà energetica."
+        ],
+        "dati_verificati": {
+          "cartella": "reddito-lavoro-20261230-131337",
+          "tabella_sha256": "69990148bbda51c2b33530d922ceb8e79b36cb8d3760ab94339843c3a99a11d0"
+        }
+      },
+      "anteprima": {
+        "cartella": "reddito-lavoro-20261230-131337",
+        "creata_utc": "2026-12-30T12:13:53+00:00",
+        "copertura": "27/27",
+        "tabella": "reddito_lavoro_per_comune.csv",
+        "tabella_sha256": "69990148bbda51c2b33530d922ceb8e79b36cb8d3760ab94339843c3a99a11d0"
+      },
+      "impronta": "uguale",
+      "modulo_github": {
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20reddito-lavoro%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Part-time%20e%20lavori%20di%20pochi%20mesi%20abbassano%20la%20media%3A%20la%20fonte%20non%20li%20distingue.%0ASovrapposizione%20parziale%20con%20reddito_medio%20%28stesso%20file%20MEF%29.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20reddito-lavoro%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Part-time%20e%20lavori%20di%20pochi%20mesi%20abbassano%20la%20media%3A%20la%20fonte%20non%20li%20distingue.%0ASovrapposizione%20parziale%20con%20reddito_medio%20%28stesso%20file%20MEF%29.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20reddito-lavoro%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Part-time%20e%20lavori%20di%20pochi%20mesi%20abbassano%20la%20media%3A%20la%20fonte%20non%20li%20distingue.%0ASovrapposizione%20parziale%20con%20reddito_medio%20%28stesso%20file%20MEF%29.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
+      },
+      "comandi": {
+        "approva": "uv run --locked epah decisioni approva reddito-lavoro --da \"Nome Cognome\"",
+        "sospendi": "uv run --locked epah decisioni sospendi reddito-lavoro --da \"Nome Cognome\"",
+        "respingi": "uv run --locked epah decisioni respingi reddito-lavoro --da \"Nome Cognome\""
+      }
+    },
+    {
       "indicatore": "stress-termico",
       "descrizione": "giorni di stress da caldo e da freddo UTCI per Comune (Copernicus ERA5-HEAT, da file)",
       "comando_presente": true,
@@ -1095,9 +1264,9 @@
       {
         "id": "H05",
         "name": "APE residenziali validi in classe F/G",
-        "available": true,
-        "count": 25,
-        "evidence": "technical_v0_4_candidate_unreviewed"
+        "available": false,
+        "count": 0,
+        "evidence": "not_available"
       },
       {
         "id": "ADD-HOUSING-01",
@@ -1110,7 +1279,7 @@
         "id": "APE_A",
         "name": "APE residenziali validi in classe A4–A1 (migliori di B)",
         "available": true,
-        "count": 25,
+        "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"
       },
       {
@@ -1277,6 +1446,41 @@
       {
         "id": "stress_freddo",
         "name": "Giorni di stress da freddo (UTCI sotto 9 °C)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "ape_senza_riscaldamento",
+        "name": "Case certificate senza impianto di riscaldamento",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "ape_solare",
+        "name": "Case certificate con fotovoltaico o solare termico",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "reddito_lavoro_dipendente",
+        "name": "Reddito medio da lavoro dipendente",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "famiglie_soli_stranieri",
+        "name": "Famiglie di soli stranieri",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "copertura_fibra",
+        "name": "Copertura della fibra FTTH",
         "available": true,
         "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"

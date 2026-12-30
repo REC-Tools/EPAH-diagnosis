@@ -33,7 +33,12 @@
     "abitazioni_edificio_singolo",
     "occupati_20_64",
     "stress_caldo",
-    "stress_freddo"
+    "stress_freddo",
+    "ape_senza_riscaldamento",
+    "ape_solare",
+    "reddito_lavoro_dipendente",
+    "famiglie_soli_stranieri",
+    "copertura_fibra"
   ],
   "non_acquisiti": [
     {

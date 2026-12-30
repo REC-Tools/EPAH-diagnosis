@@ -18,8 +18,8 @@
   "ordine_tabelle": "codice ISTAT",
   "autorizzazioni": {
     "in_attesa": [
-      "CERS FERVORES",
-      "le altre Unioni Montane (Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra)",
+      "tutte le Unioni Montane (Valli Orco e Soana, Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra)",
+      "CERS FERVORES, dopo le Unioni Montane",
       "Enercade srl"
     ],
     "nota": "Le autorizzazioni saranno date tramite procedimenti ufficiali. Nel frattempo le uscite restano bozze tecniche, senza approvazione scientifica."
@@ -114,25 +114,14 @@
       "conta_con": null
     },
     {
-      "id": "H05",
-      "nome": "APE residenziali validi in classe F/G",
-      "origine": "atlante",
-      "unita": "%",
-      "verso": "higher",
-      "fonte_verso": "registro dei versi",
-      "soglia": 80.6,
-      "comuni_con_valore": 25,
-      "conta_con": null
-    },
-    {
       "id": "APE_A",
       "nome": "APE residenziali validi in classe A4–A1 (migliori di B)",
       "origine": "fonte aperta: ape-ab",
       "unita": "% dei certificati APE validi",
       "verso": "lower",
       "fonte_verso": "registro dei versi",
-      "soglia": 3.1963470319634704,
-      "comuni_con_valore": 25,
+      "soglia": 2.3676099747828525,
+      "comuni_con_valore": 27,
       "conta_con": null
     },
     {
@@ -316,6 +305,28 @@
       "soglia": 68.035,
       "comuni_con_valore": 27,
       "conta_con": null
+    },
+    {
+      "id": "ape_senza_riscaldamento",
+      "nome": "Case certificate senza impianto di riscaldamento",
+      "origine": "fonte aperta: ape-impianti",
+      "unita": "% dei certificati APE validi",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 48.59827970691303,
+      "comuni_con_valore": 27,
+      "conta_con": null
+    },
+    {
+      "id": "reddito_lavoro_dipendente",
+      "nome": "Reddito medio da lavoro dipendente",
+      "origine": "fonte aperta: reddito-lavoro",
+      "unita": "€ all'anno per lavoratore dipendente",
+      "verso": "lower",
+      "fonte_verso": "registro dei versi",
+      "soglia": 22440.875,
+      "comuni_con_valore": 27,
+      "conta_con": null
     }
   ],
   "esclusi": [
@@ -354,6 +365,12 @@
       "nome": "CDD climatici annui stimati 2025",
       "origine": "atlante",
       "motivo": "verso non definito"
+    },
+    {
+      "id": "H05",
+      "nome": "APE residenziali validi in classe F/G",
+      "origine": "atlante",
+      "motivo": "solo 0 Comuni con un valore numerico"
     },
     {
       "id": "ADD-HOUSING-01",
@@ -408,6 +425,24 @@
       "nome": "Giorni di stress da freddo (UTCI sotto 9 °C)",
       "origine": "fonte aperta: stress-termico",
       "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "ape_solare",
+      "nome": "Case certificate con fotovoltaico o solare termico",
+      "origine": "fonte aperta: ape-impianti",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "famiglie_soli_stranieri",
+      "nome": "Famiglie di soli stranieri",
+      "origine": "fonte aperta: famiglie-straniere",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "copertura_fibra",
+      "nome": "Copertura della fibra FTTH",
+      "origine": "fonte aperta: fibra",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
     }
   ],
   "comuni": [
@@ -447,13 +482,10 @@
           "valore": 7.89,
           "segnale": false
         },
-        "H05": {
-          "valore": 78.0,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 1.0,
-          "segnale": true
+          "valore": 1.0101010101010102,
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (99): valore poco stabile."
         },
         "CIT01": {
           "valore": 14.772727272727273,
@@ -520,10 +552,20 @@
         "occupati_20_64": {
           "valore": 67.42,
           "segnale": true
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 30.303030303030305,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 23765.96,
+          "segnale": false,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
       "segnali": 4,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001029",
@@ -561,15 +603,10 @@
           "valore": 6.03,
           "segnale": false
         },
-        "H05": {
-          "valore": 68.97,
-          "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (87): valore poco stabile."
-        },
         "APE_A": {
-          "valore": 13.793103448275861,
+          "valore": 13.953488372093023,
           "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (87): valore poco stabile."
+          "avvertenza": "Meno di 100 certificati APE validi (86): valore poco stabile."
         },
         "CIT01": {
           "valore": 87.6923076923077,
@@ -635,10 +672,19 @@
         "occupati_20_64": {
           "valore": 69.73,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 32.55813953488372,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 23446.94,
+          "segnale": false
         }
       },
       "segnali": 5,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001052",
@@ -675,11 +721,6 @@
         "H46": {
           "valore": 5.92,
           "segnale": false
-        },
-        "H05": {
-          "valore": 73.97,
-          "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (73): valore poco stabile."
         },
         "APE_A": {
           "valore": 9.58904109589041,
@@ -751,10 +792,19 @@
         "occupati_20_64": {
           "valore": 66.21,
           "segnale": true
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 50.68493150684932,
+          "segnale": true,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 25036.59,
+          "segnale": false
         }
       },
-      "segnali": 6,
-      "con_dato": 25
+      "segnali": 7,
+      "con_dato": 26
     },
     {
       "codice": "001066",
@@ -792,12 +842,8 @@
           "valore": 8.03,
           "segnale": true
         },
-        "H05": {
-          "valore": 48.5,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 9.81516889738687,
+          "valore": 9.795134443021766,
           "segnale": false,
           "avvertenza": "2 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
@@ -865,10 +911,18 @@
         "occupati_20_64": {
           "valore": 72.51,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 14.084507042253522,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 24548.29,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001067",
@@ -904,10 +958,6 @@
         },
         "H46": {
           "valore": 6.76,
-          "segnale": false
-        },
-        "H05": {
-          "valore": 67.44,
           "segnale": false
         },
         "APE_A": {
@@ -979,10 +1029,18 @@
         "occupati_20_64": {
           "valore": 68.92,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 41.86046511627907,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 22425.03,
+          "segnale": true
         }
       },
-      "segnali": 12,
-      "con_dato": 25
+      "segnali": 13,
+      "con_dato": 26
     },
     {
       "codice": "001073",
@@ -1022,12 +1080,8 @@
           "segnale": false,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 84): valore poco stabile."
         },
-        "H05": {
-          "valore": 43.04,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 6.962025316455696,
+          "valore": 7.096774193548387,
           "segnale": false
         },
         "CIT01": {
@@ -1095,10 +1149,19 @@
         "occupati_20_64": {
           "valore": 82.95,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 23.870967741935484,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 31387.78,
+          "segnale": false,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
       "segnali": 5,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001079",
@@ -1136,11 +1199,6 @@
           "valore": 10.56,
           "segnale": true,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 95): valore poco stabile."
-        },
-        "H05": {
-          "valore": 76.79,
-          "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (56): valore poco stabile."
         },
         "APE_A": {
           "valore": 3.571428571428571,
@@ -1212,10 +1270,20 @@
         "occupati_20_64": {
           "valore": 62.02,
           "segnale": true
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 37.5,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 23527.92,
+          "segnale": false,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
       "segnali": 10,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001084",
@@ -1252,11 +1320,6 @@
         "H46": {
           "valore": 5.1,
           "segnale": false
-        },
-        "H05": {
-          "valore": 74.14,
-          "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (58): valore poco stabile."
         },
         "APE_A": {
           "valore": 8.620689655172415,
@@ -1328,10 +1391,20 @@
         "occupati_20_64": {
           "valore": 70.45,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 43.103448275862064,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 24829.88,
+          "segnale": false,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
       "segnali": 6,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001091",
@@ -1369,15 +1442,10 @@
           "valore": 8.54,
           "segnale": true
         },
-        "H05": {
-          "valore": 73.68,
-          "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (76): valore poco stabile."
-        },
         "APE_A": {
-          "valore": 7.894736842105263,
+          "valore": 8.0,
           "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (76): valore poco stabile. 1 certificati in quarantena (dati non validi) esclusi dal conteggio."
+          "avvertenza": "Meno di 100 certificati APE validi (75): valore poco stabile. 1 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
         "CIT01": {
           "valore": 80.0,
@@ -1445,10 +1513,19 @@
         "occupati_20_64": {
           "valore": 68.28,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 33.33333333333333,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 21173.4,
+          "segnale": true
         }
       },
-      "segnali": 8,
-      "con_dato": 25
+      "segnali": 9,
+      "con_dato": 26
     },
     {
       "codice": "001098",
@@ -1486,12 +1563,8 @@
           "valore": 7.55,
           "segnale": false
         },
-        "H05": {
-          "valore": 50.63,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 6.366366366366366,
+          "valore": 6.404833836858007,
           "segnale": false
         },
         "CIT01": {
@@ -1558,10 +1631,18 @@
         "occupati_20_64": {
           "valore": 69.49,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 11.540785498489425,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 24170.27,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001107",
@@ -1599,12 +1680,8 @@
           "valore": 8.79,
           "segnale": true
         },
-        "H05": {
-          "valore": 66.95,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 3.7894736842105265,
+          "valore": 3.829787234042553,
           "segnale": false
         },
         "CIT01": {
@@ -1672,10 +1749,18 @@
         "occupati_20_64": {
           "valore": 67.79,
           "segnale": true
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 17.659574468085108,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 27590.4,
+          "segnale": false
         }
       },
       "segnali": 4,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001108",
@@ -1713,12 +1798,8 @@
           "valore": 3.78,
           "segnale": false
         },
-        "H05": {
-          "valore": 55.22,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 16.417910447761194,
+          "valore": 16.541353383458645,
           "segnale": false
         },
         "CIT01": {
@@ -1786,10 +1867,19 @@
         "occupati_20_64": {
           "valore": 72.5,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 28.57142857142857,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 20818.06,
+          "segnale": true,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 8,
-      "con_dato": 25
+      "segnali": 9,
+      "con_dato": 26
     },
     {
       "codice": "001121",
@@ -1830,11 +1920,6 @@
           "valore": 12.99,
           "segnale": true,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 12): valore poco stabile."
-        },
-        "H05": {
-          "valore": 85.71,
-          "segnale": true,
-          "avvertenza": "Meno di 100 certificati APE validi (21): valore poco stabile."
         },
         "APE_A": {
           "valore": 4.761904761904762,
@@ -1914,10 +1999,20 @@
         "occupati_20_64": {
           "valore": 55.0,
           "segnale": true
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 66.66666666666666,
+          "segnale": true,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 25931.0,
+          "segnale": false,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
       "segnali": 18,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001133",
@@ -1955,13 +2050,10 @@
           "valore": 6.05,
           "segnale": false
         },
-        "H05": {
-          "valore": null,
-          "segnale": null
-        },
         "APE_A": {
-          "valore": null,
-          "segnale": null
+          "valore": 0.0,
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (66): valore poco stabile."
         },
         "CIT01": {
           "valore": 7.333333333333333,
@@ -2027,10 +2119,19 @@
         "occupati_20_64": {
           "valore": 73.93,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 31.818181818181817,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 26302.52,
+          "segnale": false
         }
       },
-      "segnali": 3,
-      "con_dato": 23
+      "segnali": 4,
+      "con_dato": 26
     },
     {
       "codice": "001134",
@@ -2068,13 +2169,9 @@
           "valore": 5.12,
           "segnale": false
         },
-        "H05": {
-          "valore": null,
-          "segnale": null
-        },
         "APE_A": {
-          "valore": null,
-          "segnale": null
+          "valore": 2.3255813953488373,
+          "segnale": true
         },
         "CIT01": {
           "valore": 32.58426966292135,
@@ -2140,10 +2237,18 @@
         "occupati_20_64": {
           "valore": 75.8,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 46.51162790697674,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 23741.37,
+          "segnale": false
         }
       },
-      "segnali": 2,
-      "con_dato": 23
+      "segnali": 3,
+      "con_dato": 26
     },
     {
       "codice": "001165",
@@ -2184,11 +2289,6 @@
           "valore": 3.26,
           "segnale": false,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile."
-        },
-        "H05": {
-          "valore": 80.6,
-          "segnale": true,
-          "avvertenza": "Meno di 100 certificati APE validi (67): valore poco stabile."
         },
         "APE_A": {
           "valore": 0.0,
@@ -2265,10 +2365,20 @@
         "occupati_20_64": {
           "valore": 71.19,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 62.68656716417911,
+          "segnale": true,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 22246.82,
+          "segnale": true,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 13,
-      "con_dato": 25
+      "segnali": 14,
+      "con_dato": 26
     },
     {
       "codice": "001187",
@@ -2304,10 +2414,6 @@
         },
         "H46": {
           "valore": 5.13,
-          "segnale": false
-        },
-        "H05": {
-          "valore": 57.89,
           "segnale": false
         },
         "APE_A": {
@@ -2378,10 +2484,18 @@
         "occupati_20_64": {
           "valore": 72.66,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 21.929824561403507,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 27568.1,
+          "segnale": false
         }
       },
       "segnali": 2,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001199",
@@ -2419,12 +2533,8 @@
           "valore": 7.04,
           "segnale": false
         },
-        "H05": {
-          "valore": 67.53,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 4.317789291882556,
+          "valore": 4.47227191413238,
           "segnale": false,
           "avvertenza": "3 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
@@ -2491,10 +2601,18 @@
         "occupati_20_64": {
           "valore": 69.84,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 23.792486583184257,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 23163.7,
+          "segnale": false
         }
       },
       "segnali": 1,
-      "con_dato": 22
+      "con_dato": 23
     },
     {
       "codice": "001206",
@@ -2532,15 +2650,10 @@
           "valore": 4.57,
           "segnale": false
         },
-        "H05": {
-          "valore": 61.25,
-          "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (80): valore poco stabile."
-        },
         "APE_A": {
-          "valore": 13.750000000000002,
+          "valore": 13.924050632911392,
           "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (80): valore poco stabile."
+          "avvertenza": "Meno di 100 certificati APE validi (79): valore poco stabile."
         },
         "CIT01": {
           "valore": 51.85185185185185,
@@ -2606,10 +2719,19 @@
         "occupati_20_64": {
           "valore": 76.38,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 32.91139240506329,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 26665.08,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001207",
@@ -2647,14 +2769,9 @@
           "valore": 5.89,
           "segnale": false
         },
-        "H05": {
-          "valore": 87.95,
-          "segnale": true,
-          "avvertenza": "Meno di 100 certificati APE validi (83): valore poco stabile."
-        },
         "APE_A": {
           "valore": 2.4096385542168677,
-          "segnale": true,
+          "segnale": false,
           "avvertenza": "Meno di 100 certificati APE validi (83): valore poco stabile."
         },
         "CIT01": {
@@ -2721,10 +2838,19 @@
         "occupati_20_64": {
           "valore": 63.92,
           "segnale": true
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 59.036144578313255,
+          "segnale": true,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 27658.85,
+          "segnale": false
         }
       },
-      "segnali": 9,
-      "con_dato": 25
+      "segnali": 8,
+      "con_dato": 26
     },
     {
       "codice": "001212",
@@ -2765,11 +2891,6 @@
           "valore": 9.67,
           "segnale": true,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 15): valore poco stabile."
-        },
-        "H05": {
-          "valore": 91.89,
-          "segnale": true,
-          "avvertenza": "Meno di 100 certificati APE validi (74): valore poco stabile."
         },
         "APE_A": {
           "valore": 1.3513513513513513,
@@ -2849,10 +2970,20 @@
         "occupati_20_64": {
           "valore": 79.17,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 56.75675675675676,
+          "segnale": true,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 15331.36,
+          "segnale": true,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 14,
-      "con_dato": 24
+      "segnali": 15,
+      "con_dato": 25
     },
     {
       "codice": "001216",
@@ -2890,12 +3021,8 @@
           "valore": 6.54,
           "segnale": false
         },
-        "H05": {
-          "valore": 61.38,
-          "segnale": false
-        },
         "APE_A": {
-          "valore": 6.58682634730539,
+          "valore": 6.646525679758309,
           "segnale": false,
           "avvertenza": "4 certificati in quarantena (dati non validi) esclusi dal conteggio."
         },
@@ -2963,10 +3090,18 @@
         "occupati_20_64": {
           "valore": 71.21,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 14.285714285714285,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 27320.93,
+          "segnale": false
         }
       },
       "segnali": 1,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001224",
@@ -3004,12 +3139,8 @@
           "valore": 10.83,
           "segnale": true
         },
-        "H05": {
-          "valore": 83.44,
-          "segnale": true
-        },
         "APE_A": {
-          "valore": 1.2269938650306749,
+          "valore": 1.2345679012345678,
           "segnale": true
         },
         "CIT01": {
@@ -3076,10 +3207,19 @@
         "occupati_20_64": {
           "valore": 63.33,
           "segnale": true
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 70.98765432098766,
+          "segnale": true
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 18165.51,
+          "segnale": true,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 16,
-      "con_dato": 25
+      "segnali": 17,
+      "con_dato": 26
     },
     {
       "codice": "001238",
@@ -3116,11 +3256,6 @@
         "H46": {
           "valore": 6.21,
           "segnale": false
-        },
-        "H05": {
-          "valore": 64.44,
-          "segnale": false,
-          "avvertenza": "Meno di 100 certificati APE validi (45): valore poco stabile."
         },
         "APE_A": {
           "valore": 8.88888888888889,
@@ -3193,10 +3328,19 @@
         "occupati_20_64": {
           "valore": 74.44,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 22.22222222222222,
+          "segnale": false,
+          "avvertenza": "meno di 100 certificati: la quota cambia molto con pochi casi"
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 22554.08,
+          "segnale": false
         }
       },
       "segnali": 2,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001267",
@@ -3234,13 +3378,9 @@
           "valore": 6.5,
           "segnale": false
         },
-        "H05": {
-          "valore": 80.82,
-          "segnale": true
-        },
         "APE_A": {
-          "valore": 3.1963470319634704,
-          "segnale": true
+          "valore": 3.211009174311927,
+          "segnale": false
         },
         "CIT01": {
           "valore": 16.27906976744186,
@@ -3306,10 +3446,18 @@
         "occupati_20_64": {
           "valore": 70.51,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 43.57798165137615,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 21487.0,
+          "segnale": true
         }
       },
-      "segnali": 4,
-      "con_dato": 25
+      "segnali": 3,
+      "con_dato": 26
     },
     {
       "codice": "001287",
@@ -3345,10 +3493,6 @@
         },
         "H46": {
           "valore": 6.46,
-          "segnale": false
-        },
-        "H05": {
-          "valore": 50.22,
           "segnale": false
         },
         "APE_A": {
@@ -3419,10 +3563,18 @@
         "occupati_20_64": {
           "valore": 72.23,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 15.625,
+          "segnale": false
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 31045.7,
+          "segnale": false
         }
       },
       "segnali": 3,
-      "con_dato": 25
+      "con_dato": 26
     },
     {
       "codice": "001288",
@@ -3463,10 +3615,6 @@
           "valore": 4.72,
           "segnale": false,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile."
-        },
-        "H05": {
-          "valore": 93.58,
-          "segnale": true
         },
         "APE_A": {
           "valore": 0.9174311926605505,
@@ -3543,10 +3691,19 @@
         "occupati_20_64": {
           "valore": 75.86,
           "segnale": false
+        },
+        "ape_senza_riscaldamento": {
+          "valore": 73.39449541284404,
+          "segnale": true
+        },
+        "reddito_lavoro_dipendente": {
+          "valore": 22456.72,
+          "segnale": false,
+          "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
       "segnali": 13,
-      "con_dato": 25
+      "con_dato": 26
     }
   ]
 }
