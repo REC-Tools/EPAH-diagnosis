@@ -53,7 +53,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
                                                  "redditi-mef", "affitto", "pm10-legna", "cers-fervores", "auto-euro4",
                                                  "monogenitori", "case-singole", "occupati",
                                                  "stress-termico", "pendolari", "ape-impianti", "reddito-lavoro",
-                                                 "famiglie-straniere"}
+                                                 "famiglie-straniere", "fibra"}
     assert NEW_SOURCES <= set(dec.indicators())
     for name, entry in chat.items():
         assert entry["decisione"] == "approvato"
@@ -74,7 +74,7 @@ def test_repository_register_holds_the_eight_decisions_of_2026_12_07():
                                         "pm10-legna",  # maintainer 2026-12-29
                                         "auto-euro4", "monogenitori", "case-singole", "occupati",  # chat 2026-12-29
                                         "stress-termico", "pendolari", "ape-impianti", "reddito-lavoro",
-                                                 "famiglie-straniere"}
+                                                 "famiglie-straniere", "fibra"}
     assert latest["frequenza-bus"]["voci_approvate"] == ["H28"] and latest["frequenza-bus"]["atlante"] is True
     for entry in payload["decisioni"]:
         if entry["origine"] == "comando" and entry["decisione"] == "approvato":

@@ -38,6 +38,7 @@
     "ape_senza_riscaldamento": {"verso": "higher", "nota": "certificati in cui l'impianto di riscaldamento manca: case senza un riscaldamento fisso, anche seconde case o case vuote (decisione 2026-12-29)"},
     "ape_solare": {"verso": "contesto", "nota": "certificati con fotovoltaico o solare termico: dice quanto è diffuso il solare, non chi ne beneficia (decisione 2026-12-29)"},
     "reddito_lavoro_dipendente": {"verso": "lower", "nota": "reddito medio di chi ha uno stipendio: valori bassi = lato meno favorevole (decisione 2026-12-29)"},
-    "famiglie_soli_stranieri": {"verso": "contesto", "nota": "famiglie in cui tutti sono stranieri: aiuta a scegliere lingue e canali per raggiungerle, non indica di per sé un disagio (decisione 2026-12-29)"}
+    "famiglie_soli_stranieri": {"verso": "contesto", "nota": "famiglie in cui tutti sono stranieri: aiuta a scegliere lingue e canali per raggiungerle, non indica di per sé un disagio (decisione 2026-12-29)"},
+    "copertura_fibra": {"verso": "contesto", "nota": "celle raggiunte dalla fibra: dice dove i servizi online possono essere più difficili da usare, non quante famiglie sono collegate (decisione 2026-12-29)"}
   }
 }

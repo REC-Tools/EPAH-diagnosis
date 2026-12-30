@@ -321,6 +321,7 @@ uv run --locked epah fonti clima --maschera C:\percorso\maschera_NWIOI.nc --inst
 | `epah fonti ape-impianti` | Quota di certificati energetici residenziali senza impianto di riscaldamento e con solare (Regione Piemonte) | Online, qualche minuto; `--file FILE` per rifare i conti su dati già scaricati |
 | `epah fonti reddito-lavoro` | Reddito medio da lavoro dipendente (MEF IRPEF) | Online; `--file FILE` per lo ZIP già scaricato, anche da `redditi-mef` |
 | `epah fonti famiglie-straniere` | Quota di famiglie composte solo da stranieri (ISTAT, Censimento permanente, 2023) | Online; `--file FILE` per un file già scaricato |
+| `epah fonti fibra` | Copertura della fibra FTTH (ISTAT su dati AGCOM, 2024) | Online; `--file FILE` per un file già scaricato |
 | `epah fonti redditi-mef` | Reddito medio per contribuente e quota del reddito da pensioni (MEF IRPEF) | Online; `--file FILE` per un file già scaricato |
 | `epah fonti affitto` | Quota di famiglie in affitto nel 2021 (V05-19) | Offline: serve il pacchetto fonti revisionato in `work\source-review\` (oppure `--source-pack`) |
 

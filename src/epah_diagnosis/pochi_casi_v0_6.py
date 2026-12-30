@@ -80,6 +80,7 @@ NO_CASES = {
     "occupati_20_64": "tasso senza conteggi nella fonte",
     "stress_caldo": "stima climatica",
     "stress_freddo": "stima climatica",
+    "copertura_fibra": "quota di celle della mappa, senza conteggi nella fonte",
 }
 _CANDIDATES = {
     "H46": ("unemployment_15_plus_preview.csv", "labour_force_15_plus"),

@@ -530,6 +530,26 @@ Il comando legge l'anno più recente (2023 al 29/12/2026); `--anno` ne sceglie u
 - **Limiti:** non dice nulla su reddito, casa, bollette o lingua parlata e non indica di per sé un disagio. Non misura la povertà energetica.
 - **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
 
+## Copertura della fibra (nell'atlante dal 29/12/2026)
+
+```bash
+uv run --locked epah fonti fibra
+```
+
+Quota delle celle della mappa AGCOM raggiunte dalla fibra fino a casa, FTTH (`copertura_fibra`), dal file
+"13 Ricerca e innovazione" di
+[ISTAT, A misura di Comune](https://www.istat.it/statistica-sperimentale/aggiornamento-degli-indicatori-del-sistema-informativo-a-misura-di-comune/).
+Dove la fibra manca, servizi online e comunità energetiche possono essere più difficili da usare, e contano di più
+sportelli e volantini.
+
+- **Natura del dato:** stima, copertura calcolata per celle. **Dettaglio:** Comune.
+- **Conta aree, non famiglie:** non dice quante case sono raggiunte né chi ha un abbonamento.
+- **Numeratore e denominatore:** non pubblicati nella tavola.
+- **Anni:** il comando legge il 2024. In molti Comuni il valore cambia di colpo dal 2023 al 2024, quindi gli anni non vanno confrontati.
+- **Verso di lettura (deciso il 29/12/2026):** `contesto`, quindi non entra nei Segnali.
+- **Limiti:** altre reti veloci, come la fibra fino all'armadio o il 5G, non sono contate. Non misura la povertà energetica.
+- **Licenza:** CC BY 4.0, salvo diversa indicazione ([note legali ISTAT](https://www.istat.it/note-legali/)).
+
 ## File scaricati a metà
 
 Se la connessione cade durante lo scarico, il comando si ferma con `BLOCKED` e la frase `file incompleto`,

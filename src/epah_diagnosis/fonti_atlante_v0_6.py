@@ -65,6 +65,7 @@ NUMERIC = {
     "ape_solare": (("ape_solare_n",), "ape_residenziali_validi", "% dei certificati APE validi"),
     "reddito_lavoro_dipendente": (("reddito_lavoro_medio_euro",), None, "€ all'anno per lavoratore dipendente"),
     "famiglie_soli_stranieri": (("famiglie_soli_stranieri_pct",), None, "% delle famiglie"),
+    "copertura_fibra": (("copertura_fibra_pct",), None, "% delle celle della mappa AGCOM"),
 }
 # Categorical items with a machine column: column and {code in the column: label}.
 CATEGORICAL = {

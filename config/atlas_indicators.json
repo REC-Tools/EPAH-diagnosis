@@ -561,6 +561,18 @@
       "verso": "contesto",
       "natura": "misura",
       "dettaglio": "Comune"
+    },
+    {
+      "id": "copertura_fibra",
+      "nome": "Copertura della fibra FTTH",
+      "unita": "% delle celle della mappa AGCOM",
+      "gruppo": "Servizi",
+      "tipo": "numeric",
+      "origine": "fonte_aperta",
+      "comando": "epah fonti fibra",
+      "verso": "contesto",
+      "natura": "stima",
+      "dettaglio": "Comune"
     }
   ]
 }

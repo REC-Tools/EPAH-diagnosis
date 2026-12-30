@@ -37,7 +37,8 @@ I numeri di `data/` si usano solo se la quota del file coincide con il valore de
 
 Non sono quote o medie di casi contati, quindi non ricevono l'avviso: heating_degree_days,
 mean_altitude, dea_accessibility, upper_secondary_accessibility, rail_accessibility,
-snai_classification, H03, H04, ondate_calore, stress_caldo, stress_freddo, ATA, ADA, degurba, H28, H12.
+snai_classification, H03, H04, ondate_calore, stress_caldo, stress_freddo, ATA, ADA, degurba, H28, H12,
+copertura_fibra.
 
 Per auto_sotto_euro4 e occupati_20_64 la fonte pubblica solo la percentuale: l'avviso non è possibile, anche se nei
 Comuni piccoli il valore può cambiare molto con pochi casi.
