@@ -28,7 +28,7 @@ questioni principali; i limiti delle fonti aperte sono nel
 | Indicatore | Stato nei documenti | Decisione necessaria |
 | --- | --- | --- |
 | H03/H04, gradi-giorno climatici | Il programma accetta lo scarto di arrotondamento della griglia NWIOI (fino a 0,0005°) e legge i kelvin dai codici GRIB del file ([metodo](v0_5_fonti_online.md)). La quota della cella non rappresenta quella del Comune. | Revisione del metodo e dei limiti; chiudere i quesiti D1 (griglia) e D2 (unità) del [dossier](v0_4_scientific_decisions.md) (che descrive lo stato precedente a questo adattamento). |
-| H05, APE residenziali F/G | 25 Comuni su 27 con il valore; Levone e Locana "dato mancante" (nessun APE residenziale valido nei dati regionali aperti). Il dossier D3 chiede un export SIPEE comunale residenziale, con accesso autorizzato. | Decidere se aspettare l'export SIPEE per Levone e Locana. |
+| H05, APE residenziali F/G | 27 Comuni su 27 dalle fotografie scaricate dal 30/12/2026; prima Levone e Locana erano "dato mancante" per tre codici catastali sbagliati nella fonte. Il dossier D3 chiede un export SIPEE comunale residenziale, con accesso autorizzato. | Decidere se l'export SIPEE serve ancora: Levone e Locana ora hanno il dato aperto. |
 | Abitazioni non occupate da residenti | Mapping A2/A3/A8, dati 2023. D4 chiede conferma di universo, data 31 dicembre 2023 e nomi dei Comuni. | Confermare il mapping. Il nome non significa case sfitte o seconde case. |
 | H47, residenti 0–11 anni | Riprodotto dallo ZIP ufficiale con audit schema 2.0. Restano da verificare licenza e eventuali revisioni ISTAT. | Chi verifica la licenza. |
 | H46 (disoccupazione) e H50 (istruzione) | Il dossier chiede revisione delle fonti e dei metodi. | Chi fa la revisione. |
@@ -96,7 +96,7 @@ Regole già fissate nei documenti:
 ## 6. Prossimi passi proposti
 
 1. Definire i criteri della pagina hotspot (Unione Montana).
-2. Decidere se aspettare l'export SIPEE per Levone e Locana (H05) e confermare il
+2. Decidere se l'export SIPEE per H05 serve ancora e confermare il
    mapping delle abitazioni.
 3. Chiudere D1 e D2 e la revisione del metodo per H03/H04.
 4. Nominare il revisore metodologico.

@@ -8,9 +8,9 @@ point to homes without a fixed heating system. It is a clue about the building, 
 measure of energy poverty: many are second or empty homes, and a stove may not appear.
 
 Source: Regione Piemonte, "Sicee_v_datigen_impianti_v2" (CC BY 4.0). Only residential,
-active and unexpired certificates count. The Comune comes from the cadastral code, not
-from the name, which is wrong in a few certificates. Addresses and parcels are never
-requested. In the atlas by maintainer decision of 2026-12-29 (reading direction "higher"
+active and unexpired certificates count. In a few certificates the name of the Comune and
+the cadastral code disagree: they are left out, not assigned by guess. Addresses and
+parcels are never requested. In the atlas by maintainer decision of 2026-12-29 (reading direction "higher"
 for homes without heating, context for solar): no ranking, no score.
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ from urllib.parse import quote, urlencode
 from . import fonti_output_v0_5 as out
 from .download import fetch
 from .https_open import urlopen
-from .open_energy_sources import _ape_date, _integer, _json
+from .open_energy_sources import CADASTRAL, _ape_date, _integer, _json, normalize_name
 from .pochi_casi_v0_6 import THRESHOLD
 
 HELP = "certificati energetici di case senza impianto di riscaldamento o con solare (Regione Piemonte, online)"
@@ -37,17 +37,10 @@ SOURCE = "Regione Piemonte, certificati energetici (SIPEE), dati degli impianti"
 DATASET = "Sicee_v_datigen_impianti_v2_8399"
 ENDPOINT = f"https://api.smartdatanet.it/api/{DATASET}/DataEntities"
 RAW_NAME = "righe_impianti.json"
-SCHEMA = "0.5-ape-impianti-1"
-FIELDS = ("internalId", "id_certificato", "codice_comune_catastale", "flg_residenziale", "flg_attivo",
-          "data_scadenza", "combustibile", "serv_ener", "tipo_impianto")
-SHARED = FIELDS[2:6]  # the same in every row of a certificate
-CADASTRAL = {  # cadastral code -> ISTAT code
-    "A221": "001007", "B003": "001029", "B510": "001288", "B605": "001052", "C133": "001066", "C241": "001067",
-    "C505": "001073", "C629": "001079", "C711": "001084", "C867": "001091", "D208": "001098", "D725": "001107",
-    "D781": "001108", "E301": "001121", "E566": "001133", "E635": "001134", "F906": "001165", "G477": "001187",
-    "G826": "001199", "G988": "001206", "G997": "001207", "H270": "001212", "H338": "001216", "H539": "001224",
-    "H804": "001238", "I886": "001267", "L644": "001287",
-}
+SCHEMA = "0.5-ape-impianti-2"  # 2: with the name of the Comune
+FIELDS = ("internalId", "id_certificato", "desc_comune", "codice_comune_catastale", "flg_residenziale",
+          "flg_attivo", "data_scadenza", "combustibile", "serv_ener", "tipo_impianto")
+SHARED = FIELDS[2:7]  # the same in every row of a certificate
 PAGE_SIZE, MAX_PAGES, MAX_BYTES = 1000, 100, 50 * 1024 * 1024
 WINTER_HEATING = "<sezioneClimaInver>"
 ABSENT = re.compile(r"\bassente\b", re.IGNORECASE)  # "Impianto simulato in quanto assente"
@@ -99,7 +92,7 @@ def download(code: str, *, timeout: int = 180, opener=urlopen) -> list[dict]:
     raise ValueError("troppe righe: controllare la fonte")
 
 
-def certificates(rows: list[dict], as_of: date) -> tuple[dict[str, list[dict]], Counter]:
+def certificates(rows: list[dict], municipalities: dict[str, str], as_of: date) -> tuple[dict[str, list[dict]], Counter]:
     """{ISTAT code: [{"no_heating", "solar"}]} of the valid residential certificates, and why others are left out."""
     grouped, seen = defaultdict(list), set()
     for row in rows:
@@ -117,6 +110,8 @@ def certificates(rows: list[dict], as_of: date) -> tuple[dict[str, list[dict]], 
         if not certificate or town is None or expiry is None or any(
                 row[name] != first[name] for row in systems for name in SHARED):
             left_out["dati_incoerenti"] += 1
+        elif normalize_name(first["desc_comune"] or "") != normalize_name(municipalities.get(town, "")):
+            left_out["nome_e_codice_diversi"] += 1
         elif first["flg_residenziale"] != "S":
             left_out["non_residenziali"] += 1
         elif str(first["flg_attivo"]) != "1":
@@ -165,7 +160,7 @@ def run(out_dir: Path, *, file: Path | None = None, as_of: date | None = None,
             if istat in municipalities:
                 rows += download(cadastral, timeout=timeout, opener=opener)
                 print(f"{municipalities[istat]}: righe lette in tutto {len(rows)}", flush=True)
-    found, left_out = certificates(rows, as_of)
+    found, left_out = certificates(rows, municipalities, as_of)
     if not found:
         raise ValueError("nessun certificato residenziale valido: la fonte è cambiata")
     if not any(entry["no_heating"] for entries in found.values() for entry in entries):
@@ -183,7 +178,7 @@ def run(out_dir: Path, *, file: Path | None = None, as_of: date | None = None,
             WITH_SOLAR: ("certificati con almeno un impianto fotovoltaico o solare termico / certificati "
                          "residenziali validi × 100")},
         "validity_rule": "residenziale (flag S), attivo, non scaduto alla data di riferimento",
-        "municipality_rule": "codice catastale del Comune, non il nome",
+        "municipality_rule": "nome del Comune e codice catastale devono coincidere, altrimenti il certificato è escluso",
         "data_nature": "misura (conteggio dei certificati registrati)", "territorial_detail": "Comune",
         "not_measured": "povertà energetica, case senza certificato, uso della casa, stufe non dichiarate",
         "source_rows": len(rows), "certificates_left_out": dict(sorted(left_out.items())),

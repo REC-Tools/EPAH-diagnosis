@@ -144,6 +144,18 @@ def test_ape_cadastral_conflicts_quarantine_both_towns_across_pages(monkeypatch)
     assert sum("ambiguous_cadastral_identity" in issue for issue in issues) == 3
 
 
+def test_ape_wrong_cadastral_code_quarantines_only_the_wrong_record(monkeypatch):
+    monkeypatch.setattr(sources, "APE_PAGE_SIZE", 2)
+    towns = registry()
+    towns[0].update(istat_code="001098")  # the real owner of D208
+    fetch, _ = ape_fetch([ape(1, desc_comune="PONT-CANAVESE"), ape(2), ape(3)])
+    records, coverage, issues = sources.parse_ape(fetch, towns, date(2026, 12, 2))
+    assert [row["eligibility"] for row in records] == ["quarantined", "eligible", "eligible"]
+    assert sum("ambiguous_cadastral_identity" in issue for issue in issues) == 1
+    counts = {row["municipality"]: (row["eligible_records"], row["quarantined_records"]) for row in coverage}
+    assert counts["Cuorgnè"] == (2, 0) and counts["Pont Canavese"] == (0, 1)
+
+
 def test_ape_bounded_count_and_empty_source_do_not_fabricate_zeroes():
     payload = json.dumps({"d": {"__count": "100001", "results": []}}).encode()
     with pytest.raises(ValueError, match="bounded pagination"):

@@ -67,7 +67,7 @@ l'indicatore, non lo sostituisce.
   campione casuale dello stock.
 - Il filtro residenziale è il flag del produttore e resta **non verificato**.
 - La data è quella della fotografia, non uno stock storico.
-- Un Comune senza certificati validi (oggi Levone e Locana) è **dato
+- Un Comune senza certificati validi è **dato
   mancante, mai zero**. I certificati in quarantena (dati non validi) sono
   esclusi e, se presenti, il Comune è segnalato.
 - Nessuna soglia di numerosità è applicata: con pochi certificati la quota è
@@ -77,7 +77,8 @@ l'indicatore, non lo sostituisce.
 
 1. `uv run --locked epah fonti ape-fg` (se non è già stato fatto).
 2. `uv run --locked epah fonti ape-ab`: controllare che la riga stampata citi
-   la fotografia attesa e copertura 25/27 con Levone e Locana mancanti.
+   la fotografia attesa e copertura 27/27. Una fotografia presa prima del
+   30/12/2026 non passa più la verifica: rilanciare `epah fonti ape-fg`.
 3. Aprire `work\fonti\ape-ab-<data>\ape_ab_per_comune.csv` e confrontare per un
    Comune `ape_validi` con il totale di H05 nella stessa fotografia.
 4. `uv run --locked epah dashboard comuni` e verificare le due voci nella

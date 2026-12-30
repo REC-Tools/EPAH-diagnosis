@@ -1,7 +1,7 @@
 """H05 with 25/27 municipalities flows through atlas, review, hub, sheets and dashboard.
 
-The default synthetic example leaves two fictional Comuni without H05, as Levone
-and Locana in the real data: every output must say "dato mancante", never zero.
+The default synthetic example leaves two fictional Comuni without H05:
+every output must say "dato mancante", never zero.
 """
 from __future__ import annotations
 

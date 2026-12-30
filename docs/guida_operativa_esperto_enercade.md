@@ -221,7 +221,7 @@ uv run --locked epah fonti ape-fg --installa
   validi per Comune. Il filtro "residenziale" **non è verificato**.
 - `--installa` copia il pacchetto in `work\dati-reali\h05\`, ma **solo se la cartella è vuota**.
 - Il pacchetto H05 non è una serie storica: la data di riferimento è quella della fotografia.
-- I Comuni senza nessun APE residenziale valido (oggi Levone e Locana) restano **dato mancante**, mai zero: il comando stampa `Copertura 25/27` e li elenca. Decisione del 3/12/2026.
+- I Comuni senza nessun APE residenziale valido restano **dato mancante**, mai zero, e il comando li elenca (decisione del 3/12/2026). Levone e Locana mancavano per tre codici catastali sbagliati nella fonte: dal 30/12/2026 una nuova fotografia copre 27 Comuni su 27.
 
 Messaggi `BLOCKED` tipici:
 

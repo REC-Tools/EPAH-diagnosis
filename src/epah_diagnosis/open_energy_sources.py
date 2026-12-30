@@ -32,6 +32,13 @@ GAS_FIELDS = (
 GAS_NUMERIC = GAS_FIELDS[7:13]
 REQUIRED_FIELDS = {"ape": set(APE_FIELDS), "gas": set(GAS_FIELDS)}
 ENERGY_CLASSES = ("A4", "A3", "A2", "A1", "B", "C", "D", "E", "F", "G")
+CADASTRAL = {  # official cadastral code -> ISTAT code of the 27 Comuni
+    "A221": "001007", "B003": "001029", "B510": "001288", "B605": "001052", "C133": "001066", "C241": "001067",
+    "C505": "001073", "C629": "001079", "C711": "001084", "C867": "001091", "D208": "001098", "D725": "001107",
+    "D781": "001108", "E301": "001121", "E566": "001133", "E635": "001134", "F906": "001165", "G477": "001187",
+    "G826": "001199", "G988": "001206", "G997": "001207", "H270": "001212", "H338": "001216", "H539": "001224",
+    "H804": "001238", "I886": "001267", "L644": "001287",
+}
 APE_PAGE_SIZE = 1000
 MAX_APE_PAGES = 100
 APE_ENDPOINT = f"https://api.smartdatanet.it/api/{APE_CODE}/DataEntities"
@@ -197,9 +204,11 @@ def parse_ape(fetch, municipalities: list[dict], as_of: date) -> tuple[list[dict
                 or not re.fullmatch(r"[A-Z][0-9]{3}", row["codice_comune_catastale"])):
             invalid.append("invalid_cadastral_code")
         elif len(cadastral_codes[row["codice_comune_catastale"]]) > 1:
-            # A conflicting source code cannot identify which record is right.
-            # Quarantine every conflicting record, including earlier pages.
-            invalid.append("ambiguous_cadastral_identity")
+            # Name and code disagree in some record. Records of the Comune that owns the
+            # code are consistent: only the others are quarantined, on every page. When
+            # the owner is not among them, no record can be told apart.
+            if row["municipality_code"] != CADASTRAL.get(row["codice_comune_catastale"]):
+                invalid.append("ambiguous_cadastral_identity")
         residential = row["flg_residenziale"]
         if residential not in ("S", "N"):
             invalid.append("unknown_residential_flag")

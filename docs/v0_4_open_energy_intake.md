@@ -81,10 +81,13 @@ I controlli di paginazione intercettano incoerenze dichiarate dall'API, ma
 non dimostrano che la fonte sia rimasta immutata durante l'intero download.
 Conteggi variabili, pagine troncate, ordine incoerente e identificativi
 duplicati bloccano l'acquisizione. Se un codice catastale compare associato
-a Comuni diversi, tutti i record con quel codice sono messi in quarantena:
-il programma non decide quale associazione sia corretta. Questa scelta
-conservativa può escludere anche attestati corretti e richiede una verifica
-della fonte prima di utilizzare i conteggi.
+a Comuni diversi, restano in quarantena solo i record il cui Comune non è
+quello del codice ufficiale: il nome e il codice si contraddicono e il
+programma non decide quale dei due sia corretto. Se il codice non appartiene a
+nessuno dei Comuni indicati, vanno in quarantena tutti. Fino al 30/12/2026
+erano esclusi tutti i record con quel codice, anche quelli corretti: le
+fotografie APE precedenti non superano più `audit-open` se contengono un caso
+del genere e vanno riscaricate.
 
 ## Come interpretare il gas
 
