@@ -16,14 +16,14 @@ approva in via definitiva.
 | Unione Montana Gran Paradiso | Ente locale aderente | Coordinamento e accesso ai dati per i propri Comuni |
 | Unione Montana Val Gallenca | Ente locale aderente | Coordinamento e accesso ai dati per i propri Comuni |
 | Unione Montana Valle Sacra | Ente locale aderente | Coordinamento e accesso ai dati per i propri Comuni |
-| Comune di Cuorgnè | Ente locale aderente | Coordinamento e accesso ai dati comunali |
 
 Partecipa al lavoro anche il **C.I.S.S. 38**, per il contatto con i
 gruppi vulnerabili e gli elementi sociali e sanitari. Non è tra gli enti che
 approvano la piattaforma.
 
 Il perimetro della diagnosi sono i 27 Comuni della Green Community Sinergie in
-Canavese ([`data/municipalities.csv`](../data/municipalities.csv)).
+Canavese ([`data/municipalities.csv`](../data/municipalities.csv)). Il Comune di
+Cuorgnè è uno dei 27, ma non è partner del progetto.
 
 ## Catena decisionale
 

@@ -11,7 +11,7 @@ from epah_diagnosis import municipal_dashboard_v0_5 as dashboard
 from epah_diagnosis import unioni_v0_6 as unioni
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTI_CANDIDATURA = {
+ENTI_DEI_COMUNI = {
     "Unione Montana Valli Orco e Soana", "Unione Montana Alto Canavese",
     "Unione Montana Gran Paradiso", "Unione Montana Val Gallenca",
     "Unione Montana Valle Sacra", "Comune di Cuorgnè",
@@ -25,7 +25,7 @@ def test_register_covers_the_27_municipalities_with_their_names():
     rows = {row["codice_istat"]: row for row in payload["comuni"]}
     assert set(rows) == set(registry)
     assert all(rows[code]["comune"] == name for code, name in registry.items())
-    assert set(unioni.load().values()) == ENTI_CANDIDATURA
+    assert set(unioni.load().values()) == ENTI_DEI_COMUNI
 
 
 def test_register_rejects_duplicates_and_bad_codes(tmp_path):
@@ -67,6 +67,7 @@ def test_dashboard_embeds_ente_without_touching_values():
     payload = _snapshot()
     mapping = unioni.for_codes([t["code"] for t in payload["municipalities"]])
     page = dashboard.render(payload, unioni=mapping)
+    assert "Ente della candidatura" not in page and "Fuori dalle Unioni Montane" in page
     towns = {t["code"]: t for t in _data(page)["municipalities"]}
     assert towns["001199"]["ente"] == "Unione Montana Valli Orco e Soana"
     assert towns["001267"]["ente"] == "Unione Montana Valli Orco e Soana"
