@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..public_content import FISCAL_CODE, IBAN
 from . import kobo
-from .schema import NONE, columns, load_municipalities, load_schema
+from .schema import NONE, columns, load_places, load_schema
 
 MAX_BYTES = 20_000_000
 MAX_ROWS_SHOWN = 8
@@ -92,7 +92,7 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
                municipalities: dict[str, str] | None = None) -> dict:
     """Validate; returns {'blocked': [...], 'errors': [...], 'records': [...]} (Italian text)."""
     schema = schema or load_schema()
-    municipalities = municipalities if municipalities is not None else load_municipalities()
+    municipalities = municipalities if municipalities is not None else load_places(schema)
     questions = {q["id"]: q for q in schema["questions"]}
     blocked: list[str] = []
     issues: dict[tuple[str, str], list[int]] = defaultdict(list)
@@ -152,7 +152,7 @@ def check_rows(header: list[str], rows: list[list[str]], schema: dict | None = N
             elif q["type"] == "municipality":
                 if value not in municipalities:
                     hint = " (zeri iniziali persi?)" if value.zfill(6) in municipalities else ""
-                    issues[("codice ISTAT non presente nel registro dei Comuni" + hint, qid)].append(number)
+                    issues[("Comune non ammesso: serve un codice ISTAT o di gruppo del codebook" + hint, qid)].append(number)
             elif q["type"] == "multiple_choice":
                 chosen = value.split()
                 if len(set(chosen)) != len(chosen) or not set(chosen) <= {v["value"] for v in q["values"]}:
@@ -200,7 +200,7 @@ def check_file(path: Path, *, schema: dict | None = None,
                 "schema_version": schema["schema_version"]}
     source, extra = "generic", {}
     if kobo.is_kobo(header):
-        municipalities = municipalities if municipalities is not None else load_municipalities()
+        municipalities = municipalities if municipalities is not None else load_places(schema)
         extra = kobo.notes(header, rows)
         header, rows = kobo.to_schema(header, rows, schema, municipalities)
         source = "kobotoolbox"

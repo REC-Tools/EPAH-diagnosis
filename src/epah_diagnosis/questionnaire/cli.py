@@ -12,7 +12,7 @@ from .aggregate import aggregate
 from .check import check_file, format_report
 from .kobo import read_notice, write_form
 from .page import PAGE_NAME
-from .schema import load_municipalities, load_schema
+from .schema import load_places, load_schema
 from .template import TEMPLATE_NAME, write_template
 
 SUBFOLDER = "questionario"
@@ -80,7 +80,8 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     try:
         if args.action == "modulo":
             notice = read_notice(args.informativa) if args.informativa else None
-            path = write_form(reserved_folder(args.dir, root=root), load_schema(), load_municipalities(),
+            schema = load_schema()
+            path = write_form(reserved_folder(args.dir, root=root), schema, load_places(schema),
                               test=args.prova, notice=notice)
             print(f"Modulo pronto: {path}")
             print("In KoboToolbox (server UE): NEW, poi 'Upload an XLSForm'.")
