@@ -4,7 +4,7 @@
   "status": "technical_draft_do_not_publish",
   "publication_allowed": false,
   "scientific_approval": false,
-  "observations": 1242,
+  "observations": 1269,
   "municipalities": 27,
   "indicators": [
     {
@@ -121,9 +121,11 @@
     },
     {
       "indicator_id": "H05",
-      "available": false,
-      "municipalities": 0,
-      "reference_periods": []
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2026-12-30"
+      ]
     },
     {
       "indicator_id": "ADD-HOUSING-01",
@@ -331,6 +333,14 @@
       "municipalities": 27,
       "reference_periods": [
         "2025"
+      ]
+    },
+    {
+      "indicator_id": "lavoro_fuori_comune",
+      "available": true,
+      "municipalities": 27,
+      "reference_periods": [
+        "2019"
       ]
     },
     {

@@ -34,18 +34,12 @@
     "occupati_20_64",
     "stress_caldo",
     "stress_freddo",
+    "lavoro_fuori_comune",
     "ape_senza_riscaldamento",
     "ape_solare",
     "reddito_lavoro_dipendente",
     "famiglie_soli_stranieri",
     "copertura_fibra"
   ],
-  "non_acquisiti": [
-    {
-      "id": "lavoro_fuori_comune",
-      "nome": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
-      "comando": "epah fonti pendolari",
-      "motivo": "nessuna anteprima completa in work/fonti"
-    }
-  ]
+  "non_acquisiti": []
 }

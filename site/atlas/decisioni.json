@@ -13,7 +13,7 @@
   "modulo_issue": "decisione_indicatore.yml",
   "registro": "docs/v0_5_decisioni_indicatori.json",
   "registro_presente": true,
-  "registro_sha256": "e3dbc73e796611bf579a8270ea3c202189608f5bb62c6928bfcf04a6f2b74134",
+  "registro_sha256": "b158ccd6cc0bfdb991278df6de275f62a6476696518837170d1790faef7e88ee",
   "autorizzazioni": {
     "in_attesa": [
       "tutte le Unioni Montane (Valli Orco e Soana, Alto Canavese, Gran Paradiso, Val Gallenca, Valle Sacra)",
@@ -880,31 +880,38 @@
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
-        "data": "2026-12-29",
+        "data": "2026-12-30",
         "approvato_da": "Tommaso Ferrucci",
         "ruolo": "manutentore",
-        "origine": "chat",
-        "scelta": "voce lavoro_fuori_comune; verso contesto",
-        "voci_approvate": [
-          "lavoro_fuori_comune"
-        ],
+        "origine": "comando",
+        "scelta": "",
+        "voci_approvate": [],
         "atlante": true,
         "limiti_aperti": [
           "Anno 2019, prima della pandemia.",
           "La fonte non dice mezzo, distanza e costo del viaggio.",
           "Non misura la povertà energetica."
         ],
-        "dati_verificati": null
+        "dati_verificati": {
+          "cartella": "pendolari-20261230-143501",
+          "tabella_sha256": "1de64744a74fe7b4924175927d51b8d30309637c8804f8d8d6bf8b750db07c2b"
+        }
       },
-      "anteprima": null,
-      "impronta": "non registrata",
+      "anteprima": {
+        "cartella": "pendolari-20261230-143501",
+        "creata_utc": "2026-12-30T13:35:04+00:00",
+        "copertura": "27/27",
+        "tabella": "pendolari_per_comune.csv",
+        "tabella_sha256": "1de64744a74fe7b4924175927d51b8d30309637c8804f8d8d6bf8b750db07c2b"
+      },
+      "impronta": "uguale",
       "modulo_github": {
-        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pendolari%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&choice=voce%20lavoro_fuori_comune%3B%20verso%20contesto&items=lavoro_fuori_comune&limits=Anno%202019%2C%20prima%20della%20pandemia.%0ALa%20fonte%20non%20dice%20mezzo%2C%20distanza%20e%20costo%20del%20viaggio.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
+        "approva": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pendolari%3A%20approvato&indicator=altro&decision=approvato&atlas=s%C3%AC&limits=Anno%202019%2C%20prima%20della%20pandemia.%0ALa%20fonte%20non%20dice%20mezzo%2C%20distanza%20e%20costo%20del%20viaggio.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
         "sospendi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pendolari%3A%20sospeso&indicator=altro&decision=sospeso&atlas=no&limits=Anno%202019%2C%20prima%20della%20pandemia.%0ALa%20fonte%20non%20dice%20mezzo%2C%20distanza%20e%20costo%20del%20viaggio.%0ANon%20misura%20la%20povert%C3%A0%20energetica.",
         "respingi": "https://github.com/REC-Tools/EPAH-diagnosis/issues/new?template=decisione_indicatore.yml&title=%5BDecisione%5D%20pendolari%3A%20respinto&indicator=altro&decision=respinto&atlas=no&limits=Anno%202019%2C%20prima%20della%20pandemia.%0ALa%20fonte%20non%20dice%20mezzo%2C%20distanza%20e%20costo%20del%20viaggio.%0ANon%20misura%20la%20povert%C3%A0%20energetica."
       },
       "comandi": {
-        "approva": "uv run --locked epah decisioni approva pendolari --da \"Nome Cognome\" --scelta 'voce lavoro_fuori_comune; verso contesto' --voci lavoro_fuori_comune",
+        "approva": "uv run --locked epah decisioni approva pendolari --da \"Nome Cognome\"",
         "sospendi": "uv run --locked epah decisioni sospendi pendolari --da \"Nome Cognome\"",
         "respingi": "uv run --locked epah decisioni respingi pendolari --da \"Nome Cognome\""
       }
@@ -1264,9 +1271,9 @@
       {
         "id": "H05",
         "name": "APE residenziali validi in classe F/G",
-        "available": false,
-        "count": 0,
-        "evidence": "not_available"
+        "available": true,
+        "count": 27,
+        "evidence": "technical_v0_4_candidate_unreviewed"
       },
       {
         "id": "ADD-HOUSING-01",
@@ -1446,6 +1453,13 @@
       {
         "id": "stress_freddo",
         "name": "Giorni di stress da freddo (UTCI sotto 9 °C)",
+        "available": true,
+        "count": 27,
+        "evidence": "technical_open_source_approved_unreviewed"
+      },
+      {
+        "id": "lavoro_fuori_comune",
+        "name": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
         "available": true,
         "count": 27,
         "evidence": "technical_open_source_approved_unreviewed"

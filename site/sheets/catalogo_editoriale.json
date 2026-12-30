@@ -334,8 +334,10 @@
       "family": "Edifici",
       "description": "Quota fra soli APE residenziali validi forniti nella fonte, non fra tutte le abitazioni.",
       "source": "Piemonte SICEE/SIPEE o SIAPE · fonte da verificare",
-      "available": false,
-      "years": [],
+      "available": true,
+      "years": [
+        "2026-12-30"
+      ],
       "editorial": {
         "role": "proxy_prestazione_edilizia_candidato",
         "population_reference": "Solo attestati APE residenziali validi nell'export filtrato",
@@ -941,6 +943,29 @@
         "operational_meaning": "Giorni di stress da freddo (UTCI sotto 9 °C) (giorni all'anno); indicatore da fonte aperta, gruppo Clima.",
         "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti stress-termico'. Non sommare agli altri indicatori.",
         "epah_dimension": "Clima",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      }
+    },
+    {
+      "id": "lavoro_fuori_comune",
+      "name": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
+      "unit": "% di chi si sposta ogni giorno per lavoro (2019)",
+      "family": "Territorio",
+      "description": "Indicatore da fonte aperta (epah fonti pendolari), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Fra i residenti che ogni giorno si spostano per lavoro, quanti vanno in un altro Comune. Chi lavora da casa o non lavora non è contato. La fonte non dice con quale mezzo, quanto lontano o a quale costo: non misura la povertà energetica o dei trasporti. I dati fino al 2019 precedono la pandemia.",
+      "source": "ISTAT, Censimento permanente, spostamenti quotidiani per lavoro, 2019 · epah fonti pendolari · anteprima pendolari-20261230-143501",
+      "available": true,
+      "years": [
+        "2019"
+      ],
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti pendolari)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019) (% di chi si sposta ogni giorno per lavoro (2019)); indicatore da fonte aperta, gruppo Territorio.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti pendolari'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Territorio",
         "editorial_review": "technical_only_not_scientifically_approved",
         "provenance_class": "open_source_technical_not_canonical",
         "publication_allowed": false

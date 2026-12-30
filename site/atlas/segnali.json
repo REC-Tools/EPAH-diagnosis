@@ -114,6 +114,17 @@
       "conta_con": null
     },
     {
+      "id": "H05",
+      "nome": "APE residenziali validi in classe F/G",
+      "origine": "atlante",
+      "unita": "%",
+      "verso": "higher",
+      "fonte_verso": "registro dei versi",
+      "soglia": 80.365,
+      "comuni_con_valore": 27,
+      "conta_con": null
+    },
+    {
       "id": "APE_A",
       "nome": "APE residenziali validi in classe A4–A1 (migliori di B)",
       "origine": "fonte aperta: ape-ab",
@@ -367,12 +378,6 @@
       "motivo": "verso non definito"
     },
     {
-      "id": "H05",
-      "nome": "APE residenziali validi in classe F/G",
-      "origine": "atlante",
-      "motivo": "solo 0 Comuni con un valore numerico"
-    },
-    {
       "id": "ADD-HOUSING-01",
       "nome": "Abitazioni non occupate da residenti",
       "origine": "atlante",
@@ -424,6 +429,12 @@
       "id": "stress_freddo",
       "nome": "Giorni di stress da freddo (UTCI sotto 9 °C)",
       "origine": "fonte aperta: stress-termico",
+      "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
+    },
+    {
+      "id": "lavoro_fuori_comune",
+      "nome": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
+      "origine": "fonte aperta: pendolari",
       "motivo": "verso 'contesto' (registro dei versi): contesto, non indica un lato meno favorevole"
     },
     {
@@ -481,6 +492,11 @@
         "H46": {
           "valore": 7.89,
           "segnale": false
+        },
+        "H05": {
+          "valore": 78.79,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (99): valore poco stabile."
         },
         "APE_A": {
           "valore": 1.0101010101010102,
@@ -565,7 +581,7 @@
         }
       },
       "segnali": 4,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001029",
@@ -602,6 +618,11 @@
         "H46": {
           "valore": 6.03,
           "segnale": false
+        },
+        "H05": {
+          "valore": 68.6,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (86): valore poco stabile."
         },
         "APE_A": {
           "valore": 13.953488372093023,
@@ -684,7 +705,7 @@
         }
       },
       "segnali": 5,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001052",
@@ -721,6 +742,11 @@
         "H46": {
           "valore": 5.92,
           "segnale": false
+        },
+        "H05": {
+          "valore": 73.97,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (73): valore poco stabile."
         },
         "APE_A": {
           "valore": 9.58904109589041,
@@ -804,7 +830,7 @@
         }
       },
       "segnali": 7,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001066",
@@ -841,6 +867,10 @@
         "H46": {
           "valore": 8.03,
           "segnale": true
+        },
+        "H05": {
+          "valore": 48.59,
+          "segnale": false
         },
         "APE_A": {
           "valore": 9.795134443021766,
@@ -922,7 +952,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001067",
@@ -958,6 +988,10 @@
         },
         "H46": {
           "valore": 6.76,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 67.44,
           "segnale": false
         },
         "APE_A": {
@@ -1040,7 +1074,7 @@
         }
       },
       "segnali": 13,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001073",
@@ -1079,6 +1113,10 @@
           "valore": 3.16,
           "segnale": false,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 84): valore poco stabile."
+        },
+        "H05": {
+          "valore": 43.87,
+          "segnale": false
         },
         "APE_A": {
           "valore": 7.096774193548387,
@@ -1161,7 +1199,7 @@
         }
       },
       "segnali": 5,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001079",
@@ -1199,6 +1237,11 @@
           "valore": 10.56,
           "segnale": true,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 95): valore poco stabile."
+        },
+        "H05": {
+          "valore": 76.79,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (56): valore poco stabile."
         },
         "APE_A": {
           "valore": 3.571428571428571,
@@ -1283,7 +1326,7 @@
         }
       },
       "segnali": 10,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001084",
@@ -1320,6 +1363,11 @@
         "H46": {
           "valore": 5.1,
           "segnale": false
+        },
+        "H05": {
+          "valore": 74.14,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (58): valore poco stabile."
         },
         "APE_A": {
           "valore": 8.620689655172415,
@@ -1404,7 +1452,7 @@
         }
       },
       "segnali": 6,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001091",
@@ -1441,6 +1489,11 @@
         "H46": {
           "valore": 8.54,
           "segnale": true
+        },
+        "H05": {
+          "valore": 73.33,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (75): valore poco stabile."
         },
         "APE_A": {
           "valore": 8.0,
@@ -1525,7 +1578,7 @@
         }
       },
       "segnali": 9,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001098",
@@ -1561,6 +1614,10 @@
         },
         "H46": {
           "valore": 7.55,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 50.94,
           "segnale": false
         },
         "APE_A": {
@@ -1642,7 +1699,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001107",
@@ -1679,6 +1736,10 @@
         "H46": {
           "valore": 8.79,
           "segnale": true
+        },
+        "H05": {
+          "valore": 67.23,
+          "segnale": false
         },
         "APE_A": {
           "valore": 3.829787234042553,
@@ -1760,7 +1821,7 @@
         }
       },
       "segnali": 4,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001108",
@@ -1796,6 +1857,10 @@
         },
         "H46": {
           "valore": 3.78,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 54.89,
           "segnale": false
         },
         "APE_A": {
@@ -1879,7 +1944,7 @@
         }
       },
       "segnali": 9,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001121",
@@ -1920,6 +1985,11 @@
           "valore": 12.99,
           "segnale": true,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 12): valore poco stabile."
+        },
+        "H05": {
+          "valore": 85.71,
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (21): valore poco stabile."
         },
         "APE_A": {
           "valore": 4.761904761904762,
@@ -2011,8 +2081,8 @@
           "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 18,
-      "con_dato": 26
+      "segnali": 19,
+      "con_dato": 27
     },
     {
       "codice": "001133",
@@ -2049,6 +2119,11 @@
         "H46": {
           "valore": 6.05,
           "segnale": false
+        },
+        "H05": {
+          "valore": 72.73,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (66): valore poco stabile."
         },
         "APE_A": {
           "valore": 0.0,
@@ -2131,7 +2206,7 @@
         }
       },
       "segnali": 4,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001134",
@@ -2167,6 +2242,10 @@
         },
         "H46": {
           "valore": 5.12,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 80.13,
           "segnale": false
         },
         "APE_A": {
@@ -2248,7 +2327,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001165",
@@ -2289,6 +2368,11 @@
           "valore": 3.26,
           "segnale": false,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile."
+        },
+        "H05": {
+          "valore": 80.6,
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (67): valore poco stabile."
         },
         "APE_A": {
           "valore": 0.0,
@@ -2377,8 +2461,8 @@
           "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 14,
-      "con_dato": 26
+      "segnali": 15,
+      "con_dato": 27
     },
     {
       "codice": "001187",
@@ -2414,6 +2498,10 @@
         },
         "H46": {
           "valore": 5.13,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 57.89,
           "segnale": false
         },
         "APE_A": {
@@ -2495,7 +2583,7 @@
         }
       },
       "segnali": 2,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001199",
@@ -2531,6 +2619,10 @@
         },
         "H46": {
           "valore": 7.04,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 69.95,
           "segnale": false
         },
         "APE_A": {
@@ -2612,7 +2704,7 @@
         }
       },
       "segnali": 1,
-      "con_dato": 23
+      "con_dato": 24
     },
     {
       "codice": "001206",
@@ -2649,6 +2741,11 @@
         "H46": {
           "valore": 4.57,
           "segnale": false
+        },
+        "H05": {
+          "valore": 60.76,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (79): valore poco stabile."
         },
         "APE_A": {
           "valore": 13.924050632911392,
@@ -2731,7 +2828,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001207",
@@ -2768,6 +2865,11 @@
         "H46": {
           "valore": 5.89,
           "segnale": false
+        },
+        "H05": {
+          "valore": 87.95,
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (83): valore poco stabile."
         },
         "APE_A": {
           "valore": 2.4096385542168677,
@@ -2849,8 +2951,8 @@
           "segnale": false
         }
       },
-      "segnali": 8,
-      "con_dato": 26
+      "segnali": 9,
+      "con_dato": 27
     },
     {
       "codice": "001212",
@@ -2891,6 +2993,11 @@
           "valore": 9.67,
           "segnale": true,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 15): valore poco stabile."
+        },
+        "H05": {
+          "valore": 91.89,
+          "segnale": true,
+          "avvertenza": "Meno di 100 certificati APE validi (74): valore poco stabile."
         },
         "APE_A": {
           "valore": 1.3513513513513513,
@@ -2982,8 +3089,8 @@
           "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 15,
-      "con_dato": 25
+      "segnali": 16,
+      "con_dato": 26
     },
     {
       "codice": "001216",
@@ -3019,6 +3126,10 @@
         },
         "H46": {
           "valore": 6.54,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 61.03,
           "segnale": false
         },
         "APE_A": {
@@ -3101,7 +3212,7 @@
         }
       },
       "segnali": 1,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001224",
@@ -3137,6 +3248,10 @@
         },
         "H46": {
           "valore": 10.83,
+          "segnale": true
+        },
+        "H05": {
+          "valore": 83.33,
           "segnale": true
         },
         "APE_A": {
@@ -3218,8 +3333,8 @@
           "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 17,
-      "con_dato": 26
+      "segnali": 18,
+      "con_dato": 27
     },
     {
       "codice": "001238",
@@ -3256,6 +3371,11 @@
         "H46": {
           "valore": 6.21,
           "segnale": false
+        },
+        "H05": {
+          "valore": 64.44,
+          "segnale": false,
+          "avvertenza": "Meno di 100 certificati APE validi (45): valore poco stabile."
         },
         "APE_A": {
           "valore": 8.88888888888889,
@@ -3340,7 +3460,7 @@
         }
       },
       "segnali": 2,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001267",
@@ -3377,6 +3497,10 @@
         "H46": {
           "valore": 6.5,
           "segnale": false
+        },
+        "H05": {
+          "valore": 80.73,
+          "segnale": true
         },
         "APE_A": {
           "valore": 3.211009174311927,
@@ -3456,8 +3580,8 @@
           "segnale": true
         }
       },
-      "segnali": 3,
-      "con_dato": 26
+      "segnali": 4,
+      "con_dato": 27
     },
     {
       "codice": "001287",
@@ -3493,6 +3617,10 @@
         },
         "H46": {
           "valore": 6.46,
+          "segnale": false
+        },
+        "H05": {
+          "valore": 50.22,
           "segnale": false
         },
         "APE_A": {
@@ -3574,7 +3702,7 @@
         }
       },
       "segnali": 3,
-      "con_dato": 26
+      "con_dato": 27
     },
     {
       "codice": "001288",
@@ -3615,6 +3743,10 @@
           "valore": 4.72,
           "segnale": false,
           "avvertenza": "Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile."
+        },
+        "H05": {
+          "valore": 93.58,
+          "segnale": true
         },
         "APE_A": {
           "valore": 0.9174311926605505,
@@ -3702,8 +3834,8 @@
           "avvertenza": "meno di 100 lavoratori dipendenti: la media cambia molto con pochi casi"
         }
       },
-      "segnali": 13,
-      "con_dato": 26
+      "segnali": 14,
+      "con_dato": 27
     }
   ]
 }

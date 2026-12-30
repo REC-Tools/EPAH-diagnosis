@@ -395,10 +395,12 @@
       "family": "Edifici",
       "description": "Quota fra soli APE residenziali validi forniti nella fonte, non fra tutte le abitazioni.",
       "source": "Piemonte SICEE/SIPEE o SIAPE · fonte da verificare",
-      "available": false,
-      "count": 0,
-      "years": [],
-      "evidence": "not_available",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2026-12-30"
+      ],
+      "evidence": "technical_v0_4_candidate_unreviewed",
       "editorial": {
         "role": "proxy_prestazione_edilizia_candidato",
         "population_reference": "Solo attestati APE residenziali validi nell'export filtrato",
@@ -1181,6 +1183,35 @@
       "spatial_detail": "cella di griglia"
     },
     {
+      "id": "lavoro_fuori_comune",
+      "name": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
+      "unit": "% di chi si sposta ogni giorno per lavoro (2019)",
+      "family": "Territorio",
+      "description": "Indicatore da fonte aperta (epah fonti pendolari), approvato per l'atlante dal manutentore il 2026-12-30. Bozza tecnica, non approvazione scientifica; non sommare agli altri indicatori. Fra i residenti che ogni giorno si spostano per lavoro, quanti vanno in un altro Comune. Chi lavora da casa o non lavora non è contato. La fonte non dice con quale mezzo, quanto lontano o a quale costo: non misura la povertà energetica o dei trasporti. I dati fino al 2019 precedono la pandemia.",
+      "source": "ISTAT, Censimento permanente, spostamenti quotidiani per lavoro, 2019 · epah fonti pendolari · anteprima pendolari-20261230-143501",
+      "available": true,
+      "count": 27,
+      "years": [
+        "2019"
+      ],
+      "evidence": "technical_open_source_approved_unreviewed",
+      "origin": "fonte_aperta",
+      "command": "epah fonti pendolari",
+      "editorial": {
+        "role": "indicatore_da_fonte_aperta",
+        "population_reference": "Universo dichiarato dalla fonte aperta (epah fonti pendolari)",
+        "short_population_reference": "Fonte aperta",
+        "operational_meaning": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019) (% di chi si sposta ogni giorno per lavoro (2019)); indicatore da fonte aperta, gruppo Territorio.",
+        "interpretation_limit": "Bozza tecnica da fonte aperta: definizione, periodo e limiti nella documentazione di 'epah fonti pendolari'. Non sommare agli altri indicatori.",
+        "epah_dimension": "Territorio",
+        "editorial_review": "technical_only_not_scientifically_approved",
+        "provenance_class": "open_source_technical_not_canonical",
+        "publication_allowed": false
+      },
+      "data_nature": "misura",
+      "spatial_detail": "Comune"
+    },
+    {
       "id": "ape_senza_riscaldamento",
       "name": "Case certificate senza impianto di riscaldamento",
       "unit": "% dei certificati APE validi",
@@ -1387,6 +1418,15 @@
           "value": 91.03,
           "year": "2025"
         },
+        "H05": {
+          "value": 78.79,
+          "year": "2026-12-30",
+          "numerator": "78",
+          "denominator": "99",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (99): valore poco stabile.",
+          "flag": true
+        },
         "ADD-HOUSING-01": {
           "value": 82.49,
           "year": "2023-12-31",
@@ -1528,6 +1568,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 87.17948717948718,
+          "year": "2019",
+          "detail": "68 su 78 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 30.303030303030305,
           "year": "2026",
@@ -1620,6 +1667,15 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 68.6,
+          "year": "2026-12-30",
+          "numerator": "59",
+          "denominator": "86",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (86): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 49.57,
@@ -1761,6 +1817,11 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 91.17647058823529,
+          "year": "2019",
+          "detail": "186 su 204 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 32.55813953488372,
           "year": "2026",
@@ -1851,6 +1912,15 @@
         "H04": {
           "value": 91.03,
           "year": "2025"
+        },
+        "H05": {
+          "value": 73.97,
+          "year": "2026-12-30",
+          "numerator": "54",
+          "denominator": "73",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (73): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 70.07,
@@ -1994,6 +2064,13 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 94.18604651162791,
+          "year": "2019",
+          "detail": "81 su 86 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 50.68493150684932,
           "year": "2026",
@@ -2084,6 +2161,13 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 48.59,
+          "year": "2026-12-30",
+          "numerator": "759",
+          "denominator": "1562",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 28.71,
@@ -2224,6 +2308,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 70.70707070707071,
+          "year": "2019",
+          "detail": "2.520 su 3.564 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 14.084507042253522,
           "year": "2026",
@@ -2310,6 +2399,13 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 67.44,
+          "year": "2026-12-30",
+          "numerator": "87",
+          "denominator": "129",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 73.25,
@@ -2451,6 +2547,11 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 87.85714285714286,
+          "year": "2019",
+          "detail": "123 su 140 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 41.86046511627907,
           "year": "2026",
@@ -2541,6 +2642,13 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 43.87,
+          "year": "2026-12-30",
+          "numerator": "68",
+          "denominator": "155",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 89.23,
@@ -2683,6 +2791,13 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 54.0,
+          "year": "2019",
+          "detail": "27 su 50 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 23.870967741935484,
           "year": "2026",
@@ -2775,6 +2890,15 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 76.79,
+          "year": "2026-12-30",
+          "numerator": "43",
+          "denominator": "56",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (56): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 61.84,
@@ -2918,6 +3042,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 88.31168831168831,
+          "year": "2019",
+          "detail": "68 su 77 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 37.5,
           "year": "2026",
@@ -3010,6 +3141,15 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 74.14,
+          "year": "2026-12-30",
+          "numerator": "43",
+          "denominator": "58",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (58): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 57.93,
@@ -3153,6 +3293,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 91.13924050632912,
+          "year": "2019",
+          "detail": "72 su 79 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 43.103448275862064,
           "year": "2026",
@@ -3245,6 +3392,15 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 73.33,
+          "year": "2026-12-30",
+          "numerator": "55",
+          "denominator": "75",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (75): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 65.32,
@@ -3390,6 +3546,11 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 85.18518518518519,
+          "year": "2019",
+          "detail": "92 su 108 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 33.33333333333333,
           "year": "2026",
@@ -3480,6 +3641,13 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 50.94,
+          "year": "2026-12-30",
+          "numerator": "843",
+          "denominator": "1655",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 31.05,
@@ -3618,6 +3786,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 70.35561005518088,
+          "year": "2019",
+          "detail": "2.295 su 3.262 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 11.540785498489425,
           "year": "2026",
@@ -3704,6 +3877,13 @@
         "H04": {
           "value": 107.39,
           "year": "2025"
+        },
+        "H05": {
+          "value": 67.23,
+          "year": "2026-12-30",
+          "numerator": "316",
+          "denominator": "470",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 40.5,
@@ -3844,6 +4024,11 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 62.65286923800565,
+          "year": "2019",
+          "detail": "666 su 1.063 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 17.659574468085108,
           "year": "2026",
@@ -3930,6 +4115,13 @@
         "H04": {
           "value": 91.03,
           "year": "2025"
+        },
+        "H05": {
+          "value": 54.89,
+          "year": "2026-12-30",
+          "numerator": "73",
+          "denominator": "133",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 84.76,
@@ -4071,6 +4263,13 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 68.05555555555556,
+          "year": "2019",
+          "detail": "49 su 72 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 28.57142857142857,
           "year": "2026",
@@ -4169,6 +4368,15 @@
         "H04": {
           "value": 91.03,
           "year": "2025"
+        },
+        "H05": {
+          "value": 85.71,
+          "year": "2026-12-30",
+          "numerator": "18",
+          "denominator": "21",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (21): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 90.88,
@@ -4334,6 +4542,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 91.66666666666666,
+          "year": "2019",
+          "detail": "11 su 12 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 66.66666666666666,
           "year": "2026",
@@ -4428,6 +4643,15 @@
         "H04": {
           "value": 107.39,
           "year": "2025"
+        },
+        "H05": {
+          "value": 72.73,
+          "year": "2026-12-30",
+          "numerator": "48",
+          "denominator": "66",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (66): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 49.23,
@@ -4568,6 +4792,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 85.0,
+          "year": "2019",
+          "detail": "136 su 160 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 31.818181818181817,
           "year": "2026",
@@ -4658,6 +4887,13 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 80.13,
+          "year": "2026-12-30",
+          "numerator": "379",
+          "denominator": "473",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 77.37,
@@ -4796,6 +5032,11 @@
           "year": "2025",
           "detail": "media di 3 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 61.327231121281464,
+          "year": "2019",
+          "detail": "268 su 437 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 46.51162790697674,
           "year": "2026",
@@ -4892,6 +5133,15 @@
         "H04": {
           "value": 6.86,
           "year": "2025"
+        },
+        "H05": {
+          "value": 80.6,
+          "year": "2026-12-30",
+          "numerator": "54",
+          "denominator": "67",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (67): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 87.83,
@@ -5050,6 +5300,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 64.51612903225806,
+          "year": "2019",
+          "detail": "20 su 31 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 62.68656716417911,
           "year": "2026",
@@ -5144,6 +5401,13 @@
         "H04": {
           "value": 196.05,
           "year": "2025"
+        },
+        "H05": {
+          "value": 57.89,
+          "year": "2026-12-30",
+          "numerator": "66",
+          "denominator": "114",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 33.33,
@@ -5282,6 +5546,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 85.45454545454545,
+          "year": "2019",
+          "detail": "235 su 275 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 21.929824561403507,
           "year": "2026",
@@ -5368,6 +5637,13 @@
         "H04": {
           "value": 91.03,
           "year": "2025"
+        },
+        "H05": {
+          "value": 69.95,
+          "year": "2026-12-30",
+          "numerator": "391",
+          "denominator": "559",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 57.65,
@@ -5491,6 +5767,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 73.73929590865842,
+          "year": "2019",
+          "detail": "775 su 1.051 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 23.792486583184257,
           "year": "2026",
@@ -5577,6 +5858,15 @@
         "H04": {
           "value": 107.39,
           "year": "2025"
+        },
+        "H05": {
+          "value": 60.76,
+          "year": "2026-12-30",
+          "numerator": "48",
+          "denominator": "79",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (79): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 46.97,
@@ -5717,6 +6007,11 @@
           "year": "2025",
           "detail": "media di 4 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 87.77777777777777,
+          "year": "2019",
+          "detail": "237 su 270 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 32.91139240506329,
           "year": "2026",
@@ -5807,6 +6102,15 @@
         "H04": {
           "value": 107.39,
           "year": "2025"
+        },
+        "H05": {
+          "value": 87.95,
+          "year": "2026-12-30",
+          "numerator": "73",
+          "denominator": "83",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (83): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 54.12,
@@ -5948,6 +6252,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 87.76978417266187,
+          "year": "2019",
+          "detail": "122 su 139 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 59.036144578313255,
           "year": "2026",
@@ -6048,6 +6357,15 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 91.89,
+          "year": "2026-12-30",
+          "numerator": "68",
+          "denominator": "74",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (74): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 93.01,
@@ -6207,6 +6525,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 69.23076923076923,
+          "year": "2019",
+          "detail": "9 su 13 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 56.75675675675676,
           "year": "2026",
@@ -6301,6 +6626,13 @@
         "H04": {
           "value": 196.05,
           "year": "2025"
+        },
+        "H05": {
+          "value": 61.03,
+          "year": "2026-12-30",
+          "numerator": "202",
+          "denominator": "331",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 27.37,
@@ -6441,6 +6773,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 80.66361556064074,
+          "year": "2019",
+          "detail": "705 su 874 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 14.285714285714285,
           "year": "2026",
@@ -6527,6 +6864,13 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 83.33,
+          "year": "2026-12-30",
+          "numerator": "135",
+          "denominator": "162",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 87.15,
@@ -6666,6 +7010,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 72.0,
+          "year": "2019",
+          "detail": "54 su 75 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 70.98765432098766,
           "year": "2026",
@@ -6754,6 +7105,15 @@
         "H04": {
           "value": 91.03,
           "year": "2025"
+        },
+        "H05": {
+          "value": 64.44,
+          "year": "2026-12-30",
+          "numerator": "29",
+          "denominator": "45",
+          "universe": "valid_residential_ape_certificates",
+          "note": "Meno di 100 certificati APE validi (45): valore poco stabile.",
+          "flag": true
         },
         "ADD-HOUSING-01": {
           "value": 42.2,
@@ -6898,6 +7258,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 90.15151515151516,
+          "year": "2019",
+          "detail": "119 su 132 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 22.22222222222222,
           "year": "2026",
@@ -6988,6 +7353,13 @@
         "H04": {
           "value": 91.03,
           "year": "2025"
+        },
+        "H05": {
+          "value": 80.73,
+          "year": "2026-12-30",
+          "numerator": "176",
+          "denominator": "218",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 65.38,
@@ -7126,6 +7498,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 72.94832826747721,
+          "year": "2019",
+          "detail": "240 su 329 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 43.57798165137615,
           "year": "2026",
@@ -7212,6 +7589,13 @@
         "H04": {
           "value": 196.05,
           "year": "2025"
+        },
+        "H05": {
+          "value": 50.22,
+          "year": "2026-12-30",
+          "numerator": "225",
+          "denominator": "448",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 33.5,
@@ -7350,6 +7734,11 @@
           "year": "2025",
           "detail": "media di 2 celle, pesata sulla superficie; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 74.40532825880113,
+          "year": "2019",
+          "detail": "782 su 1.051 residenti che si spostano ogni giorno per lavoro"
+        },
         "ape_senza_riscaldamento": {
           "value": 15.625,
           "year": "2026",
@@ -7446,6 +7835,13 @@
         "H04": {
           "value": 0.0,
           "year": "2025"
+        },
+        "H05": {
+          "value": 93.58,
+          "year": "2026-12-30",
+          "numerator": "102",
+          "denominator": "109",
+          "universe": "valid_residential_ape_certificates"
         },
         "ADD-HOUSING-01": {
           "value": 93.09,
@@ -7605,6 +8001,13 @@
           "year": "2025",
           "detail": "una sola cella; le celle dei Comuni hanno in tutto 3 valori diversi"
         },
+        "lavoro_fuori_comune": {
+          "value": 78.78787878787878,
+          "year": "2019",
+          "detail": "26 su 33 residenti che si spostano ogni giorno per lavoro",
+          "note": "meno di 100 persone: la quota cambia molto con pochi casi",
+          "flag": true
+        },
         "ape_senza_riscaldamento": {
           "value": 73.39449541284404,
           "year": "2026",
@@ -7637,14 +8040,7 @@
       }
     }
   ],
-  "open_indicators_not_acquired": [
-    {
-      "id": "lavoro_fuori_comune",
-      "nome": "Chi lavora fuori Comune, fra i pendolari per lavoro (2019)",
-      "comando": "epah fonti pendolari",
-      "motivo": "nessuna anteprima completa in work/fonti"
-    }
-  ],
+  "open_indicators_not_acquired": [],
   "editorial_catalog_version": "0.4-editorial-crosswalk-1",
   "schema_version": "0.4-technical-atlas",
   "map_boundaries": {
@@ -7890,6 +8286,22 @@
         ]
       },
       "H04": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "H05": {
         "png": [
           "001134",
           "001073",
@@ -8306,6 +8718,22 @@
         ]
       },
       "stress_freddo": {
+        "png": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ],
+        "svg": [
+          "001134",
+          "001073",
+          "001224",
+          "001165",
+          "001288"
+        ]
+      },
+      "lavoro_fuori_comune": {
         "png": [
           "001134",
           "001073",
@@ -9009,6 +9437,49 @@
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
         "median_unweighted_descriptive": 91.03,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "H05": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 72.73,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,
@@ -10150,6 +10621,49 @@
         "display_order_rule": "ascending_ISTAT_code_not_value",
         "names_displayed": 27,
         "median_unweighted_descriptive": 326.87,
+        "municipalities_with_value": 27,
+        "missing_municipalities": [],
+        "snai_class_counts": null,
+        "same_values_as_atlas": true,
+        "scientific_approval": false,
+        "publication_allowed": false,
+        "status": "technical_draft_do_not_publish"
+      },
+      "lavoro_fuori_comune": {
+        "category": "numeric",
+        "municipalities": 27,
+        "municipality_order": [
+          "001007",
+          "001029",
+          "001052",
+          "001066",
+          "001067",
+          "001073",
+          "001079",
+          "001084",
+          "001091",
+          "001098",
+          "001107",
+          "001108",
+          "001121",
+          "001133",
+          "001134",
+          "001165",
+          "001187",
+          "001199",
+          "001206",
+          "001207",
+          "001212",
+          "001216",
+          "001224",
+          "001238",
+          "001267",
+          "001287",
+          "001288"
+        ],
+        "display_order_rule": "ascending_ISTAT_code_not_value",
+        "names_displayed": 27,
+        "median_unweighted_descriptive": 80.66361556064074,
         "municipalities_with_value": 27,
         "missing_municipalities": [],
         "snai_class_counts": null,

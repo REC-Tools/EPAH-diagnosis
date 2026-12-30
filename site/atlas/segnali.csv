@@ -7,6 +7,7 @@
 001007;Alpette;rail_accessibility;Tempo stradale verso ferrovia;27;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;H50;Adulti 25–64 senza licenza media;1,57;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;H46;Disoccupati sulle forze di lavoro 15+;7,89;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001007;Alpette;H05;APE residenziali validi in classe F/G;78,79;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (99): valore poco stabile.
 001007;Alpette;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);1,0101010101010102;% dei certificati APE validi;2026-12-30;sì;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (99): valore poco stabile.
 001007;Alpette;CIT01;Gruppi termici a gasolio o GPL;14,772727272727273;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001007;Alpette;CIT02;Gruppi termici a combustibili solidi;1,1363636363636365;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -34,6 +35,7 @@
 001029;Borgiallo;rail_accessibility;Tempo stradale verso ferrovia;17;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;H50;Adulti 25–64 senza licenza media;3,92;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;H46;Disoccupati sulle forze di lavoro 15+;6,03;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001029;Borgiallo;H05;APE residenziali validi in classe F/G;68,6;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (86): valore poco stabile.
 001029;Borgiallo;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);13,953488372093023;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (86): valore poco stabile.
 001029;Borgiallo;CIT01;Gruppi termici a gasolio o GPL;87,6923076923077;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001029;Borgiallo;CIT02;Gruppi termici a combustibili solidi;3,8461538461538463;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -61,6 +63,7 @@
 001052;Canischio;rail_accessibility;Tempo stradale verso ferrovia;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;H50;Adulti 25–64 senza licenza media;2,27;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;H46;Disoccupati sulle forze di lavoro 15+;5,92;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001052;Canischio;H05;APE residenziali validi in classe F/G;73,97;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (73): valore poco stabile.
 001052;Canischio;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);9,58904109589041;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (73): valore poco stabile.
 001052;Canischio;CIT01;Gruppi termici a gasolio o GPL;88;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001052;Canischio;CIT02;Gruppi termici a combustibili solidi;6;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -88,6 +91,7 @@
 001066;Castellamonte;rail_accessibility;Tempo stradale verso ferrovia;9;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;H50;Adulti 25–64 senza licenza media;3,63;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;H46;Disoccupati sulle forze di lavoro 15+;8,03;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001066;Castellamonte;H05;APE residenziali validi in classe F/G;48,59;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);9,795134443021766;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;2 certificati in quarantena (dati non validi) esclusi dal conteggio.
 001066;Castellamonte;CIT01;Gruppi termici a gasolio o GPL;20,28094820017559;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001066;Castellamonte;CIT02;Gruppi termici a combustibili solidi;3,336259877085163;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -115,6 +119,7 @@
 001067;Castelnuovo Nigra;rail_accessibility;Tempo stradale verso ferrovia;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;H50;Adulti 25–64 senza licenza media;3,77;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;H46;Disoccupati sulle forze di lavoro 15+;6,76;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001067;Castelnuovo Nigra;H05;APE residenziali validi in classe F/G;67,44;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);6,2015503875969;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;1 certificati in quarantena (dati non validi) esclusi dal conteggio.
 001067;Castelnuovo Nigra;CIT01;Gruppi termici a gasolio o GPL;83,60655737704919;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001067;Castelnuovo Nigra;CIT02;Gruppi termici a combustibili solidi;13,114754098360656;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -142,6 +147,7 @@
 001073;Ceresole Reale;rail_accessibility;Tempo stradale verso ferrovia;56;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;H50;Adulti 25–64 senza licenza media;0;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 residenti tra 25 e 64 anni (82): valore poco stabile.
 001073;Ceresole Reale;H46;Disoccupati sulle forze di lavoro 15+;3,16;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 persone nella forza lavoro (circa 84): valore poco stabile.
+001073;Ceresole Reale;H05;APE residenziali validi in classe F/G;43,87;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);7,096774193548387;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;CIT01;Gruppi termici a gasolio o GPL;90,2654867256637;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001073;Ceresole Reale;CIT02;Gruppi termici a combustibili solidi;7,079646017699115;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -169,6 +175,7 @@
 001079;Chiesanuova;rail_accessibility;Tempo stradale verso ferrovia;21;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;H50;Adulti 25–64 senza licenza media;6,9;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;H46;Disoccupati sulle forze di lavoro 15+;10,56;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 persone nella forza lavoro (circa 95): valore poco stabile.
+001079;Chiesanuova;H05;APE residenziali validi in classe F/G;76,79;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (56): valore poco stabile.
 001079;Chiesanuova;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);3,571428571428571;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (56): valore poco stabile.
 001079;Chiesanuova;CIT01;Gruppi termici a gasolio o GPL;91,11111111111111;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001079;Chiesanuova;CIT02;Gruppi termici a combustibili solidi;6,666666666666667;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -196,6 +203,7 @@
 001084;Cintano;rail_accessibility;Tempo stradale verso ferrovia;18;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;H50;Adulti 25–64 senza licenza media;1,75;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;H46;Disoccupati sulle forze di lavoro 15+;5,1;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001084;Cintano;H05;APE residenziali validi in classe F/G;74,14;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (58): valore poco stabile.
 001084;Cintano;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);8,620689655172415;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (58): valore poco stabile.
 001084;Cintano;CIT01;Gruppi termici a gasolio o GPL;85,9375;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001084;Cintano;CIT02;Gruppi termici a combustibili solidi;10,9375;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -223,6 +231,7 @@
 001091;Colleretto Castelnuovo;rail_accessibility;Tempo stradale verso ferrovia;17;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;H50;Adulti 25–64 senza licenza media;4,12;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;H46;Disoccupati sulle forze di lavoro 15+;8,54;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001091;Colleretto Castelnuovo;H05;APE residenziali validi in classe F/G;73,33;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (75): valore poco stabile.
 001091;Colleretto Castelnuovo;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);8;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (75): valore poco stabile. 1 certificati in quarantena (dati non validi) esclusi dal conteggio.
 001091;Colleretto Castelnuovo;CIT01;Gruppi termici a gasolio o GPL;80;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001091;Colleretto Castelnuovo;CIT02;Gruppi termici a combustibili solidi;12,857142857142856;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -250,6 +259,7 @@
 001098;Cuorgnè;rail_accessibility;Tempo stradale verso ferrovia;15;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;H50;Adulti 25–64 senza licenza media;5,15;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;H46;Disoccupati sulle forze di lavoro 15+;7,55;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001098;Cuorgnè;H05;APE residenziali validi in classe F/G;50,94;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);6,404833836858007;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;CIT01;Gruppi termici a gasolio o GPL;10,772626931567329;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001098;Cuorgnè;CIT02;Gruppi termici a combustibili solidi;2,251655629139073;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -277,6 +287,7 @@
 001107;Forno Canavese;rail_accessibility;Tempo stradale verso ferrovia;21;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;H50;Adulti 25–64 senza licenza media;4,89;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;H46;Disoccupati sulle forze di lavoro 15+;8,79;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001107;Forno Canavese;H05;APE residenziali validi in classe F/G;67,23;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);3,829787234042553;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;CIT01;Gruppi termici a gasolio o GPL;9,880239520958083;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001107;Forno Canavese;CIT02;Gruppi termici a combustibili solidi;4,04191616766467;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -304,6 +315,7 @@
 001108;Frassinetto;rail_accessibility;Tempo stradale verso ferrovia;32;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;H50;Adulti 25–64 senza licenza media;3,42;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;H46;Disoccupati sulle forze di lavoro 15+;3,78;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001108;Frassinetto;H05;APE residenziali validi in classe F/G;54,89;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);16,541353383458645;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;CIT01;Gruppi termici a gasolio o GPL;80,58252427184466;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001108;Frassinetto;CIT02;Gruppi termici a combustibili solidi;11,650485436893204;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -331,6 +343,7 @@
 001121;Ingria;rail_accessibility;Tempo stradale verso ferrovia;35;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001121;Ingria;H50;Adulti 25–64 senza licenza media;11,11;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 residenti tra 25 e 64 anni (18): valore poco stabile.
 001121;Ingria;H46;Disoccupati sulle forze di lavoro 15+;12,99;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 persone nella forza lavoro (circa 12): valore poco stabile.
+001121;Ingria;H05;APE residenziali validi in classe F/G;85,71;%;2026-12-30;sì;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (21): valore poco stabile.
 001121;Ingria;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);4,761904761904762;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (21): valore poco stabile.
 001121;Ingria;CIT01;Gruppi termici a gasolio o GPL;66,66666666666666;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;Meno di 20 gruppi: quota molto instabile.
 001121;Ingria;CIT02;Gruppi termici a combustibili solidi;33,33333333333333;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;Meno di 20 gruppi: quota molto instabile.
@@ -358,6 +371,7 @@
 001133;Levone;rail_accessibility;Tempo stradale verso ferrovia;18;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;H50;Adulti 25–64 senza licenza media;6,75;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;H46;Disoccupati sulle forze di lavoro 15+;6,05;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001133;Levone;H05;APE residenziali validi in classe F/G;72,73;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (66): valore poco stabile.
 001133;Levone;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);0;% dei certificati APE validi;2026-12-30;sì;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (66): valore poco stabile.
 001133;Levone;CIT01;Gruppi termici a gasolio o GPL;7,333333333333333;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001133;Levone;CIT02;Gruppi termici a combustibili solidi;3,3333333333333335;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -385,6 +399,7 @@
 001134;Locana;rail_accessibility;Tempo stradale verso ferrovia;29;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;H50;Adulti 25–64 senza licenza media;2,55;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;H46;Disoccupati sulle forze di lavoro 15+;5,12;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001134;Locana;H05;APE residenziali validi in classe F/G;80,13;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);2,3255813953488373;% dei certificati APE validi;2026-12-30;sì;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;CIT01;Gruppi termici a gasolio o GPL;32,58426966292135;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001134;Locana;CIT02;Gruppi termici a combustibili solidi;4,044943820224719;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -412,6 +427,7 @@
 001165;Noasca;rail_accessibility;Tempo stradale verso ferrovia;45;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;H50;Adulti 25–64 senza licenza media;4,08;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 residenti tra 25 e 64 anni (49): valore poco stabile.
 001165;Noasca;H46;Disoccupati sulle forze di lavoro 15+;3,26;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile.
+001165;Noasca;H05;APE residenziali validi in classe F/G;80,6;%;2026-12-30;sì;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (67): valore poco stabile.
 001165;Noasca;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);0;% dei certificati APE validi;2026-12-30;sì;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (67): valore poco stabile.
 001165;Noasca;CIT01;Gruppi termici a gasolio o GPL;76,19047619047619;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001165;Noasca;CIT02;Gruppi termici a combustibili solidi;23,809523809523807;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -439,6 +455,7 @@
 001187;Pertusio;rail_accessibility;Tempo stradale verso ferrovia;13;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;H50;Adulti 25–64 senza licenza media;1,28;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;H46;Disoccupati sulle forze di lavoro 15+;5,13;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001187;Pertusio;H05;APE residenziali validi in classe F/G;57,89;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);13,157894736842104;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;CIT01;Gruppi termici a gasolio o GPL;12,432432432432433;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001187;Pertusio;CIT02;Gruppi termici a combustibili solidi;3,783783783783784;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -466,6 +483,7 @@
 001199;Pont Canavese;rail_accessibility;Tempo stradale verso ferrovia;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;H50;Adulti 25–64 senza licenza media;4,5;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;H46;Disoccupati sulle forze di lavoro 15+;7,04;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001199;Pont Canavese;H05;APE residenziali validi in classe F/G;69,95;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);4,47227191413238;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;3 certificati in quarantena (dati non validi) esclusi dal conteggio.
 001199;Pont Canavese;CIT01;Gruppi termici a gasolio o GPL;dato mancante;% dei gruppi termici;dato mancante;dato mancante;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001199;Pont Canavese;CIT02;Gruppi termici a combustibili solidi;dato mancante;% dei gruppi termici;dato mancante;dato mancante;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -493,6 +511,7 @@
 001206;Prascorsano;rail_accessibility;Tempo stradale verso ferrovia;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;H50;Adulti 25–64 senza licenza media;1,44;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;H46;Disoccupati sulle forze di lavoro 15+;4,57;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001206;Prascorsano;H05;APE residenziali validi in classe F/G;60,76;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (79): valore poco stabile.
 001206;Prascorsano;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);13,924050632911392;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (79): valore poco stabile.
 001206;Prascorsano;CIT01;Gruppi termici a gasolio o GPL;51,85185185185185;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001206;Prascorsano;CIT02;Gruppi termici a combustibili solidi;2,4691358024691357;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -520,6 +539,7 @@
 001207;Pratiglione;rail_accessibility;Tempo stradale verso ferrovia;23;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;H50;Adulti 25–64 senza licenza media;6,3;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;H46;Disoccupati sulle forze di lavoro 15+;5,89;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001207;Pratiglione;H05;APE residenziali validi in classe F/G;87,95;%;2026-12-30;sì;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (83): valore poco stabile.
 001207;Pratiglione;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);2,4096385542168677;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (83): valore poco stabile.
 001207;Pratiglione;CIT01;Gruppi termici a gasolio o GPL;84,21052631578947;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001207;Pratiglione;CIT02;Gruppi termici a combustibili solidi;14,035087719298245;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -547,6 +567,7 @@
 001212;Ribordone;rail_accessibility;Tempo stradale verso ferrovia;33;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001212;Ribordone;H50;Adulti 25–64 senza licenza media;0;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 residenti tra 25 e 64 anni (23): valore poco stabile.
 001212;Ribordone;H46;Disoccupati sulle forze di lavoro 15+;9,67;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 persone nella forza lavoro (circa 15): valore poco stabile.
+001212;Ribordone;H05;APE residenziali validi in classe F/G;91,89;%;2026-12-30;sì;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (74): valore poco stabile.
 001212;Ribordone;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);1,3513513513513513;% dei certificati APE validi;2026-12-30;sì;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (74): valore poco stabile.
 001212;Ribordone;CIT01;Gruppi termici a gasolio o GPL;50;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;Meno di 20 gruppi: quota molto instabile.
 001212;Ribordone;CIT02;Gruppi termici a combustibili solidi;33,33333333333333;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;Meno di 20 gruppi: quota molto instabile.
@@ -574,6 +595,7 @@
 001216;Rivara;rail_accessibility;Tempo stradale verso ferrovia;16;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;H50;Adulti 25–64 senza licenza media;3,35;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;H46;Disoccupati sulle forze di lavoro 15+;6,54;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001216;Rivara;H05;APE residenziali validi in classe F/G;61,03;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);6,646525679758309;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;4 certificati in quarantena (dati non validi) esclusi dal conteggio.
 001216;Rivara;CIT01;Gruppi termici a gasolio o GPL;15,781487101669194;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001216;Rivara;CIT02;Gruppi termici a combustibili solidi;2,4279210925644916;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -601,6 +623,7 @@
 001224;Ronco Canavese;rail_accessibility;Tempo stradale verso ferrovia;40;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;H50;Adulti 25–64 senza licenza media;8;%;2024;sì;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;H46;Disoccupati sulle forze di lavoro 15+;10,83;%;2024;sì;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001224;Ronco Canavese;H05;APE residenziali validi in classe F/G;83,33;%;2026-12-30;sì;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);1,2345679012345678;% dei certificati APE validi;2026-12-30;sì;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;CIT01;Gruppi termici a gasolio o GPL;90,17857142857143;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001224;Ronco Canavese;CIT02;Gruppi termici a combustibili solidi;6,25;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -628,6 +651,7 @@
 001238;San Colombano Belmonte;rail_accessibility;Tempo stradale verso ferrovia;19;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;H50;Adulti 25–64 senza licenza media;2,02;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;H46;Disoccupati sulle forze di lavoro 15+;6,21;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001238;San Colombano Belmonte;H05;APE residenziali validi in classe F/G;64,44;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (45): valore poco stabile.
 001238;San Colombano Belmonte;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);8,88888888888889;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;Meno di 100 certificati APE validi (45): valore poco stabile.
 001238;San Colombano Belmonte;CIT01;Gruppi termici a gasolio o GPL;39,473684210526315;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001238;San Colombano Belmonte;CIT02;Gruppi termici a combustibili solidi;6,578947368421052;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -655,6 +679,7 @@
 001267;Sparone;rail_accessibility;Tempo stradale verso ferrovia;22;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;H50;Adulti 25–64 senza licenza media;4,29;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;H46;Disoccupati sulle forze di lavoro 15+;6,5;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001267;Sparone;H05;APE residenziali validi in classe F/G;80,73;%;2026-12-30;sì;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);3,211009174311927;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;CIT01;Gruppi termici a gasolio o GPL;16,27906976744186;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001267;Sparone;CIT02;Gruppi termici a combustibili solidi;3,488372093023256;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -682,6 +707,7 @@
 001287;Valperga;rail_accessibility;Tempo stradale verso ferrovia;13;min;2021;no;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;H50;Adulti 25–64 senza licenza media;4,71;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;H46;Disoccupati sulle forze di lavoro 15+;6,46;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;
+001287;Valperga;H05;APE residenziali validi in classe F/G;50,22;%;2026-12-30;no;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);12,723214285714285;% dei certificati APE validi;2026-12-30;no;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;CIT01;Gruppi termici a gasolio o GPL;15,563298490127758;% dei gruppi termici;2026;no;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001287;Valperga;CIT02;Gruppi termici a combustibili solidi;2,5551684088269457;% dei gruppi termici;2026;no;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
@@ -709,6 +735,7 @@
 001288;Valprato Soana;rail_accessibility;Tempo stradale verso ferrovia;44;min;2021;sì;soglia ≥ 30,5 min;atlante;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;H50;Adulti 25–64 senza licenza media;0;%;2024;no;soglia ≥ 4,8 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 residenti tra 25 e 64 anni (50): valore poco stabile.
 001288;Valprato Soana;H46;Disoccupati sulle forze di lavoro 15+;4,72;%;2024;no;soglia ≥ 7,96 %;atlante;bozza tecnica · technical_draft_do_not_publish;Meno di 100 persone nella forza lavoro (circa 43): valore poco stabile.
+001288;Valprato Soana;H05;APE residenziali validi in classe F/G;93,58;%;2026-12-30;sì;soglia ≥ 80,36 %;atlante;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;APE_A;APE residenziali validi in classe A4–A1 (migliori di B);0,9174311926605505;% dei certificati APE validi;2026-12-30;sì;soglia ≤ 2,37 % dei certificati APE validi;fonte aperta: ape-ab;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;CIT01;Gruppi termici a gasolio o GPL;86,48648648648648;% dei gruppi termici;2026;sì;soglia ≥ 85,51 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;
 001288;Valprato Soana;CIT02;Gruppi termici a combustibili solidi;13,513513513513514;% dei gruppi termici;2026;sì;soglia ≥ 12,56 % dei gruppi termici;fonte aperta: impianti-termici;bozza tecnica · technical_draft_do_not_publish;

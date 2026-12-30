@@ -1289,6 +1289,27 @@
         "I valori dal 2024 non sono confrontabili con il 2022 e il 2023.",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "pendolari",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-30",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "pendolari-20261230-143501",
+        "tabella_sha256": "1de64744a74fe7b4924175927d51b8d30309637c8804f8d8d6bf8b750db07c2b"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Anno 2019, prima della pandemia.",
+        "La fonte non dice mezzo, distanza e costo del viaggio.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }
