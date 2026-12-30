@@ -288,5 +288,7 @@ def test_themes_fold_on_phones_and_all_print():
 
 
 def test_page_shows_no_internal_label_to_the_reader():
-    text = re.sub(r"(?s)<script.*?</script>", "", dashboard.render(_snapshot()))
+    page = dashboard.render(_snapshot())
+    text = page[:page.index('<script id="data"')]  # what is written in the page, before data and code
+    assert text.count("<script") == 0 and "</main>" in text
     assert "technical_draft" not in text and "epah fonti" not in text and "snapshot" not in text
