@@ -28,10 +28,9 @@ Canavese ([`data/municipalities.csv`](../data/municipalities.csv)).
 ## Catena decisionale
 
 1. **CERS FERVORES**, come capofila, vede per primo ogni output.
-2. **Partner ed enti locali** decidono nel proprio ambito. L'Unione Montana Valli
-   Orco e Soana ha approvato il 9 dicembre 2026 indicatori, protocollo dati e
-   metodo di scelta dei Comuni per il questionario (conferma scritta del 10
-   dicembre 2026, conservata nella documentazione interna).
+2. **Partner ed enti locali** decidono nel proprio ambito, con i propri
+   atti ufficiali. Nessun atto è ancora registrato: si veda
+   [Autorizzazioni in attesa](#autorizzazioni-in-attesa).
 3. **EPAH** riceve gli esiti tramite i report dell'assistenza tecnica. Climate
    Alliance, contraente EPAH, non approva il repository.
 
@@ -39,8 +38,8 @@ Canavese ([`data/municipalities.csv`](../data/municipalities.csv)).
 
 Siamo in attesa delle autorizzazioni di:
 
-- **CERS FERVORES**;
-- **le altre Unioni Montane**: Alto Canavese, Gran Paradiso, Val Gallenca e Valle Sacra;
+- **tutte le Unioni Montane**: Valli Orco e Soana, Alto Canavese, Gran Paradiso, Val Gallenca e Valle Sacra;
+- **CERS FERVORES**, dopo le Unioni Montane;
 - **Enercade srl**.
 
 Saranno date tramite procedimenti ufficiali. L'attesa non blocca lo sviluppo del

@@ -19,7 +19,8 @@ def test_pages_say_which_authorizations_are_awaited(tmp_path):
         text = page.read_text(encoding="utf-8")
         assert autorizzazioni.html_block() in text and "Convalide degli enti" not in text
         assert "__AUTORIZZAZIONI__" not in text
-        for ente in ("CERS FERVORES", "altre Unioni Montane", "Enercade", "procedimenti ufficiali", "bozze tecniche"):
+        for ente in ("tutte le Unioni Montane", "Valli Orco e Soana", "CERS FERVORES", "Enercade",
+                     "procedimenti ufficiali", "bozze tecniche"):
             assert ente in autorizzazioni.html_block()
         manifest = json.loads((atlas / manifest_name).read_text(encoding="utf-8"))
         assert manifest["autorizzazioni"] == autorizzazioni.manifest_entry()
