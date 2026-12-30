@@ -5,7 +5,7 @@ Stato di tutti gli output: `technical_draft_do_not_publish`. Questa nota non
 approva nulla: elenca le decisioni ancora da prendere e la posizione attuale dei
 documenti del repository ("default").
 
-Il software è alla versione v0.6.1 (solo sorgenti). Il lavoro sui dati reali
+Il software è alla versione v0.7.0 (solo sorgenti). Il lavoro sui dati reali
 resta in fase di revisione.
 
 ---
