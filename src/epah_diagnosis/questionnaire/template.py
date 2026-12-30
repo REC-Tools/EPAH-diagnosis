@@ -4,10 +4,10 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from .schema import NONE, columns, load_municipalities, load_schema
+from .schema import NONE, columns, load_places, load_schema
 
-TEMPLATE_NAME = "modello_questionario_v0_3.csv"
-CODEBOOK_NAME = "codebook_questionario_v0_3.md"
+TEMPLATE_NAME = "modello_questionario_v0_4.csv"
+CODEBOOK_NAME = "codebook_questionario_v0_4.md"
 
 
 def codebook(schema: dict, municipalities: dict[str, str]) -> str:
@@ -32,7 +32,8 @@ def codebook(schema: dict, municipalities: dict[str, str]) -> str:
             lines.append("- Valore: lettere, cifre, `-` o `_`, massimo 64 caratteri, casuale e unico. "
                          "Mai un nome, un numero di telefono o un codice fiscale.")
         elif q["type"] == "municipality":
-            lines.append("- Valore: codice ISTAT a 6 cifre con zeri iniziali (vedi tabella in fondo).")
+            lines.append("- Valore: codice ISTAT a 6 cifre con zeri iniziali, oppure il codice del gruppo "
+                         "dei Comuni più piccoli (vedi tabella in fondo).")
         else:
             lines += ["- Valori ammessi:", ""]
             lines += [f"  - `{v['value']}`: {v['label_it']}" for v in q["values"]]
@@ -41,7 +42,7 @@ def codebook(schema: dict, municipalities: dict[str, str]) -> str:
         if not q["required"]:
             lines.append("- Cella vuota ammessa: viene contata come `non_risposto`.")
         lines.append("")
-    lines += ["## Codici ISTAT dei Comuni", "", "| Codice | Comune |", "| --- | --- |"]
+    lines += ["## Codici dei Comuni", "", "| Codice | Comune |", "| --- | --- |"]
     lines += [f"| `{code}` | {name} |" for code, name in sorted(municipalities.items())]
     return "\n".join(lines) + "\n"
 
@@ -57,5 +58,5 @@ def write_template(folder: Path) -> list[Path]:
     with template.open("x", encoding="utf-8", newline="") as handle:
         csv.writer(handle).writerow(columns(schema))
     with book.open("x", encoding="utf-8", newline="\n") as handle:
-        handle.write(codebook(schema, load_municipalities()))
+        handle.write(codebook(schema, load_places(schema)))
     return [template, book]

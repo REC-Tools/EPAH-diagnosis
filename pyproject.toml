@@ -30,7 +30,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "epah_diagnosis" = ["assets/*.png", "assets/*.geojson", "assets/*.woff2", "assets/*-OFL.txt", "assets/NOTICE.md"]
-"epah_diagnosis.questionnaire" = ["schema_v0_3.json"]
+"epah_diagnosis.questionnaire" = ["schema_v0_4.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -85,7 +85,7 @@ def test_number_of_responses_below_the_threshold_is_never_written(data):  # noqa
     rows = [fake_row(i, CODES[0], rng) for i in range(12)] + [fake_row(50 + i, CODES[1], rng) for i in range(7)]
     done = agg.aggregate(write_csv(data / "riservato" / "e.csv", rows), data)
     sample = (done["folder"] / "campione_per_comune.csv").read_text(encoding="utf-8").splitlines()
-    assert sum(",<10,campione insufficiente" in line for line in sample) == 26
+    assert sum(",<10,campione insufficiente" in line for line in sample) == len(CODES) - 1
     assert done["manifest"]["n_responses"] == 12 and done["received"] == 19
 
 
