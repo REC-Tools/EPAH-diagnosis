@@ -13,6 +13,9 @@ territoriali; le release sono **solo software**.
 | `windows-reviewed-csv.yml` | PR e push su `main` | Che gli hash dei CSV originali non cambino con un checkout su Windows |
 | `windows-daily-commands.yml` | PR e push su `main` che toccano il codice | Che i comandi quotidiani funzionino su Windows: `dati`, `aggiorna`, `examples`, `runs`, `dashboard comuni` e `sito prepara` ripetuti due volte, sui dati sintetici (`scripts/smoke_daily_commands.py`) |
 
+Fra i controlli compare anche **CodeQL** ("Push on main" o "PR #N"): è l'analisi di sicurezza
+attivata nelle impostazioni di GitHub, senza un file in `.github/workflows/`.
+
 Lo smoke dei comandi quotidiani si può lanciare anche in locale, quante volte si vuole:
 `uv run --locked python scripts/smoke_daily_commands.py`. Lavora su una copia temporanea dei file
 del repository, senza `work/`: i dati reali non vengono letti, scritti o cancellati.
@@ -54,9 +57,6 @@ versione come parametro.
 
 ## Avvisi noti
 
-- I run mostrano "Node.js 20 is deprecated" per `actions/checkout` v4,
-  `actions/setup-python` v5 e `actions/upload-artifact` v4: oggi funzionano;
-  l'aggiornamento delle versioni va fatto e verificato in una PR dedicata.
 - Nelle impostazioni Actions può comparire `bootstrap-pr-lock.yml`, un
   workflow il cui file non esiste più: non gira e si può disattivare
   dall'interfaccia di GitHub.
