@@ -1185,6 +1185,110 @@
         "I valori dal 2024 non sono confrontabili con il 2022 e il 2023.",
         "Non misura la povertà energetica."
       ]
+    },
+    {
+      "indicatore": "ape-ab",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [
+        "APE_A"
+      ],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-30",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "ape-ab-20261230-125904",
+        "tabella_sha256": "4ac311c8bd787abaa63f9758d22354e127327a6c62e438292a07f7c8f53d2679"
+      },
+      "note": "",
+      "limiti_aperti": []
+    },
+    {
+      "indicatore": "ape-impianti",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-30",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "ape-impianti-20261230-121512",
+        "tabella_sha256": "07fb1e0e383f6eeeb34fd0cea1759cdf4639949ee35fbc7fe5b4da4679293f88"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Riguarda i certificati, non tutte le case; comprende seconde case e case vuote.",
+        "Una stufa può non risultare nel certificato.",
+        "Le descrizioni sono scritte a mano dai certificatori: qualche impianto assente può sfuggire.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "reddito-lavoro",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-30",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "reddito-lavoro-20261230-131337",
+        "tabella_sha256": "69990148bbda51c2b33530d922ceb8e79b36cb8d3760ab94339843c3a99a11d0"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Part-time e lavori di pochi mesi abbassano la media: la fonte non li distingue.",
+        "Sovrapposizione parziale con reddito_medio (stesso file MEF).",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "famiglie-straniere",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-30",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "famiglie-straniere-20261230-131409",
+        "tabella_sha256": "e5a68f97a73ac577b217848b4ea4f14f50c0606523af8be2557d9b3412e651a5"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Non indica di per sé un disagio: solo contesto, fuori dai Segnali.",
+        "La fonte pubblica la quota e il totale delle famiglie, non il numeratore.",
+        "Non misura la povertà energetica."
+      ]
+    },
+    {
+      "indicatore": "fibra",
+      "decisione": "approvato",
+      "scelta": "",
+      "voci_approvate": [],
+      "atlante": true,
+      "approvato_da": "Tommaso Ferrucci",
+      "ruolo": "manutentore",
+      "data": "2026-12-30",
+      "origine": "comando",
+      "dati_verificati": {
+        "cartella": "fibra-20261230-131502",
+        "tabella_sha256": "53555592d888a1c074b64e783c0e519a3aebc4fbdca2f30992c4ba2e814bd7c9"
+      },
+      "note": "",
+      "limiti_aperti": [
+        "Conta celle della mappa, non famiglie né abbonamenti.",
+        "I valori dal 2024 non sono confrontabili con il 2022 e il 2023.",
+        "Non misura la povertà energetica."
+      ]
     }
   ]
 }
