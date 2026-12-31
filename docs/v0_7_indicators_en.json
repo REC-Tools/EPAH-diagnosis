@@ -1,0 +1,308 @@
+{
+  "schema_version": "0.7-indicators-en-1",
+  "descrizione": "Nomi, unità e frasi in inglese degli indicatori, per la pagina english.html del sito. Stesso significato dei testi italiani.",
+  "themes": {
+    "Persone e redditi": "People and income",
+    "Casa ed energia": "Homes and energy",
+    "Clima": "Climate",
+    "Territorio e servizi": "Territory and services"
+  },
+  "values": {
+    "No": "No",
+    "Sì (nell'elenco ATA)": "Yes (on the ATA list)",
+    "Presente": "Gas network present",
+    "Non indicato dalla fonte": "Not stated by the source",
+    "Comune non in gas": "No gas network",
+    "Aree rurali (3)": "Rural area (3)",
+    "Piccole città e sobborghi (2)": "Town or suburb (2)",
+    "Città (1)": "City (1)"
+  },
+  "periods": {
+    "normativo": "set by law, 1993",
+    "2030 (media 30 anni)": "2030 (30-year average)"
+  },
+  "indicators": {
+    "population_65_plus": {
+      "name": "Residents aged 65 and over",
+      "unit": "%",
+      "measures": "How many people out of a hundred are 65 or older.",
+      "does_not_say": "It does not say how they live or how much energy they use."
+    },
+    "income_vulnerability": {
+      "name": "Taxpayers with income up to €15,000",
+      "unit": "%",
+      "measures": "How many people out of a hundred, among those who file a tax return, declare up to 15,000 euros a year.",
+      "does_not_say": "It counts people, not households: someone with a low income may live with someone who has a high one."
+    },
+    "old_building_stock": {
+      "name": "Residential buildings built before 1981",
+      "unit": "%",
+      "measures": "How many residential buildings out of a hundred were built before 1981.",
+      "does_not_say": "It does not say whether they were insulated or renovated later."
+    },
+    "heating_degree_days": {
+      "name": "Statutory heating degree days (DPR 412)",
+      "unit": "degree days",
+      "measures": "How cold the municipality is according to the Italian heating regulation: the higher the number, the colder.",
+      "does_not_say": "The value was set by law in 1993. It is not the cold measured in recent years."
+    },
+    "mean_altitude": {
+      "name": "Mean altitude",
+      "unit": "m",
+      "measures": "How high above sea level the municipality lies on average.",
+      "does_not_say": "A higher or lower value is not better or worse in itself."
+    },
+    "dea_accessibility": {
+      "name": "Driving time to a main emergency hospital",
+      "unit": "min",
+      "measures": "How many minutes by car it takes, by estimate, to reach the nearest municipality with a hospital that has a fully equipped emergency department (DEA).",
+      "does_not_say": "It is not the ambulance time, nor the time by public transport."
+    },
+    "upper_secondary_accessibility": {
+      "name": "Driving time to an upper secondary school",
+      "unit": "min",
+      "measures": "How many minutes by car it takes, by estimate, to reach an upper secondary school.",
+      "does_not_say": "It is not the time by bus, and it does not say which courses are offered."
+    },
+    "rail_accessibility": {
+      "name": "Driving time to the railway",
+      "unit": "min",
+      "measures": "How many minutes by car it takes, by estimate, to reach the railway.",
+      "does_not_say": "It does not say how many trains stop there, or whether you can get there without a car."
+    },
+    "snai_classification": {
+      "name": "Inner areas class (SNAI 2020)",
+      "unit": "category",
+      "measures": "How close the municipality is to essential services, with a letter from A (hub) to F (ultra-peripheral).",
+      "does_not_say": "It is a class of the national policy for inner areas, not a grade."
+    },
+    "H47": {
+      "name": "Residents aged 0 to 11",
+      "unit": "%",
+      "measures": "How many people out of a hundred are between 0 and 11 years old.",
+      "does_not_say": "It does not say how families with children live."
+    },
+    "H50": {
+      "name": "Adults aged 25 to 64 without a lower secondary diploma",
+      "unit": "%",
+      "measures": "How many adults out of a hundred, aged 25 to 64, do not have a lower secondary school diploma.",
+      "does_not_say": "Education does not tell whether a household struggles to pay for energy."
+    },
+    "H46": {
+      "name": "Unemployment rate, aged 15 and over",
+      "unit": "%",
+      "measures": "How many people out of a hundred are looking for work, among those who work or look for work, aged 15 and over.",
+      "does_not_say": "It leaves out people who neither work nor look for work."
+    },
+    "H03": {
+      "name": "Estimated heating degree days, 2025",
+      "unit": "°C·day",
+      "measures": "How cold 2025 was, calculated from daily temperatures: the higher the number, the colder.",
+      "does_not_say": "It estimates the outdoor climate, not the energy used by homes."
+    },
+    "H04": {
+      "name": "Estimated cooling degree days, 2025",
+      "unit": "°C·day",
+      "measures": "How hot 2025 was, calculated from daily temperatures: the higher the number, the hotter.",
+      "does_not_say": "It does not count heat waves or the energy used by air conditioning."
+    },
+    "H05": {
+      "name": "Homes certified in energy class F or G",
+      "unit": "%",
+      "measures": "How many home energy certificates out of a hundred are in class F or G, the two worst.",
+      "does_not_say": "It covers only homes with a valid certificate, not all homes."
+    },
+    "ADD-HOUSING-01": {
+      "name": "Homes not occupied by residents",
+      "unit": "%",
+      "measures": "How many homes out of a hundred are not lived in by residents.",
+      "does_not_say": "It does not mean that they are empty, second homes or homes to rent."
+    },
+    "APE_A": {
+      "name": "Homes certified in energy class A1 to A4",
+      "unit": "% of valid energy certificates",
+      "measures": "How many home energy certificates out of a hundred are in the best classes, A1 to A4.",
+      "does_not_say": "It covers only homes with a valid certificate, not all homes."
+    },
+    "CIT01": {
+      "name": "Heating systems running on heating oil or LPG",
+      "unit": "% of registered heating systems",
+      "measures": "How many registered heating systems out of a hundred run on heating oil or LPG.",
+      "does_not_say": "It counts registered systems, not households: a home may have several or none."
+    },
+    "CIT02": {
+      "name": "Heating systems running on solid fuels",
+      "unit": "% of registered heating systems",
+      "measures": "How many registered heating systems out of a hundred burn wood, pellets or other solid fuels.",
+      "does_not_say": "It does not say whether it is the only way the home is heated."
+    },
+    "CIT03": {
+      "name": "Heating systems at least 20 years old",
+      "unit": "% of registered heating systems (minimum value)",
+      "measures": "How many registered heating systems out of a hundred are certainly at least 20 years old.",
+      "does_not_say": "An old system is not always inefficient. The true value may be higher."
+    },
+    "ondate_calore": {
+      "name": "Heat wave days per year (projection)",
+      "unit": "days per year (projection)",
+      "measures": "How many heat wave days per year the climate models expect.",
+      "does_not_say": "It is a projection over thirty years, not a count of days that have already occurred."
+    },
+    "ATA": {
+      "name": "Municipality with high housing pressure (CIPE 2003)",
+      "unit": "category",
+      "measures": "Whether the municipality is on the national list of places where it is hardest to find a home.",
+      "does_not_say": "It is an administrative list from 2003: it does not say how much rents cost."
+    },
+    "ADA": {
+      "name": "Regional housing hardship class (2019)",
+      "unit": "category",
+      "measures": "Which housing hardship class the Region gave the municipality in 2019.",
+      "does_not_say": "It is an administrative class: it does not measure the conditions of single households."
+    },
+    "degurba": {
+      "name": "Degree of urbanisation (DEGURBA, Eurostat)",
+      "unit": "category",
+      "measures": "Whether Eurostat classifies the municipality as a city, a town or suburb, or a rural area.",
+      "does_not_say": "It describes the place, not the conditions of the people who live there."
+    },
+    "H28": {
+      "name": "Buses per hour on a weekday (6:00 to 20:00)",
+      "unit": "buses per hour",
+      "measures": "How many bus runs pass through the municipality in an hour, on a normal weekday between 6:00 and 20:00.",
+      "does_not_say": "It uses the timetable of a single day and does not say where the buses go."
+    },
+    "H12": {
+      "name": "Gas network in the municipality",
+      "unit": "category",
+      "measures": "Whether the municipality has a gas network, according to the Region.",
+      "does_not_say": "It does not say how many homes are connected."
+    },
+    "H27": {
+      "name": "Residents more than 1 km from a bus stop",
+      "unit": "% of residents (2021 census)",
+      "measures": "How many people out of a hundred live more than one kilometre from a bus stop, in a straight line.",
+      "does_not_say": "The walk may be longer, and a nearby stop may have few buses."
+    },
+    "H32_1": {
+      "name": "One-person households",
+      "unit": "% of households",
+      "measures": "How many households out of a hundred are made up of one person.",
+      "does_not_say": "It does not give the age: they are not always older people living alone."
+    },
+    "reddito_medio": {
+      "name": "Average declared income per taxpayer",
+      "unit": "€ per taxpayer",
+      "measures": "How much a person who files a tax return declares in a year, on average.",
+      "does_not_say": "It is an average: in small municipalities a few high incomes move it a lot."
+    },
+    "quota_reddito_pensione": {
+      "name": "Share of declared income from pensions",
+      "unit": "% of declared income",
+      "measures": "How much of the income declared in the municipality comes from pensions.",
+      "does_not_say": "It depends mostly on how many older people live there, not on how high the pensions are."
+    },
+    "quota_80_piu": {
+      "name": "Residents aged 80 and over",
+      "unit": "% of residents",
+      "measures": "How many people out of a hundred are 80 or older.",
+      "does_not_say": "It does not say whether they live alone or need help."
+    },
+    "quota_affitto": {
+      "name": "Households in rented homes (2021)",
+      "unit": "% of households (2021)",
+      "measures": "How many households out of a hundred lived in a rented home in 2021.",
+      "does_not_say": "It is a 2021 figure and does not say how much rents cost."
+    },
+    "pensione_media": {
+      "name": "Average pension income",
+      "unit": "€ per year per pensioner",
+      "measures": "How much a person who declares a pension receives in a year, on average and before tax.",
+      "does_not_say": "Pensions that are not declared, such as tax-exempt ones, are left out."
+    },
+    "fuori_centro": {
+      "name": "Residents outside towns and villages",
+      "unit": "% of residents (2021 census)",
+      "measures": "How many people out of a hundred live in scattered houses or hamlets, outside the main built-up areas.",
+      "does_not_say": "It shows how scattered the population is, not which services are missing."
+    },
+    "pm10_legna_famiglia": {
+      "name": "PM10 from wood heating, per household",
+      "unit": "kg of PM10 per year per household",
+      "measures": "How much fine dust wood heating produces in a year, divided by the number of resident households.",
+      "does_not_say": "It is an estimate, not an air measurement. Many second homes can raise the value."
+    },
+    "auto_sotto_euro4": {
+      "name": "Cars below the Euro 4 standard",
+      "unit": "% of registered cars",
+      "measures": "How many cars out of a hundred belong to an emission class older than Euro 4.",
+      "does_not_say": "An old car alone does not mean economic hardship."
+    },
+    "famiglie_monogenitore": {
+      "name": "Single-parent households (2021)",
+      "unit": "% of households (2021)",
+      "measures": "How many households out of a hundred were made up of one parent with children in 2021.",
+      "does_not_say": "The children may be adults, and the figure says nothing about income."
+    },
+    "abitazioni_edificio_singolo": {
+      "name": "Homes in single-dwelling buildings (2021)",
+      "unit": "% of occupied homes (2021)",
+      "measures": "How many occupied homes out of a hundred were the only dwelling in their building in 2021.",
+      "does_not_say": "It does not say whether they are well or poorly insulated."
+    },
+    "occupati_20_64": {
+      "name": "Employed people aged 20 to 64",
+      "unit": "% of residents aged 20 to 64",
+      "measures": "How many people out of a hundred, aged 20 to 64, have a job.",
+      "does_not_say": "It does not say how much they earn or whether the job is stable."
+    },
+    "stress_caldo": {
+      "name": "Heat stress days (UTCI above 26 °C)",
+      "unit": "days per year",
+      "measures": "How many days a year the temperature felt outdoors rises above 26 degrees.",
+      "does_not_say": "It describes the outdoor climate of a wide area, not the heat inside homes."
+    },
+    "stress_freddo": {
+      "name": "Cold stress days (UTCI below 9 °C)",
+      "unit": "days per year",
+      "measures": "How many days a year the temperature felt outdoors falls below 9 degrees.",
+      "does_not_say": "It describes the outdoor climate of a wide area, not the cold inside homes."
+    },
+    "ape_senza_riscaldamento": {
+      "name": "Certified homes without a heating system",
+      "unit": "% of valid energy certificates",
+      "measures": "How many home energy certificates out of a hundred state that there is no heating system.",
+      "does_not_say": "They may be second homes or empty homes, and a stove may not be recorded."
+    },
+    "ape_solare": {
+      "name": "Certified homes with solar panels",
+      "unit": "% of valid energy certificates",
+      "measures": "How many home energy certificates out of a hundred report photovoltaic or solar thermal panels.",
+      "does_not_say": "It does not say how much energy they produce, and it covers only homes with a valid certificate."
+    },
+    "reddito_lavoro_dipendente": {
+      "name": "Average income of employees",
+      "unit": "€ per year per employee",
+      "measures": "How much a person with income from employment declares in a year, on average and before tax.",
+      "does_not_say": "Part-time work or a few months of work lower the average: it is not a full-time salary."
+    },
+    "famiglie_soli_stranieri": {
+      "name": "Households of foreign citizens only",
+      "unit": "% of households",
+      "measures": "How many households out of a hundred are made up only of people with foreign citizenship.",
+      "does_not_say": "It says nothing about income, housing or bills."
+    },
+    "lavoro_fuori_comune": {
+      "name": "Workers who commute to another municipality",
+      "unit": "% of daily commuters to work (2019)",
+      "measures": "How many people out of a hundred, among those who travel to work every day, work in another municipality.",
+      "does_not_say": "It does not say how long the journey is or how it is made."
+    },
+    "copertura_fibra": {
+      "name": "Fibre to the home coverage",
+      "unit": "% of cells in the AGCOM map",
+      "measures": "How much of the grid that maps the municipality is reached by optical fibre to the home.",
+      "does_not_say": "It counts map cells, not households, and does not say who has a subscription."
+    }
+  }
+}
