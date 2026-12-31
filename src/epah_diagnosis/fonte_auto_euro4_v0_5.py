@@ -21,10 +21,9 @@ from pathlib import Path
 import re
 import zipfile
 
-from openpyxl import load_workbook
-
 from . import fonti_output_v0_5 as out
 from .download import fetch
+from .excel_reading_v0_7 import open_workbook
 from .https_open import urlopen
 
 HELP = "auto sotto la classe Euro 4 per Comune (ISTAT su dati ACI, online)"
@@ -75,7 +74,7 @@ def read_table(data: bytes, year: str | None = None) -> tuple[dict[str, float | 
     The sheet is found by its title, not by its position. Without ``year`` the most
     recent year column is used.
     """
-    book = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    book = open_workbook(io.BytesIO(data))
     try:
         matches = []
         for sheet in book.worksheets:
