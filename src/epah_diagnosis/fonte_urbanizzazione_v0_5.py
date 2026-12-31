@@ -22,10 +22,10 @@ import http.client
 import io
 from pathlib import Path
 import re
-import zipfile
 
 from . import fonti_output_v0_5 as out
 from .download import fetch
+from .excel_reading_v0_7 import open_workbook
 from .https_open import urlopen
 
 HELP = "grado di urbanizzazione DEGURBA per Comune (Eurostat LAU, online)"
@@ -134,11 +134,7 @@ def _table_from(rows: list[list]) -> tuple[list[str], list[list]] | None:
 def read_sheets(data: bytes, name: str) -> dict[str, list[list]]:
     """{sheet: rows} from an XLSX workbook or from one CSV (`;` or `,`)."""
     if data[:2] == b"PK":
-        from openpyxl import load_workbook
-        try:
-            book = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
-        except (zipfile.BadZipFile, KeyError, ValueError) as exc:
-            raise ValueError(f"{name} non è un file XLSX leggibile: {exc}") from exc
+        book = open_workbook(io.BytesIO(data), name)
         try:
             return {sheet.title: [list(r) for r in sheet.iter_rows(values_only=True)] for sheet in book.worksheets}
         finally:
