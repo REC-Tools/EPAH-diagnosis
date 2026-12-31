@@ -25,7 +25,7 @@
   "indicatori": [
     {
       "indicatore": "frequenza-bus",
-      "descrizione": "",
+      "descrizione": "H28 candidata: corse bus in un giorno feriale per Comune (GTFS, online)",
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
@@ -70,7 +70,7 @@
     },
     {
       "indicatore": "gas",
-      "descrizione": "",
+      "descrizione": "rete e consumo gas per Comune (Regione Piemonte, online)",
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
@@ -113,7 +113,7 @@
     },
     {
       "indicatore": "fermate-1km",
-      "descrizione": "",
+      "descrizione": "residenti entro 1 km da una fermata (sezioni ISTAT 2021, online)",
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
@@ -157,7 +157,7 @@
     },
     {
       "indicatore": "istat-famiglie",
-      "descrizione": "",
+      "descrizione": "famiglie per numero di componenti (ISTAT, online)",
       "comando_presente": true,
       "decisione": {
         "decisione": "approvato",
