@@ -21,11 +21,10 @@ import shutil
 import zipfile
 from urllib.request import Request
 
-from openpyxl import load_workbook
-
 from .ape_fg_bridge_v0_5 import _prepare_module, install
 from .directory_publication import staged_directory
 from .download import save
+from .excel_reading_v0_7 import open_workbook
 from .https_open import urlopen
 from .istat_section_source_review_v0_5 import _identifier
 from .review_workflow_v0_4 import ROOT
@@ -59,8 +58,10 @@ def extract_piemonte(archive: Path, target_dir: Path) -> Path:
 
 
 def municipal_totals(workbook: Path, registry: dict[str, str]) -> dict[str, dict[str, int]]:
-    book = load_workbook(workbook, read_only=True, data_only=True)
+    book = open_workbook(workbook, workbook.name)
     try:
+        if not book.worksheets:
+            raise ValueError(f"{workbook.name}: nessun foglio nel file Excel")
         sheet = book.worksheets[0]
         sheet.reset_dimensions()
         header = next(sheet.iter_rows(values_only=True), ())

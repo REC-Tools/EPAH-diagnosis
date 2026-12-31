@@ -36,6 +36,7 @@ import zipfile
 
 from . import fonti_output_v0_5 as out
 from .download import save
+from .excel_reading_v0_7 import open_workbook
 from .https_open import urlopen
 from .review_workflow_v0_4 import ROOT
 
@@ -303,8 +304,7 @@ class _Chain(io.RawIOBase):
 
 
 def _read_xlsx(stream, name: str, acc: Accumulator) -> None:
-    from openpyxl import load_workbook
-    book = load_workbook(stream, read_only=True, data_only=True)
+    book = open_workbook(stream, name)
     try:
         for sheet in book.worksheets:
             rows = sheet.iter_rows(values_only=True)

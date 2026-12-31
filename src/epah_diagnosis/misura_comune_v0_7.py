@@ -10,9 +10,8 @@ import io
 import math
 import re
 
-from openpyxl import load_workbook
-
 from .download import fetch
+from .excel_reading_v0_7 import open_workbook
 from .https_open import urlopen
 
 BASE = "https://www.istat.it/storage/misura-comune/"
@@ -53,7 +52,7 @@ def read_table(data: bytes, title_words: tuple[str, ...], year: str | None = Non
     Without ``year`` the most recent year column is used. ``highest`` is 100 for a
     percentage; pass `math.inf` for counts.
     """
-    book = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    book = open_workbook(io.BytesIO(data))
     try:
         matches = []
         for sheet in book.worksheets:
