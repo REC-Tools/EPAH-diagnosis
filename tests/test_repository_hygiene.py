@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from audit_repository_hygiene import audit, main, search_pattern
+from audit_repository_hygiene import audit, main, references_script, search_pattern
 
 
 def fixture_repo(tmp_path: Path) -> Path:
@@ -115,3 +115,22 @@ def test_current_repository_is_internally_safe_to_audit():
     assert any(item['path'] == 'scripts/build_v0_2_territorial_report.py'
                for item in report['script_inventory'])
     assert all(not item['safe_to_delete'] for item in report['script_inventory'])
+
+
+def test_literal_prefilter_gives_the_same_answer_as_the_pattern():
+    script = 'scripts/build.py'
+    pattern = search_pattern(script)
+    cases = {
+        'run: python scripts/build.py --help': True,
+        'from scripts.build import main': True,
+        'import  scripts.build': True,
+        'import\nscripts.build': True,
+        'build.py.backup': False,
+        'rebuild.py': False,
+        'from scripts.build_all import main': False,
+        'see scripts.build': False,
+        'nothing here': False,
+    }
+    for body, expected in cases.items():
+        assert references_script(script, pattern, body) is expected, body
+        assert (pattern.search(body) is not None) is expected, body

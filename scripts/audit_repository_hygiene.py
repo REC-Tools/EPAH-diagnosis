@@ -60,6 +60,18 @@ def search_pattern(script_path: str) -> re.Pattern[str]:
     )
 
 
+def references_script(script_path: str, pattern: re.Pattern[str], body: str) -> bool:
+    """Same answer as ``pattern.search(body)``, skipping files that cannot match.
+
+    Both branches of ``search_pattern`` contain one of these literal strings, and a
+    substring test is far faster than the regex on large tracked JSON files.
+    """
+    script = Path(script_path)
+    if script.name not in body and f'scripts.{script.stem}' not in body:
+        return False
+    return pattern.search(body) is not None
+
+
 def data_group(path: str) -> str:
     if path.startswith(TRACKED_GENERATED):
         return 'generated_tracked_not_expected'
@@ -97,7 +109,7 @@ def audit(root: Path) -> dict:
         pattern = search_pattern(path)
         references = defaultdict(list)
         for source, body in text.items():
-            if source == path or not pattern.search(body):
+            if source == path or not references_script(path, pattern, body):
                 continue
             references[ref_kind(source)].append(source)
         references = {k: sorted(set(v)) for k, v in sorted(references.items())}
